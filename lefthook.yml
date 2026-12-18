@@ -1,0 +1,5 @@
+# Runs before every commit. Never bypass with --no-verify (AGENTS.md rule 27).
+pre-commit:
+  jobs:
+    - name: fast checks
+      run: bun run check:fast
