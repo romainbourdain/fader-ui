@@ -35,7 +35,7 @@ Open as draft only while the work is unfinished; mark it ready when it is done a
 
 ## Review
 
-1. CodeRabbit reviews every PR. Its comments are claims to check against the code and these rules (`AGENTS.md` rule 2): fix real defects in your change, otherwise reply why not.
+1. Review is a `review-pr` pass in a fresh agent session. CodeRabbit is suspended on this repository since 2026-12-18 (its free plan skips repositories under 10 stars and caps reviews); `.coderabbit.yaml` stays so it can be turned back on. Every review comment is a claim to check against the code and these rules (`AGENTS.md` rule 2): fix real defects in your change, otherwise reply why not.
 2. Before merging a component PR, a fresh agent session SHOULD review it with the `review-pr` skill, without the author's context: against the spec, `AGENTS.md` and this standard.
 3. The operator merges. Agents MUST NOT merge or approve.
 
