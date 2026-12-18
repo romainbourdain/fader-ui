@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - '!bun.lock'
+    - '!tests/visual/package-lock.json'
+    - '!src/styles/tokens.css'
+    - '!docs/parity.md'
+    - '!tests/visual/__screenshots__/**'
+  path_instructions:
+    - path: '**/*'
+      instructions: >-
+        Review against AGENTS.md and docs/standards/. Flag: scope beyond one gap, rules or CI edits
+        inside a feature PR, verification claims that do not match CI, weakened or skipped tests.
+    - path: 'src/components/**/*.tsx'
+      instructions: >-
+        Components must build on the matching @base-ui/react part and forward its props; API per
+        docs/standards/components.md; decorative parts aria-hidden; no brand names.
+    - path: 'src/components/**/*.module.css'
+      instructions: >-
+        Tokens only (var(--fader-*)), rules inside @layer fader.components / fader.states, variants as
+        data-* attributes, reduced-motion fallback, focus ring visible in both themes. See
+        docs/standards/styling.md and accessibility.md.
+    - path: 'src/**/*.test.tsx'
+      instructions: >-
+        Each test needs an invariant comment and must guard behaviour our code decides, not Base UI's
+        (docs/standards/testing.md keep rule).

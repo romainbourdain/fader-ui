@@ -1,0 +1,12 @@
+/* Storybook canvas only: shows components on the theme's canvas colour. Not shipped. */
+html,
+body {
+  margin: 0;
+  background-color: var(--fader-color-canvas);
+  color: var(--fader-color-text);
+  font-family: var(--fader-font-family-sans);
+}
+
+#storybook-root {
+  padding: 2rem;
+}
