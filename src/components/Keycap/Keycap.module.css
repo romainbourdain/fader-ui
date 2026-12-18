@@ -1,0 +1,147 @@
+@layer fader.components {
+  .root {
+    /* Private, per-tone colours. */
+    --_top: var(--fader-color-key-cream-top);
+    --_side: var(--fader-color-key-cream-side);
+    --_text: var(--fader-color-key-cream-text);
+    --_press: 0rem;
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--fader-space-2);
+    box-sizing: border-box;
+    min-inline-size: var(--fader-key-min-inline-size);
+    block-size: var(--fader-key-block-size);
+    margin: 0 0 var(--fader-key-depth);
+    padding: var(--fader-space-3) var(--fader-space-4);
+    border: 0;
+    border-radius: var(--fader-radius-lg);
+    background: none;
+    color: var(--_text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-lg);
+    font-weight: var(--fader-font-weight-semibold);
+    letter-spacing: var(--fader-letter-spacing-tight);
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+    transform: translateY(var(--_press));
+    transition: transform var(--fader-duration-fast) var(--fader-easing-press);
+
+    /*
+     * The root is a stacking context (it is transformed), so its own background would paint
+     * under negative z-index children. Face and wall are therefore both pseudo-elements:
+     * wall (::before) below face (::after) below the content.
+     */
+
+    /* The wall: the key's side, visible below the face. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: var(--fader-z-control-wall);
+      border-radius: inherit;
+      background-color: var(--_side);
+      box-shadow: var(--fader-shadow-key-ambient);
+      transform: translateY(calc(var(--fader-key-depth) - var(--_press)));
+      transition: transform var(--fader-duration-fast) var(--fader-easing-press);
+    }
+
+    /* The face, lit from above. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: var(--fader-z-control-face);
+      border-radius: inherit;
+      background-color: var(--_top);
+      background-image: linear-gradient(180deg, var(--fader-color-key-highlight), transparent 55%);
+      box-shadow: var(--fader-shadow-key-face);
+    }
+
+    &[data-tone='orange'] {
+      --_top: var(--fader-color-key-orange-top);
+      --_side: var(--fader-color-key-orange-side);
+      --_text: var(--fader-color-key-orange-text);
+    }
+
+    &[data-tone='lilac'] {
+      --_top: var(--fader-color-key-lilac-top);
+      --_side: var(--fader-color-key-lilac-side);
+      --_text: var(--fader-color-key-lilac-text);
+    }
+
+    &[data-tone='ink'] {
+      --_top: var(--fader-color-key-ink-top);
+      --_side: var(--fader-color-key-ink-side);
+      --_text: var(--fader-color-key-ink-text);
+    }
+
+    &:focus-visible {
+      outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+      outline-offset: var(--fader-space-1);
+    }
+  }
+
+  .led {
+    position: absolute;
+    inset-block-start: var(--fader-space-3);
+    inset-inline-end: var(--fader-space-3);
+    inline-size: var(--fader-led-inline-size);
+    block-size: var(--fader-led-block-size);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-led-off);
+    box-shadow: var(--fader-shadow-led-inset);
+    transition: background-color var(--fader-duration-normal) ease-out;
+  }
+
+  .icon {
+    display: inline-flex;
+    font-size: var(--fader-font-size-lg);
+    line-height: 1;
+  }
+
+  .label {
+    line-height: 1.1;
+  }
+}
+
+@layer fader.states {
+  .root:active:not([data-disabled]) {
+    --_press: calc(var(--fader-key-depth) * 0.75);
+
+    &::before {
+      box-shadow: var(--fader-shadow-key-ambient-pressed);
+    }
+  }
+
+  .root[data-pressed] {
+    --_press: calc(var(--fader-key-depth) * 0.5);
+
+    &::before {
+      box-shadow: var(--fader-shadow-key-ambient-pressed);
+    }
+
+    & .led {
+      background-color: var(--fader-color-led-on);
+      box-shadow: var(--fader-shadow-led-glow);
+    }
+  }
+
+  .root[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root,
+    .root::before,
+    .led {
+      transition: none;
+    }
+  }
+}
