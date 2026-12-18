@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 
 interface Entry { id: string; type: 'story' | 'docs'; tags?: string[] }
 const index = JSON.parse(readFileSync(new URL('../../storybook-static/index.json', import.meta.url), 'utf8')) as { entries: Record<string, Entry> };
-const stories = Object.values(index.entries).filter((e) => e.type === 'story' && !e.tags?.includes('skip-visual'));
+// `skip-visual` only skips the screenshot; every story is still checked with axe.
+const stories = Object.values(index.entries).filter((e) => e.type === 'story');
 const themes = ['light', 'dark'] as const;
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -31,7 +32,7 @@ for (const story of stories) {
       await expect(root.locator(':scope > *').first()).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
 
-      await expect(root).toHaveScreenshot(`${story.id}--${theme}.png`);
+      if (!story.tags?.includes('skip-visual')) await expect(root).toHaveScreenshot(`${story.id}--${theme}.png`);
 
       expect(await axeViolations(page)).toEqual([]);
     });

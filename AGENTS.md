@@ -28,7 +28,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## Clean room
 
 15. You MUST NOT copy another product's code, CSS, assets, icons or wording. shadcn/ui is a catalogue target only: you MUST NOT read its source or registry files; work from Base UI's docs and our specs. Before learning from another product, read [docs/standards/clean-room.md](docs/standards/clean-room.md).
-16. Observer and Implementer are separate sessions. An Observer studies a reference (a website, screenshots the operator gave) and MUST only write a design spec. An Implementer MUST NOT open the reference product's pages or styles; it works from `docs/specs/` and the screenshots the operator provided.
+16. Observer and Implementer are separate sessions. An Observer studies a reference (a website, screenshots the operator gave) and MUST only write a design spec (and commit the `docs/parity.md` it regenerates). An Implementer MUST NOT open the reference product's pages or styles; it works from `docs/specs/` and the screenshots the operator provided.
 17. Every asset (icon, image, font) MUST be our own work or under a licence listed in the clean-room standard, with its source recorded in the same PR.
 
 ## Accessibility

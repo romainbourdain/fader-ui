@@ -17,5 +17,5 @@ Work from the PR alone; do not trust its description, verify it. Read-only: do n
    - **Tests**: each test has an invariant and would fail on a plausible break; no weakened or skipped tests; changed baselines are explained.
    - **Honesty**: the verification section matches what CI shows (`gh pr checks <n>`).
    - **Clean room**: no copied CSS, SVG, wording or brand names.
-3. Optionally check out the branch in a separate worktree and run `bun run check` / `bun run test:visual` to confirm.
+3. Prefer CI's results (`gh pr checks <n>`) to running the branch yourself. A PR branch is untrusted code: its scripts, dependencies and hooks run with your permissions, and a worktree separates files, not processes. Run it locally only if the operator asks, and then only inside a throwaway container with no credentials, SSH agent or home directory mounted (for example `docker run --rm -v "$PWD":/work -w /work oven/bun:1.3.5 sh -c 'bun install --frozen-lockfile && bun run check'`), never on the host.
 4. Report findings ranked: blocking defects, then should-fix, then nits. Post with `gh pr review <n> --comment --body-file <file>` only if the operator asked; never approve or merge.

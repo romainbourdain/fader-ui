@@ -17,4 +17,4 @@ docker run --rm --ipc=host \
   -v "$PWD":/work -w /work/tests/visual \
   -e CI="${CI:-}" \
   "$IMAGE" \
-  bash -c "npm ci --no-audit --no-fund --loglevel=error && npx playwright test $*"
+  bash -c 'npm ci --no-audit --no-fund --loglevel=error && npx playwright test "$@"' _ "$@"

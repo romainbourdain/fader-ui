@@ -15,7 +15,7 @@ import { Keycap } from 'fader-ui';
 <Keycap tone="orange" defaultPressed>Synth</Keycap>;
 ```
 
-Set `data-theme="light"` or `data-theme="dark"` on any ancestor (otherwise the OS preference applies). Override anything with your own CSS: fader-ui's styles live in `@layer fader.*`, so unlayered CSS wins, and every value is a `--fader-*` custom property.
+Set `data-theme="light"` or `data-theme="dark"` on any ancestor (otherwise the OS preference applies). Override anything with your own CSS: fader-ui's styles live in `@layer fader.*`, so unlayered CSS wins, and design values (colours, shadows, fonts, spacing, durations, easings, opacity, z-index) are `--fader-*` custom properties.
 
 ## Develop
 
@@ -34,5 +34,5 @@ Most of the code is written by AI coding agents (Claude Code, Codex) under one s
 - **A measurable target.** [parity/catalog.ts](parity/catalog.ts) lists the shadcn/ui catalogue (names only) plus our hardware components. `bun run parity` derives each item's status from the source tree into [docs/parity.md](docs/parity.md); [docs/gaps.md](docs/gaps.md) is the ranked work list, and CI fails if the two disagree.
 - **Clean room.** An Observer session studies references and writes a spec in [docs/specs/](docs/specs/); a separate Implementer session codes from the spec, never from the reference ([clean-room.md](docs/standards/clean-room.md)).
 - **One task, one worktree, one branch, one PR**, with a fixed PR description that says what ran and what did not. CodeRabbit and a fresh-context agent review; the operator merges.
-- **Mechanical guards over prose**: stylelint forbids raw values outside tokens, ESLint forbids other styling systems, every story is a screenshot + axe test in a pinned container, generated files are checked for staleness.
+- **Mechanical guards over prose**: stylelint rejects hex and colour functions, raw `px`, and literal colours, shadows, fonts, opacity, z-index, durations and easings outside the token file, ESLint forbids other styling systems, every story is a screenshot + axe test in a pinned container, generated files are checked for staleness.
 - **Workflow skills** in [.agents/skills/](.agents/skills/) (shared with Claude Code via `.claude/skills`): `pick-gap` → `observe` (spec) → `implement-gap` → `open-pr` → `review-pr`.

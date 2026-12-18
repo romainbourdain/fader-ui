@@ -23,7 +23,7 @@ fader-ui has its own identity. It is inspired by references, never copied from t
 Two roles keep what is learned from a reference apart from the code. One agent session MUST NOT take both.
 
 1. **Observer** (`observe` skill). Studies a reference: the operator's screenshots, or a public website viewed in a browser. It:
-   - MUST only produce a design spec in `docs/specs/<id>.md`, in our own words: purpose, anatomy, states, interactions, keyboard, motion, accessibility, and the visual description (materials, light, depth, proportions);
+   - MUST only produce a design spec in `docs/specs/<id>.md` (plus the `docs/parity.md` that `bun run parity` regenerates from it; never code, tokens or styles), in our own words: purpose, anatomy, states, interactions, keyboard, motion, accessibility, and the visual description (materials, light, depth, proportions);
    - MAY record measurements (relative sizes, rough proportions, timings) as approximate numbers in the spec, and MAY describe colours by role and family ("warm orange face, darker burnt-orange wall"); it MUST NOT record exact colour values, CSS declarations, shadow strings or SVG data from the reference;
    - MAY keep screenshots and notes in `plan/` (gitignored); they MUST NOT be committed, linked or attached to PRs.
 2. **Implementer** (`implement-gap` skill). Writes code from `docs/specs/<id>.md`, Base UI docs and the operator's screenshots. It MUST NOT open the reference website, its stylesheets or its assets. Our own token values are chosen in `src/tokens/tokens.ts`.
