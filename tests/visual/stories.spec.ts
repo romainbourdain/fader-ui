@@ -1,11 +1,26 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 interface Entry { id: string; type: 'story' | 'docs'; tags?: string[] }
 const index = JSON.parse(readFileSync(new URL('../../storybook-static/index.json', import.meta.url), 'utf8')) as { entries: Record<string, Entry> };
 const stories = Object.values(index.entries).filter((e) => e.type === 'story' && !e.tags?.includes('skip-visual'));
 const themes = ['light', 'dark'] as const;
+const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+// Storybook's a11y addon runs its own axe in the same page after each render; axe refuses a
+// second concurrent run, so wait for the addon's run to finish and try again.
+async function axeViolations(page: Page): Promise<string[]> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const { violations } = await new AxeBuilder({ page }).include('#storybook-root').withTags(wcagTags).analyze();
+      return violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`);
+    } catch (error) {
+      if (attempt >= 20 || !String(error).includes('Axe is already running')) throw error;
+      await page.waitForTimeout(250);
+    }
+  }
+}
 
 for (const story of stories) {
   for (const theme of themes) {
@@ -18,11 +33,7 @@ for (const story of stories) {
 
       await expect(root).toHaveScreenshot(`${story.id}--${theme}.png`);
 
-      const { violations } = await new AxeBuilder({ page })
-        .include('#storybook-root')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-      expect(violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+      expect(await axeViolations(page)).toEqual([]);
     });
   }
 }
