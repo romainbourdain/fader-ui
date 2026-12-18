@@ -1,0 +1,7 @@
+/*
+ * Layer order for everything fader-ui ships. Consumers' unlayered CSS always wins over these,
+ * and consumers can place `fader` relative to their own layers. See docs/standards/styling.md.
+ */
+@layer fader.reset, fader.tokens, fader.base, fader.components, fader.states;
+
+@import url('./tokens.css');

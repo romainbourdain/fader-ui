@@ -1,0 +1,19 @@
+node_modules/
+dist/
+storybook-static/
+coverage/
+*.log
+.DS_Store
+
+# Visual test outputs (baselines in tests/visual/__screenshots__ ARE committed)
+tests/visual/node_modules/
+tests/visual/test-results/
+tests/visual/playwright-report/
+
+# Local agent notebook: observation captures, drafts, handoffs (clean room, see docs/standards/clean-room.md)
+plan/
+log/
+
+# Agent tool local files
+.claude/settings.local.json
+.codex/
