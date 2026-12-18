@@ -15,13 +15,21 @@ describe('parity', () => {
     const files = new Set(['src/components/Led/Led.tsx', 'src/components/Led/index.ts', 'src/components/Led/Led.stories.tsx', 'src/components/Led']);
     const state = itemState(item('led', 'Led'), (p) => files.has(p), '');
     expect(state.status).toBe('partial');
-    expect(itemState(item('led', 'Led'), (p) => files.has(p), "export * from './components/Led';").status).toBe('done');
+    const status = (index: string) => itemState(item('led', 'Led'), (p) => files.has(p), index).status;
+    expect(status("export * from './components/Led';")).toBe('done');
+    expect(status('export { Led, type LedProps } from "./components/Led";')).toBe('done');
+    // A commented-out or type-only export is not a public component.
+    expect(status("// export * from './components/Led';")).toBe('partial');
+    expect(status("/* export * from './components/Led'; */")).toBe('partial');
+    expect(status("export type * from './components/Led';")).toBe('partial');
+    expect(status("export { type LedProps } from './components/Led';")).toBe('partial');
+    expect(status("export * from './components/LedGroup';")).toBe('partial');
   });
 
   // Invariant: gaps.md lists exactly the open items. Breaks if either direction stops being checked.
   it('reports open items without a row and rows for done items', () => {
     const open = itemState(item('knob', 'Knob'), () => false, '');
-    const done = { ...itemState(item('led', 'Led'), () => true, "'./components/Led'") };
+    const done = { ...itemState(item('led', 'Led'), () => true, "export * from './components/Led';") };
     expect(gapsErrors([open, done], gaps('knob'))).toEqual([]);
     expect(gapsErrors([open, done], gaps())).toHaveLength(1);
     expect(gapsErrors([open, done], gaps('knob', 'led'))).toHaveLength(1);

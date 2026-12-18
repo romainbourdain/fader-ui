@@ -36,8 +36,16 @@ export default tseslint.config(
       'no-restricted-syntax': [
         'error',
         {
-          selector: "JSXAttribute[name.name='style'] > JSXExpressionContainer > ObjectExpression > Property > Identifier.key",
+          selector: "JSXAttribute[name.name='style'] > JSXExpressionContainer > ObjectExpression > Property[computed=false] > Identifier.key",
           message: 'Inline style keys must be CSS custom properties (quoted "--fader-*" or "--_*"). Put visual values in the CSS module.',
+        },
+        {
+          selector: "JSXAttribute[name.name='style'] > JSXExpressionContainer > ObjectExpression > Property > Literal.key:not([value=/^--(fader-|_)/])",
+          message: 'Inline style keys must be CSS custom properties (quoted "--fader-*" or "--_*"). Put visual values in the CSS module.',
+        },
+        {
+          selector: "JSXAttribute[name.name='style'] > JSXExpressionContainer > ObjectExpression > :matches(Property[computed=true], SpreadElement)",
+          message: 'Inline style keys must be literal CSS custom properties ("--fader-*" or "--_*"), not computed or spread.',
         },
       ],
     },

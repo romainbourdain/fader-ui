@@ -24,6 +24,8 @@
     --fader-duration-fast: 90ms;
     --fader-duration-normal: 160ms;
     --fader-easing-press: cubic-bezier(0.3, 0.7, 0.4, 1);
+    --fader-easing-out: cubic-bezier(0, 0, 0.58, 1);
+    --fader-opacity-disabled: 0.55;
     --fader-z-control-wall: -2;
     --fader-z-control-face: -1;
     --fader-key-depth: 0.5rem;
@@ -55,6 +57,7 @@
     --fader-color-key-highlight: rgb(255 255 255 / 55%);
     --fader-color-led-off: rgb(18 17 16 / 72%);
     --fader-color-led-on: #fff3b0;
+    --fader-color-led-rim: #1b1917;
     --fader-shadow-key-ambient: 0 0.75rem 1.25rem -0.5rem rgb(40 30 20 / 35%), 0 0.125rem 0.25rem rgb(40 30 20 / 18%);
     --fader-shadow-key-ambient-pressed: 0 0.25rem 0.5rem -0.25rem rgb(40 30 20 / 30%);
     --fader-shadow-key-face: inset 0 0.0625rem 0 rgb(255 255 255 / 60%), inset 0 -0.125rem 0.25rem rgb(0 0 0 / 8%);
@@ -83,6 +86,7 @@
     --fader-color-key-highlight: rgb(255 255 255 / 35%);
     --fader-color-led-off: rgb(0 0 0 / 78%);
     --fader-color-led-on: #ffe27a;
+    --fader-color-led-rim: #1b1917;
     --fader-shadow-key-ambient: 0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 70%), 0 0.125rem 0.25rem rgb(0 0 0 / 50%);
     --fader-shadow-key-ambient-pressed: 0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%);
     --fader-shadow-key-face: inset 0 0.0625rem 0 rgb(255 255 255 / 35%), inset 0 -0.125rem 0.25rem rgb(0 0 0 / 18%);
@@ -112,6 +116,7 @@
       --fader-color-key-highlight: rgb(255 255 255 / 35%);
       --fader-color-led-off: rgb(0 0 0 / 78%);
       --fader-color-led-on: #ffe27a;
+      --fader-color-led-rim: #1b1917;
       --fader-shadow-key-ambient: 0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 70%), 0 0.125rem 0.25rem rgb(0 0 0 / 50%);
       --fader-shadow-key-ambient-pressed: 0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%);
       --fader-shadow-key-face: inset 0 0.0625rem 0 rgb(255 255 255 / 35%), inset 0 -0.125rem 0.25rem rgb(0 0 0 / 18%);

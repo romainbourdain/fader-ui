@@ -1,5 +1,5 @@
 // Token enforcement: component CSS may only use design tokens (var(--fader-*)) for colours,
-// shadows, z-index, fonts and durations, and never raw px. Raw values live in the generated
+// shadows, opacity, z-index, fonts, durations and easings, and never raw px. Raw values live in the generated
 // token file only. See docs/standards/styling.md.
 /** @type {import('stylelint').Config} */
 export default {
@@ -15,9 +15,15 @@ export default {
     'unit-disallowed-list': ['px', 'pt', 'cm', 'mm', 'in'],
     'declaration-no-important': true,
     'scale-unlimited/declaration-strict-value': [
-      ['/color$/', 'fill', 'stroke', 'box-shadow', 'text-shadow', 'z-index', 'font-family', 'transition-duration', 'animation-duration'],
+      [
+        '/color$/', 'fill', 'stroke', 'box-shadow', 'text-shadow', 'z-index', 'opacity',
+        'font-family', 'font-size', 'font-weight',
+        'transition-duration', 'transition-timing-function', 'animation-duration', 'animation-timing-function',
+      ],
       {
         ignoreValues: ['transparent', 'currentcolor', 'inherit', 'initial', 'unset', 'none', '0'],
+        // Also checks the durations and easings inside `transition` and `animation` shorthands.
+        expandShorthand: true,
         disableFix: true,
       },
     ],

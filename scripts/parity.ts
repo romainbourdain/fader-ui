@@ -23,6 +23,18 @@ export interface ItemState {
   missing: string[];
 }
 
+/** True when `source` has a value (not type-only) re-export from `module`, ignoring comments. */
+export function exportsValues(source: string, module: string): boolean {
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  const pattern = /^\s*export\s+(type\s+)?(\*|\{([^}]*)\})\s*from\s*(['"])(.+?)\4/gm;
+  for (const [, typeOnly, , names, , from] of code.matchAll(pattern)) {
+    if (from !== module || typeOnly) continue;
+    if (names === undefined) return true;
+    if (names.split(',').some((name) => name.trim() !== '' && !/^type\s/.test(name.trim()))) return true;
+  }
+  return false;
+}
+
 /**
  * An item is done when its folder has the component, its index, a story, and it is exported
  * from src/index.ts; and, when the item needs a spec, docs/specs/<id>.md exists.
@@ -32,7 +44,7 @@ export function itemState(item: CatalogItem, exists: (path: string) => boolean, 
   const required = [`${dir}/${item.component}.tsx`, `${dir}/index.ts`, `${dir}/${item.component}.stories.tsx`];
   if (item.needsSpec) required.push(`docs/specs/${item.id}.md`);
   const missing = required.filter((path) => !exists(path));
-  const exported = indexSource.includes(`'./components/${item.component}'`);
+  const exported = exportsValues(indexSource, `./components/${item.component}`);
   if (!exported) missing.push(`export in src/index.ts`);
   const spec = exists(`docs/specs/${item.id}.md`);
   const started = exists(dir);

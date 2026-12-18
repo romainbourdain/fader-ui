@@ -11,6 +11,7 @@ export interface KeycapProps extends Omit<ComponentProps<typeof Toggle>, 'classN
   tone?: KeycapTone;
   /** Decorative glyph above the label. Hidden from assistive technology. */
   icon?: ReactNode;
+  /** Extra class names, appended after the component's own class. A string only (Base UI's state function is not supported). */
   className?: string;
 }
 

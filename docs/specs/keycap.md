@@ -39,7 +39,7 @@ Roughly 1.25 : 1 width to height, large corner radius (about a fifth of the heig
 
 ## Accessibility
 
-Name from the label only; light and glyph are hidden. Contrast of the label is checked against the lightest point of the face highlight.
+Name from the label only; light and glyph are hidden. Contrast of the label is checked against both ends of the face gradient (the highlighted top and the plain face), and the lower of the two is the one recorded. The light has a dark rim so that, lit, it still stands out at 3:1 or more from a pale face.
 
 ## Out of scope
 

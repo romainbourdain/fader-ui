@@ -34,7 +34,7 @@ A bug fix SHOULD add a test that fails without the fix. Run it once with the fix
 
 1. Every story is screenshotted in light and dark and checked with axe (WCAG 2.2 AA tags). A component SHOULD have stories for each state that looks different: default, each variant, pressed or checked, disabled, invalid, open.
 2. Stories MUST be deterministic: no current time, randomness or network. Use fixed values; a clock story passes a fixed `Date`.
-3. A story that cannot be screenshotted (it animates forever, for example) MAY carry the `skip-visual` tag, with a comment saying why. Prefer fixing it.
+3. A story that cannot be screenshotted (it animates forever, for example) MAY carry the `skip-visual` tag, with a comment saying why. The tag skips only the screenshot; the story is still checked with axe in both themes. Prefer fixing it.
 4. Baselines only change through `bun run test:visual:update`, which runs in the pinned Playwright container. Look at every changed PNG; the PR says which baselines changed and why.
 
 ## Never

@@ -61,6 +61,9 @@ export const base = {
   'duration-fast': '90ms',
   'duration-normal': '160ms',
   'easing-press': 'cubic-bezier(0.3, 0.7, 0.4, 1)',
+  'easing-out': 'cubic-bezier(0, 0, 0.58, 1)',
+
+  'opacity-disabled': '0.55',
 
   // Layers inside one control (its own stacking context): wall below face below content.
   'z-control-wall': '-2',
@@ -99,6 +102,8 @@ export const light = {
 
   'color-led-off': 'rgb(18 17 16 / 72%)',
   'color-led-on': palette.amber200,
+  // Dark perimeter so the lit light keeps 3:1 against pale faces (WCAG 1.4.11).
+  'color-led-rim': palette.ink800,
 
   'shadow-key-ambient': '0 0.75rem 1.25rem -0.5rem rgb(40 30 20 / 35%), 0 0.125rem 0.25rem rgb(40 30 20 / 18%)',
   'shadow-key-ambient-pressed': '0 0.25rem 0.5rem -0.25rem rgb(40 30 20 / 30%)',
@@ -131,6 +136,7 @@ export const dark = {
 
   'color-led-off': 'rgb(0 0 0 / 78%)',
   'color-led-on': palette.amber300,
+  'color-led-rim': palette.ink800,
 
   'shadow-key-ambient': '0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 70%), 0 0.125rem 0.25rem rgb(0 0 0 / 50%)',
   'shadow-key-ambient-pressed': '0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%)',

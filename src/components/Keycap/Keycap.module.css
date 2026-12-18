@@ -80,11 +80,6 @@
       --_side: var(--fader-color-key-ink-side);
       --_text: var(--fader-color-key-ink-text);
     }
-
-    &:focus-visible {
-      outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
-      outline-offset: var(--fader-space-1);
-    }
   }
 
   .led {
@@ -96,7 +91,8 @@
     border-radius: var(--fader-radius-pill);
     background-color: var(--fader-color-led-off);
     box-shadow: var(--fader-shadow-led-inset);
-    transition: background-color var(--fader-duration-normal) ease-out;
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-led-rim);
+    transition: background-color var(--fader-duration-normal) var(--fader-easing-out);
   }
 
   .icon {
@@ -111,6 +107,11 @@
 }
 
 @layer fader.states {
+  .root:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-space-1);
+  }
+
   .root:active:not([data-disabled]) {
     --_press: calc(var(--fader-key-depth) * 0.75);
 
@@ -134,7 +135,7 @@
 
   .root[data-disabled] {
     cursor: not-allowed;
-    opacity: 0.55;
+    opacity: var(--fader-opacity-disabled);
   }
 
   @media (prefers-reduced-motion: reduce) {
