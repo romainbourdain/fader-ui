@@ -11,7 +11,7 @@ It contains no values. Colours are given by role and family, and sizes as ratios
 ## Principles
 
 1. **Every element is a physical part.** It is a panel, a control, an indicator or a display, and it looks like something you could build. Nothing floats without a reason, and nothing is just a flat coloured rectangle.
-2. **Depth means something.** Raised parts can be pushed or moved. Sunken parts hold content or take input (fields, tracks, screens). Flush parts are static (labels, printed scales). A component's height on the panel tells you how to use it.
+2. **Depth means something.** Raised parts can be pushed or moved. Sunken parts hold content or take input (fields, tracks, screens). Flush parts are printed or static (labels, scales, badges). A component's height on the panel tells you how to use it. There are two deliberate exceptions: a *ghost* button is a flush control that sinks when pressed, and `Kbd` is a raised key that only depicts a key and does nothing.
 3. **One light, from above.** Every highlight, edge and shadow agrees with a single light source above the panel and slightly in front of it.
 4. **A whole module has one material.** Colour comes from the object itself (an orange panel, a lilac key), not from thin accent strokes on a neutral surface.
 5. **State is physical.** On, pressed or selected is shown by position (lower, latched, moved) and by light (lit, glowing), with colour only as a third cue.
@@ -88,20 +88,43 @@ Four material families, each with the same roles: **face** (the main surface), *
 - **Well interior:** for displays, near-black in both themes. For text fields, a shade darker than the panel around it.
 - **Chrome text:** text sitting directly on the canvas (outside panels): primary and muted, per theme.
 
+### Accent text
+
+**Decision:** lilac and orange faces are too light to carry small text on cream, so each accent has a **text** shade for use on neutral materials: a deep violet (links, selected text) and a deep burnt orange (attention text), each at 4.5:1 on cream, with a light counterpart at 4.5:1 on ink. Links are also underlined, so they are never identified by colour alone.
+
 ### Light colours
 
-- **Amber**: the default "on" light. It is warm yellow-white, distinct from the orange material so that a lit LED on an orange panel still reads as light.
-- **Display pixels**: amber, orange and lilac, lit on dark glass; an unlit pixel is a dim cell of the glass.
-- **Status (Decision)**: *success* (green), *warning* (amber) and *danger* (red) exist as light colours for LEDs, meters and alert indicators, and as text colours for messages. Danger red must be clearly distinguishable from the orange material (hue far enough apart, and always paired with an icon or text).
+- **On light**: the default "on" light. It is a pale, warm yellow-white, distinct from the orange material so that a lit LED on an orange panel still reads as light.
+- **Display pixels**: pale yellow, orange and lilac, lit on dark glass; an unlit pixel is a dim cell of the glass.
+- **Status (Decision)**: *success* (green), *warning* (saturated amber, clearly deeper and more yellow-orange than the pale on light) and *danger* (red) exist as light colours for LEDs, meters and alert indicators, and as text shades for messages. Danger red must be clearly distinguishable from the orange material (hue far enough apart). Every status is also paired with an icon or text, never colour alone.
+
+### Fills
+
+**Decision:** a fill shows an amount or an on state on a sunken track, such as a switch track that is on, the filled part of a slider or progress bar, or a toggle's latched indicator. It uses the **orange material** (face and wall roles), not a light colour. Lights are kept for indicators and displays (LEDs, level meters, pixels), so "lit" always means emitted light.
 
 ### Focus
 
-**Decision:** the focus indicator is a ring offset from the control by a small gap, drawn in two tones (a light ring with a dark edge, or the reverse) so that it reaches 3:1 against every material and both canvases, including a lilac control on a lilac panel. It is never replaced by a glow.
+**Decision:** the focus indicator is a ring offset from the control by a small gap, drawn in two tones: a deep violet ring with a thin pale edge outside it in the light theme, and the reverse (pale lilac ring, dark edge) in the dark theme. It reaches 3:1 against every material and both canvases, including a lilac control on a lilac panel, and it is never replaced by a glow. This extends the single-colour outline in [accessibility.md](../standards/accessibility.md) (Visual 2); that standard is updated in its own rules PR before components use the second tone.
+
+## Shared states
+
+These apply to every interactive component unless its own spec says otherwise.
+
+| State | Look |
+|---|---|
+| Hover (pointer only) | **Decision:** the face brightens slightly and its top rim gets stronger, as if tilted towards the light. There is no movement and no colour change, and nothing happens on touch. |
+| Pressed | moves down by most of its wall height (see *Elevation levels*) |
+| On, selected, checked | latched about halfway down, and lit or marked (a light, a fill or a printed mark) |
+| Focus visible | the focus ring, see *Focus* |
+| Disabled | **Decision:** the whole control fades (one shared disabled opacity), its lights go out, it does not move on press, and the cursor is the default arrow. Disabled text is exempt from contrast rules but stays legible. |
+| Invalid | **Decision:** the well's edge line turns to the danger text shade and a danger icon plus a message appear next to it. The control does not shake or flash. |
+| Highlighted item (menus, lists, comboboxes) | **Decision:** the row gets a flush plate in the panel's own wall shade, with a rounded radius concentric with the menu. Keyboard and pointer highlights look the same. A checked item also shows its printed mark. |
+| Read-only | like rest, without the press movement; fields lose their inner shadow but keep the edge line |
 
 ## Shape
 
 - **Rounded, concentric.** Corners are generously rounded and nested shapes are concentric: an inner element's radius is the outer radius minus the gap between them.
-- **Radius by size**: about a fifth of the height for keys and buttons; about a twelfth of the short side for panels; full pill for LEDs, switches and tracks; full circle for knobs, round LEDs and sockets.
+- **Radius by role**, not by each element's size: keys and buttons get about a fifth of their *default* height; controls inside wells get a smaller control radius; panels get one panel radius (about a twelfth of a typical panel's short side) whatever their size; LEDs, switches and tracks are full pills; knobs, round LEDs and sockets are full circles.
 - **Gutters** between panels are narrow and uniform, about the same as the inset of a well from its panel edge.
 - **Proportions**: keycaps are slightly wider than tall (about 1.25 : 1); LEDs on keys are thin pills about a fifth of the key width; panels are laid out on a grid where a large display or knob module can span rows.
 
@@ -114,7 +137,7 @@ Four material families, each with the same roles: **face** (the main surface), *
   - *Panel title*: semibold, about 1.25× body, top-left of a panel.
   - *Body*: regular weight, for content.
   - *Caption*: about 0.8× body, muted, for units, scale marks, secondary info (often bottom-right of a panel).
-- **Numerals** in readouts, meters and clocks are tabular. Split-flap digits are heavy, high-contrast and white on dark flaps. Dot-matrix glyphs are drawn on the pixel grid, not set in a font.
+- **Numerals** in readouts, meters and clocks are tabular. Split-flap digits are heavy, high-contrast and in the palest cream on dark ink flaps. Dot-matrix glyphs are drawn on the pixel grid, not set in a font.
 - **Sentence case** everywhere. No all-caps labels except very short engraved tags (two or three letters).
 - **Placement:** labels on keys sit bottom-left, with the glyph top-left and the indicator top-right. Panel titles sit top-left, with status (LEDs, a switch, a tick strip) top-right.
 
@@ -132,7 +155,7 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 |---|---|---|
 | Key or button press | quick down, slightly springy return | about 90 ms |
 | Latch (on/selected) | settles at the halfway position | about 90 ms |
-| Light on | fast fade-in of core and halo | about 150 ms |
+| Light on | fast fade-in of core and halo | about 160 ms |
 | Light off | a little slower than on (afterglow) | about 250 ms |
 | Switch cap slide | ease-out, lands softly | about 150 ms |
 | Knob, fader, slider drag | follows the pointer directly, no lag or easing | none |
@@ -140,8 +163,11 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 | Dot-matrix change | steps frame by frame, never tweened, because pixels are discrete | per frame |
 | Floating layer in | fades in while lifting from slightly smaller (about 97 %) | about 150 ms |
 | Floating layer out | faster than in | about 100 ms |
+| Sheet, Drawer in | slides in from its edge, ease-out | about 200 ms |
+| Accordion, Collapsible | the content area opens and closes by height, ease-out; the chevron turns | about 160 ms |
+| Skeleton sweep | a faint light band crosses the well, then pauses | about 1.5 s per loop |
 
-- Panels and layout never animate.
+- Panels never move on their own and the page layout never animates. The only exceptions are disclosures that the user opens and closes (accordion, collapsible).
 - **Reduced motion** (`prefers-reduced-motion: reduce`): every transition becomes an instant change. Split-flap and dot-matrix animations show the final frame directly. Lights switch on and off without fading.
 
 ## Two registers
@@ -168,6 +194,19 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 | Popover, Menu, Tooltip, Hover card, Toast | floating panels |
 | Dialog, Sheet, Drawer | floating panels over the smoked-glass scrim |
 | Skeleton | a sunken well with a slow, faint light sweep (static under reduced motion) |
+| Label, Field | printed text on the panel; field help and error text in caption size below the well |
+| Input group, Native select, Combobox, Command | a sunken well as above; their lists are floating panels |
+| Context menu, Menubar, Navigation menu | menu items as highlighted rows; their submenus are floating panels; a menubar is a flush strip on its panel |
+| Accordion, Collapsible | flush rows separated by engraved lines; the trigger is a ghost button |
+| Alert | a flush plate in the panel's wall shade with a status light, an icon and text |
+| Spinner | a ring of small lights that come on in turn (a static half-lit ring under reduced motion) |
+| Avatar | a round sunken well holding the image or initials |
+| Table | flush rows separated by engraved lines; the header row in caption style |
+| Breadcrumb, Pagination | printed links; the current page of a pagination is a latched raised-low key |
+| Scroll area, Resizable | the scrollbar or handle is a sunken groove with a small raised-low thumb |
+| Sidebar | a full-height panel; its items behave like menu rows |
+
+A component not listed here is printed text and flush layout on its panel, and each interactive part inside it takes the treatment of the closest listed part (a button, a field, a menu row).
 
 ## Themes
 
@@ -175,10 +214,11 @@ Both themes have the same token names (styling standard). They differ in canvas,
 
 ## Accessibility
 
-- **Text on materials:** labels on orange and lilac faces are ink. Contrast is measured at the lit top of the gradient, where it is lowest on pale faces. Muted text is the main risk on orange and lilac, so muted roles are defined per material and checked at 4.5:1.
+- **Text on materials:** labels on orange and lilac faces are ink. Contrast is measured at both ends of the face gradient (the lit top and the plain bottom), and the lower value is recorded, as [accessibility.md](../standards/accessibility.md) and the keycap spec require. For ink text that is the darker bottom; for cream text on ink it is the lit top. Muted text is the main risk on orange and lilac, so muted roles are defined per material and checked at 4.5:1.
 - **Indicators:** a lit LED keeps 3:1 against its face through a dark rim (as in the keycap spec). The on/off difference never relies on the glow alone: position, a label or a second cue (such as filled vs hollow) also changes.
 - **Control boundaries:** sunken fields and tracks need a boundary of 3:1 against the panel. A subtle inner shadow alone is not enough, so wells also have an edge line.
 - **Focus:** the two-tone ring described above, checked against every material and both canvases.
+- **Links:** the accent text shade and an underline.
 - **Displays:** lit pixels and readout text reach 4.5:1 (text) or 3:1 (graphics) against the dark glass; the reflection band must not lower it below that.
 - **Forced colours** (Windows high contrast): gradients, shadows and glows disappear. Controls and wells keep a visible system-colour border, lit states use a system highlight colour, and pressed states stay visible through position.
 - **Motion:** see the reduced-motion rules above.
@@ -188,12 +228,17 @@ Both themes have the same token names (styling standard). They differ in canvas,
 
 The Implementer turns this spec into values in `src/tokens/tokens.ts`. The groups it needs, by role (names are suggestions that follow the styling standard):
 
-- Material colours per family: `color-<material>-face`, `-face-top`, `-wall`, `-rim`, `-text`, `-text-muted` for cream, ink, orange and lilac. These generalise the current `color-key-*` tokens.
-- Surroundings: canvas, chassis, chassis rim, well, well edge, display glass, chrome text and muted text.
-- Light: amber, pixel amber, pixel orange, pixel lilac, success, warning, danger, plus the unlit lens.
+- Material colours per family: `color-<material>-face`, `-face-top`, `-wall`, `-rim`, `-text`, `-text-muted` for cream, ink, orange and lilac. They replace the current `color-key-*` tokens: the tokens PR renames them and updates Keycap's CSS in the same PR, with no aliases and no visual change to Keycap beyond what this spec asks for.
+- Accent text shades: lilac and orange, each for neutral-light and neutral-dark backgrounds.
+- Surroundings: canvas, chassis, chassis rim, well, well edge, display glass, scrim (colour and blur), chrome text and muted text.
+- Light: on, pixel yellow, pixel orange, pixel lilac, success, warning, danger, plus the unlit lens.
 - Focus: the two ring tones and the gap width.
 - Shadows per elevation level (sunken deep, sunken, raised low, raised high, panel, floating) and their pressed variants, plus the glow halo.
-- Radii by role (key, control, panel, pill), the scrim colour and blur, and the motion durations from the table.
+- Depth: the wall height of raised low and raised high, the gutter, and the well inset.
+- Radii by role: key, control, panel, pill.
+- Typography: the role sizes and weights (display, legend, panel title, body, caption), tracking for large sizes.
+- Motion: the durations from the table, the press and ease-out easings, and the shared disabled opacity.
+- Stacking: z-indexes for the floating layer and the scrim (above page content, scrim just below its dialog).
 
 Values are fader-ui's own picks, checked for contrast in both themes. None is sampled from the reference.
 
@@ -204,3 +249,4 @@ Values are fader-ui's own picks, checked for contrast in both themes. None is sa
 - Consumer theming (accent ramps, custom materials). That is gap F2.
 - Sound, haptics, and bitmap textures.
 - Reference-only pieces with no catalogue entry (patch cables, paper receipts). They inform the light and material rules above but are not planned as components.
+- The chassis as a component. It is described here so panels look right inside one, but no gap owns it yet; a layout gap can add it later.
