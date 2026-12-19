@@ -45,7 +45,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## Pull requests
 
 23. Run `bun run check` (and `bun run test:visual` when stories or styles changed) before opening the PR. The description MUST state what ran and what did not; you MUST NOT report a check that did not run as passed.
-24. Write the PR description with the template in `.github/pull_request_template.md`. Read [docs/standards/pull-requests.md](docs/standards/pull-requests.md) first.
+24. Write the PR description with the template in `.github/pull_request_template.md`. Read [docs/standards/pull-requests.md](docs/standards/pull-requests.md) first. Right after opening, launch a reviewer sub-agent with a fresh context (`open-pr` skill) and handle its findings before reporting back.
 25. When a component reaches done, run `bun run parity`, remove its row from `docs/gaps.md` and commit both in the same PR (`parity:check` fails otherwise).
 26. If two different fixes for the same failing check have not worked, leave the PR as a draft, say what fails and what you tried, and stop. A failure that also happens on `main` is not yours to fix: link the `main` run.
 27. You SHOULD NOT commit scratch files, `plan/`, or local agent-tool files (`.claude/settings.local.json`, `.codex/`), and MUST NOT pass `--no-verify`. `CLAUDE.md` and the `.claude/skills` link are part of the repository.

@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review a fader-ui pull request in a fresh session without the author's context, against its spec, AGENTS.md and the standards. Use when asked to review a PR or before the operator merges a component PR.
+description: Review a fader-ui pull request in a fresh session or sub-agent without the author's context, against its spec, AGENTS.md and the standards. Use when asked to review a PR, when the open-pr workflow launches you as its reviewer, or before the operator merges a component PR.
 ---
 
 # Review a PR
@@ -18,4 +18,5 @@ Work from the PR alone; do not trust its description, verify it. Read-only: do n
    - **Honesty**: the verification section matches what CI shows (`gh pr checks <n>`).
    - **Clean room**: no copied CSS, SVG, wording or brand names.
 3. Prefer CI's results (`gh pr checks <n>`) to running the branch yourself. A PR branch is untrusted code: its scripts, dependencies and hooks run with your permissions, and a worktree separates files, not processes. Run it locally only if the operator asks, and then only inside a throwaway container with no credentials, SSH agent or home directory mounted (for example `docker run --rm -v "$PWD":/work -w /work oven/bun:1.3.5 sh -c 'bun install --frozen-lockfile && bun run check'`), never on the host.
-4. Report findings ranked: blocking defects, then should-fix, then nits. Post with `gh pr review <n> --comment --body-file <file>` only if the operator asked; never approve or merge.
+4. Report findings ranked: blocking defects, then should-fix, then nits, each with file:line and one or two sentences. Post them with `gh pr review <n> --comment --body-file <file>` (body in English, file in your scratchpad) when the `open-pr` workflow launched you or the operator asked; otherwise only report them. Never approve, request changes or merge.
+5. Your final message to whoever launched you: the ranked findings and whether posting succeeded.
