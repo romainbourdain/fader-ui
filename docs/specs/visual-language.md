@@ -104,7 +104,7 @@ Four material families, each with the same roles: **face** (the main surface), *
 
 ### Focus
 
-**Decision:** the focus indicator is a ring offset from the control by a small gap, drawn in two tones: a deep violet ring with a thin pale edge outside it in the light theme, and the reverse (pale lilac ring, dark edge) in the dark theme. It reaches 3:1 against every material and both canvases, including a lilac control on a lilac panel, and it is never replaced by a glow. This extends the single-colour outline in [accessibility.md](../standards/accessibility.md) (Visual 2); that standard is updated in its own rules PR before components use the second tone.
+**Decision:** the focus indicator is a ring offset from the control by a small gap, drawn in two tones: a deep violet ring with a thin pale edge outside it in the light theme, and the reverse (pale lilac ring, dark edge) in the dark theme. It reaches 3:1 against every material and both canvases, including a lilac control on a lilac panel, and it is never replaced by a glow. This extends the single-colour outline in [accessibility.md](../standards/accessibility.md) (Visual 2); that standard is updated in its own rules PR (gap F5) before components use the second tone.
 
 ## Shared states
 
@@ -112,19 +112,19 @@ These apply to every interactive component unless its own spec says otherwise.
 
 | State | Look |
 |---|---|
-| Hover (pointer only) | **Decision:** the face brightens slightly and its top rim gets stronger, as if tilted towards the light. There is no movement and no colour change, and nothing happens on touch. |
+| Hover (pointer only) | **Decision:** the face brightens slightly and its top rim gets stronger, as if tilted towards the light. There is no movement and no change of hue, and nothing happens on touch. |
 | Pressed | moves down by most of its wall height (see *Elevation levels*) |
 | On, selected, checked | latched about halfway down, and lit or marked (a light, a fill or a printed mark) |
 | Focus visible | the focus ring, see *Focus* |
-| Disabled | **Decision:** the whole control fades (one shared disabled opacity), its lights go out, it does not move on press, and the cursor is the default arrow. Disabled text is exempt from contrast rules but stays legible. |
-| Invalid | **Decision:** the well's edge line turns to the danger text shade and a danger icon plus a message appear next to it. The control does not shake or flash. |
-| Highlighted item (menus, lists, comboboxes) | **Decision:** the row gets a flush plate in the panel's own wall shade, with a rounded radius concentric with the menu. Keyboard and pointer highlights look the same. A checked item also shows its printed mark. |
+| Disabled | **Decision:** the whole control fades (one shared disabled opacity), its lights dim but keep their on or off state readable, it does not move on press, and the cursor shows it is not allowed (as Keycap does). Disabled text is exempt from contrast rules but stays legible. |
+| Invalid | **Decision:** the control's boundary (a well's edge line, or the outline of a checkbox, radio or switch) turns to the danger text shade, at 3:1 against the panel, and a danger icon plus a message appear next to it. The control does not shake or flash. |
+| Highlighted item (menus, lists, comboboxes) | **Decision:** the row gets a flush plate in the panel's own wall shade, with a rounded radius concentric with the menu, **and** a short pill marker at its leading edge in the focus ring's main tone. The marker reaches 3:1 against the menu and is the cue keyboard users rely on, so the plate's low contrast does not matter. Text on the plate is checked at 4.5:1. Keyboard and pointer highlights look the same. A checked item also shows its printed mark. |
 | Read-only | like rest, without the press movement; fields lose their inner shadow but keep the edge line |
 
 ## Shape
 
 - **Rounded, concentric.** Corners are generously rounded and nested shapes are concentric: an inner element's radius is the outer radius minus the gap between them.
-- **Radius by role**, not by each element's size: keys and buttons get about a fifth of their *default* height; controls inside wells get a smaller control radius; panels get one panel radius (about a twelfth of a typical panel's short side) whatever their size; LEDs, switches and tracks are full pills; knobs, round LEDs and sockets are full circles.
+- **Radius by role**, not by each element's size: instrument keys (keycaps, fader caps) get the key radius, about a fifth of a keycap's height; utility controls (buttons, fields, checkboxes, tabs) get the smaller control radius, about a fifth of a medium control's height; panels get one panel radius (about a twelfth of a typical panel's short side) whatever their size; LEDs, switches and tracks are full pills; knobs, round LEDs and sockets are full circles.
 - **Gutters** between panels are narrow and uniform, about the same as the inset of a well from its panel edge.
 - **Proportions**: keycaps are slightly wider than tall (about 1.25 : 1); LEDs on keys are thin pills about a fifth of the key width; panels are laid out on a grid where a large display or knob module can span rows.
 
@@ -157,11 +157,11 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 | Latch (on/selected) | settles at the halfway position | about 90 ms |
 | Light on | fast fade-in of core and halo | about 160 ms |
 | Light off | a little slower than on (afterglow) | about 250 ms |
-| Switch cap slide | ease-out, lands softly | about 150 ms |
+| Switch cap slide | ease-out, lands softly | about 160 ms |
 | Knob, fader, slider drag | follows the pointer directly, no lag or easing | none |
-| Split-flap digit | top half falls, bottom half lands, each flap in turn | about 150–250 ms per flap |
+| Split-flap digit | top half falls, bottom half lands, each flap in turn | about 160–250 ms per flap |
 | Dot-matrix change | steps frame by frame, never tweened, because pixels are discrete | per frame |
-| Floating layer in | fades in while lifting from slightly smaller (about 97 %) | about 150 ms |
+| Floating layer in | fades in while lifting from slightly smaller (about 97 %) | about 160 ms |
 | Floating layer out | faster than in | about 100 ms |
 | Sheet, Drawer in | slides in from its edge, ease-out | about 200 ms |
 | Accordion, Collapsible | the content area opens and closes by height, ease-out; the chevron turns | about 160 ms |
@@ -183,11 +183,11 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 |---|---|
 | Card | a panel; tone picks the material |
 | Button | a raised-low key. *Primary* is orange. *Secondary* uses the theme's neutral material. *Ghost* is flush, with no wall, and sinks slightly when pressed |
-| Toggle, Toggle group, Tabs | raised-low keys in a sunken bed; the active one is latched, lower, with a lit indicator or underline-light |
+| Toggle, Toggle group, Tabs | raised-low keys in a sunken bed; the active one is latched, lower, with its indicator showing the orange fill (see *Fills*) |
 | Input, Textarea, Select trigger, OTP | sunken wells, a shade darker than the panel, with a text cursor inside |
 | Checkbox, Radio | small raised-low keys that latch down, with a printed mark (check, dot) |
-| Switch | a sunken pill track that lights (orange) when on, and a raised round cap that slides |
-| Slider, Progress | a sunken groove; the filled part is lit; the slider thumb is raised low |
+| Switch | a sunken pill track that fills with the orange material when on, and a raised round cap that slides |
+| Slider, Progress | a sunken groove; the filled part uses the orange fill; the slider thumb is raised low |
 | Separator | an engraved line |
 | Badge | a flush printed tag, a pill in a material colour |
 | Kbd | a miniature keycap, raised low |
@@ -195,7 +195,7 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 | Dialog, Sheet, Drawer | floating panels over the smoked-glass scrim |
 | Skeleton | a sunken well with a slow, faint light sweep (static under reduced motion) |
 | Label, Field | printed text on the panel; field help and error text in caption size below the well |
-| Input group, Native select, Combobox, Command | a sunken well as above; their lists are floating panels |
+| Input group, Native select, Combobox, Command | a sunken well as above; the lists of Combobox and Command are floating panels (a native select's list is drawn by the browser and is not styled) |
 | Context menu, Menubar, Navigation menu | menu items as highlighted rows; their submenus are floating panels; a menubar is a flush strip on its panel |
 | Accordion, Collapsible | flush rows separated by engraved lines; the trigger is a ghost button |
 | Alert | a flush plate in the panel's wall shade with a status light, an icon and text |
@@ -216,6 +216,7 @@ Both themes have the same token names (styling standard). They differ in canvas,
 
 - **Text on materials:** labels on orange and lilac faces are ink. Contrast is measured at both ends of the face gradient (the lit top and the plain bottom), and the lower value is recorded, as [accessibility.md](../standards/accessibility.md) and the keycap spec require. For ink text that is the darker bottom; for cream text on ink it is the lit top. Muted text is the main risk on orange and lilac, so muted roles are defined per material and checked at 4.5:1.
 - **Indicators:** a lit LED keeps 3:1 against its face through a dark rim (as in the keycap spec). The on/off difference never relies on the glow alone: position, a label or a second cue (such as filled vs hollow) also changes.
+- **Fills:** an orange fill needs 3:1 against its track. On an orange module, tracks use the ink well so the fill stays visible.
 - **Control boundaries:** sunken fields and tracks need a boundary of 3:1 against the panel. A subtle inner shadow alone is not enough, so wells also have an edge line.
 - **Focus:** the two-tone ring described above, checked against every material and both canvases.
 - **Links:** the accent text shade and an underline.
@@ -229,13 +230,13 @@ Both themes have the same token names (styling standard). They differ in canvas,
 The Implementer turns this spec into values in `src/tokens/tokens.ts`. The groups it needs, by role (names are suggestions that follow the styling standard):
 
 - Material colours per family: `color-<material>-face`, `-face-top`, `-wall`, `-rim`, `-text`, `-text-muted` for cream, ink, orange and lilac. They replace the current `color-key-*` tokens: the tokens PR renames them and updates Keycap's CSS in the same PR, with no aliases and no visual change to Keycap beyond what this spec asks for.
-- Accent text shades: lilac and orange, each for neutral-light and neutral-dark backgrounds.
+- Text shades: lilac and orange accents, and success, warning and danger, each for neutral-light and neutral-dark backgrounds.
 - Surroundings: canvas, chassis, chassis rim, well, well edge, display glass, scrim (colour and blur), chrome text and muted text.
 - Light: on, pixel yellow, pixel orange, pixel lilac, success, warning, danger, plus the unlit lens.
 - Focus: the two ring tones and the gap width.
-- Shadows per elevation level (sunken deep, sunken, raised low, raised high, panel, floating) and their pressed variants, plus the glow halo.
+- Shadows per elevation level (sunken deep, sunken, raised low, raised high, panel, floating), the pressed and latched variants of the two raised levels, plus the glow halo.
 - Depth: the wall height of raised low and raised high, the gutter, and the well inset.
-- Radii by role: key, control, panel, pill.
+- Radii by role: key (instrument), control (utility), panel, pill.
 - Typography: the role sizes and weights (display, legend, panel title, body, caption), tracking for large sizes.
 - Motion: the durations from the table, the press and ease-out easings, and the shared disabled opacity.
 - Stacking: z-indexes for the floating layer and the scrim (above page content, scrim just below its dialog).
