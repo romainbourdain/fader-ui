@@ -35,7 +35,7 @@ Open as draft only while the work is unfinished; mark it ready when it is done a
 
 ## Review
 
-1. Review is a `review-pr` pass by a reviewer with a fresh context. The author launches it as a sub-agent right after opening the PR (`open-pr` skill, step 6), briefs it with the PR and nothing of its own reasoning, and the reviewer posts its findings as a comment review. CodeRabbit is suspended on this repository since 2026-12-18 (its free plan skips repositories under 10 stars and caps reviews); `.coderabbit.yaml` stays so it can be turned back on. Every review comment is a claim to check against the code and these rules (`AGENTS.md` rule 2): fix real defects in your change, otherwise reply why not.
+1. Review is a `review-pr` pass by a reviewer with a fresh context. The author launches it as a sub-agent once the PR is ready for review (`open-pr` skill, step 6), briefs it with the PR and nothing of its own reasoning, and the reviewer posts its findings as a comment review. CodeRabbit is suspended on this repository since 2026-12-18 (its free plan skips repositories under 10 stars and caps reviews); `.coderabbit.yaml` stays so it can be turned back on. Every review comment is a claim to check against the code and these rules (`AGENTS.md` rule 2): fix real defects in your change, otherwise reply why not.
 2. The author then fixes real defects in new commits and replies on the PR to each finding it declines, with the reason. Findings that need the operator's judgement are reported to the operator. The operator MAY ask for another `review-pr` pass in a separate session before merging.
 3. The operator merges. Agents MUST NOT merge or approve.
 

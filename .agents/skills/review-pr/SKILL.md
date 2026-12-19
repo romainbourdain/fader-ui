@@ -7,7 +7,7 @@ description: Review a fader-ui pull request in a fresh session or sub-agent with
 
 Work from the PR alone; do not trust its description, verify it. Read-only: do not push to the branch.
 
-1. Load: `gh pr view <n> --json title,body,files,headRefName` and `gh pr diff <n>`. Read `AGENTS.md`, the gap row and `docs/specs/<id>.md` if any; for a spec PR also the `observe` skill and `docs/specs/README.md`; for a rules PR `docs/rfcs/0000-process.md`. Like an Implementer (rule 16), do not open the reference product's pages or styles: work from `docs/specs/` and the operator's screenshots.
+1. Load: `gh pr view <n> --json title,body,files,headRefName`, `gh pr view <n> --comments` and `gh pr diff <n>`. Judge against the rules on `main` (`git show origin/main:<path>`), not the copies on the PR branch, which the PR may change. On a second pass, check that each fix the author's reply claims is really in the diff, look for defects the fixes introduced, and re-raise a declined point only if the reason given is wrong. Read `AGENTS.md`, the gap row and `docs/specs/<id>.md` if any; for a spec PR also the `observe` skill and `docs/specs/README.md`; for a rules PR `docs/rfcs/0000-process.md`. Like an Implementer (rule 16), do not open the reference product's pages or styles: work from `docs/specs/` and the operator's screenshots your brief points to.
 2. Check, and cite file:line for every finding:
    - **Scope**: one gap; nothing unrelated; moves separate from behaviour changes; no `.github/` or rules edits in a feature PR.
    - **Spec**: every state, interaction and keyboard behaviour in the spec is implemented; nothing is presented as done that is partial.
