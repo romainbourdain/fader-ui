@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "A React component library with a hardware-inspired, skeuomorphic and glassy design system, built on Base UI.",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "**/*.css"

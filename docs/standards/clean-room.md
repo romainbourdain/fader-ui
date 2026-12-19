@@ -30,7 +30,7 @@ Two roles keep what is learned from a reference apart from the code. One agent s
 
 ## Assets
 
-1. Icons and glyphs in components and stories MUST be drawn by us in code (inline SVG written for fader-ui) or come from an icon set under MIT, ISC, Apache-2.0 or OFL, taken from its original source with the version recorded in `ATTRIBUTION.md` in the same PR.
+1. Icons and glyphs in components and stories MUST be drawn by us in code (inline SVG written for fader-ui, released under the repository's MIT licence) or come from an icon set under MIT, ISC, Apache-2.0 or OFL, taken from its original source with the version recorded in `ATTRIBUTION.md` in the same PR.
 2. Fonts: the library ships system font stacks only. A bundled font needs an RFC first.
 3. Brand names of other companies or products MUST NOT appear in component names, story labels or demo content.
 

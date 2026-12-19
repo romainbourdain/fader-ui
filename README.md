@@ -36,3 +36,7 @@ Most of the code is written by AI coding agents (Claude Code, Codex) under one s
 - **One task, one worktree, one branch, one PR**, with a fixed PR description that says what ran and what did not. A fresh-context agent reviews (`review-pr`); the operator merges.
 - **Mechanical guards over prose**: stylelint rejects hex and colour functions, raw `px`, and literal colours, shadows, fonts, opacity, z-index, durations and easings outside the token file, ESLint forbids other styling systems, every story is a screenshot + axe test in a pinned container, generated files are checked for staleness.
 - **Workflow skills** in [.agents/skills/](.agents/skills/) (shared with Claude Code via `.claude/skills`): `pick-gap` → `observe` (spec) → `implement-gap` → `open-pr` → `review-pr`.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Romain Bourdain.

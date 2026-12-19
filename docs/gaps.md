@@ -14,7 +14,7 @@ When you close an entry, remove its row in the same PR and run `bun run parity`;
 |---|---|---|---|---|
 | F1 | `visual-language` | Write `docs/specs/visual-language.md`: materials, light direction, depth, glass, colour roles, typography, motion. Then refine `src/tokens/tokens.ts` from it (separate PR). | - | Observer session (`observe` skill) on the operator's reference screenshots and openbot.run. Blocks every *spec* entry below. |
 | F2 | `theme-customization` | RFC: how consumers customise colours (accent ramps, `[data-accent]`, a `createTheme` helper or documented token overrides). | F1 | Operator asked for this after the light and dark themes. RFC first, no code. |
-| F3 | `distribution` | Decide package name, licence, npm publishing and versioning (changesets?). | - | **Human**: the operator decides. Until then the package stays `private`. |
+| F3 | `distribution` | Decide package name, npm publishing and versioning (changesets?). The licence is decided: MIT (2026-12-18). | - | **Human**: the operator decides. Until then the package stays `private`. |
 | F4 | `calibration` | After 10 merged component PRs, compare *Size* with real PR durations and recalibrate. | 10 PRs | Record the method and numbers in this file's header. |
 
 ## Components
