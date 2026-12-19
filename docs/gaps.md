@@ -12,12 +12,15 @@ When you close an entry, remove its row in the same PR and run `bun run parity`;
 
 | # | Id | Gap | Needs | Notes |
 |---|---|---|---|---|
-| F1 | `visual-language` | Write `docs/specs/visual-language.md`: materials, light direction, depth, glass, colour roles, typography, motion. Then refine `src/tokens/tokens.ts` from it (separate PR). | - | Observer session (`observe` skill) on the operator's reference screenshots and openbot.run. Blocks every *spec* entry below. |
+| F1 | `visual-language` | Refine `src/tokens/tokens.ts` from [`docs/specs/visual-language.md`](specs/visual-language.md): material, surrounding, light, focus and elevation tokens (see its *For the tokens PR*). | - | Spec merged; the tokens PR is an Implementer session. |
 | F2 | `theme-customization` | RFC: how consumers customise colours (accent ramps, `[data-accent]`, a `createTheme` helper or documented token overrides). | F1 | Operator asked for this after the light and dark themes. RFC first, no code. |
 | F3 | `distribution` | Decide package name, npm publishing and versioning (changesets?). The licence is decided: MIT (2026-12-18). | - | **Human**: the operator decides. Until then the package stays `private`. |
 | F4 | `calibration` | After 10 merged component PRs, compare *Size* with real PR durations and recalibrate. | 10 PRs | Record the method and numbers in this file's header. |
+| F5 | `visual-language-standards` | `rules:` PR that points `docs/standards/styling.md` (*The hardware look*), the focus rule in `docs/standards/accessibility.md` (two-tone ring) and `docs/specs/keycap.md` at `docs/specs/visual-language.md`. | F1 | Rules PR (RFC-0000). |
 
 ## Components
+
+Every component below also needs F1 and F5: it is built on the visual-language tokens and standards, not on the provisional ones.
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
@@ -31,11 +34,11 @@ When you close an entry, remove its row in the same PR and run `bun run parity`;
 | 8 | `badge` | Badge | 1 | S | custom | - |  |
 | 9 | `spinner` | Spinner | 1 | S | custom | - |  |
 | 10 | `slider` | Slider | 1 | M | slider | - |  |
-| 11 | `led` | Led | 1 | S | custom | spec F1 + `docs/specs/led.md` | Standalone status light; reused by Keycap and Switch. |
-| 12 | `switch` | Switch | 1 | M | switch | spec F1 + `docs/specs/switch.md`, `led` | Hardware toggle look (pill with a sliding cap). |
-| 13 | `card` | Card | 1 | S | custom | spec F1 + `docs/specs/card.md` | Hardware panel: the base surface of every module. |
-| 14 | `fader` | Fader | 1 | M | slider | spec F1 + `docs/specs/fader.md`, `slider` | Vertical channel fader with a scale. |
-| 15 | `knob` | Knob | 1 | L | slider | spec F1 + `docs/specs/knob.md`, `slider` | Rotary control with a tick scale; angular pointer and keyboard input. |
+| 11 | `led` | Led | 1 | S | custom | `docs/specs/led.md` | Standalone status light; reused by Keycap and Switch. |
+| 12 | `switch` | Switch | 1 | M | switch | `docs/specs/switch.md`, `led` | Hardware toggle look (pill with a sliding cap). |
+| 13 | `card` | Card | 1 | S | custom | `docs/specs/card.md` | Hardware panel: the base surface of every module. |
+| 14 | `fader` | Fader | 1 | M | slider | `docs/specs/fader.md`, `slider` | Vertical channel fader with a scale. |
+| 15 | `knob` | Knob | 1 | L | slider | `docs/specs/knob.md`, `slider` | Rotary control with a tick scale; angular pointer and keyboard input. |
 | 16 | `field` | Field | 2 | M | field | `label`, `input` |  |
 | 17 | `textarea` | Textarea | 2 | S | custom | `label`, `input` |  |
 | 18 | `radio-group` | RadioGroup | 2 | S | radio-group | - |  |
@@ -52,14 +55,14 @@ When you close an entry, remove its row in the same PR and run `bun run parity`;
 | 29 | `accordion` | Accordion | 2 | S | accordion | - |  |
 | 30 | `collapsible` | Collapsible | 2 | S | collapsible | - |  |
 | 31 | `progress` | Progress | 2 | S | progress | - |  |
-| 32 | `level-meter` | LevelMeter | 2 | M | meter | spec F1 + `docs/specs/level-meter.md`, `led` | Segmented level meter and dotted speaker-grille display. |
+| 32 | `level-meter` | LevelMeter | 2 | M | meter | `docs/specs/level-meter.md`, `led` | Segmented level meter and dotted speaker-grille display. |
 | 33 | `alert` | Alert | 2 | S | custom | - |  |
 | 34 | `avatar` | Avatar | 2 | S | avatar | - |  |
 | 35 | `skeleton` | Skeleton | 2 | S | custom | - |  |
 | 36 | `toast` | Toast | 2 | M | toast | - |  |
 | 37 | `input-group` | InputGroup | 2 | M | custom | `label`, `input` |  |
-| 38 | `flip-clock` | FlipClock | 2 | L | custom | spec F1 + `docs/specs/flip-clock.md` | Split-flap digits for times and counters; reduced-motion fallback. |
-| 39 | `dot-matrix` | DotMatrix | 2 | L | custom | spec F1 + `docs/specs/dot-matrix.md` | Dot-matrix screen that renders glyphs and pixel art. |
+| 38 | `flip-clock` | FlipClock | 2 | L | custom | `docs/specs/flip-clock.md` | Split-flap digits for times and counters; reduced-motion fallback. |
+| 39 | `dot-matrix` | DotMatrix | 2 | L | custom | `docs/specs/dot-matrix.md` | Dot-matrix screen that renders glyphs and pixel art. |
 | 40 | `form` | Form | 3 | M | form | - |  |
 | 41 | `combobox` | Combobox | 3 | L | combobox | `card` |  |
 | 42 | `command` | Command | 3 | L | autocomplete | - |  |
