@@ -10,6 +10,7 @@
     --_pad: var(--fader-space-3);
 
     box-sizing: border-box;
+    appearance: none;
     inline-size: 100%;
     min-inline-size: 0;
     block-size: var(--_height);
@@ -20,6 +21,7 @@
     background-color: var(--_bg);
     backdrop-filter: blur(var(--fader-blur-glass-surface));
     color: var(--fader-color-text);
+    color-scheme: var(--fader-scheme);
     font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-body);
     font-weight: var(--fader-font-weight-body);
@@ -55,7 +57,7 @@
   }
 
   @media (hover: hover) {
-    .root:hover:not([data-disabled], [readonly]) {
+    .root:hover:not([data-disabled], :disabled, [readonly]) {
       background-color: var(--_bg-hover);
     }
   }
@@ -104,7 +106,8 @@
 
   /*
    * Forced colours keep a fill's transparency, so the glass is made opaque. Every border becomes
-   * a system colour, so an invalid field draws a thicker edge instead of a danger one.
+   * a system colour, so an invalid field draws a thicker edge instead of a danger one. It reuses
+   * the focus width on purpose: the thicker of the two hairline-based widths the system has.
    */
   @media (forced-colors: active) {
     .root,
