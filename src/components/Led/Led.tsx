@@ -4,7 +4,7 @@ import styles from './Led.module.css';
 export type LedTone = 'on' | 'success' | 'warning' | 'danger';
 export type LedShape = 'round' | 'pill';
 
-export interface LedProps extends Omit<ComponentProps<'span'>, 'className' | 'children' | 'color'> {
+export interface LedProps extends Omit<ComponentProps<'span'>, 'className' | 'children' | 'color' | 'role' | 'aria-label' | 'aria-hidden'> {
   /** Whether the light is on. Unlit, it is a dark lens whatever its tone. */
   lit?: boolean;
   /** The colour of the light while lit: the warm `on` light, or a status. */

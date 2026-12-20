@@ -180,6 +180,7 @@ export const base = {
 
   'key-min-inline-size': '7.5rem',
   'key-block-size': '6rem',
+  // Keycap's own status light, until Keycap moves onto Led (led spec, *Out of scope*).
   'led-inline-size': '1.375rem',
   'led-block-size': '0.4375rem',
   // Led (led spec, *Size*): sized from the surrounding text. Round: about two thirds of the body
@@ -373,6 +374,9 @@ export const light = {
   'shadow-glow':
     'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%)',
+  // A lit Led: the lens's recess shadow kept under its top edge, then the halo (led spec, *Socket*).
+  'shadow-glow-lens':
+    'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%), 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
   // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
   // is the outline). Its spread is computed from the ring's tokens where the theme is declared, so
   // they move together when overridden there; an override of focus-gap or border-width-focus
@@ -474,6 +478,8 @@ export const dark = {
   'shadow-glow':
     'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%)',
+  'shadow-glow-lens':
+    'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
   'shadow-focus-edge':
     '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies Record<keyof typeof light, string>;

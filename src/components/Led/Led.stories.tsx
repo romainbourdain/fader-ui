@@ -79,6 +79,15 @@ export const WithLabel: Story = {
   ),
 };
 
+/** Inline, one space from the text on each side: the halo stays under the text's contrast floor. */
+export const InText: Story = {
+  render: () => (
+    <p style={{ ...text, maxInlineSize: '24rem' }}>
+      Input 1 <Led tone="danger" lit /> armed, input 2 <Led /> idle, bus <Led lit /> on.
+    </p>
+  ),
+};
+
 /** Sized from the text around it. */
 export const Sizes: Story = {
   render: () => (

@@ -1,13 +1,20 @@
+/* The lit core's colour, registered so it can fade (a plain custom property would snap). */
+@property --_led-core {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
 @layer fader.components {
   /*
    * One element draws the whole light: the socket's dark rim (border) and pale edge line (outline),
-   * the lens (background), its highlight (::before), the lit core (::after) and the halo (box-shadow).
+   * the lens (background colour), the lit core and the domed highlight (two background layers) and
+   * the halo (box-shadow). Nothing is positioned, so text after the light paints above its halo.
    */
   .root {
-    /* The light colour while lit; the halo (shadow-glow) takes it through currentcolor. */
+    /* The light colour while lit; the halo (shadow-glow-lens) takes it through currentcolor. */
     --_light: var(--fader-color-light-on);
 
-    position: relative;
     display: inline-block;
     flex: none;
     box-sizing: border-box;
@@ -17,34 +24,19 @@
     border-radius: var(--fader-radius-pill);
     outline: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
     background-color: var(--fader-color-lens);
+    background-image:
+      radial-gradient(ellipse 55% 55% at 50% 40%, var(--_led-core), transparent),
+      radial-gradient(ellipse 60% 45% at 50% 20%, var(--fader-color-lens-highlight), transparent);
     box-shadow: var(--fader-shadow-lens);
     color: var(--_light);
     vertical-align: middle;
 
-    /* Off fades a little slower than on, like an afterglow. */
+    /* Off fades a little slower than on, like an afterglow. `color` carries the halo's colour. */
     transition:
       background-color var(--fader-duration-light-off) var(--fader-easing-out),
-      box-shadow var(--fader-duration-light-off) var(--fader-easing-out);
-
-    /* The domed lens catches the light from above, lit or not. */
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background-image: radial-gradient(ellipse 60% 45% at 50% 20%, var(--fader-color-lens-highlight), transparent);
-    }
-
-    /* The core: the brightest zone, a little above the middle, only while lit. */
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background-image: radial-gradient(ellipse 55% 55% at 50% 40%, var(--fader-color-light-core), transparent);
-      opacity: 0;
-      transition: opacity var(--fader-duration-light-off) var(--fader-easing-out);
-    }
+      box-shadow var(--fader-duration-light-off) var(--fader-easing-out),
+      color var(--fader-duration-light-off) var(--fader-easing-out),
+      --_led-core var(--fader-duration-light-off) var(--fader-easing-out);
 
     &[data-shape='pill'] {
       inline-size: var(--fader-led-pill-inline-size);
@@ -66,21 +58,20 @@
 }
 
 @layer fader.states {
-  /* Lit: the lens fills with the light, the core shows and the halo spreads; on is quicker than off. */
+  /*
+   * Lit: the lens fills with the light, the core shows and the halo spreads, keeping the recess
+   * shadow. On is quicker than off, and a colour change while lit cross-fades with the on timing.
+   */
   .root[data-lit] {
-    background-color: var(--_light);
-    box-shadow: var(--fader-shadow-glow);
-    transition-duration: var(--fader-duration-light-on);
+    --_led-core: var(--fader-color-light-core);
 
-    &::after {
-      opacity: initial;
-      transition-duration: var(--fader-duration-light-on);
-    }
+    background-color: var(--_light);
+    box-shadow: var(--fader-shadow-glow-lens);
+    transition-duration: var(--fader-duration-light-on);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .root,
-    .root::after {
+    .root {
       transition: none;
     }
   }
@@ -92,12 +83,8 @@
       border-color: var(--fader-color-forced-canvas-text);
       outline-color: var(--fader-color-forced-canvas-text);
       background-color: var(--fader-color-forced-canvas);
+      background-image: none;
       box-shadow: none;
-
-      &::before,
-      &::after {
-        display: none;
-      }
     }
 
     .root[data-lit] {
