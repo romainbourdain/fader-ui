@@ -151,7 +151,8 @@
   /*
    * Forced colours (switch spec, *Accessibility*): the track is a canvas with a button-text outline
    * and a solid button-text cap; on, it fills with the highlight colour and the cap takes the
-   * highlight text colour. Disabled parts are grey text. The cap's position stays the main cue.
+   * highlight text colour. Disabled parts are grey text on the canvas, without the highlight fill
+   * (grey text and highlight may look alike in a system theme). The cap's position stays the main cue.
    */
   @media (forced-colors: active) {
     .bezel {
@@ -188,6 +189,10 @@
     .root[data-disabled] {
       & .bezel {
         border-color: var(--fader-color-forced-gray-text);
+      }
+
+      & .track::before {
+        background-color: transparent;
       }
 
       & .cap {
