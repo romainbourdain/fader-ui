@@ -69,10 +69,9 @@ None. The screen is not focusable and ignores the pointer. **Decision:** a consu
 
 - Every change steps frame by frame, never tweened (*Motion*, dot-matrix change). Pixels switch with no fade.
 - **Flash guard (WCAG 2.3.1):**
-  - **Decision:** the *changed area* of an update is the total area, in CSS px at the rendered size, of the pixels that turn on, turn off or change colour. When it exceeds the WCAG small-area limit (about a quarter of a 341 × 256 CSS px field), the change is shown no sooner than about a third of a second after the previous such change. Updates that arrive in the meantime collapse into the latest one. So the display never makes more than three large changes in any one-second window.
+  - **Decision (flash guard, shared with `LevelMeter` and `DotMatrix`):** the component keeps the union of the lit cells (pixels, segments or holes) that turned on, turned off or changed colour during the last second, including the change about to be shown, measured in CSS px at the rendered size. While that union is larger than the WCAG small-area limit (about a quarter of a 341 × 256 CSS px field), each change is shown no sooner than about a third of a second after the previous one, so the display makes at most three changes in any one-second window; updates that arrive in between collapse into the latest one. Changes count whatever their colour or brightness, so the red-flash threshold is met as well.
   - The guard covers every source of change: frame steps, scrolling, frame-index changes from the consumer, and content swaps.
-  - Changes are counted whatever their brightness or colour, so the red-flash threshold is met as well.
-  - On the default grid at medium size, the whole screen is under the small-area limit, so the guard only acts on larger screens.
+  - On the default grid at medium size and at the default text size, the whole screen is under the small-area limit, so the guard only acts on larger screens.
 - **Reduced motion:** **Decision:** overrides `playing`. The screen shows the final frame directly and stays still: no scrolling, no frame playback, `data-playing="false"` and `data-ended` present. Overflowing text is clipped as above.
 
 ## Visual description
