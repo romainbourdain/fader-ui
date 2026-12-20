@@ -1,0 +1,278 @@
+@layer fader.components {
+  /*
+   * Channel strip: the control on top, the label and readout centred below it. The text takes the
+   * colour of the surface the fader sits on (its text role, and the muted role a card provides
+   * through --fader-color-text-muted-current), so it reads on glass, a module or the canvas.
+   */
+  .root {
+    --_cap-breadth: var(--fader-fader-cap-breadth-md);
+    --_cap-length: var(--fader-fader-cap-length-md);
+    --_travel: max(var(--fader-fader-travel), var(--fader-fader-travel-min));
+
+    display: inline-grid;
+    justify-items: center;
+    row-gap: var(--fader-space-1);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-caption);
+    font-variant-numeric: tabular-nums;
+
+    &[data-size='sm'] {
+      --_cap-breadth: var(--fader-fader-cap-breadth-sm);
+      --_cap-length: var(--fader-fader-cap-length-sm);
+    }
+  }
+
+  .label {
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  .value {
+    color: var(--fader-color-text-muted-current);
+  }
+
+  /*
+   * The hit area: the scale's column, then the cap's column with the groove in its middle. The
+   * groove runs the whole height, half a cap past each end of the travel, so the cap always sits
+   * over it (Base UI's edge alignment insets the cap by its own length). The cap's wall shows
+   * below its box at the minimum, so the control keeps that much room under it, and more for the
+   * focus ring to clear the label.
+   */
+  .control {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto var(--_cap-breadth);
+    block-size: calc(var(--_travel) + var(--_cap-length));
+    margin-block-end: calc(var(--fader-depth-raised-high) + var(--fader-space-3));
+    border-radius: var(--fader-radius-control);
+    touch-action: none;
+    cursor: pointer;
+  }
+
+  /* The scale: ticks a small gap beyond the cap's half-width, the end marks outside them. */
+  .scale {
+    position: relative;
+    grid-area: 1 / 1;
+    inline-size: calc(1em + 2 * var(--fader-fader-tick-length) + 2 * var(--fader-space-1));
+    font-size: var(--fader-font-size-caption);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* A tick or end mark at --_at (0 at the minimum, 1 at the maximum), centred on where the index line is for it. */
+  .tick,
+  .mark {
+    position: absolute;
+    inset-block-end: calc(var(--_cap-length) / 2 + var(--_at) * (100% - var(--_cap-length)));
+    transform: translateY(50%);
+  }
+
+  /* Drawn as a border so it keeps its ink in forced colours (the system text colour). */
+  .tick {
+    inset-inline-end: var(--fader-space-1);
+    inline-size: var(--fader-fader-tick-length);
+    block-size: 0;
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-text-muted-current);
+
+    &[data-major] {
+      inline-size: calc(2 * var(--fader-fader-tick-length));
+      border-block-start-width: var(--fader-fader-line-width);
+    }
+  }
+
+  .mark {
+    inset-inline-start: 0;
+    inline-size: 1em;
+    text-align: center;
+  }
+
+  /* The groove: a third of the cap's width, deeply sunken, dark inside, with a pale edge line all round. */
+  .track {
+    grid-area: 1 / 2;
+    justify-self: center;
+    inline-size: calc(var(--_cap-breadth) / 3);
+    block-size: 100%;
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
+    background-color: var(--fader-color-well);
+    box-shadow: var(--fader-shadow-sunken-deep);
+  }
+
+  /* The fill: orange material inset from the edge by a hairline of dark interior, a lighter line down its lit side. */
+  .indicator {
+    box-sizing: border-box;
+    border: var(--fader-border-width-hairline) solid transparent;
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-orange-face);
+    background-image: linear-gradient(90deg, var(--fader-color-orange-face-top), var(--fader-color-orange-face) 50%);
+    background-clip: padding-box;
+  }
+
+  /*
+   * The cap. Its box is the face only, so Base UI centres the face (and its index line) on the
+   * value; the wall hangs below the box. The thumb is its own stacking context, so the wall and
+   * face are both pseudo-elements (wall below face) and the index line a child above them.
+   */
+  .thumb {
+    --_face: var(--fader-color-cream-face);
+    --_settle: 0rem;
+
+    isolation: isolate;
+    inline-size: var(--_cap-breadth);
+    block-size: var(--_cap-length);
+    border-radius: var(--fader-radius-fader-cap);
+    cursor: grab;
+
+    /* Wall and silhouette: the darker cream side below the face, the dark outline round face and wall, the drop shadow. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: var(--_settle) 0 calc(-1 * var(--fader-depth-raised-high));
+      z-index: var(--fader-z-control-wall);
+      border-radius: inherit;
+      outline: var(--fader-border-width-hairline) solid var(--fader-color-cap-outline);
+      background-color: var(--fader-color-cream-wall);
+      box-shadow: var(--fader-shadow-raised-high);
+      transition:
+        inset-block-start var(--fader-duration-press) var(--fader-easing-out),
+        box-shadow var(--fader-duration-press) var(--fader-easing-out);
+    }
+
+    /* The face: lit from above with a rim on top, and the dish, a soft darker band across its middle. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: var(--fader-z-control-face);
+      box-sizing: border-box;
+      border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-cream-rim);
+      border-radius: inherit;
+      background-color: var(--_face);
+      background-image:
+        linear-gradient(180deg, transparent 10%, var(--fader-color-cap-dish), transparent 90%),
+        linear-gradient(180deg, var(--fader-color-cream-face-top), var(--_face));
+      transform: translateY(var(--_settle));
+      transition: transform var(--fader-duration-press) var(--fader-easing-out);
+    }
+  }
+
+  /*
+   * The index line, printed across the face. Its box is at least the minimum target tall, so a
+   * small cap is still easy to grab; the line is its centre.
+   */
+  .index {
+    position: absolute;
+    inset-inline: 0;
+    inset-block: min(0rem, (var(--_cap-length) - var(--fader-target-size-min)) / 2);
+    transform: translateY(var(--_settle));
+    transition: transform var(--fader-duration-press) var(--fader-easing-out);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline: 12%;
+      border-block-start: var(--fader-fader-line-width) solid var(--fader-color-cream-text);
+      transform: translateY(-50%);
+    }
+  }
+}
+
+@layer fader.states {
+  /* The face brightens slightly: its top tone all the way down. */
+  @media (hover: hover) {
+    .thumb:hover:not([data-disabled]) {
+      --_face: var(--fader-color-cream-face-top);
+    }
+  }
+
+  /* The dragged cap settles a third of its wall and its shadow tightens; a fader cap never takes the full press. */
+  .thumb[data-dragging] {
+    --_settle: calc(var(--fader-depth-raised-high) * var(--fader-depth-drag-travel));
+
+    cursor: grabbing;
+
+    &::before {
+      box-shadow: var(--fader-shadow-raised-high-pressed);
+    }
+  }
+
+  .root[data-dragging] .control {
+    cursor: grabbing;
+  }
+
+  /*
+   * Two-tone ring round the whole control (groove, cap travel with the wall below it, scale and
+   * end marks), while the cap's input has keyboard focus. It stays put as the cap moves.
+   */
+  .control:has(:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--fader-depth-raised-high));
+    border-radius: inherit;
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+    pointer-events: none;
+  }
+
+  /* The shared fade on the cap, fill and scale together; the label and readout keep their contrast. */
+  .root[data-disabled] {
+    & .control {
+      opacity: var(--fader-opacity-disabled);
+    }
+
+    & .control,
+    & .thumb {
+      cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thumb::before,
+    .thumb::after,
+    .index {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (fader spec, *Accessibility*): the groove keeps its edge line as an outline and
+   * the ticks and end marks their ink, all in the system text colour; the fill takes the highlight
+   * colour; the cap is a button face with a button-text border and index line; the focus ring is
+   * in the highlight colour.
+   */
+  @media (forced-colors: active) {
+    .indicator {
+      forced-color-adjust: none;
+      border-color: transparent;
+      background-color: var(--fader-color-forced-highlight);
+      background-image: none;
+    }
+
+    .thumb {
+      forced-color-adjust: none;
+
+      &::before {
+        outline-color: var(--fader-color-forced-button-text);
+        background-color: var(--fader-color-forced-button-face);
+        box-shadow: none;
+      }
+
+      &::after {
+        border-color: var(--fader-color-forced-button-face);
+        background-color: var(--fader-color-forced-button-face);
+        background-image: none;
+      }
+    }
+
+    .index::before {
+      border-color: var(--fader-color-forced-button-text);
+    }
+
+    .control:has(:focus-visible)::after {
+      forced-color-adjust: none;
+      outline-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
+    }
+  }
+}
