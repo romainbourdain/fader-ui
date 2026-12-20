@@ -15,11 +15,11 @@ When you close an entry, remove its row in the same PR and run `bun run parity`;
 | F2 | `theme-customization` | RFC: how consumers customise colours (accent ramps, `[data-accent]`, a `createTheme` helper or documented token overrides). | F1 | Operator asked for this after the light and dark themes. RFC first, no code. |
 | F3 | `distribution` | Decide package name, npm publishing and versioning (changesets?). The licence is decided: MIT (2026-12-18). | - | **Human**: the operator decides. Until then the package stays `private`. |
 | F4 | `calibration` | After 10 merged component PRs, compare *Size* with real PR durations and recalibrate. | 10 PRs | Record the method and numbers in this file's header. |
-| F6 | `focus-ring` | Add the `shadow-focus-edge` token (the edge tone filling the gap and a hairline outside the ring) and draw Keycap's focus in two tones, as `docs/standards/accessibility.md` *Visual* 2 says. | F5 | Code PR after the rules PR. The focus pair in `scripts/contrast.ts` already checks the two tones. |
+| F6 | `focus-ring` | Add the `shadow-focus-edge` token (the edge tone filling the gap and a hairline outside the ring) and draw Keycap's focus in two tones, as `docs/standards/accessibility.md` *Visual* 2 says: move Keycap's wall inside its box so the ring goes round it. Also default Keycap's tone to the theme's neutral (keycap spec, *Tones*). | F5 | Code PR after the rules PR. Compute the shadow's spread in `tokens.ts` from `focus-gap`, `border-width-focus` and `border-width-hairline` so it cannot drift. The focus pair in `scripts/contrast.ts` already checks the two tones. |
 
 ## Components
 
-Every component below also needs F5, and F6 for its focus ring: it is built on the visual-language tokens and standards, not on the provisional ones.
+Every component below also needs F5: it is built on the visual-language tokens and standards, not on the provisional ones. F6 does not block them: until it lands they draw the focus ring alone, and F6 adds the edge to every component that exists by then.
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|

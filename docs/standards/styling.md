@@ -18,7 +18,7 @@ Plain CSS: CSS Modules per component, design tokens as CSS custom properties, ca
 
 1. One `<Component>.module.css` per component, wrapped in `@layer fader.components { ... }`. Interaction and state rules (`:active`, `[data-pressed]`, `[data-disabled]`, reduced motion) go in `@layer fader.states`.
 2. Style Base UI's state through its data attributes (`[data-pressed]`, `[data-checked]`, `[data-dragging]`, `[data-disabled]`, `[data-orientation]`) and CSS variables (for example `--anchor-width`), not through extra React state.
-3. Variants are `data-*` attributes set by the component (`data-tone="orange"`, `data-size="lg"`), each mapping to private custom properties (`--_top`, `--_side`) at the top of the rule. Do not multiply classes per variant.
+3. Variants are `data-*` attributes set by the component (`data-tone="orange"`, `data-size="lg"`), each mapping to private custom properties (`--_face`, `--_wall`) at the top of the rule. Do not multiply classes per variant.
 4. Values computed at runtime (a knob's angle, a meter's level) go through inline custom properties: `style={{ '--_angle': `${deg}deg` }}`. ESLint rejects any other inline style key.
 5. Classes are camelCase (`.root`, `.ledLight`). The build names them `fader-<component>-<class>` so consumers and tests can target them; never rely on a hash.
 6. No `!important`, no `px` (use `rem` tokens; hairlines use `--fader-border-width-hairline`), no raw colours, shadows, fonts, z-indexes or durations: stylelint enforces all of these in `src/**/*.css` except the generated token file.
@@ -29,17 +29,17 @@ Plain CSS: CSS Modules per component, design tokens as CSS custom properties, ca
 
 **Instruments** (Keycap, Knob, Fader, Slider, Progress, Switch, Led, Level meter, Flip clock, Dot matrix, Kbd, Card `module`):
 
-- A material is chosen with `data-tone` and mapped to private roles at the top of the rule: `--_face`, `--_face-top`, `--_wall`, `--_rim`, `--_text` from `--fader-color-<material>-<role>`. The theme's default neutral is `--fader-color-neutral-*` (cream in light, ink in dark).
+- A material is chosen with `data-tone` and mapped to private roles at the top of the rule: `--_face`, `--_face-top`, `--_wall`, `--_rim`, `--_text` from `--fader-color-<material>-<role>`. An instrument whose tone is not set uses the theme's neutral, `--fader-color-neutral-*` (cream in light, ink in dark).
 - A face is `linear-gradient(180deg, var(--_face-top), var(--_face))`; its rim is a hairline top border in `--_rim`, which follows the rounded corners.
 - A raised control is a face plus a wall, both on pseudo-elements (wall `::before` at `--fader-z-control-wall`, face `::after` at `--fader-z-control-face`), and the root's own background stays empty. A transformed root is a stacking context, so its background would paint *under* negative z-index children and the wall would cover the face (this happened in the Keycap pilot; the visual tests caught it).
 - The wall height is `--fader-depth-raised-high` or `--fader-depth-raised-low`. Pressed travels `depth × --fader-depth-press-travel`, latched `depth × --fader-depth-latch-travel`, with the level's `-pressed` and `-latched` shadows. Going down uses `--fader-easing-out`; the springy `--fader-easing-press` is on the rest state, so it only plays on the way back up.
-- A light sets `color` to its `--fader-color-light-*` token and uses `box-shadow: var(--fader-shadow-glow)`; unlit, it is `--fader-color-lens` with `--fader-shadow-lens`. The two shadow lists line up, so the halo fades with `--fader-duration-light-on` and `--fader-duration-light-off`.
+- A lit light sets both `color` and `background-color` to its `--fader-color-light-*` token and uses `box-shadow: var(--fader-shadow-glow)`; unlit, it is `--fader-color-lens` with `--fader-shadow-lens`. The two shadow lists line up, so the halo fades with `--fader-duration-light-on` and `--fader-duration-light-off`. The lens always has a `--fader-color-lens-rim` line, which keeps a light at 3:1 on pale faces.
 - Wells and tracks are `--fader-color-well` with `--fader-shadow-sunken` or `-sunken-deep`, and a `--fader-color-well-edge` line so their boundary reaches 3:1 on any face.
 
 **Glass** (every other component):
 
-- A glass part is a tint (`--fader-color-glass-surface`, `-inset`, `-raised`, `-floating`) over `backdrop-filter: blur(var(--fader-blur-glass-surface))` (floating: `--fader-blur-glass-floating`), with a hairline rim in `--fader-color-glass-rim` and, outside it, `--fader-color-glass-outline`. No wall, bevel or gloss; only floating glass casts `--fader-shadow-floating`.
-- Under `@media (prefers-reduced-transparency: reduce)`, under `@supports not (backdrop-filter: blur(0))` and in forced colours, a tint becomes its `-opaque` token and the blur is removed.
+- A glass part is a tint (`--fader-color-glass-surface`, `-inset`, `-raised`, `-floating`) over `backdrop-filter: blur(var(--fader-blur-glass-surface))` (floating: `--fader-blur-glass-floating`), with a hairline rim in `--fader-color-glass-rim` (a border) and, outside it, `--fader-color-glass-outline` (an `outline`, which the focus ring replaces while focused). No wall, bevel or gloss; only floating glass casts `--fader-shadow-floating`.
+- Under `@media (prefers-reduced-transparency: reduce)`, under `@supports not (backdrop-filter: blur(0))` and in forced colours, a tint becomes its `-opaque` token and the blur is removed. The scrim keeps its colour and loses its blur.
 - Hue on glass is a tinted plate (`--fader-color-plate-*` with its `-text`), never a material face.
 
 **Shared:**
