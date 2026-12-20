@@ -22,6 +22,8 @@
     /* --_step is the dot's place around the ring, 0 to 1. Negative delays start every dot
        mid-cycle, so the ring is already turning on the first frame. */
     animation-delay: calc(var(--_step) * var(--fader-duration-sweep) - var(--fader-duration-sweep));
+    transform-box: fill-box;
+    transform-origin: center;
   }
 
   /* Read by screen readers, not shown. */
@@ -43,15 +45,20 @@
     }
   }
 
-  /* Forced colours: the dots in the system text colour, the lit one in the highlight colour. */
+  /*
+   * Forced colours: the dots in the system text colour, the lit one in the highlight colour. It
+   * also grows, for palettes where the two colours are close.
+   */
   @keyframes dot-forced {
     0% {
       color: var(--fader-color-forced-highlight);
+      scale: 1.5;
     }
 
     50%,
     100% {
       color: var(--fader-color-forced-canvas-text);
+      scale: 1;
     }
   }
 }
@@ -66,7 +73,7 @@
     }
   }
 
-  /* After the forced-colours rule, so reduced motion wins when both apply. A still ring: every dot muted. The label still says it is loading. */
+  /* After the forced-colours rule, so reduced motion wins when both apply. A still ring: every dot muted (the system text colour in forced colours). The label still says it is loading. */
   @media (prefers-reduced-motion: reduce) {
     .dot {
       animation: none;
