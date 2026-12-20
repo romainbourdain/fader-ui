@@ -7,6 +7,7 @@ export * from './components/Field';
 export * from './components/Input';
 export * from './components/Kbd';
 export * from './components/Keycap';
+export * from './components/Knob';
 export * from './components/Label';
 export * from './components/Led';
 export * from './components/Separator';

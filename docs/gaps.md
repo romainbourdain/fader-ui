@@ -24,7 +24,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 |---:|---|---|---:|---|---|---|---|
 | 13 | `card` | Card | 1 | S | custom | - | Glass surface by default (header, body, footer); `variant="module"` is the opaque hardware panel that hosts instruments. |
 | 14 | `fader` | Fader | 1 | M | slider | `slider` | Vertical channel fader with a scale ([spec](specs/fader.md)). |
-| 15 | `knob` | Knob | 1 | L | slider | `slider` | Rotary control with a tick scale; linear drag and keyboard input ([spec](specs/knob.md)). |
 | 17 | `textarea` | Textarea | 2 | S | custom | `label`, `input` |  |
 | 18 | `radio-group` | RadioGroup | 2 | S | radio-group | - |  |
 | 19 | `toggle-group` | ToggleGroup | 2 | S | toggle-group | - |  |
@@ -69,7 +68,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 58 | `sidebar` | Sidebar | 3 | L | custom | - |  |
 | 59 | `direction` | DirectionProvider | 3 | S | direction-provider | - |  |
 | 60 | `lever-switch` | LeverSwitch | 3 | M | switch | - | Metal toggle lever that flips up and down; on/off like `Switch` ([spec](specs/lever-switch.md)). |
-| 61 | `rotary-selector` | RotarySelector | 3 | M | radio-group | `knob` | Rotary switch that clicks between labelled positions; reuses the Knob cap and scale ([spec](specs/rotary-selector.md)). |
 | 62 | `pad` | Pad | 3 | M | toggle | - | Square backlit pad, momentary or latching ([spec](specs/pad.md)). |
 | 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass. Spec needed. |
 | 64 | `tube-digits` | TubeDigits | 3 | M | custom | - | Numerals that glow inside clear glass tubes, one tube per digit; reduced-motion fallback. Spec needed. |

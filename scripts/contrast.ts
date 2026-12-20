@@ -118,6 +118,18 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   add('Edges', 'cap outline or cream cap face on canvases, materials and glass', ['color-cap-outline', 'color-cream-face'], [...chrome, ...faces], 3);
   add('Edges', 'cream cap face on the groove (well)', ['color-cream-face'], ['color-well'], 3);
   add('Edges', 'well-edge against the well interior', ['color-well-edge'], ['color-well'], 3);
+  // A knob is a pale aluminium cap in a dark collar on every surface (knob spec, *Accessibility*): the
+  // collar or the cap (at the face's darker end) reaches 3:1 on each surface, and the cap against
+  // the collar. The ink pointer reaches 3:1 at the face's darkest and brightest points (the highlight band).
+  add('Knob', 'collar (well) or aluminium face on canvases, materials and glass', ['color-well', 'color-aluminium-face'], [...chrome, ...faces], 3);
+  add('Knob', 'aluminium face against the collar (well)', ['color-aluminium-face'], ['color-well'], 3);
+  add('Knob', 'aluminium wall (skirt) against the collar (well)', ['color-aluminium-wall'], ['color-well'], 3);
+  add('Knob', 'aluminium pointer on face and face-top', ['color-aluminium-pointer'], ['color-aluminium-face', 'color-aluminium-face-top'], 3);
+  for (const step of ['highlight', 'highlight-hover']) {
+    const lit = over(parseColor(tokens[`color-aluminium-${step}`] ?? ''), parseColor(tokens['color-aluminium-face-top'] ?? ''));
+    const ratio = contrast(parseColor(tokens['color-aluminium-pointer'] ?? ''), lit);
+    pairs.push({ group: 'Knob', theme, label: `aluminium pointer on face-top under the ${step} band`, ratio, min: 3 });
+  }
   // The fill's face carries its boundary; its wall is only a shade along the fill's top inner edge.
   add('Fills', 'orange face on the track (well)', ['color-orange-face'], ['color-well'], 3);
   add('Fills', 'orange face-top on the track (well)', ['color-orange-face-top'], ['color-well'], 3);
