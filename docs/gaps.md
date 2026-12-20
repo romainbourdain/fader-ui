@@ -71,7 +71,7 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 62 | `pad` | Pad | 3 | M | toggle | - | Square backlit pad, momentary or latching ([spec](specs/pad.md)). |
 | 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass ([spec](specs/gauge.md)). |
 | 64 | `tube-digits` | TubeDigits | 3 | M | custom | - | Numerals that glow inside clear glass tubes, one tube per digit; reduced-motion fallback ([spec](specs/tube-digits.md)). |
-| 65 | `photo` | Photo | 3 | M | custom | - | An image as a print (white paper border, tape) or on a screen (scanlines). Spec needed. |
+| 65 | `photo` | Photo | 3 | M | custom | - | An image as a print (white paper border, tape) or on a screen with scanlines ([spec](specs/photo.md)). |
 | 66 | `embossed-label` | EmbossedLabel | 3 | S | custom | - | Plastic label tape with raised letters ([spec](specs/embossed-label.md)). |
 | 67 | `rack` | Rack | 3 | M | custom | `card` | The chassis as a component: modules in a frame with rack ears ([spec](specs/rack.md)). |
 | 68 | `channel-strip` | ChannelStrip | 3 | M | custom | `card`, `knob`, `fader`, `level-meter` | Mixing-desk channel laying out existing instruments ([spec](specs/channel-strip.md)). |
