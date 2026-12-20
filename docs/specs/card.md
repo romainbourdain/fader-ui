@@ -18,7 +18,7 @@ Use glass unless the card's main content is an instrument and the card should lo
 1. **Root** (`Card.Root`): the surface. It takes `variant` (`'glass' | 'module'`), `tone` (modules only), and a `render` prop (Base UI `useRender`) to choose its element, such as `section` or `article`.
 2. **Header** (`Card.Header`, optional): the top row. It holds a title block at the start and the aside at the end.
 3. **Title** (`Card.Title`): the card's heading, `h3` by default. Its `render` prop sets another heading level.
-4. **Link** (`Card.Link`, optional, glass only): placed inside the Title, it makes the whole card interactive (see *Interactive cards*).
+4. **Link** (`Card.Link`, optional, glass only): placed inside the Title, it makes the whole card interactive (see *Interactive cards*). It is not supported inside a module, because modules are never interactive: there it does not stretch over the card, it behaves as a plain link in the title, and a development warning is logged.
 5. **Description** (`Card.Description`, optional): one or two muted lines under the title.
 6. **Aside** (`Card.Aside`, optional): the top-end slot. On a module it holds a status (LEDs, a switch); on glass it holds a status badge or a single action (a menu button). It aligns with the title's first line.
 7. **Body** (`Card.Body`): the content. It holds instruments, text, fields, lists or a nested card.
@@ -41,6 +41,10 @@ Header, Body and Footer are separated by space only. **Decision:** no rules or h
 - Title and footer name use the material's **text** role; description and footer caption use its **text muted** role.
 - At most about one module in three is orange or lilac (the *Proportions* rule of the visual language).
 - **Decision:** a module is never interactive and has no hover. Its instruments react on their own; a card-wide link under knobs and keys would turn a missed press or a drag that ends off a control into navigation.
+
+### Text roles for contents
+
+**Decision:** a card provides text roles to everything inside it, not only to its own parts. A module provides its material's **text** and **text muted** roles; a glass card provides the glass (chrome) text roles of its theme; and the canvas provides the chrome text roles by default. Instruments placed in the Body (knob and fader ticks and scale marks, captions) inherit these roles instead of choosing a material themselves, so their contrast holds on any surface. The Implementer chooses the mechanism, for example setting `color` to the text role and one inherited custom property to the muted role; the tokens PR then creates that one name.
 
 ### Nesting
 
@@ -82,7 +86,7 @@ None, apart from the hover tint change of an interactive glass card (the *Glass 
 - **Element and name** (**Decision**): Root is a plain `div` by default, not a landmark. Not every card needs a name. Title is a heading, `h3` by default; the consumer sets the level that fits the page outline through Title's `render` prop. When the card is a major, independent part of a page, the consumer renders Root as `section` (a region landmark) or as `article` for self-contained items in a feed. Card adds `aria-labelledby` pointing at its Title only when Root is a `section`, an `article`, or has an explicit `role`: naming a plain `div` is prohibited in ARIA 1.2. Do not make every card a landmark.
 - **Interactive card**: the link's name is the title text. Other text in the card is not part of the link's name; the description can be referenced as its description.
 - **Aside**: its content brings its own name (a named switch, an LED with a text label). Colour or glow alone never carries the status.
-- **Contrast on glass**: title, description and footer text reach 4.5:1 on the glass tint composited over the worst backdrop the library draws, in both themes, both at rest and on the hovered (raised) tint of an interactive card. Muted text is the main risk. The card's rim is decorative and does not need 3:1, because the card is not a control.
+- **Contrast on glass**: title, description and footer text reach 4.5:1 following the visual language's *Readability guards*: the tint is measured over pure black and over pure white, the lower value is recorded, in both themes, both at rest and on the hovered (raised) tint of an interactive card. Stacked glass is measured as a whole stack: a nested raised card over a surface card, at rest and hovered. Muted text is the main risk. The card's rim is decorative and does not need 3:1, because the card is not a control.
 - **Contrast on modules**: each tone's text and text-muted roles reach 4.5:1 at both ends of the face gradient; muted text on orange and lilac is the main risk.
 - **Reduced transparency, no blur support, forced colours**: glass becomes an opaque surface of the same tone (the glass register's fallback). In forced colours both variants become a system-colour surface with a visible border.
 
