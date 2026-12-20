@@ -1,18 +1,18 @@
 @layer fader.components {
   .root {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--fader-space-2);
     color: var(--fader-color-text);
     font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-body);
     font-weight: var(--fader-font-weight-control);
     line-height: 1.25;
 
-    & svg {
-      flex: none;
+    /* A leading glyph only; a wrapped control's own SVGs are left alone. Text stays in inline flow. */
+    & > svg {
+      display: inline-block;
       inline-size: 1.25em;
       block-size: 1.25em;
+      margin-inline-end: var(--fader-space-2);
+      vertical-align: -0.25em;
     }
   }
 }
