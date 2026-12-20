@@ -21,7 +21,7 @@ Bar, from back to front:
 2. **Window**: dark glass, with the soft reflection band along its upper or light-facing edge.
 3. **Segments**: one light per step. Unlit, a dim cell of the display glass that stays visible; lit, a core and a short halo (as *Light*, emitted light).
 4. **Peak marker** (optional): one segment lit alone above the bar (see *Data model*).
-5. **Label** and **value readout** (optional): outside the bezel, caption size, tabular numerals for the value, in the text colour of whatever surface the meter sits on (printed ink on a module, the surface's own text colour on glass).
+5. **Label** and **value readout** (optional): outside the bezel, caption size, tabular numerals for the value, in the surrounding text colour, which it inherits.
 
 Grille, from back to front:
 
@@ -39,8 +39,8 @@ The bezel, window, segments, plaque and holes are decorative (`aria-hidden`); th
 - **Orientation** (bar): **Decision:** vertical by default, filling bottom to top; horizontal fills from the inline start, so it mirrors in a right-to-left container.
 - **Zones** (bar): optional `warning` and `danger` thresholds in the value's units, lit in the status light colours (*Light colours*): *success* green, *warning* amber, *danger* red.
   - **Decision:** each segment takes the zone of the upper end of its slice. A threshold that falls inside a slice therefore colours that whole segment with the higher zone.
-  - **Decision:** the wider zone gap sits at the segment boundary nearest each threshold.
-  - The zone of the current value is exposed as `data-zone`: `safe`, `warning` or `danger`.
+  - **Decision:** the wider zone gap sits exactly where the colour changes: at the lower edge of the segment that holds the threshold.
+  - **Decision:** `data-zone` (`safe`, `warning` or `danger`) and the zone word in the value text follow the same boundary: they are the zone of the highest lit segment (`safe` when none is lit). The colour, the gap, `data-zone` and the value text therefore always agree.
   - **Decision:** without thresholds, every segment lights pale yellow (*Display pixels*) and there is no `data-zone`.
 - **Peak** (bar, optional): a value supplied by the consumer. Its segment stays lit, in the colour of its own zone, while the segments between the bar and it are unlit. **Decision:** a peak at or below the current value is ignored. The meter neither computes nor times the peak; the consumer holds and releases it.
 - **Grille:** the value sets the radius of a lit disc centred on the plaque: at `min` every hole is dark, at `max` every hole is lit. **Decision:** holes on the disc's edge light at half brightness, so the edge is soft; the pattern depends only on the value, so a given value always draws the same picture. Pale yellow only; zones and peak do not apply.
@@ -85,9 +85,9 @@ None. The meter is not focusable and has no pointer behaviour. WAI-ARIA pattern:
 - **No live region:** a meter updating many times a second must not announce itself. If crossing a threshold matters (clipping), the app announces it with its own status message.
 - **Contrast:** a lit segment or hole reaches 3:1 against an unlit one and against the glass; the reflection band never lowers this. A half-brightness edge hole also reaches 3:1 against an unlit hole, so it reads as lit; the difference between half and full brightness is decorative. The window's extent (bezel rim against glass) reaches 3:1, so the lit length can be read as a share of the whole. A lit hole keeps 3:1 against its own dark hole wall, whatever the plaque colour (the same idea as the Keycap light's dark rim).
 - **Flashing (WCAG 2.3.1):** the meter shows values supplied by the consumer, and they can change fast.
-  - **Decision:** when a visual update would switch on or off a lit area larger than the WCAG small-area limit (about a quarter of a 341 × 256 CSS px field, measured at the rendered size), the component holds it. The meter shows at most three such changes in any one-second window, and between them it jumps to the latest value at the next allowed moment. Smaller changes show at once.
+  - **Decision (flash guard, shared with `LevelMeter` and `DotMatrix`):** the component keeps the union of the lit cells (pixels, segments or holes) that turned on, turned off or changed colour during the last second, including the change about to be shown, measured in CSS px at the rendered size. While that union is larger than the WCAG small-area limit (about a quarter of a 341 × 256 CSS px field), each change is shown no sooner than about a third of a second after the previous one, so the display makes at most three changes in any one-second window; updates that arrive in between collapse into the latest one. Changes count whatever their colour or brightness, so the red-flash threshold is met as well.
   - `aria-valuenow` and the value text always follow the value without delay.
-  - Danger segments are saturated red, so the red-flash threshold also applies to them. Changes to red segments are counted by the same rule, whatever their brightness.
+  - Danger segments are saturated red; the rule above counts them like any other segment.
   - **Decision:** the component may use an internal timer for this limit only. It never reads wall-clock time for its content.
 - **Pause (WCAG 2.2.2):** a meter that runs on its own for more than five seconds and is not essential (ambient voice activity) needs a way to pause or hide it; that control belongs to the app. Real-time monitoring is exempt as essential.
 - **Forced colours:** glass, glows and halos disappear. The window and the grille outline get a system-colour border. Lit segments and holes, including half-brightness edge holes (forced colours has no half brightness), fill with the system highlight colour; unlit ones are outlined only. Zone boundaries stay visible through the wider gaps.
