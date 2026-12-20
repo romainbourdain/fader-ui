@@ -261,8 +261,8 @@ export const light = {
 
   // Glass: milky tints, whiter as they rise. Each is opaque enough that text keeps 4.5:1
   // over any backdrop; `-opaque` is the same tint over the canvas, for reduced transparency.
-  // Open decision (operator, PR #17): raised sits above floating so a highlighted menu row stays
-  // a step up, which leaves a raised control no lighter tint to hover to (spec *Shared states*).
+  // Decision (PR #17, 2026-12-20): raised sits above floating so a highlighted menu row stays a
+  // step up. A raised control's hover is its own step above raised, defined by the Button PR.
   'color-glass-surface': 'rgb(250 247 240 / 86%)',
   'color-glass-inset': 'rgb(237 232 221 / 90%)',
   'color-glass-floating': 'rgb(253 251 247 / 90%)',
