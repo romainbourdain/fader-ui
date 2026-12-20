@@ -44,13 +44,13 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 | 18 | `radio-group` | RadioGroup | 2 | S | radio-group | - |  |
 | 19 | `toggle-group` | ToggleGroup | 2 | S | toggle-group | - |  |
 | 20 | `button-group` | ButtonGroup | 2 | S | toolbar | - |  |
-| 21 | `select` | Select | 2 | M | select | `card` |  |
+| 21 | `select` | Select | 2 | M | select | - |  |
 | 22 | `native-select` | NativeSelect | 2 | S | custom | - |  |
-| 23 | `tooltip` | Tooltip | 2 | S | tooltip | `card` |  |
-| 24 | `popover` | Popover | 2 | S | popover | `card` |  |
+| 23 | `tooltip` | Tooltip | 2 | S | tooltip | - |  |
+| 24 | `popover` | Popover | 2 | S | popover | - |  |
 | 25 | `dialog` | Dialog | 2 | M | dialog | - |  |
 | 26 | `alert-dialog` | AlertDialog | 2 | S | alert-dialog | - |  |
-| 27 | `dropdown-menu` | DropdownMenu | 2 | M | menu | `card` |  |
+| 27 | `dropdown-menu` | DropdownMenu | 2 | M | menu | - |  |
 | 28 | `tabs` | Tabs | 2 | M | tabs | - |  |
 | 29 | `accordion` | Accordion | 2 | S | accordion | - |  |
 | 30 | `collapsible` | Collapsible | 2 | S | collapsible | - |  |
@@ -64,12 +64,12 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 | 38 | `flip-clock` | FlipClock | 2 | L | custom | - | Split-flap digits for times and counters; reduced-motion fallback. |
 | 39 | `dot-matrix` | DotMatrix | 2 | L | custom | - | Dot-matrix screen that renders glyphs and pixel art. |
 | 40 | `form` | Form | 3 | M | form | - |  |
-| 41 | `combobox` | Combobox | 3 | L | combobox | `card` |  |
+| 41 | `combobox` | Combobox | 3 | L | combobox | - |  |
 | 42 | `command` | Command | 3 | L | autocomplete | - |  |
-| 43 | `context-menu` | ContextMenu | 3 | M | context-menu | `card` |  |
+| 43 | `context-menu` | ContextMenu | 3 | M | context-menu | - |  |
 | 44 | `menubar` | Menubar | 3 | M | menubar | - |  |
 | 45 | `navigation-menu` | NavigationMenu | 3 | L | navigation-menu | - |  |
-| 46 | `hover-card` | HoverCard | 3 | S | preview-card | `card` |  |
+| 46 | `hover-card` | HoverCard | 3 | S | preview-card | - |  |
 | 47 | `sheet` | Sheet | 3 | M | dialog | - |  |
 | 48 | `drawer` | Drawer | 3 | M | drawer | - |  |
 | 49 | `scroll-area` | ScrollArea | 3 | S | scroll-area | - |  |
@@ -94,3 +94,4 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 | 68 | `marker` | Marker | 4 | S | custom | - |  |
 | 69 | `questionnaire` | Questionnaire | 4 | M | radio-group | - |  |
 | 70 | `trace` | Trace | 4 | M | collapsible | - |  |
+| 71 | `led-activity` | LedActivity | 4 | M | custom | `led` | Blinking, pulsing and chasing activity lights for `Led`, deferred in the [LED spec](specs/led.md). Must meet WCAG 2.2.2 (pause, stop, hide) and 2.3.1 (three flashes), and respect reduced motion. Spec needed; it may rename this item, or remove it and fold the modes into `Led`. |

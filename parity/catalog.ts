@@ -38,11 +38,12 @@ export const catalog: CatalogItem[] = [
   // ---- fader: hardware-inspired components ----
   { id: 'keycap', component: 'Keycap', source: 'fader', group: 'hardware', base: 'toggle', priority: 1, size: 'M', needsSpec: true, note: 'Pilot component. Mechanical key with a status LED.' },
   { id: 'led', component: 'Led', source: 'fader', group: 'hardware', base: 'custom', priority: 1, size: 'S', needsSpec: true, note: 'Standalone status light; reused by Keycap and Switch.' },
-  { id: 'knob', component: 'Knob', source: 'fader', group: 'hardware', base: 'slider', priority: 1, size: 'L', needsSpec: true, note: 'Rotary control with a tick scale; angular pointer and keyboard input.' },
+  { id: 'knob', component: 'Knob', source: 'fader', group: 'hardware', base: 'slider', priority: 1, size: 'L', needsSpec: true, note: 'Rotary control with a tick scale; linear drag and keyboard input.' },
   { id: 'fader', component: 'Fader', source: 'fader', group: 'hardware', base: 'slider', priority: 1, size: 'M', needsSpec: true, note: 'Vertical channel fader with a scale.' },
   { id: 'level-meter', component: 'LevelMeter', source: 'fader', group: 'hardware', base: 'meter', priority: 2, size: 'M', needsSpec: true, note: 'Segmented level meter and dotted speaker-grille display.' },
   { id: 'flip-clock', component: 'FlipClock', source: 'fader', group: 'hardware', base: 'custom', priority: 2, size: 'L', needsSpec: true, note: 'Split-flap digits for times and counters; reduced-motion fallback.' },
   { id: 'dot-matrix', component: 'DotMatrix', source: 'fader', group: 'hardware', base: 'custom', priority: 2, size: 'L', needsSpec: true, note: 'Dot-matrix screen that renders glyphs and pixel art.' },
+  { id: 'led-activity', component: 'LedActivity', source: 'fader', group: 'hardware', base: 'custom', priority: 4, size: 'M', needsSpec: true, note: 'Blinking, pulsing and chasing activity lights for Led; WCAG 2.2.2, 2.3.1 and reduced motion. Its spec may rename it or fold it into Led.' },
 
   // ---- shadcn catalogue: actions ----
   { id: 'button', component: 'Button', source: 'shadcn', group: 'actions', base: 'button', priority: 1, size: 'M' },
@@ -68,7 +69,7 @@ export const catalog: CatalogItem[] = [
   { id: 'calendar', component: 'Calendar', source: 'shadcn', group: 'inputs', base: 'custom', priority: 4, size: 'L' },
 
   // ---- display ----
-  { id: 'card', component: 'Card', source: 'shadcn', group: 'display', base: 'custom', priority: 1, size: 'S', needsSpec: true, note: 'Hardware panel: the base surface of every module.' },
+  { id: 'card', component: 'Card', source: 'shadcn', group: 'display', base: 'custom', priority: 1, size: 'S', needsSpec: true, note: 'Glass surface by default; `variant="module"` is the opaque hardware panel that hosts instruments.' },
   { id: 'badge', component: 'Badge', source: 'shadcn', group: 'display', base: 'custom', priority: 1, size: 'S' },
   { id: 'kbd', component: 'Kbd', source: 'shadcn', group: 'display', base: 'custom', priority: 1, size: 'S' },
   { id: 'avatar', component: 'Avatar', source: 'shadcn', group: 'display', base: 'avatar', priority: 2, size: 'S' },
