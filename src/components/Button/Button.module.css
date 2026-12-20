@@ -56,6 +56,9 @@
       --_text: var(--fader-color-contrast-text);
       --_rim: transparent;
       --_outline: transparent;
+
+      /* An opaque fill: nothing behind it to blur. */
+      backdrop-filter: none;
     }
 
     &[data-variant='ghost'] {
@@ -67,6 +70,9 @@
       --_bg-pressed-opaque: var(--fader-color-glass-inset-opaque);
       --_rim: transparent;
       --_outline: transparent;
+
+      /* No fill at rest, so nothing behind it is frosted. */
+      backdrop-filter: none;
     }
 
     &[data-variant='destructive'] {
@@ -84,7 +90,6 @@
     &[data-size='sm'] {
       --_height: var(--fader-control-block-size-sm);
       --_pad: var(--fader-space-3);
-      --_font-size: var(--fader-font-size-caption);
     }
 
     &[data-size='lg'] {
@@ -144,9 +149,13 @@
     }
   }
 
-  /* Forced colours drop the fills: keep a visible boundary in the system text colour. */
+  /* Forced colours keep a fill's transparency: make glass opaque, and keep a visible boundary. */
   @media (forced-colors: active) {
     .root {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+
       border-color: currentcolor;
       backdrop-filter: none;
     }
