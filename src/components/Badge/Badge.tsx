@@ -16,6 +16,9 @@ export interface BadgeProps extends Omit<ComponentProps<'span'>, 'className'> {
 /**
  * A small glass pill that labels or counts something: a status, a tag, a number. It is not
  * interactive; put it next to a control, or inside one, rather than making it clickable.
+ *
+ * Keep the text short: the pill stays on one line and does not truncate. A bare count ("12")
+ * needs nearby text that says what it counts, or the count itself must say it ("12 takes").
  */
 export function Badge({ tone = 'neutral', className, ...props }: BadgeProps) {
   return <span {...props} data-tone={tone} className={className ? `${styles.root} ${className}` : styles.root} />;
