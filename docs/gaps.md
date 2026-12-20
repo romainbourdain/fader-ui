@@ -34,7 +34,7 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 | 8 | `badge` | Badge | 1 | S | custom | - |  |
 | 9 | `spinner` | Spinner | 1 | S | custom | - |  |
 | 10 | `slider` | Slider | 1 | M | slider | - |  |
-| 11 | `led` | Led | 1 | S | custom | `docs/specs/led.md` | Standalone status light; reused by Keycap and Switch. |
+| 11 | `led` | Led | 1 | S | custom | - | Standalone status light; reused by Keycap and Switch. |
 | 12 | `switch` | Switch | 1 | M | switch | `docs/specs/switch.md`, `led` | Hardware toggle look (pill with a sliding cap). |
 | 13 | `card` | Card | 1 | S | custom | - | Glass surface by default (header, body, footer); `variant="module"` is the opaque hardware panel that hosts instruments. |
 | 14 | `fader` | Fader | 1 | M | slider | `docs/specs/fader.md`, `slider` | Vertical channel fader with a scale. |
