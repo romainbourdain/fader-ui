@@ -1,0 +1,165 @@
+@layer fader.components {
+  .root {
+    /* Private roles: an inset box when unchecked, the contrast fill when checked (see fader.states). */
+    --_bg: var(--fader-color-glass-inset);
+    --_bg-hover: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-inset-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    --_bg-pressed: var(--fader-color-glass-inset);
+    --_bg-pressed-opaque: var(--fader-color-glass-inset-opaque);
+    --_edge: var(--fader-color-glass-field-edge);
+    --_blur: blur(var(--fader-blur-glass-surface));
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--fader-control-check-size);
+    block-size: var(--fader-control-check-size);
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: var(--fader-radius-check);
+    background-color: var(--_bg);
+    backdrop-filter: var(--_blur);
+    color: var(--fader-color-contrast-text);
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out),
+      transform var(--fader-duration-press) var(--fader-easing-out);
+
+    /* The hit area reaches the minimum target size (WCAG 2.5.8) round the smaller box, without changing its look. */
+    &::before {
+      position: absolute;
+      inset: calc((var(--fader-control-check-size) - var(--fader-target-size-min)) / 2);
+      content: '';
+    }
+  }
+
+  /* Out of flow, so mounting the mark never moves the box's baseline. */
+  .indicator {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  .check,
+  .dash {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .dash {
+    display: none;
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring; the root's own box-shadow is free for its edge. */
+  .root:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* Checked or indeterminate: the opaque contrast fill, which is its own 3:1 boundary, and the mark. */
+  .root:is([data-checked], [data-indeterminate]) {
+    --_bg: var(--fader-color-contrast-fill);
+    --_bg-hover: var(--fader-color-contrast-fill-hover);
+    --_bg-opaque: var(--fader-color-contrast-fill);
+    --_bg-hover-opaque: var(--fader-color-contrast-fill-hover);
+    --_bg-pressed: var(--fader-color-contrast-fill-pressed);
+    --_bg-pressed-opaque: var(--fader-color-contrast-fill-pressed);
+    --_edge: transparent;
+    --_blur: none;
+  }
+
+  .indicator[data-indeterminate] .check {
+    display: none;
+  }
+
+  .indicator[data-indeterminate] .dash {
+    display: block;
+  }
+
+  .root[data-readonly] {
+    cursor: default;
+  }
+
+  /* Invalid (a Base UI field, or aria-invalid): the edge takes the danger text shade, at 3:1 or more. */
+  .root:is([data-invalid], [aria-invalid='true']) {
+    --_edge: var(--fader-color-text-danger);
+  }
+
+  /* Read-only: off the inset, on the surface tint, with the edge kept. */
+  .root[data-readonly]:not([data-checked], [data-indeterminate]) {
+    --_bg: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-surface-opaque);
+  }
+
+  @media (hover: hover) {
+    .root:hover:not([data-disabled], [data-readonly]) {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  /* No vertical travel on glass: a slight shrink. */
+  .root:active:not([data-disabled], [data-readonly]) {
+    background-color: var(--_bg-pressed);
+    transform: scale(var(--fader-scale-glass-press));
+  }
+
+  .root[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .root,
+    .root[data-readonly]:not([data-checked], [data-indeterminate]) {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root,
+    .root[data-readonly]:not([data-checked], [data-indeterminate]) {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+    }
+  }
+
+  /*
+   * Forced colours keep a fill's transparency, so the glass is made opaque; the fill itself becomes a
+   * system colour, so the mark (in currentcolor) carries the checked state. An invalid box draws a
+   * thicker edge instead of a danger one.
+   */
+  @media (forced-colors: active) {
+    .root,
+    .root[data-readonly]:not([data-checked], [data-indeterminate]) {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .root:is([data-invalid], [aria-invalid='true']) {
+      border-width: var(--fader-border-width-focus);
+    }
+  }
+}
