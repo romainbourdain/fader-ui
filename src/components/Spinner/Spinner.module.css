@@ -1,0 +1,44 @@
+@layer fader.components {
+  .root {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: middle;
+  }
+
+  .ring {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Each dot is muted text; the lit one takes the full text colour and fades back, in turn. */
+  .dot {
+    color: var(--fader-color-text-muted);
+    fill: currentcolor;
+    animation: dot var(--fader-duration-sweep) var(--fader-easing-out) infinite;
+
+    /* Negative delays start every dot mid-cycle, so the ring is already turning on the first frame. */
+    animation-delay: calc(var(--_step) * var(--fader-duration-sweep) / 8 - var(--fader-duration-sweep));
+  }
+
+  @keyframes dot {
+    0% {
+      color: var(--fader-color-text);
+    }
+
+    50%,
+    100% {
+      color: var(--fader-color-text-muted);
+    }
+  }
+}
+
+@layer fader.states {
+  /* A still ring: every dot muted. The label still says it is loading. */
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+  }
+}
