@@ -22,7 +22,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 4 | `input` | Input | 1 | S | input | - |  |
 | 5 | `checkbox` | Checkbox | 1 | S | checkbox | - |  |
 | 6 | `separator` | Separator | 1 | S | separator | - |  |
 | 7 | `kbd` | Kbd | 1 | S | custom | - |  |
