@@ -14,6 +14,9 @@
     background-color: var(--fader-color-neutral-face);
     background-image: linear-gradient(180deg, var(--fader-color-neutral-face-top), var(--fader-color-neutral-face));
     box-shadow: var(--fader-shadow-raised-low);
+
+    /* The cap's boundary at 3:1 against what it sits on (visual-language, Instrument register). */
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-field-edge);
     color: var(--fader-color-neutral-text);
     font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-caption);
@@ -27,7 +30,7 @@
 }
 
 @layer fader.states {
-  /* Forced colours drop the gradient and shadow: keep a full system-colour outline. */
+  /* Forced colours drop the gradient and shadow: keep a full system-colour border. */
   @media (forced-colors: active) {
     .root {
       border: var(--fader-border-width-hairline) solid currentcolor;
