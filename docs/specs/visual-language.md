@@ -63,13 +63,16 @@ Pressing a raised control moves it down by most of its wall height: the wall sho
 | Material | Where | Look |
 |---|---|---|
 | Matte plastic | module panels, keycaps, switch caps, fader caps | smooth, no gloss, a gentle vertical gradient, crisp rim at the top edge, darker wall or bevel below |
-| Dark glass | display fronts (dot matrix, split-flap window, level meter screen) | near-black, deep; a faint grid of unlit cells visible under it; a soft reflection band across the upper part; a thick rounded bezel with a lighter rim |
+| Dark glass | display fronts (dot matrix, split-flap window, level meter screen, gauge dial, a Photo on a screen) | near-black, deep; a faint grid of unlit cells visible under it; a soft reflection band across the upper part; a thick rounded bezel with a lighter rim |
 | Frosted glass | every glass-register component | a translucent tint over a strong background blur, a hairline rim, no wall; see *Glass register* |
 | Metal | knob caps, screw heads | fine circular brushing that catches a sweeping highlight; knurled or ridged edge on knobs; small domed heads on screws |
 | Printed ink | scales, ticks, legends, units | flat, sits on the material with no depth; same family as the label colour |
 | Light | LEDs, pixels, grille lights | emissive: core plus halo, see *Light* |
+| Clear glass | tube envelopes (Tube digits) | mostly transparent, so the digits and the panel read through it; a soft vertical highlight band along the curve facing the light, a faint rim at the top, and a dark socket at the base |
+| Paper | the border of a printed photo (Photo) | matte off-white, flat, no gloss and no wall; it reads as paper through its thinness and a soft, slightly uneven drop shadow, as if the print does not lie perfectly flat |
+| Tape | a strip holding a print (Photo) | translucent, matte and slightly warm, so the paper and the image show through it; short, slightly crooked, with jagged torn ends |
 
-**Glass** comes in three forms that must not be confused: dark display glass (instruments only), frosted glass (the whole glass register) and the scrim behind a modal dialog (a smoked, slightly blurred layer that dims what is behind it). Text never sits on frosted glass without the readability guards in *Glass register*.
+**Glass** comes in four forms that must not be confused: dark display glass (instruments only), clear tube glass (Tube digits only), frosted glass (the whole glass register) and the scrim behind a modal dialog (a smoked, slightly blurred layer that dims what is behind it). Text never sits on frosted glass without the readability guards in *Glass register*.
 
 ## Colour roles
 
@@ -161,7 +164,7 @@ These apply to every interactive component unless its own spec says otherwise.
 
 - **Ornaments** are optional, always decorative (`aria-hidden`) and rationed. They are: screw heads in panel corners (at most two per panel), short rows of tick marks or striped tags, tick scales around knobs and beside faders (two lengths: major and minor), perforated grilles, and small "−"/"+" marks at the ends of a scale. They belong to instruments and module panels, never to glass.
 - **Icons and glyphs** are line drawings made for fader-ui (clean-room rule 17). Stroke weight matches the label weight next to them, ends are rounded, and they are drawn in the label colour.
-- **No photographic textures or bitmaps.** Every material effect is drawn with gradients, shadows and shapes, so it scales and themes.
+- **No photographic textures or bitmaps.** Every material effect is drawn with gradients, shadows and shapes, so it scales and themes. `Photo` shows an image the app supplies; its paper border, tape and scanlines are drawn like every other material.
 
 ## Motion
 
@@ -191,7 +194,7 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 
 **Decision (operator, 2026-12-20):** fader-ui speaks in two registers. Only the parts meant to be showcased are physical objects. The everyday interface around them is calm glass, so that an app built with the library stays readable.
 
-- **Instrument**: Keycap, Knob, Fader, Slider, Progress, Switch, LED, Level meter, Flip clock, Dot matrix, Kbd, and the `module` variant of Card. Everything in *Space and depth*, *Light* and *Materials* (except frosted glass) applies to them: walls, rims, material faces, legends and ornaments. Large instruments (keys, knobs, fader caps) are *raised high*; small parts (switch caps, slider thumbs, `Kbd`) are *raised low*. Every instrument must read both on a module panel and directly on glass: its tracks, screens, caps and lights keep 3:1 against whatever it sits on (a module panel, glass or the canvas), with a bezel, a plate or a well where its own spec calls for one.
+- **Instrument**: Keycap, Knob, Fader, Slider, Progress, Switch, LED, Level meter, Flip clock, Dot matrix, Kbd, the `module` variant of Card, and (**Decision (operator, 2026-12-21)**) Lever switch, Rotary selector, Pad, Gauge, Tube digits, Photo, Embossed label, Rack and Channel strip. Everything in *Space and depth*, *Light* and *Materials* (except frosted glass) applies to them: walls, rims, material faces, legends and ornaments. Large instruments (keys, knobs, fader caps) are *raised high*; small parts (switch caps, slider thumbs, `Kbd`) are *raised low*. Every instrument must read both on a module panel and directly on glass: its tracks, screens, caps and lights keep 3:1 against whatever it sits on (a module panel, glass or the canvas), with a bezel, a plate or a well where its own spec calls for one.
 - **Glass**: every other component (buttons, fields, checkboxes, tabs, menus, dialogs, tables, cards by default…). See *Glass register*.
 - The registers meet by design: a glass app hosts instruments, either directly or on a module panel, as a hardware showcase sits in a calm page. A glass component never gains walls or material faces, and an instrument is never frosted.
 
@@ -250,6 +253,9 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
 | Scroll area, Resizable | glass | a thin pill thumb at 3:1 against what it sits on; a resize handle is a hairline with a small raised grip |
 | Sidebar | glass | a full-height glass surface; its items behave like menu rows, and the current one takes the glass selected state |
 | Keycap, Knob, Fader, LED, Level meter, Flip clock, Dot matrix | instrument | see their own specs |
+| Lever switch, Rotary selector, Pad, Gauge, Tube digits, Embossed label | instrument | see their own specs (**Decision (operator, 2026-12-21)**) |
+| Photo | instrument | an image as a physical object: a print on paper held by tape, or a picture on a screen behind dark display glass (see its spec) |
+| Rack, Channel strip | instrument | layouts that hold module panels and instruments: the chassis with rack ears, and a tall channel module (see their specs) |
 
 A component not listed here is glass. Each interactive part inside it takes the treatment of the closest listed part (a button, a field, a menu row). A new instrument needs an operator decision and a spec.
 
@@ -283,6 +289,7 @@ The Implementer turns this spec into values in `src/tokens/tokens.ts`. The group
 - Glass: the four tints (surface, inset, raised, floating) per theme, the rim and the light theme's outer outline, the separator edge tone, the field edge (3:1), the blur amounts (surface and floating), and the opaque fallback for each tint.
 - Contrast neutral: its fill and its text, per theme. Tinted plates: lilac, success, warning and danger, per theme, each with a text shade at 4.5:1 on the plate.
 - Light: on, pixel yellow, pixel orange, pixel lilac, success, warning, danger, plus the unlit lens.
+- Clear glass, paper and tape: the roles their specs name (tube highlight and socket; paper face and shadow; tape tint and opacity).
 - Focus: the two ring tones and the gap width.
 - Shadows per instrument elevation level (sunken deep, sunken, raised low, raised high, panel), the pressed and latched variants of the two raised levels, the glow halo, and the one floating glass shadow.
 - Depth: the wall height of raised low and raised high, the gutter, the well inset, and the glass press scale.
@@ -300,5 +307,5 @@ Values are fader-ui's own picks, checked for contrast in both themes. None is sa
 - Consumer theming (accent ramps, custom materials). That is gap F2.
 - Sound, haptics, and bitmap textures.
 - Reference-only pieces with no catalogue entry (patch cables, paper receipts). They inform the light and material rules above but are not planned as components.
-- The chassis as a component. It is described here so panels look right inside one, but no gap owns it yet; a layout gap can add it later.
+- The chassis on its own. It is described here so panels look right inside one; `Rack` (gap `rack`) is the component that draws it.
 - Canvas glows behind glass. They are an app's choice (see *Glass register*); the library may offer a helper later.

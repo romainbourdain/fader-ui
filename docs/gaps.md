@@ -1,6 +1,6 @@
 # Where fader-ui falls short of its target
 
-> **Last updated:** 2026-12-18 · **Target:** the shadcn/ui catalogue (2026-12-18) plus our hardware components (`parity/catalog.ts`) · **Status:** [`parity.md`](parity.md)
+> **Last updated:** 2026-12-21 · **Target:** the shadcn/ui catalogue (2026-12-18) plus our hardware components (`parity/catalog.ts`) · **Status:** [`parity.md`](parity.md)
 
 This is the work list agents pick from (`AGENTS.md` rule 4, `pick-gap` skill): take the highest-ranked entry that is **ready** (everything in *Needs* is merged) and that no open PR or branch is working on. Foundations come before components that need them.
 
@@ -70,15 +70,24 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 57 | `resizable` | Resizable | 3 | L | custom | - |  |
 | 58 | `sidebar` | Sidebar | 3 | L | custom | - |  |
 | 59 | `direction` | DirectionProvider | 3 | S | direction-provider | - |  |
-| 60 | `calendar` | Calendar | 4 | L | custom | - |  |
-| 61 | `carousel` | Carousel | 4 | L | custom | - |  |
-| 62 | `chart` | Chart | 4 | L | custom | - |  |
-| 63 | `message` | Message | 4 | M | custom | - |  |
-| 64 | `bubble` | Bubble | 4 | S | custom | - |  |
-| 65 | `message-scroller` | MessageScroller | 4 | M | scroll-area | - |  |
-| 66 | `attachment` | Attachment | 4 | S | custom | - |  |
-| 67 | `code-block` | CodeBlock | 4 | M | custom | - |  |
-| 68 | `marker` | Marker | 4 | S | custom | - |  |
-| 69 | `questionnaire` | Questionnaire | 4 | M | radio-group | - |  |
-| 70 | `trace` | Trace | 4 | M | collapsible | - |  |
-| 71 | `led-activity` | LedActivity | 4 | M | custom | `led` | Blinking, pulsing and chasing activity lights for `Led`, deferred in the [LED spec](specs/led.md). Must meet WCAG 2.2.2 (pause, stop, hide) and 2.3.1 (three flashes), and respect reduced motion. Spec needed; it may rename this item, or remove it and fold the modes into `Led`. |
+| 60 | `lever-switch` | LeverSwitch | 3 | M | switch | - | Metal toggle lever that flips up and down; on/off like `Switch`. Spec needed. |
+| 61 | `rotary-selector` | RotarySelector | 3 | M | radio-group | `knob` | Rotary switch that clicks between labelled positions; reuses the Knob cap and scale. Spec needed. |
+| 62 | `pad` | Pad | 3 | M | toggle | - | Square backlit pad, momentary or latching. Spec needed. |
+| 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass. Spec needed. |
+| 64 | `tube-digits` | TubeDigits | 3 | M | custom | - | Numerals glowing inside glass tubes; reduced-motion fallback. Spec needed. |
+| 65 | `photo` | Photo | 3 | M | custom | - | An image as a print (white paper border, tape) or on a screen (scanlines). Spec needed. |
+| 66 | `embossed-label` | EmbossedLabel | 3 | S | custom | - | Plastic label tape with raised letters. Spec needed. |
+| 67 | `rack` | Rack | 3 | M | custom | `card` | The chassis as a component: modules in a frame with rack ears. Spec needed. |
+| 68 | `channel-strip` | ChannelStrip | 3 | M | custom | `card`, `knob`, `fader`, `level-meter` | Mixing-desk channel laying out existing instruments. Spec needed. |
+| 69 | `calendar` | Calendar | 4 | L | custom | - |  |
+| 70 | `carousel` | Carousel | 4 | L | custom | - |  |
+| 71 | `chart` | Chart | 4 | L | custom | - |  |
+| 72 | `message` | Message | 4 | M | custom | - |  |
+| 73 | `bubble` | Bubble | 4 | S | custom | - |  |
+| 74 | `message-scroller` | MessageScroller | 4 | M | scroll-area | - |  |
+| 75 | `attachment` | Attachment | 4 | S | custom | - |  |
+| 76 | `code-block` | CodeBlock | 4 | M | custom | - |  |
+| 77 | `marker` | Marker | 4 | S | custom | - |  |
+| 78 | `questionnaire` | Questionnaire | 4 | M | radio-group | - |  |
+| 79 | `trace` | Trace | 4 | M | collapsible | - |  |
+| 80 | `led-activity` | LedActivity | 4 | M | custom | `led` | Blinking, pulsing and chasing activity lights for `Led`, deferred in the [LED spec](specs/led.md). Must meet WCAG 2.2.2 (pause, stop, hide) and 2.3.1 (three flashes), and respect reduced motion. Spec needed; it may rename this item, or remove it and fold the modes into `Led`. |
