@@ -250,12 +250,13 @@ function Dial({ className, style, getAriaValueText, onPointerDown, onPointerMove
   const move = (event: DialPointerEvent) => {
     onPointerMove?.(event);
     const current = drag.current;
-    // A knob disabled mid-drag stops turning (Base UI has already blurred its input).
-    if (!current || event.pointerId !== current.pointerId || current.input.disabled) return;
+    if (!current || event.pointerId !== current.pointerId) return;
     // Right and up both turn it up, and add up; screen y grows downwards.
     const travel = event.clientX - current.x - (event.clientY - current.y);
     current.x = event.clientX;
     current.y = event.clientY;
+    // A knob disabled mid-drag stops turning; the travel is still tracked, so re-enabling it does not jump.
+    if (current.input.disabled) return;
     current.raw = clamp(current.raw + (travel / DRAG_SPAN) * (max - min), min, max);
     const next = snap(current.raw, min, max, step);
     if (next !== current.current && change(next, dragDetails(event.nativeEvent))) current.current = next;

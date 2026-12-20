@@ -96,8 +96,9 @@ describe('Knob', () => {
   });
 
   // Invariant: Base UI's own changes (keys) go through the root's value: an uncontrolled knob turns,
-  // and a controlled one reports the change and keeps its value prop. Breaks if onValueChange reaches Base UI directly (keys stop turning an uncontrolled
-  // knob), or a controlled value is overwritten; every story is uncontrolled and static.
+  // and a controlled one reports the change and keeps its value prop. Breaks if onValueChange
+  // reaches Base UI directly (keys stop turning an uncontrolled knob), or a controlled value is
+  // overwritten; every story is uncontrolled and static.
   it('turns with the keys whether uncontrolled or controlled', () => {
     const onValueChange = vi.fn();
     const uncontrolled = renderKnob({ defaultValue: 50 });
@@ -124,6 +125,20 @@ describe('Knob', () => {
     fireEvent.pointerUp(dial, { pointerId: 1 });
     expect(onValueCommitted).toHaveBeenCalledTimes(1);
     expect(onValueCommitted.mock.calls[0]?.[0]).toBe(70);
+  });
+
+  // Invariant: the dial keeps a consumer's style and none of the position Base UI gives a thumb on a
+  // straight track. Breaks if the dial's render drops the consumer's style or keeps Base UI's; no
+  // story passes a style, and Base UI's position would only move the hidden input.
+  it('keeps the consumer style on the dial without a thumb position', () => {
+    render(
+      <Knob.Root defaultValue={50}>
+        <Knob.Dial aria-label="Gain" style={{ marginBlock: '1rem' }} />
+      </Knob.Root>,
+    );
+    const dial = screen.getByRole('slider', { name: 'Gain' }).parentElement as HTMLElement;
+    expect(dial.style.marginBlock).toBe('1rem');
+    expect(dial.style.position).toBe('');
   });
 
   // Invariant: one formatValue on the root gives the readout and aria-valuetext the same text.
