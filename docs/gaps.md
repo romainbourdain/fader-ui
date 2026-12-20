@@ -22,7 +22,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 1 | `button` | Button | 1 | M | button | - | The raised glass tint sits above floating (decided in PR #17), so the secondary button's hover is its own step above raised: this PR defines it. |
 | 2 | `toggle` | Toggle | 1 | S | toggle | - |  |
 | 3 | `label` | Label | 1 | S | field | - |  |
 | 4 | `input` | Input | 1 | S | input | - |  |

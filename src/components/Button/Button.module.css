@@ -1,0 +1,168 @@
+@layer fader.components {
+  .root {
+    /* Private, per-variant roles: rest, hover and pressed fills, and their opaque fallbacks. */
+    --_bg: var(--fader-color-glass-raised);
+    --_bg-hover: var(--fader-color-glass-raised-hover);
+    --_bg-pressed: var(--fader-color-glass-floating);
+    --_bg-opaque: var(--fader-color-glass-raised-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-raised-hover-opaque);
+    --_bg-pressed-opaque: var(--fader-color-glass-floating-opaque);
+    --_text: var(--fader-color-text);
+    --_rim: var(--fader-color-glass-rim);
+    --_outline: var(--fader-color-glass-outline);
+    --_height: var(--fader-control-block-size-md);
+    --_pad: var(--fader-space-4);
+    --_font-size: var(--fader-font-size-body);
+    --_blur: blur(var(--fader-blur-glass-surface));
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fader-space-2);
+    box-sizing: border-box;
+    block-size: var(--_height);
+    padding: 0 var(--_pad);
+
+    /* Glass edges, not walls: a hairline rim inside, a faint outline outside (light theme). */
+    border: var(--fader-border-width-hairline) solid var(--_rim);
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--_outline);
+    background-color: var(--_bg);
+    backdrop-filter: var(--_blur);
+    color: var(--_text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--_font-size);
+    font-weight: var(--fader-font-weight-control);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      transform var(--fader-duration-press) var(--fader-easing-out);
+
+    & svg {
+      flex: none;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+
+    &[data-variant='primary'] {
+      --_bg: var(--fader-color-contrast-fill);
+      --_bg-hover: var(--fader-color-contrast-fill-hover);
+      --_bg-pressed: var(--fader-color-contrast-fill-pressed);
+      --_bg-opaque: var(--fader-color-contrast-fill);
+      --_bg-hover-opaque: var(--fader-color-contrast-fill-hover);
+      --_bg-pressed-opaque: var(--fader-color-contrast-fill-pressed);
+      --_text: var(--fader-color-contrast-text);
+      --_rim: transparent;
+      --_outline: transparent;
+
+      /* An opaque fill: nothing behind it to blur. */
+      --_blur: none;
+    }
+
+    &[data-variant='ghost'] {
+      --_bg: transparent;
+      --_bg-hover: var(--fader-color-glass-raised);
+      --_bg-pressed: var(--fader-color-glass-inset);
+      --_bg-opaque: transparent;
+      --_bg-hover-opaque: var(--fader-color-glass-raised-opaque);
+      --_bg-pressed-opaque: var(--fader-color-glass-inset-opaque);
+      --_rim: transparent;
+      --_outline: transparent;
+
+      /* No fill at rest, so nothing behind it is frosted (it frosts once it gains a tint). */
+      --_blur: none;
+    }
+
+    &[data-variant='destructive'] {
+      --_bg: var(--fader-color-plate-danger);
+      --_bg-hover: var(--fader-color-plate-danger-hover);
+      --_bg-pressed: var(--fader-color-plate-danger-hover);
+
+      /* Plates have no opaque fallback; they are 92 % opaque or more and pass over any backdrop. */
+      --_bg-opaque: var(--fader-color-plate-danger);
+      --_bg-hover-opaque: var(--fader-color-plate-danger-hover);
+      --_bg-pressed-opaque: var(--fader-color-plate-danger-hover);
+      --_text: var(--fader-color-plate-danger-text);
+    }
+
+    &[data-size='sm'] {
+      --_height: var(--fader-control-block-size-sm);
+      --_pad: var(--fader-space-3);
+    }
+
+    &[data-size='lg'] {
+      --_height: var(--fader-control-block-size-lg);
+      --_pad: var(--fader-space-5);
+    }
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring; the root's own box-shadow is free for its edge. */
+  .root:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  @media (hover: hover) {
+    .root:hover:not([data-disabled]) {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  /* One step down from rest, and a slight shrink; no vertical travel on glass. */
+  .root:active:not([data-disabled]) {
+    background-color: var(--_bg-pressed);
+    transform: scale(var(--fader-scale-glass-press));
+  }
+
+  .root[data-variant='ghost']:is(:hover, :active):not([data-disabled]) {
+    --_blur: blur(var(--fader-blur-glass-surface));
+  }
+
+  .root[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+    }
+  }
+
+  /* Forced colours keep a fill's transparency: make glass opaque, and keep a visible boundary. */
+  @media (forced-colors: active) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+
+      border-color: currentcolor;
+      backdrop-filter: none;
+    }
+  }
+}

@@ -90,6 +90,11 @@ export const base = {
   'border-width-focus': '0.125rem',
   'focus-gap': '0.25rem',
 
+  // Control heights (visual-language *Glass register*: a medium control is about 2.5x body text).
+  'control-block-size-sm': '2rem',
+  'control-block-size-md': '2.5rem',
+  'control-block-size-lg': '3rem',
+
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
   'blur-scrim': '0.25rem',
@@ -106,6 +111,7 @@ export const base = {
   'font-weight-title': '600',
   'font-weight-body': '400',
   'font-weight-caption': '400',
+  'font-weight-control': '500',
   'letter-spacing-large': '-0.02em',
   'letter-spacing-display': '-0.04em',
 
@@ -271,6 +277,9 @@ export const light = {
   'color-glass-inset-opaque': '#ece7dc',
   'color-glass-floating-opaque': '#fbf8f3',
   'color-glass-raised-opaque': '#fcfbf9',
+  // Hover on a raised control: one step above raised.
+  'color-glass-raised-hover': 'rgb(255 255 255 / 96%)',
+  'color-glass-raised-hover-opaque': '#fefefd',
   'color-glass-rim': 'rgb(255 255 255 / 80%)',
   'color-glass-outline': 'rgb(60 48 36 / 14%)',
   'color-glass-separator': 'rgb(60 48 36 / 16%)',
@@ -279,6 +288,9 @@ export const light = {
   // The primary action's solid fill (and a checked checkbox or radio).
   'color-contrast-fill': palette.ink800,
   'color-contrast-text': palette.cream50,
+  // Hover and pressed move the fill towards the canvas.
+  'color-contrast-fill-hover': '#2e2b28',
+  'color-contrast-fill-pressed': '#3d3935',
 
   // Tinted plates: glass with a little colour, text in that colour's shade.
   'color-plate-lilac': 'rgb(236 224 250 / 92%)',
@@ -289,6 +301,7 @@ export const light = {
   'color-plate-warning-text': base['color-text-warning-on-light'],
   'color-plate-danger': 'rgb(252 228 226 / 92%)',
   'color-plate-danger-text': base['color-text-danger-on-light'],
+  'color-plate-danger-hover': 'rgb(250 214 211 / 94%)',
 
   // Emitted light, and the unlit lens (opaque, led spec) with its dark rim.
   'color-light-on': palette.amber200,
@@ -367,6 +380,8 @@ export const dark = {
   'color-glass-inset-opaque': '#0f0e0c',
   'color-glass-floating-opaque': '#262321',
   'color-glass-raised-opaque': '#34302c',
+  'color-glass-raised-hover': 'rgb(68 63 58 / 95%)',
+  'color-glass-raised-hover-opaque': '#423d38',
   'color-glass-rim': 'rgb(255 248 235 / 12%)',
   'color-glass-outline': 'rgb(0 0 0 / 0%)',
   'color-glass-separator': 'rgb(255 248 235 / 12%)',
@@ -374,6 +389,8 @@ export const dark = {
 
   'color-contrast-fill': palette.cream100,
   'color-contrast-text': palette.ink800,
+  'color-contrast-fill-hover': '#e6e0d3',
+  'color-contrast-fill-pressed': '#d6cfc0',
 
   'color-plate-lilac': 'rgb(50 38 70 / 92%)',
   'color-plate-lilac-text': base['color-text-lilac-on-dark'],
@@ -383,6 +400,7 @@ export const dark = {
   'color-plate-warning-text': base['color-text-warning-on-dark'],
   'color-plate-danger': 'rgb(64 25 28 / 92%)',
   'color-plate-danger-text': base['color-text-danger-on-dark'],
+  'color-plate-danger-hover': 'rgb(84 30 35 / 94%)',
 
   'color-light-on': palette.amber300,
   'color-light-pixel-yellow': palette.amber300,
