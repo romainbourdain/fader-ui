@@ -73,8 +73,8 @@ export const base = {
   // Radius by role, not by size (visual-language *Shape*). Nested shapes stay concentric.
   'radius-key': '1.125rem',
   'radius-control': '0.5rem',
-  // The radius of a checkbox's box. Proposed in the checkbox PR, pending the operator's decision: the control
-  // radius would make the 1.25rem box read as a circle, which is the radio's shape.
+  // The radius of a checkbox's box. Decision (operator, 2026-12-20, PR #25): the control radius would make the
+  // 1.25rem box read as a circle, which is the radio's shape.
   'radius-check': '0.25rem',
   'radius-panel': '1.25rem',
   'radius-pill': '999rem',
