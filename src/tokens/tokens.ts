@@ -112,6 +112,8 @@ export const base = {
   'font-weight-body': '400',
   'font-weight-caption': '400',
   'font-weight-control': '500',
+  // The label of a selected control (an on toggle, an active segment or tab): heavier, as one of its cues.
+  'font-weight-control-selected': '650',
   'letter-spacing-large': '-0.02em',
   'letter-spacing-display': '-0.04em',
 

@@ -40,6 +40,7 @@
     --fader-font-weight-body: 400;
     --fader-font-weight-caption: 400;
     --fader-font-weight-control: 500;
+    --fader-font-weight-control-selected: 650;
     --fader-letter-spacing-large: -0.02em;
     --fader-letter-spacing-display: -0.04em;
     --fader-duration-press: 90ms;
