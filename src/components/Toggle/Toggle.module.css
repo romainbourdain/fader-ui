@@ -2,13 +2,15 @@
   .root {
     /*
      * Private roles: off is an inset pill (operator decision, 2026-12-20), on is a raised plate (see
-     * fader.states). Off has no lower tint step, so pressed keeps the inset tint and only shrinks.
+     * fader.states). Off takes the inset tint but not the inset level's stronger edge: the edge is what
+     * marks a toggle as on. Hover goes to floating, not surface, so the pill stays visible on a glass
+     * surface card. Inset has no lower step, so pressed keeps the inset tint and only shrinks.
      */
     --_bg: var(--fader-color-glass-inset);
-    --_bg-hover: var(--fader-color-glass-surface);
+    --_bg-hover: var(--fader-color-glass-floating);
     --_bg-pressed: var(--fader-color-glass-inset);
     --_bg-opaque: var(--fader-color-glass-inset-opaque);
-    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-floating-opaque);
     --_bg-pressed-opaque: var(--fader-color-glass-inset-opaque);
     --_edge: transparent;
     --_weight: var(--fader-font-weight-control);
