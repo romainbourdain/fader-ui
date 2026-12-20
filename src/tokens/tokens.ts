@@ -73,6 +73,9 @@ export const base = {
   // Radius by role, not by size (visual-language *Shape*). Nested shapes stay concentric.
   'radius-key': '1.125rem',
   'radius-control': '0.5rem',
+  // Decision (checkbox PR): a checkbox's box takes about a fifth of its own size, not the control radius,
+  // which would make a 1.25rem box read as a circle (the radio's shape).
+  'radius-check': '0.25rem',
   'radius-panel': '1.25rem',
   'radius-pill': '999rem',
 
@@ -94,6 +97,8 @@ export const base = {
   'control-block-size-sm': '2rem',
   'control-block-size-md': '2.5rem',
   'control-block-size-lg': '3rem',
+  // The box of a checkbox (and the circle of a radio): a little above the body text height.
+  'control-check-size': '1.25rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',

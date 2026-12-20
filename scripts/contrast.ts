@@ -116,6 +116,10 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   // The fill's face carries its boundary; its wall is only a shade along the fill's top inner edge.
   add('Fills', 'orange face on the track (well)', ['color-orange-face'], ['color-well'], 3);
   add('Fills', 'orange face-top on the track (well)', ['color-orange-face-top'], ['color-well'], 3);
+  // A checked checkbox (and radio) is the contrast fill: its fill is its boundary.
+  for (const step of ['', '-hover']) {
+    add('Fills', `contrast-fill${step} (checked box) on canvas, surface and floating glass`, [`color-contrast-fill${step}`], ['color-canvas', 'color-glass-surface', 'color-glass-floating'], 3);
+  }
   // The menu's highlight marker is drawn in the focus ring's main tone alone.
   add('Focus', 'focus ring alone on floating and raised glass (menu highlight marker)', ['color-focus'], ['color-glass-floating', 'color-glass-raised'], 3);
   for (const light of ['on', 'success', 'warning', 'danger']) {
