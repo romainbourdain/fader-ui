@@ -13,6 +13,7 @@
     --_height: var(--fader-control-block-size-md);
     --_pad: var(--fader-space-4);
     --_font-size: var(--fader-font-size-body);
+    --_blur: blur(var(--fader-blur-glass-surface));
 
     display: inline-flex;
     align-items: center;
@@ -27,7 +28,7 @@
     border-radius: var(--fader-radius-pill);
     outline: var(--fader-border-width-hairline) solid var(--_outline);
     background-color: var(--_bg);
-    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    backdrop-filter: var(--_blur);
     color: var(--_text);
     font-family: var(--fader-font-family-sans);
     font-size: var(--_font-size);
@@ -58,7 +59,7 @@
       --_outline: transparent;
 
       /* An opaque fill: nothing behind it to blur. */
-      backdrop-filter: none;
+      --_blur: none;
     }
 
     &[data-variant='ghost'] {
@@ -71,8 +72,8 @@
       --_rim: transparent;
       --_outline: transparent;
 
-      /* No fill at rest, so nothing behind it is frosted. */
-      backdrop-filter: none;
+      /* No fill at rest, so nothing behind it is frosted (it frosts once it gains a tint). */
+      --_blur: none;
     }
 
     &[data-variant='destructive'] {
@@ -117,6 +118,10 @@
   .root:active:not([data-disabled]) {
     background-color: var(--_bg-pressed);
     transform: scale(var(--fader-scale-glass-press));
+  }
+
+  .root[data-variant='ghost']:is(:hover, :active):not([data-disabled]) {
+    --_blur: blur(var(--fader-blur-glass-surface));
   }
 
   .root[data-disabled] {
