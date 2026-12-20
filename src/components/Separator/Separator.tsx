@@ -9,7 +9,9 @@ export interface SeparatorProps extends Omit<ComponentProps<typeof BaseSeparator
 
 /**
  * A hairline that divides content, horizontal by default (`orientation="vertical"` for a row).
- * Built on Base UI's Separator, which exposes it as `role="separator"`.
+ * A horizontal line fills its container's width. A vertical line takes its length from its flex or
+ * grid row (it stretches); elsewhere, give it a `block-size`. Built on Base UI's Separator, which
+ * exposes it as `role="separator"`.
  */
 export function Separator({ className, ...props }: SeparatorProps) {
   return <BaseSeparator {...props} className={className ? `${styles.root} ${className}` : styles.root} />;
