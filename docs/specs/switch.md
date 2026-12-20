@@ -14,7 +14,7 @@ All parts below are inside the switch's root element (Base UI's `Switch.Root`), 
 
 1. **Bezel**: a pill-shaped recess cut into the surface, a little larger than the track, at the existing *sunken* level (visual-language *Elevation levels*). It is lit like any recess (shadow under the top inner edge). **Decision:** the bezel is always drawn, so the switch carries its own well and reads the same on a module panel or on glass. Its boundary has two named lines, the same pair as the `Led` socket:
    - **Dark rim**: a thin dark line just inside the bezel's edge, all around. It carries the 3:1 against pale faces (cream, orange, lilac, glass over a light canvas).
-   - **Edge line. Decision:** a thin pale line just outside the dark rim, brightest along the bottom and at least 3:1 against dark faces all the way round (ink, glass over a dark canvas). It is deliberately stronger than the faint bottom lip of other wells. In the invalid state, this is the line that takes the danger text shade (see *States and variants*).
+   - **Edge line. Decision:** a thin pale line just outside the dark rim (the same part and token as the well *edge line* in visual-language and the `Led` socket's edge line), brightest along the bottom and at least 3:1 against dark faces all the way round (ink, glass over a dark canvas). It is deliberately stronger than the faint bottom lip of other wells. In the invalid state, this is the line that takes the danger text shade (see *States and variants*).
 2. **Track**: the pill inside the bezel. Off, it shows the dark track interior: deep ink in both themes (visual-language *Well interior*). On, it is filled with the orange material (visual-language *Fills*).
 3. **Cap**: a round, raised cap that slides along the track, at the *raised low* level. It is matte cream plastic, with a soft highlight band across its upper side (visual-language *Light*, curved parts), a thin darker rim, and a short, tight drop shadow onto the track.
 4. **Light** (optional): a round [`Led`](led.md) beside the bezel, inside the root, lit while the switch is on. Decorative.
@@ -29,7 +29,7 @@ Bezel, track, cap and light are decorative. The switch's name and state come fro
 | State | Look |
 |---|---|
 | Off | The cap rests at the start end of the track (left in left-to-right, right in right-to-left). The track shows the dark well interior. The light, if present, is unlit. |
-| On | The cap rests at the end of the track. The track is filled with orange (the face, with the wall shade along its shadowed top inner edge). The light, if present, is lit. Three cues change: position, fill and light. |
+| On | The cap rests at the end of the track. **Decision:** it does not also sink: the slide replaces the shared instrument *On* latch (visual-language *Shared states*), so the cap stays at its rest height. The track is filled with orange (the face, with the wall shade along its shadowed top inner edge). The light, if present, is lit. Three cues change: position, fill and light. |
 | Hover (pointer only) | As in visual-language *Shared states*: the cap brightens slightly and its rim strengthens. The track does not change. |
 | Pressed | **Decision:** the cap sinks into the track by most of its small wall height, and its drop shadow tightens. It does not stretch or change shape. When the pointer is released, the cap slides to the other end. |
 | Focus visible | The two-tone focus ring (visual-language *Focus*) runs around the root, offset by the standard gap: a pill concentric with the bezel, extended to include the light when there is one. |
@@ -47,7 +47,7 @@ Bezel, track, cap and light are decorative. The switch's name and state come fro
 
 - **Pattern:** WAI-ARIA APG *Switch*: a `switch` role with `aria-checked` true or false. There is no mixed state.
 - **Base UI part:** `switch` (`Switch.Root` with `Switch.Thumb`, which becomes our cap). Base UI provides the role, the checked state, a hidden input for forms (`name`, `value`, `uncheckedValue`, `form`, `required`), `disabled`, `readOnly`, controlled (`checked`) and uncontrolled (`defaultChecked`) use, and its `data-checked`, `data-unchecked`, `data-disabled`, `data-readonly` and `data-invalid` attributes. We keep its behaviour and ARIA as they are.
-- **Our API. Decision:** one component, `Switch`, not a compound. It renders `Switch.Root` with our bezel, track, cap (`Switch.Thumb`) and optional light inside. Its props extend `Switch.Root`'s and are forwarded to it, `className` and `ref` go to the root, and we add only the light's boolean. No part needs to be composed by consumers: the label comes from Base UI's field and label parts or a wrapping `<label>`, as below.
+- **Our API. Decision:** one component, `Switch`, not a compound. This departs from [components.md](../standards/components.md) *Shape* 2 (Base UI's switch is compound), because no part needs composing: the bezel, track, cap and light are fixed drawing, and the label is outside the switch. It renders `Switch.Root` with our bezel, track, cap (`Switch.Thumb`) and optional light inside. Its props extend `Switch.Root`'s and are forwarded to it, `className` and `ref` go to the root, and we add only the light's boolean. No part needs to be composed by consumers: the label comes from Base UI's field and label parts or a wrapping `<label>`, as below.
 - **Pointer and touch:** a click or tap anywhere on the root (bezel and light) toggles the switch. A click on the associated label also toggles it.
 - **Keyboard:** Tab focuses the switch, and Space toggles it, as the APG pattern requires. Any other key handling is Base UI's own.
 - **Labels:** the label is programmatically associated with the switch, through Base UI's field and label parts or a wrapping `<label>`. Placing text next to the switch is not enough. A description (help text) is associated through the field's description.
@@ -101,7 +101,7 @@ The bezel brings its own opaque well, so the blurred content behind the glass ne
   - **Label text** (4.5:1) on the surface it sits on, including glass.
 - **Forced colours:** gradients, shadows and glows disappear, and the parts use system colour pairs that every contrast theme keeps apart:
   - **Off:** the track is `Canvas` with a `ButtonText` outline, and the cap is a solid `ButtonText` circle on it.
-  - **On:** the track is filled with `Highlight`, and the cap is a solid `HighlightText` circle on it.
+  - **On:** the track is filled with `Highlight` and keeps its `ButtonText` outline, so its boundary never depends on `Highlight` differing from `Canvas`; the cap is a solid `HighlightText` circle on it.
   - **Invalid:** the outline stays a system colour (the error message carries the state).
   - **Disabled:** `GrayText` for the outline and the cap.
 
