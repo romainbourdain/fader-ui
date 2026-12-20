@@ -1,0 +1,74 @@
+@layer fader.components {
+  .root {
+    position: relative;
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: middle;
+  }
+
+  .ring {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Each dot is muted text; the lit one takes the full text colour and fades back, in turn. */
+  .dot {
+    color: var(--fader-color-text-muted);
+    fill: currentcolor;
+    animation: dot var(--fader-duration-sweep) var(--fader-easing-out) infinite;
+
+    /* --_step is the dot's place around the ring, 0 to 1. Negative delays start every dot
+       mid-cycle, so the ring is already turning on the first frame. */
+    animation-delay: calc(var(--_step) * var(--fader-duration-sweep) - var(--fader-duration-sweep));
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Read by screen readers, not shown. */
+  .label {
+    position: absolute;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  @keyframes dot {
+    0% {
+      color: var(--fader-color-text);
+    }
+
+    50%,
+    100% {
+      color: var(--fader-color-text-muted);
+    }
+  }
+
+  /* Forced colours paint every dot in the same system colour, so the lit dot grows instead. */
+  @keyframes dot-forced {
+    0% {
+      scale: 1.5;
+    }
+
+    50%,
+    100% {
+      scale: 1;
+    }
+  }
+}
+
+@layer fader.states {
+  @media (forced-colors: active) {
+    .dot {
+      animation-name: dot-forced;
+    }
+  }
+
+  /* After the forced-colours rule, so reduced motion wins when both apply. A still ring: every dot muted. The label still says it is loading. */
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+  }
+}

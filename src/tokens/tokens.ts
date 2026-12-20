@@ -84,10 +84,18 @@ export const base = {
   'depth-raised-low': '0.125rem',
   'depth-press-travel': '0.75',
   'depth-latch-travel': '0.5',
+  // A fader cap or slider thumb being dragged settles about a third of its wall (fader spec, *Dragging*).
+  'depth-drag-travel': '0.33',
   'gutter': '0.75rem',
   'well-inset': '0.75rem',
   'scale-glass-press': '0.98',
   'scale-floating-enter': '0.97',
+
+  // System colours for forced colours (accessibility standard, 6): components draw lit, checked and
+  // selected states, and the focus ring, in them. Used only inside @media (forced-colors: active).
+  'color-forced-highlight': 'Highlight',
+  'color-forced-button-face': 'ButtonFace',
+  'color-forced-button-text': 'ButtonText',
 
   'border-width-hairline': '0.0625rem',
   'border-width-focus': '0.125rem',
@@ -101,6 +109,11 @@ export const base = {
   'control-check-size': '1.25rem',
   // The smallest pointer target (WCAG 2.5.8): a control drawn smaller extends its hit area to this.
   'target-size-min': '1.5rem',
+  // Slider (fader spec, *Parts reused by Slider and Progress*): the groove's dark interior, about
+  // 0.4x body text inside its edge line, and the thumb, about 1x body text along the groove and 1.5x across.
+  'slider-groove-size': '0.375rem',
+  'slider-thumb-length': '1rem',
+  'slider-thumb-breadth': '1.5rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
@@ -262,6 +275,8 @@ export const light = {
   'color-well': palette.ink700,
   // Pale line around wells, tracks and sockets: 3:1 against dark faces (ink, dark glass).
   'color-well-edge': palette.stone400,
+  // The thin dark outline of a fader cap or slider thumb (cream in both themes): 3:1 against pale surfaces.
+  'color-cap-outline': palette.ink800,
   'color-display-glass': palette.ink950,
   'color-display-cell': '#1e1c1a',
   'color-scrim': 'rgb(38 32 26 / 40%)',
@@ -372,6 +387,8 @@ export const dark = {
   'color-chassis-rim': '#2a2724',
   'color-well': palette.ink800,
   'color-well-edge': palette.stone400,
+  // The thin dark outline of a fader cap or slider thumb (cream in both themes): 3:1 against pale surfaces.
+  'color-cap-outline': palette.ink800,
   'color-display-glass': palette.ink950,
   'color-display-cell': '#1e1c1a',
   'color-scrim': 'rgb(0 0 0 / 55%)',
