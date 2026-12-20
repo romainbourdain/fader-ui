@@ -23,7 +23,7 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 1 | `button` | Button | 1 | M | button | - |  |
+| 1 | `button` | Button | 1 | M | button | - | Open (operator, PR #17): the raised glass tint sits above floating, so the secondary button's hover needs its own step, or the tint order changes. |
 | 2 | `toggle` | Toggle | 1 | S | toggle | - |  |
 | 3 | `label` | Label | 1 | S | field | - |  |
 | 4 | `input` | Input | 1 | S | input | - |  |

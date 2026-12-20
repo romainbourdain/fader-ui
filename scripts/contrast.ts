@@ -116,7 +116,7 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   add('Fills', 'orange face on the track (well)', ['color-orange-face'], ['color-well'], 3);
   add('Fills', 'orange face-top on the track (well)', ['color-orange-face-top'], ['color-well'], 3);
   // The menu's highlight marker is drawn in the focus ring's main tone alone.
-  add('Focus', 'focus ring alone on floating glass (menu highlight marker)', ['color-focus'], ['color-glass-floating'], 3);
+  add('Focus', 'focus ring alone on floating and raised glass (menu highlight marker)', ['color-focus'], ['color-glass-floating', 'color-glass-raised'], 3);
   for (const light of ['on', 'success', 'warning', 'danger']) {
     add('Lights', `light-${light} against the lens rim`, [`color-light-${light}`], ['color-lens-rim'], 3);
     // Lit and unlit must differ by 3:1 without the halo (led spec): the lens is measured over any face.

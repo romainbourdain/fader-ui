@@ -261,6 +261,8 @@ export const light = {
 
   // Glass: milky tints, whiter as they rise. Each is opaque enough that text keeps 4.5:1
   // over any backdrop; `-opaque` is the same tint over the canvas, for reduced transparency.
+  // Open decision (operator, PR #17): raised sits above floating so a highlighted menu row stays
+  // a step up, which leaves a raised control no lighter tint to hover to (spec *Shared states*).
   'color-glass-surface': 'rgb(250 247 240 / 86%)',
   'color-glass-inset': 'rgb(237 232 221 / 90%)',
   'color-glass-floating': 'rgb(253 251 247 / 90%)',
@@ -288,7 +290,7 @@ export const light = {
   'color-plate-danger': 'rgb(252 228 226 / 92%)',
   'color-plate-danger-text': base['color-text-danger-on-light'],
 
-  // Emitted light, and the unlit lens with its dark rim.
+  // Emitted light, and the unlit lens (opaque, led spec) with its dark rim.
   'color-light-on': palette.amber200,
   'color-light-pixel-yellow': palette.amber300,
   'color-light-pixel-orange': '#ff9d5c',
@@ -296,7 +298,7 @@ export const light = {
   'color-light-success': palette.green400,
   'color-light-warning': palette.amber500,
   'color-light-danger': palette.red400,
-  'color-lens': 'rgb(18 17 16 / 86%)',
+  'color-lens': '#33302c',
   // Dark perimeter so a light keeps 3:1 against pale faces (WCAG 1.4.11).
   'color-lens-rim': palette.ink800,
 
@@ -316,10 +318,10 @@ export const light = {
   'shadow-raised-high-latched': '0 0.5rem 0.875rem -0.375rem rgb(40 30 20 / 32%), 0 0.0625rem 0.1875rem rgb(40 30 20 / 16%)',
   'shadow-panel': '0 0.375rem 0.75rem -0.25rem rgb(40 30 20 / 28%), 0 0.0625rem 0.125rem rgb(40 30 20 / 14%)',
   'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(40 30 20 / 28%)',
-  // A lit lens: the halo in its own colour (set `color` to the light, then use this shadow). It
-  // starts with shadow-lens's inset so the two lists match and the halo fades instead of snapping.
+  // The halo of a lit element, in its own colour: set `color` to the light, then use this shadow.
+  // It starts with an empty inset so it lines up with shadow-lens and the halo fades, not snaps.
   'shadow-glow':
-    'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%), 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
+    'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%)',
 } as const satisfies ThemeTokens;
 
@@ -383,7 +385,7 @@ export const dark = {
   'color-light-success': palette.green400,
   'color-light-warning': palette.amber500,
   'color-light-danger': palette.red400,
-  'color-lens': 'rgb(0 0 0 / 78%)',
+  'color-lens': '#1f1d1b',
   'color-lens-rim': palette.ink800,
 
   // The reverse of the light theme: a pale lilac ring with a dark edge.
@@ -402,7 +404,7 @@ export const dark = {
   'shadow-panel': '0 0.375rem 0.875rem -0.25rem rgb(0 0 0 / 60%), 0 0.0625rem 0.125rem rgb(0 0 0 / 40%)',
   'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(0 0 0 / 65%)',
   'shadow-glow':
-    'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
+    'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%)',
 } as const satisfies Record<keyof typeof light, string>;
 
