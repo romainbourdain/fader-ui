@@ -19,42 +19,46 @@ Bar, from back to front:
 
 1. **Bezel**: a thick, rounded ink frame with a lighter rim, carrying a short drop shadow. **Decision:** ink in both themes, like every display.
 2. **Window**: dark glass, with the soft reflection band along its upper or light-facing edge.
-3. **Segments**: one light per step. Unlit, a dim cell of the glass that stays visible; lit, a core and a short halo (as *Light*, emitted light).
+3. **Segments**: one light per step. Unlit, a dim cell of the display glass that stays visible; lit, a core and a short halo (as *Light*, emitted light).
 4. **Peak marker** (optional): one segment lit alone above the bar (see *Data model*).
-5. **Scale** (optional, decorative): printed ticks on the panel beside the window, a longer tick at each zone threshold.
-6. **Label** and **value readout** (optional): printed on the panel outside the window, caption size, tabular numerals for the value.
+5. **Label** and **value readout** (optional): outside the bezel, caption size, tabular numerals for the value, in the text colour of whatever surface the meter sits on (printed ink on a module, the surface's own text colour on glass).
 
 Grille, from back to front:
 
-1. **Plate**: a round or rounded-rectangle area of material with holes cut through it. On a `Card` module the plate is the module's own material (the reference cuts the grille straight into a saturated module). **Decision:** standalone, the grille brings its own plaque in one of the material tones (cream, ink, orange, lilac; default the theme's neutral) with a panel rim and shadow.
-2. **Holes**: small round recesses on a regular grid, clipped to the plate's outline. Unlit, dark, with a shadow under the top inner edge. Lit, they glow from behind, with a short halo on the plate around them.
+1. **Plaque**: a round plate of material with holes cut through it, with a panel rim and a short shadow. **Decision:** it is the theme's neutral material (cream in the light theme, ink in the dark theme).
+2. **Holes**: small round recesses on a regular grid, clipped to the plaque's outline. Unlit, dark, with a shadow under the top inner edge. Lit, they glow from behind, with a short halo on the plaque around them.
 
-The bezel, window, segments, scale, plate and holes are decorative (`aria-hidden`); the meaning is carried by the meter's role and value (see *Accessibility*).
+The bezel, window, segments, plaque and holes are decorative (`aria-hidden`); the meaning is carried by the meter's role and value (see *Accessibility*).
 
-**On glass or on a module:** the bezel and plaque make the meter a self-contained object, so it reads on a translucent glass surface. On a `Card` module, the bar's bezel sits in a sunken-deep well and the grille may drop its plaque and use the module's material.
+**Decision:** the meter looks the same everywhere. Its bezel or plaque makes it a self-contained object, so it reads on a translucent glass surface and on a `Card` module alike. It does not know what it sits on and has no prop for it.
 
 ## Data model
 
 - **Range:** `min` and `max` (default 0 and 100), any numbers, so a decibel range (for example −60 to 0) works as given. The value is clamped to the range. The meter maps linearly; any curve (dB, logarithmic) is the consumer's.
 - **Segments** (bar): **Decision:** 12 by default, from about 5 to 40. A segment lights once the value reaches the middle of its slice (round to the nearest segment), so `min` lights none and `max` lights all. Segments are never partly lit. **Decision:** the count sets the meter's length (segments keep their proportions); the meter does not stretch to its container.
 - **Orientation** (bar): **Decision:** vertical by default, filling bottom to top; horizontal fills from the inline start, so it mirrors in a right-to-left container.
-- **Zones** (bar): optional `warning` and `danger` thresholds in the value's units. Segments below `warning` light *success* green, from `warning` the *warning* amber, from `danger` the *danger* red (*Light colours*, status). **Decision:** without thresholds, every segment lights in one display colour (pale yellow by default; orange or lilac on request). The current zone is exposed as `data-zone` (`normal`, `warning`, `danger`).
-- **Peak** (bar, optional): a value supplied by the consumer, at or above the current value. Its segment stays lit while the segments between the bar and it are unlit. **Decision:** the meter neither computes nor times the peak (components do not read the clock, `components.md`); the consumer holds and releases it.
-- **Grille:** the value sets the radius of a lit disc centred on the plate: at `min` every hole is dark, at `max` every hole is lit. **Decision:** holes on the disc's edge light at half brightness, so the edge is soft; the pattern depends only on the value, so a given value always draws the same picture. One display colour (pale yellow by default); zones and peak do not apply.
-- **Role:** **Decision:** built on Base UI `meter` (`Meter.Root`, `Meter.Label`, `Meter.Track`, `Meter.Indicator`, `Meter.Value`), so by default it is `role="meter"` with the value, range and value text. A consumer may mark it **decorative** (for example a voice grille next to a visible "Speaking" text): the whole meter is then hidden from assistive technology, and the information MUST appear elsewhere.
+- **Zones** (bar): optional `warning` and `danger` thresholds in the value's units, lit in the status light colours (*Light colours*): *success* green, *warning* amber, *danger* red.
+  - **Decision:** each segment takes the zone of the upper end of its slice. A threshold that falls inside a slice therefore colours that whole segment with the higher zone.
+  - **Decision:** the wider zone gap sits at the segment boundary nearest each threshold.
+  - The zone of the current value is exposed as `data-zone`: `safe`, `warning` or `danger`.
+  - **Decision:** without thresholds, every segment lights pale yellow (*Display pixels*) and there is no `data-zone`.
+- **Peak** (bar, optional): a value supplied by the consumer. Its segment stays lit, in the colour of its own zone, while the segments between the bar and it are unlit. **Decision:** a peak at or below the current value is ignored. The meter neither computes nor times the peak; the consumer holds and releases it.
+- **Grille:** the value sets the radius of a lit disc centred on the plaque: at `min` every hole is dark, at `max` every hole is lit. **Decision:** holes on the disc's edge light at half brightness, so the edge is soft; the pattern depends only on the value, so a given value always draws the same picture. Pale yellow only; zones and peak do not apply.
+- **Base UI part:** **Decision:** built on Base UI `meter`: `Meter.Root` (role, value, range and value text), `Meter.Label`, `Meter.Value` and `Meter.Track`. Segments and holes are rendered by us inside `Meter.Track`, computed from the value. `Meter.Indicator` is not used: it draws one continuous fill with its own inline width from the inline start, which fits neither discrete segments, the vertical bar nor the grille, and our styling rules allow inline style only for custom properties.
+- **Decorative:** a consumer may mark the meter decorative (for example a voice grille next to a visible "Speaking" text). The whole meter is then hidden from assistive technology, and the information MUST appear elsewhere.
 
 ## States and variants
 
 - **Silent** (value at `min`): every light unlit; the window or grille is still fully visible, so silence reads as "on, nothing" rather than "missing".
 - **Active:** lit segments or holes up to the value.
-- **Warning / danger** (bar with zones): the lit tip changes hue, **and** zones are separated by a wider gap between segments, **and** an optional threshold tick marks them on the scale. Danger is always the far end. Colour is never the only cue.
+- **Warning / danger** (bar with zones): the lit tip changes hue **and** zones are separated by a wider gap between segments. Danger is always the far end. Colour is never the only cue.
 - **Peak shown:** one lit segment above a dark gap.
 - **Sizes:** **Decision:** two: *compact* (fits beside a line of body text) and *instrument* (beside a fader or knob).
 - No hover, pressed, focus or disabled states: the meter is not interactive.
 
 ## Relation to Led
 
-A segment or a hole is a light in the `Led` sense: same unlit lens, core, halo and *Light colours*, so a `Led` beside a meter matches it. **Decision:** the meter draws its lights with `Led`'s light tokens rather than rendering one `Led` per segment (a `Led` carries its own semantics; a meter has one value). A status light next to a grille (lit while someone speaks, as in the reference) is a separate `Led` that the consumer places.
+**Decision:** the meter does not render `Led`. It draws its own segments and holes with the shared light tokens (*Light colours*, from the visual-language tokens). An unlit segment is a dim cell of the display glass, not Led's lens. A status light next to a grille (lit while someone speaks, as in the reference) is a separate `Led` that the consumer places.
 
 ## Interaction and keyboard
 
@@ -62,30 +66,37 @@ None. The meter is not focusable and has no pointer behaviour. WAI-ARIA pattern:
 
 ## Motion
 
-- **Rise:** a segment or hole lights at once when the value reaches it.
+- **Rise:** **Decision:** a segment or hole lights at once when the value reaches it, not with the usual light-on fade (*Motion*, about 160 ms), because the meter follows a fast value and a fade would lag behind it.
 - **Fall:** **Decision:** it fades with the light-off afterglow (*Motion*, about 250 ms), giving the quick-attack, slow-release feel of a hardware meter. This is visual only; the value and its value text are never smoothed.
 - The peak marker jumps; it never slides.
+- **Flash limit:** see *Accessibility*. It applies with and without reduced motion.
 - **Reduced motion:** the afterglow is removed and lights switch instantly. The meter keeps following its value: the value is the content, not decoration.
 
 ## Visual description
 
 - **Bar:** a long narrow slot. Segments are rounded bars about three times as long across the meter as they are thick, separated by gaps of about half their thickness (about one and a half at a zone boundary). The glass shows an even margin around the segments, about one gap wide. The bezel is about one segment thickness wide, its radius concentric with the window.
-- **Grille:** holes about as wide as the gaps between them, so the plate reads as perforated rather than as a mesh; the outline is a circle by default. Lit holes are pale and bright against the dark unlit ones, with a halo that tints the plate a little around the lit disc.
-- **Themes:** the window and the bezel stay dark in both themes; in the light theme the bezel shadow is softer and shorter, in the dark theme the lights read stronger (*Light*, dark theme). A grille's plaque follows its material, which does not invert with the theme.
+- **Grille:** holes about as wide as the gaps between them, so the plaque reads as perforated rather than as a mesh. Lit holes are pale and bright against the dark unlit ones, with a halo that tints the plaque a little around the lit disc.
+- **Themes:** the window and the bezel stay dark in both themes; in the light theme the bezel shadow is softer and shorter, in the dark theme the lights read stronger (*Light*, dark theme).
 
 ## Accessibility
 
-- **Name:** the visible label, or `aria-label`. **Value text:** the formatted value; **Decision:** in the warning or danger zone the zone is added in words ("82%, high"; "97%, too high"), with consumer-replaceable wording, so the zone is not conveyed by colour alone.
+- **Name:** the visible label, or `aria-label`. **Decision:** the types require a name unless the meter is decorative (axe checks that a meter has one).
+- **Value text:** Base UI's default is the percentage of the range, so a −60..0 dB meter at −6 would read "90%". A meter in any unit other than a percentage MUST pass `format` or its own value text. **Decision:** in the warning or danger zone, the zone is added in words ("82%, high"; "97%, too high"), with wording the consumer can replace, so the zone is not conveyed by colour alone.
 - **No live region:** a meter updating many times a second must not announce itself. If crossing a threshold matters (clipping), the app announces it with its own status message.
-- **Contrast:** a lit segment or hole reaches 3:1 against an unlit one and against the glass; the reflection band never lowers this. The window's extent (bezel rim against glass) reaches 3:1, so the lit length can be read as a share of the whole. On a saturated plate, a lit hole keeps 3:1 against its own dark hole wall, whatever the plate colour (the same idea as the Keycap light's dark rim).
-- **Flashing (WCAG 2.3.1):** the afterglow keeps the meter from going fully dark between fast peaks, and the default sizes stay well under the small-area flash threshold (about a quarter of a 341 × 256 CSS px region). A consumer who makes a meter much larger and feeds it raw audio smooths the value first; the stories say so.
+- **Contrast:** a lit segment or hole reaches 3:1 against an unlit one and against the glass; the reflection band never lowers this. A half-brightness edge hole also reaches 3:1 against an unlit hole, so it reads as lit; the difference between half and full brightness is decorative. The window's extent (bezel rim against glass) reaches 3:1, so the lit length can be read as a share of the whole. A lit hole keeps 3:1 against its own dark hole wall, whatever the plaque colour (the same idea as the Keycap light's dark rim).
+- **Flashing (WCAG 2.3.1):** the meter shows values supplied by the consumer, and they can change fast.
+  - **Decision:** when a visual update would switch on or off a lit area larger than the WCAG small-area limit (about a quarter of a 341 × 256 CSS px field, measured at the rendered size), the component holds it. The meter shows at most three such changes in any one-second window, and between them it jumps to the latest value at the next allowed moment. Smaller changes show at once.
+  - `aria-valuenow` and the value text always follow the value without delay.
+  - Danger segments are saturated red, so the red-flash threshold also applies to them. Changes to red segments are counted by the same rule, whatever their brightness.
+  - **Decision:** the component may use an internal timer for this limit only. It never reads wall-clock time for its content.
 - **Pause (WCAG 2.2.2):** a meter that runs on its own for more than five seconds and is not essential (ambient voice activity) needs a way to pause or hide it; that control belongs to the app. Real-time monitoring is exempt as essential.
-- **Forced colours:** glass, glows and halos disappear. The window and the grille outline get a system-colour border; lit segments and holes fill with the system highlight colour, unlit ones are outlined only; zone boundaries stay visible through the wider gaps.
+- **Forced colours:** glass, glows and halos disappear. The window and the grille outline get a system-colour border. Lit segments and holes, including half-brightness edge holes (forced colours has no half brightness), fill with the system highlight colour; unlit ones are outlined only. Zone boundaries stay visible through the wider gaps.
 
 ## Out of scope
 
 - Audio input or analysis (no Web Audio): the consumer supplies the value.
 - Built-in peak hold timing and value smoothing.
+- Printed scale ticks beside the bar, grille plaques in other material tones (orange, lilac), and orange or lilac segment colours. These are deferred to a later gap, to keep this one at size M.
 - Stereo or multi-channel meters (compose several meters) and spectrum analysers (a `DotMatrix` can draw one).
 - Needle (VU) meters, arcs and circular gauges.
 - Setting a value by dragging the meter: use `Fader` or `Slider`.
