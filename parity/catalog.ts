@@ -56,7 +56,7 @@ export const catalog: CatalogItem[] = [
   { id: 'textarea', component: 'Textarea', source: 'shadcn', group: 'inputs', base: 'custom', priority: 2, size: 'S' },
   { id: 'input-group', component: 'InputGroup', source: 'shadcn', group: 'inputs', base: 'custom', priority: 2, size: 'M' },
   { id: 'input-otp', component: 'OtpInput', source: 'shadcn', group: 'inputs', base: 'otp-field', priority: 3, size: 'M' },
-  { id: 'label', component: 'Label', source: 'shadcn', group: 'inputs', base: 'field', priority: 1, size: 'S' },
+  { id: 'label', component: 'Label', source: 'shadcn', group: 'inputs', base: 'custom', priority: 1, size: 'S', note: 'Native label; Base UI has no label part outside a field. Inside one: `<Field.Label render={<Label />}>`.' },
   { id: 'field', component: 'Field', source: 'shadcn', group: 'inputs', base: 'field', priority: 2, size: 'M' },
   { id: 'form', component: 'Form', source: 'shadcn', group: 'inputs', base: 'form', priority: 3, size: 'M' },
   { id: 'checkbox', component: 'Checkbox', source: 'shadcn', group: 'inputs', base: 'checkbox', priority: 1, size: 'S' },
