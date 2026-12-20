@@ -124,7 +124,11 @@
     }
   }
 
-  /* Forced colours keep a fill's transparency: make glass opaque; on keeps a system-colour edge. */
+  /*
+   * Forced colours keep a fill's transparency, so glass is made opaque. They also force every
+   * border, off's transparent one included, to a system colour: on draws a thicker border, and
+   * its padding gives back the difference so the toggle keeps its width.
+   */
   @media (forced-colors: active) {
     .root,
     .root[data-pressed] {
@@ -136,6 +140,8 @@
     }
 
     .root[data-pressed] {
+      padding-inline: calc(var(--_pad) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      border-width: var(--fader-border-width-focus);
       border-color: currentcolor;
     }
   }
