@@ -69,7 +69,7 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 60 | `lever-switch` | LeverSwitch | 3 | M | switch | - | Metal toggle lever that flips up and down; on/off like `Switch` ([spec](specs/lever-switch.md)). |
 | 61 | `rotary-selector` | RotarySelector | 3 | M | radio-group | `knob` | Rotary switch that clicks between labelled positions; reuses the Knob cap and scale ([spec](specs/rotary-selector.md)). |
 | 62 | `pad` | Pad | 3 | M | toggle | - | Square backlit pad, momentary or latching ([spec](specs/pad.md)). |
-| 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass. Spec needed. |
+| 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass ([spec](specs/gauge.md)). |
 | 64 | `tube-digits` | TubeDigits | 3 | M | custom | - | Numerals that glow inside clear glass tubes, one tube per digit; reduced-motion fallback ([spec](specs/tube-digits.md)). |
 | 65 | `photo` | Photo | 3 | M | custom | - | An image as a print (white paper border, tape) or on a screen (scanlines). Spec needed. |
 | 66 | `embossed-label` | EmbossedLabel | 3 | S | custom | - | Plastic label tape with raised letters ([spec](specs/embossed-label.md)). |
