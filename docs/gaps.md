@@ -22,7 +22,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 2 | `toggle` | Toggle | 1 | S | toggle | - |  |
 | 3 | `label` | Label | 1 | S | field | - |  |
 | 4 | `input` | Input | 1 | S | input | - |  |
 | 5 | `checkbox` | Checkbox | 1 | S | checkbox | - |  |
