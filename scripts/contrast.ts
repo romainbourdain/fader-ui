@@ -113,6 +113,11 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   add('Edges', 'glass-field-edge on canvas, surface and floating glass', ['color-glass-field-edge'], ['color-canvas', 'color-glass-surface', 'color-glass-floating'], 3);
   add('Edges', 'well interior or well-edge on canvases, materials and glass', ['color-well', 'color-well-edge'], [...chrome, ...faces], 3);
   add('Edges', 'lens-rim or well-edge on canvases, materials and glass', ['color-lens-rim', 'color-well-edge'], [...chrome, ...faces], 3);
+  // A fader cap or slider thumb is cream in both themes with a dark outline: one of the two reaches
+  // 3:1 on every surface, and the cream face reaches 3:1 against the dark groove under it (fader spec).
+  add('Edges', 'cap outline or cream cap face on canvases, materials and glass', ['color-cap-outline', 'color-cream-face'], [...chrome, ...faces], 3);
+  add('Edges', 'cream cap face on the groove (well)', ['color-cream-face'], ['color-well'], 3);
+  add('Edges', 'well-edge against the well interior', ['color-well-edge'], ['color-well'], 3);
   // The fill's face carries its boundary; its wall is only a shade along the fill's top inner edge.
   add('Fills', 'orange face on the track (well)', ['color-orange-face'], ['color-well'], 3);
   add('Fills', 'orange face-top on the track (well)', ['color-orange-face-top'], ['color-well'], 3);
