@@ -5,8 +5,12 @@
     --_bg-hover: var(--fader-color-glass-surface);
     --_bg-opaque: var(--fader-color-glass-inset-opaque);
     --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    --_bg-pressed: var(--fader-color-glass-inset);
+    --_bg-pressed-opaque: var(--fader-color-glass-inset-opaque);
     --_edge: var(--fader-color-glass-field-edge);
+    --_blur: blur(var(--fader-blur-glass-surface));
 
+    position: relative;
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -17,7 +21,7 @@
     border: var(--fader-border-width-hairline) solid var(--_edge);
     border-radius: var(--fader-radius-check);
     background-color: var(--_bg);
-    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    backdrop-filter: var(--_blur);
     color: var(--fader-color-contrast-text);
     vertical-align: middle;
     cursor: pointer;
@@ -25,12 +29,20 @@
       background-color var(--fader-duration-hover) var(--fader-easing-out),
       border-color var(--fader-duration-hover) var(--fader-easing-out),
       transform var(--fader-duration-press) var(--fader-easing-out);
+
+    /* The hit area reaches the minimum target size (WCAG 2.5.8) round the smaller box, without changing its look. */
+    &::before {
+      position: absolute;
+      inset: calc((var(--fader-control-check-size) - var(--fader-target-size-min)) / 2);
+      content: '';
+    }
   }
 
+  /* Out of flow, so mounting the mark never moves the box's baseline. */
   .indicator {
+    position: absolute;
+    inset: 0;
     display: flex;
-    inline-size: 100%;
-    block-size: 100%;
   }
 
   .check,
@@ -58,7 +70,10 @@
     --_bg-hover: var(--fader-color-contrast-fill-hover);
     --_bg-opaque: var(--fader-color-contrast-fill);
     --_bg-hover-opaque: var(--fader-color-contrast-fill-hover);
-    --_edge: var(--fader-color-contrast-fill);
+    --_bg-pressed: var(--fader-color-contrast-fill-pressed);
+    --_bg-pressed-opaque: var(--fader-color-contrast-fill-pressed);
+    --_edge: transparent;
+    --_blur: none;
   }
 
   .indicator[data-indeterminate] .check {
@@ -92,6 +107,7 @@
 
   /* No vertical travel on glass: a slight shrink. */
   .root:active:not([data-disabled], [data-readonly]) {
+    background-color: var(--_bg-pressed);
     transform: scale(var(--fader-scale-glass-press));
   }
 
@@ -108,18 +124,22 @@
 
   /* Opaque glass when transparency is unwanted or the blur is not supported. */
   @media (prefers-reduced-transparency: reduce) {
-    .root {
+    .root,
+    .root[data-readonly]:not([data-checked], [data-indeterminate]) {
       --_bg: var(--_bg-opaque);
       --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
 
       backdrop-filter: none;
     }
   }
 
   @supports not (backdrop-filter: blur(0)) {
-    .root {
+    .root,
+    .root[data-readonly]:not([data-checked], [data-indeterminate]) {
       --_bg: var(--_bg-opaque);
       --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
     }
   }
 
@@ -129,9 +149,11 @@
    * thicker edge instead of a danger one.
    */
   @media (forced-colors: active) {
-    .root {
+    .root,
+    .root[data-readonly]:not([data-checked], [data-indeterminate]) {
       --_bg: var(--_bg-opaque);
       --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
 
       backdrop-filter: none;
     }

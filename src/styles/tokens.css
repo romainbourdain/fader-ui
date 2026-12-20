@@ -27,6 +27,7 @@
     --fader-control-block-size-md: 2.5rem;
     --fader-control-block-size-lg: 3rem;
     --fader-control-check-size: 1.25rem;
+    --fader-target-size-min: 1.5rem;
     --fader-blur-glass-surface: 1.5rem;
     --fader-blur-glass-floating: 2rem;
     --fader-blur-scrim: 0.25rem;
