@@ -140,7 +140,7 @@ These apply to every interactive component unless its own spec says otherwise.
 ## Shape
 
 - **Rounded, concentric.** Corners are generously rounded and nested shapes are concentric: an inner element's radius is the outer radius minus the gap between them.
-- **Radius by role**, not by each element's size (a header bar, menubar or navigation bar is a full pill like a button): instrument keys (keycaps, fader caps) get the key radius, about a fifth of a keycap's height; glass fields, checkboxes and segmented beds get the smaller control radius, about a fifth of a medium control's height; glass buttons, chips and badges are full pills; panels (glass cards, module panels, floating glass) get one panel radius (about a twelfth of a typical panel's short side) whatever their size; LEDs, switches and tracks are full pills; knobs, round LEDs and sockets are full circles.
+- **Radius by role**, not by each element's size (a header bar, menubar or navigation bar is a full pill like a button): instrument keys (keycaps, fader caps) get the key radius, about a fifth of a keycap's height; glass fields and segmented beds get the smaller control radius, about a fifth of a medium control's height; checkboxes get the check radius, about a fifth of the box (**Decision**, operator, 2026-12-20, PR #25: the control radius made the small box read as a circle, the radio's shape); glass buttons, chips and badges are full pills; panels (glass cards, module panels, floating glass) get one panel radius (about a twelfth of a typical panel's short side) whatever their size; LEDs, switches and tracks are full pills; knobs, round LEDs and sockets are full circles.
 - **Gutters** between panels are narrow and uniform, about the same as the inset of a well from its panel edge.
 - **Proportions**: keycaps are slightly wider than tall (about 1.25 : 1); LEDs on keys are thin pills about a fifth of the key width; panels are laid out on a grid where a large display or knob module can span rows.
 
@@ -286,7 +286,7 @@ The Implementer turns this spec into values in `src/tokens/tokens.ts`. The group
 - Focus: the two ring tones and the gap width.
 - Shadows per instrument elevation level (sunken deep, sunken, raised low, raised high, panel), the pressed and latched variants of the two raised levels, the glow halo, and the one floating glass shadow.
 - Depth: the wall height of raised low and raised high, the gutter, the well inset, and the glass press scale.
-- Radii by role: key (instrument), control (glass fields and beds), panel, pill.
+- Radii by role: key (instrument), control (glass fields and beds), check (checkbox boxes), panel, pill.
 - Typography: the role sizes and weights (display, legend, panel title, body, caption), tracking for large sizes.
 - Motion: the durations from the table, the press and ease-out easings, and the shared disabled opacity.
 - Stacking: z-indexes for the floating layer and the scrim (above page content, scrim just below its dialog).
