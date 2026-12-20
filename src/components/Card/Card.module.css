@@ -205,9 +205,11 @@
   /*
    * An interactive card: the link's ::before is its hit area over the whole card, and its ::after
    * draws the focus ring around the card. Both resolve against the card, the nearest positioned box.
+   * They are keyed on the card's data-interactive too, which the link sets once mounted, so a server
+   * render shows a plain title link and leaves the card's other controls usable until then.
    */
-  .link[data-stretched]::before,
-  .link[data-stretched]::after {
+  .root[data-interactive] .link[data-stretched]::before,
+  .root[data-interactive] .link[data-stretched]::after {
     content: '';
     position: absolute;
     inset: calc(-1 * var(--fader-border-width-hairline));
@@ -215,19 +217,20 @@
   }
 
   /* The hit area covers the card's content: its text, badges, a nested card that is not interactive. */
-  .link[data-stretched]::before {
+  .root[data-interactive] .link[data-stretched]::before {
     z-index: var(--fader-z-card-link);
   }
 
   /* Concentric with the card: its radius less the box's distance from the card's border edge. */
-  .link[data-stretched]::after {
+  .root[data-interactive] .link[data-stretched]::after {
     inset: var(--_ring-inset);
     border-radius: calc(var(--_radius) - var(--_ring-inset) - var(--fader-border-width-hairline));
     pointer-events: none;
   }
 
   /*
-   * Controls, nested interactive cards and modules (which host instruments) stay above the link's
+   * Controls, groups of controls (a slider, whose track and thumb are plain elements, a radio group,
+   * a toolbar), nested interactive cards and modules (which host instruments) stay above the link's
    * hit area. Zero specificity, so a control's own position (an absolutely placed thumb) wins.
    */
   :where(.root[data-interactive])
@@ -240,6 +243,9 @@
       summary,
       label,
       [tabindex],
+      [role='group'],
+      [role='radiogroup'],
+      [role='toolbar'],
       .root[data-interactive],
       .root[data-variant='module']
     ):where(:not([data-stretched])) {
@@ -257,12 +263,12 @@
   }
 
   /* An interactive card: the ring goes round the whole card, not the title text. */
-  .link[data-stretched]:focus-visible {
+  .root[data-interactive] .link[data-stretched]:focus-visible {
     outline: none;
     box-shadow: none;
   }
 
-  .link[data-stretched]:focus-visible::after {
+  .root[data-interactive] .link[data-stretched]:focus-visible::after {
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
     outline-offset: var(--fader-focus-gap);
     box-shadow: var(--fader-shadow-focus-edge);

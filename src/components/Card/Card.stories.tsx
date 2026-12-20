@@ -6,6 +6,7 @@ import { Input } from '../Input';
 import { Keycap } from '../Keycap';
 import { Label } from '../Label';
 import { Led } from '../Led';
+import { Slider } from '../Slider';
 import { Card } from './Card';
 import type { CardTone } from './Card';
 
@@ -221,7 +222,21 @@ export const OnBackdrop: Story = {
   ),
 };
 
-function Item({ title, description, action, badge, focusRing }: { title: string; description: string; action?: boolean; badge?: string; focusRing?: 'inset' }) {
+function Item({
+  title,
+  description,
+  action,
+  badge,
+  slider,
+  focusRing,
+}: {
+  title: string;
+  description: string;
+  action?: boolean;
+  badge?: string;
+  slider?: boolean;
+  focusRing?: 'inset';
+}) {
   return (
     <Card.Root render={<article />} {...(focusRing ? { focusRing } : {})}>
       <Card.Header>
@@ -235,6 +250,20 @@ function Item({ title, description, action, badge, focusRing }: { title: string;
           </Card.Aside>
         ) : null}
       </Card.Header>
+      {slider ? (
+        <Card.Body>
+          <Slider.Root defaultValue={70}>
+            <Slider.Label>Preview volume</Slider.Label>
+            <Slider.Value />
+            <Slider.Control>
+              <Slider.Track>
+                <Slider.Indicator />
+                <Slider.Thumb />
+              </Slider.Track>
+            </Slider.Control>
+          </Slider.Root>
+        </Card.Body>
+      ) : null}
       {action ? (
         <Card.Footer>
           <Button size="sm">Share</Button>
@@ -246,14 +275,14 @@ function Item({ title, description, action, badge, focusRing }: { title: string;
 
 /**
  * Interactive glass cards (articles in a feed): the whole card is the link, the badge included; the
- * footer button stays separate.
+ * slider and the footer button stay separate.
  */
 export const Interactive: Story = {
   parameters: { width: '36rem' },
   render: () => (
     <div style={grid(2)}>
       <Item title="Night drive" description="Eight tracks, 124 BPM." badge="New" />
-      <Item title="Harbour" description="Four tracks, 92 BPM." action />
+      <Item title="Harbour" description="Four tracks, 92 BPM." slider action />
     </div>
   ),
 };

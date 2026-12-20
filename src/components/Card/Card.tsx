@@ -78,6 +78,8 @@ function CardRoot({ variant = 'glass', tone, focusRing = 'outside', render, clas
   const parent = useContext(CardContext);
   // The first render (on the server too) assumes a Title and a Description with the default ids;
   // they register their real ids once mounted, and the references are dropped if they are absent.
+  // Until hydration, a missing part (or a Title given its own id) leaves a reference to an id that
+  // does not exist, which assistive technology ignores.
   const baseId = useId();
   const defaultTitleId = `${baseId}title`;
   const defaultDescriptionId = `${baseId}description`;
