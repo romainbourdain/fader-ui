@@ -1,15 +1,17 @@
 @layer fader.components {
   .root {
-    /* Private roles: off is a ghost (no fill), on is a raised plate (see fader.states). */
-    --_bg: transparent;
-    --_bg-hover: var(--fader-color-glass-raised);
+    /*
+     * Private roles: off is an inset pill (operator decision, 2026-12-20), on is a raised plate (see
+     * fader.states). Off has no lower tint step, so pressed keeps the inset tint and only shrinks.
+     */
+    --_bg: var(--fader-color-glass-inset);
+    --_bg-hover: var(--fader-color-glass-surface);
     --_bg-pressed: var(--fader-color-glass-inset);
-    --_bg-opaque: transparent;
-    --_bg-hover-opaque: var(--fader-color-glass-raised-opaque);
+    --_bg-opaque: var(--fader-color-glass-inset-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
     --_bg-pressed-opaque: var(--fader-color-glass-inset-opaque);
     --_edge: transparent;
     --_weight: var(--fader-font-weight-control);
-    --_blur: none;
     --_height: var(--fader-control-block-size-md);
     --_pad: var(--fader-space-4);
 
@@ -23,7 +25,7 @@
     border: var(--fader-border-width-hairline) solid var(--_edge);
     border-radius: var(--fader-radius-pill);
     background-color: var(--_bg);
-    backdrop-filter: var(--_blur);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
     color: var(--fader-color-text);
     font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-body);
@@ -73,21 +75,16 @@
     --_bg-pressed-opaque: var(--fader-color-glass-floating-opaque);
     --_edge: var(--fader-color-glass-field-edge);
     --_weight: var(--fader-font-weight-control-selected);
-    --_blur: blur(var(--fader-blur-glass-surface));
   }
 
   @media (hover: hover) {
     .root:hover:not([data-disabled]) {
-      --_blur: blur(var(--fader-blur-glass-surface));
-
       background-color: var(--_bg-hover);
     }
   }
 
   /* One step down, and a slight shrink; no vertical travel on glass. */
   .root:active:not([data-disabled]) {
-    --_blur: blur(var(--fader-blur-glass-surface));
-
     background-color: var(--_bg-pressed);
     transform: scale(var(--fader-scale-glass-press));
   }
