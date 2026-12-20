@@ -323,6 +323,10 @@ export const light = {
   'shadow-glow':
     'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%)',
+  // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
+  // is the outline). Its spread is computed from the ring's tokens so the two cannot drift.
+  'shadow-focus-edge':
+    '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies ThemeTokens;
 
 /** Dark theme: same names as light, so every component works in both. */
@@ -406,6 +410,8 @@ export const dark = {
   'shadow-glow':
     'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%)',
+  'shadow-focus-edge':
+    '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies Record<keyof typeof light, string>;
 
 export type BaseToken = keyof typeof base;

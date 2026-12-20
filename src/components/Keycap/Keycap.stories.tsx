@@ -21,7 +21,7 @@ const Dot = () => (
 const meta = {
   title: 'Hardware/Keycap',
   component: Keycap,
-  args: { children: 'Synth', tone: 'cream' },
+  args: { children: 'Synth' },
   argTypes: { tone: { control: 'inline-radio', options: ['cream', 'orange', 'lilac', 'ink'] } },
 } satisfies Meta<typeof Keycap>;
 
@@ -52,3 +52,11 @@ export const Tones: Story = {
 };
 
 export const Disabled: Story = { args: { disabled: true, icon: <Wave /> } };
+
+// Keyboard focus: the two-tone ring goes round the face and the wall.
+export const Focused: Story = {
+  args: { tone: 'orange', icon: <Spark /> },
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector('button')?.focus();
+  },
+};
