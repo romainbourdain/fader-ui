@@ -15,11 +15,15 @@ export interface SpinnerProps extends Omit<ComponentProps<'span'>, 'className' |
 /**
  * A ring of small dots that light up in turn while something loads. It is 1em square, so it
  * follows the font size of its parent (or of its own `className`). Under reduced motion the ring
- * stays still. It has the `status` role and is named by `label`.
+ * stays still.
+ *
+ * It is a `status` region whose text is `label`, hidden visually. Screen readers do not reliably
+ * read a live region that appears already filled, so also set `aria-busy` on the region that is
+ * loading.
  */
 export function Spinner({ label = 'Loading', className, ...props }: SpinnerProps) {
   return (
-    <span {...props} role="status" aria-label={label} className={className ? `${styles.root} ${className}` : styles.root}>
+    <span {...props} role="status" className={className ? `${styles.root} ${className}` : styles.root}>
       <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.ring}>
         {Array.from({ length: DOTS }, (_, i) => {
           const angle = (i / DOTS) * 2 * Math.PI;
@@ -30,11 +34,12 @@ export function Spinner({ label = 'Loading', className, ...props }: SpinnerProps
               cx={12 + RING * Math.sin(angle)}
               cy={12 - RING * Math.cos(angle)}
               r={DOT}
-              style={{ '--_step': i } as CSSProperties}
+              style={{ '--_step': i / DOTS } as CSSProperties}
             />
           );
         })}
       </svg>
+      <span className={styles.label}>{label}</span>
     </span>
   );
 }
