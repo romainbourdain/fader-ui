@@ -55,7 +55,7 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 | 29 | `accordion` | Accordion | 2 | S | accordion | - |  |
 | 30 | `collapsible` | Collapsible | 2 | S | collapsible | - |  |
 | 31 | `progress` | Progress | 2 | S | progress | - |  |
-| 32 | `level-meter` | LevelMeter | 2 | M | meter | `docs/specs/level-meter.md`, `led` | Segmented level meter and dotted speaker-grille display. |
+| 32 | `level-meter` | LevelMeter | 2 | M | meter | `led` | Segmented level meter and dotted speaker-grille display. |
 | 33 | `alert` | Alert | 2 | S | custom | - |  |
 | 34 | `avatar` | Avatar | 2 | S | avatar | - |  |
 | 35 | `skeleton` | Skeleton | 2 | S | custom | - |  |
