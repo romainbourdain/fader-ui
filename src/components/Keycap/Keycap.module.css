@@ -1,9 +1,11 @@
 @layer fader.components {
   .root {
-    /* Private, per-tone colours. */
-    --_top: var(--fader-color-key-cream-top);
-    --_side: var(--fader-color-key-cream-side);
-    --_text: var(--fader-color-key-cream-text);
+    /* Private, per-tone material roles. */
+    --_face: var(--fader-color-cream-face);
+    --_face-top: var(--fader-color-cream-face-top);
+    --_wall: var(--fader-color-cream-wall);
+    --_rim: var(--fader-color-cream-rim);
+    --_text: var(--fader-color-cream-text);
     --_press: 0rem;
 
     position: relative;
@@ -16,21 +18,21 @@
     box-sizing: border-box;
     min-inline-size: var(--fader-key-min-inline-size);
     block-size: var(--fader-key-block-size);
-    margin: 0 0 var(--fader-key-depth);
+    margin: 0 0 var(--fader-depth-raised-high);
     padding: var(--fader-space-3) var(--fader-space-4);
     border: 0;
-    border-radius: var(--fader-radius-lg);
+    border-radius: var(--fader-radius-key);
     background: none;
     color: var(--_text);
     font-family: var(--fader-font-family-sans);
-    font-size: var(--fader-font-size-lg);
-    font-weight: var(--fader-font-weight-semibold);
-    letter-spacing: var(--fader-letter-spacing-tight);
+    font-size: var(--fader-font-size-legend);
+    font-weight: var(--fader-font-weight-legend);
+    letter-spacing: var(--fader-letter-spacing-large);
     text-align: start;
     cursor: pointer;
     user-select: none;
     transform: translateY(var(--_press));
-    transition: transform var(--fader-duration-fast) var(--fader-easing-press);
+    transition: transform var(--fader-duration-press) var(--fader-easing-press);
 
     /*
      * The root is a stacking context (it is transformed), so its own background would paint
@@ -45,40 +47,52 @@
       inset: 0;
       z-index: var(--fader-z-control-wall);
       border-radius: inherit;
-      background-color: var(--_side);
-      box-shadow: var(--fader-shadow-key-ambient);
-      transform: translateY(calc(var(--fader-key-depth) - var(--_press)));
-      transition: transform var(--fader-duration-fast) var(--fader-easing-press);
+      background-color: var(--_wall);
+      box-shadow: var(--fader-shadow-raised-high);
+      transform: translateY(calc(var(--fader-depth-raised-high) - var(--_press)));
+      transition: transform var(--fader-duration-press) var(--fader-easing-press);
     }
 
-    /* The face, lit from above. */
+    /* The face, lit from above: brighter towards the top, with a rim on the top edge. */
     &::after {
       content: '';
       position: absolute;
       inset: 0;
       z-index: var(--fader-z-control-face);
       border-radius: inherit;
-      background-color: var(--_top);
-      background-image: linear-gradient(180deg, var(--fader-color-key-highlight), transparent 55%);
-      box-shadow: var(--fader-shadow-key-face);
+      background-color: var(--_face);
+      background-image:
+        linear-gradient(var(--_rim), var(--_rim)),
+        linear-gradient(180deg, var(--_face-top), var(--_face));
+      background-position: top;
+      background-repeat: no-repeat;
+      background-size:
+        100% var(--fader-border-width-hairline),
+        100% 100%;
     }
 
     &[data-tone='orange'] {
-      --_top: var(--fader-color-key-orange-top);
-      --_side: var(--fader-color-key-orange-side);
-      --_text: var(--fader-color-key-orange-text);
+      --_face: var(--fader-color-orange-face);
+      --_face-top: var(--fader-color-orange-face-top);
+      --_wall: var(--fader-color-orange-wall);
+      --_rim: var(--fader-color-orange-rim);
+      --_text: var(--fader-color-orange-text);
     }
 
     &[data-tone='lilac'] {
-      --_top: var(--fader-color-key-lilac-top);
-      --_side: var(--fader-color-key-lilac-side);
-      --_text: var(--fader-color-key-lilac-text);
+      --_face: var(--fader-color-lilac-face);
+      --_face-top: var(--fader-color-lilac-face-top);
+      --_wall: var(--fader-color-lilac-wall);
+      --_rim: var(--fader-color-lilac-rim);
+      --_text: var(--fader-color-lilac-text);
     }
 
     &[data-tone='ink'] {
-      --_top: var(--fader-color-key-ink-top);
-      --_side: var(--fader-color-key-ink-side);
-      --_text: var(--fader-color-key-ink-text);
+      --_face: var(--fader-color-ink-face);
+      --_face-top: var(--fader-color-ink-face-top);
+      --_wall: var(--fader-color-ink-wall);
+      --_rim: var(--fader-color-ink-rim);
+      --_text: var(--fader-color-ink-text);
     }
   }
 
@@ -89,15 +103,22 @@
     inline-size: var(--fader-led-inline-size);
     block-size: var(--fader-led-block-size);
     border-radius: var(--fader-radius-pill);
-    background-color: var(--fader-color-led-off);
-    box-shadow: var(--fader-shadow-led-inset);
-    outline: var(--fader-border-width-hairline) solid var(--fader-color-led-rim);
-    transition: background-color var(--fader-duration-normal) var(--fader-easing-out);
+
+    /* The halo (shadow-glow) takes this colour. */
+    color: var(--fader-color-light-on);
+    background-color: var(--fader-color-lens);
+    box-shadow: var(--fader-shadow-lens);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-lens-rim);
+
+    /* Off fades a little slower than on, like an afterglow. */
+    transition:
+      background-color var(--fader-duration-light-off) var(--fader-easing-out),
+      box-shadow var(--fader-duration-light-off) var(--fader-easing-out);
   }
 
   .icon {
     display: inline-flex;
-    font-size: var(--fader-font-size-lg);
+    font-size: var(--fader-font-size-legend);
     line-height: 1;
   }
 
@@ -109,27 +130,28 @@
 @layer fader.states {
   .root:focus-visible {
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
-    outline-offset: var(--fader-space-1);
+    outline-offset: var(--fader-focus-gap);
   }
 
   .root:active:not([data-disabled]) {
-    --_press: calc(var(--fader-key-depth) * 0.75);
+    --_press: calc(var(--fader-depth-raised-high) * var(--fader-depth-press-travel));
 
     &::before {
-      box-shadow: var(--fader-shadow-key-ambient-pressed);
+      box-shadow: var(--fader-shadow-raised-high-pressed);
     }
   }
 
   .root[data-pressed] {
-    --_press: calc(var(--fader-key-depth) * 0.5);
+    --_press: calc(var(--fader-depth-raised-high) * var(--fader-depth-latch-travel));
 
     &::before {
-      box-shadow: var(--fader-shadow-key-ambient-pressed);
+      box-shadow: var(--fader-shadow-raised-high-latched);
     }
 
     & .led {
-      background-color: var(--fader-color-led-on);
-      box-shadow: var(--fader-shadow-led-glow);
+      background-color: var(--fader-color-light-on);
+      box-shadow: var(--fader-shadow-glow);
+      transition-duration: var(--fader-duration-light-on);
     }
   }
 
