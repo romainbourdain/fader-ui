@@ -120,7 +120,7 @@ Glass that needs a hue uses a **tinted plate**: the glass tint mixed with a litt
 
 ### Focus
 
-**Decision:** the focus indicator is a ring offset from the control by a small gap, drawn in two tones: a deep violet ring with a thin pale edge outside it in the light theme, and the reverse (pale lilac ring, dark edge) in the dark theme. It is the same in both registers. It reaches 3:1 against every material, every glass tint and both canvases, including a lilac control on a lilac panel, and it is never replaced by a glow. This extends the single-colour outline in [accessibility.md](../standards/accessibility.md) (Visual 2); that standard is updated in its own rules PR (gap F5) before components use the second tone.
+**Decision:** the focus indicator is a ring offset from the control by a small gap, drawn in two tones: a deep violet ring with a thin pale edge outside it in the light theme, and the reverse (pale lilac ring, dark edge) in the dark theme. It is the same in both registers. It reaches 3:1 against every material, every glass tint and both canvases, including a lilac control on a lilac panel, and it is never replaced by a glow. [accessibility.md](../standards/accessibility.md) (Visual 2) says how to draw it.
 
 ## Shared states
 
