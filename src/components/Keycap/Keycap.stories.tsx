@@ -21,8 +21,15 @@ const Dot = () => (
 const meta = {
   title: 'Hardware/Keycap',
   component: Keycap,
-  args: { children: 'Synth', tone: 'cream' },
-  argTypes: { tone: { control: 'inline-radio', options: ['cream', 'orange', 'lilac', 'ink'] } },
+  args: { children: 'Synth' },
+  argTypes: {
+    // `neutral` stands for no tone: the theme's neutral material.
+    tone: {
+      control: 'inline-radio',
+      options: ['neutral', 'cream', 'orange', 'lilac', 'ink'],
+      mapping: { neutral: undefined },
+    },
+  },
 } satisfies Meta<typeof Keycap>;
 
 export default meta;
@@ -52,3 +59,20 @@ export const Tones: Story = {
 };
 
 export const Disabled: Story = { args: { disabled: true, icon: <Wave /> } };
+
+// Keyboard focus: the two-tone ring goes round the face and the wall.
+export const Focused: Story = {
+  args: { tone: 'orange', icon: <Spark /> },
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector('button')?.focus();
+  },
+};
+
+// Focused and latched, as after pressing Space: the ring follows the key down while the wall
+// stays put, so the gap below the wall is wider than at rest (intended).
+export const FocusedLatched: Story = {
+  args: { tone: 'orange', icon: <Spark />, defaultPressed: true },
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector('button')?.focus();
+  },
+};
