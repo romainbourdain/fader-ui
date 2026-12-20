@@ -41,8 +41,8 @@ These are the instrument levels; glass levels are in *Glass register*. Each leve
 
 | Level | Used by | Light cues |
 |---|---|---|
-| Sunken deep | display wells, screen bezels | strong inner shadow at the top, dark interior, a thin light lip at the bottom outer edge |
-| Sunken | fader, slider, progress and switch tracks, key beds | soft inner shadow at the top, a dark interior (see *Well interior*) |
+| Sunken deep | display wells, screen bezels, fader grooves | strong inner shadow at the top, dark interior, a thin light lip at the bottom outer edge |
+| Sunken | slider, progress and switch tracks, key beds | soft inner shadow at the top, a dark interior (see *Well interior*) |
 | Flush | module panel face, printed scales and legends, engraved lines on modules | no shadow; an engraved line is a dark line with a faint light line just below it |
 | Raised low | small instrument parts: switch caps, slider thumbs, `Kbd` | a thin wall (about a quarter of a keycap's wall), a top rim highlight, a short tight drop shadow |
 | Raised high | large instrument controls: keycaps, knobs, fader caps | a visible wall (about a twelfth of the key height), a top rim highlight, a softer and longer drop shadow |
@@ -92,7 +92,7 @@ Four material families, each with the same roles: **face** (the main surface), *
 
 - **Canvas:** light theme is a warm pale stone, a little darker than cream panels so that panels stand out. Dark theme is a warm near-black.
 - **Chassis:** a shade darker than the canvas in both themes, with a lighter rim.
-- **Well interior:** dark in both themes and on every material: near-black for displays, deep ink for tracks, so that the orange fill always keeps 3:1 against its track.
+- **Well interior:** dark in both themes and on every material: near-black for displays, deep ink for tracks, so that the orange fill always keeps 3:1 against its track. Key beds are a shade darker than their panel.
 - **Chrome text:** text sitting directly on the canvas or on glass: primary and muted, per theme.
 - **Glass tints** (per theme): surface, inset, raised and floating, plus the rim (a light hairline) and, in the light theme, a faint darker outline outside the rim so a milky surface still separates from a pale canvas. See *Glass register*.
 
@@ -128,9 +128,9 @@ These apply to every interactive component unless its own spec says otherwise.
 
 | State | Look |
 |---|---|
-| Hover (pointer only) | **Decision:** *instrument*: the face brightens slightly and its top rim gets stronger, as if tilted towards the light; no movement, no change of hue. *Glass*: the tint moves one step up, towards the floating tint (lighter in the dark theme, whiter in the light theme), or a ghost control gains the raised tint. Nothing happens on touch in either register. |
-| Pressed | *Instrument*: moves down by most of its wall height (see *Elevation levels*). *Glass* (**Decision**): the tint moves one step down from rest and the control shrinks to about 98 %; no vertical travel. |
-| On, selected, checked | *Instrument*: latched about halfway down, and lit or marked (a light, a fill or a printed mark). *Glass*: a raised or tinted plate **and** a non-colour cue at 3:1: a check mark or dot, a 3:1 edge around a selected segment or current page, an underline under the active tab, or a leading marker in the text colour for the current item of a navigation or sidebar. A heavier label alone is not enough. Current pages and items also set `aria-current`. |
+| Hover (pointer only) | **Decision:** *instrument*: the face brightens slightly and its top rim gets stronger, as if tilted towards the light; no movement, no change of hue. *Glass*: the tint moves one step up, towards the floating tint (lighter in the dark theme, whiter in the light theme), or a ghost control gains the raised tint. The primary's opaque fill moves a little towards the canvas tone instead. Nothing happens on touch in either register. |
+| Pressed | *Instrument*: moves down by most of its wall height (see *Elevation levels*). *Glass* (**Decision**): the tint moves one step down from rest (a ghost shows the inset tint; the primary's fill moves a little further than on hover) and the control shrinks to about 98 %; no vertical travel. |
+| On, selected, checked | *Instrument*: latched about halfway down, and lit or marked (a light, a fill or a printed mark). *Glass*: a raised or tinted plate **and** a non-colour cue at 3:1: a check mark or dot, a 3:1 edge around a selected segment or current page, an underline under the active tab, or a 3:1 edge around the plate of the current item in a navigation menu or sidebar (the leading marker stays reserved for the keyboard highlight, so an item that is both current and highlighted shows the edge and the marker). A heavier label alone is not enough. Current pages and items also set `aria-current`. |
 | Focus visible | the focus ring, see *Focus* |
 | Disabled | **Decision:** the whole control fades (one shared disabled opacity), its lights dim but keep their on or off state readable, it does not move on press, and the cursor shows it is not allowed (as Keycap does). Disabled text is exempt from contrast rules but stays legible. |
 | Invalid | **Decision:** the control's boundary (a well's edge line, a glass field's edge, or the outline of a checkbox, radio or switch) turns to the danger text shade, at 3:1 against the surface around it, and a danger icon plus a message appear next to it. The control does not shake or flash. |
@@ -191,7 +191,7 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 
 **Decision (operator, 2026-12-20):** fader-ui speaks in two registers. Only the parts meant to be showcased are physical objects. The everyday interface around them is calm glass, so that an app built with the library stays readable.
 
-- **Instrument**: Keycap, Knob, Fader, Slider, Progress, Switch, LED, Level meter, Flip clock, Dot matrix, Kbd, and the `module` variant of Card. Everything in *Space and depth*, *Light* and *Materials* (except frosted glass) applies to them: walls, rims, material faces, legends and ornaments. Large instruments (keys, knobs, fader caps) are *raised high*; small parts (switch caps, slider thumbs, `Kbd`) are *raised low*. Every instrument must read both on a module panel and directly on glass: its tracks, screens, caps and lights keep 3:1 against either surface, with a bezel, a plate or a well where its own spec calls for one.
+- **Instrument**: Keycap, Knob, Fader, Slider, Progress, Switch, LED, Level meter, Flip clock, Dot matrix, Kbd, and the `module` variant of Card. Everything in *Space and depth*, *Light* and *Materials* (except frosted glass) applies to them: walls, rims, material faces, legends and ornaments. Large instruments (keys, knobs, fader caps) are *raised high*; small parts (switch caps, slider thumbs, `Kbd`) are *raised low*. Every instrument must read both on a module panel and directly on glass: its tracks, screens, caps and lights keep 3:1 against whatever it sits on (a module panel, glass or the canvas), with a bezel, a plate or a well where its own spec calls for one.
 - **Glass**: every other component (buttons, fields, checkboxes, tabs, menus, dialogs, tables, cards by default…). See *Glass register*.
 - The registers meet by design: a glass app hosts instruments, either directly or on a module panel, as a hardware showcase sits in a calm page. A glass component never gains walls or material faces, and an instrument is never frosted.
 
@@ -217,7 +217,7 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
 - **Backdrop (Decision).** Glass only shows its blur over something. Apps may put a few large, very blurred colour glows (orange, lilac) on the canvas; the library does not paint them by default. On a plain canvas, glass is simply a calm tint, which is fine.
 - **Readability guards (Decision).**
   - Glass can sit over anything: app content, images, instruments, a module panel or a glow. So each tint keeps a minimum opacity high enough that, whatever is behind it, its text reaches 4.5:1 and its edges, markers and the focus ring reach 3:1. In practice glass is mostly tint, with only a softened hint of the backdrop showing through.
-  - **How to check:** axe cannot measure translucent surfaces. A component PR computes each contrast against the tint laid over a pure black and over a pure white backdrop, and records the lower value.
+  - **How to check:** axe cannot measure translucent surfaces. A component PR computes each contrast against the tint laid over a pure black and over a pure white backdrop, and records the lower value. Stacked glass (a plate on a menu, a button on a card) is measured as the whole stack.
   - When the user asks for reduced transparency, and when background blur is unsupported, frosted glass becomes an opaque surface of the same tone. The scrim keeps dimming the page but loses its blur.
   - In forced colours, the system keeps a background's transparency and blur, so components make glass opaque themselves and draw borders, checked or selected states and the highlight marker in system colours.
 
@@ -269,7 +269,7 @@ Both themes have the same token names (styling standard). They differ in canvas,
 - **Focus:** the two-tone ring described above, checked against every material, every glass tint and both canvases.
 - **Links:** the accent text shade and an underline.
 - **Displays:** lit pixels and readout text reach 4.5:1 (text) or 3:1 (graphics) against the dark glass; the reflection band must not lower it below that.
-- **Forced colours** (Windows high contrast): gradients, shadows and glows disappear, and glass is made opaque by the component (see *Readability guards*). Controls, wells and glass surfaces keep a visible system-colour border, lit states use a system highlight colour, and pressed states stay visible through position.
+- **Forced colours** (Windows high contrast): gradients, shadows and glows disappear, and glass is made opaque by the component (see *Readability guards*). Controls, wells and glass surfaces keep a visible system-colour border, lit states use a system highlight colour, and pressed instruments stay visible through position (glass, which does not move, relies on the system colours).
 - **Motion:** see the reduced-motion rules above.
 - Decorative parts (screws, ticks, grilles, glyphs, unlit pixels) are hidden from assistive technology.
 
@@ -280,7 +280,7 @@ The Implementer turns this spec into values in `src/tokens/tokens.ts`. The group
 - Material colours per family: `color-<material>-face`, `-face-top`, `-wall`, `-rim`, `-text`, `-text-muted` for cream, ink, orange and lilac. They replace the current `color-key-*` tokens: the tokens PR renames them and updates Keycap's CSS in the same PR, with no aliases and no visual change to Keycap beyond what this spec asks for.
 - Text shades: lilac and orange accents, and success, warning and danger, each for neutral-light and neutral-dark backgrounds.
 - Surroundings: canvas, chassis, chassis rim, well, well edge, display glass, scrim (colour and blur), chrome text and muted text.
-- Glass: the four tints (surface, inset, raised, floating) per theme, the rim and the light theme's outer outline, the field edge (3:1), the blur amounts (surface and floating), and the opaque fallback for each tint.
+- Glass: the four tints (surface, inset, raised, floating) per theme, the rim and the light theme's outer outline, the separator edge tone, the field edge (3:1), the blur amounts (surface and floating), and the opaque fallback for each tint.
 - Contrast neutral: its fill and its text, per theme. Tinted plates: lilac, success, warning and danger, per theme, each with a text shade at 4.5:1 on the plate.
 - Light: on, pixel yellow, pixel orange, pixel lilac, success, warning, danger, plus the unlit lens.
 - Focus: the two ring tones and the gap width.
