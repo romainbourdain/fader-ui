@@ -165,6 +165,7 @@
     --fader-shadow-floating: 0 1.5rem 3rem -0.75rem rgb(40 30 20 / 28%);
     --fader-shadow-glow: inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent);
     --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%);
+    --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
   }
 
   [data-theme='dark'] {
@@ -259,6 +260,7 @@
     --fader-shadow-floating: 0 1.5rem 3rem -0.75rem rgb(0 0 0 / 65%);
     --fader-shadow-glow: inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent);
     --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%);
+    --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -354,6 +356,7 @@
       --fader-shadow-floating: 0 1.5rem 3rem -0.75rem rgb(0 0 0 / 65%);
       --fader-shadow-glow: inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent);
       --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%);
+      --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
     }
   }
 }

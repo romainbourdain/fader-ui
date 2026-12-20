@@ -1,11 +1,11 @@
 @layer fader.components {
   .root {
-    /* Private, per-tone material roles. */
-    --_face: var(--fader-color-cream-face);
-    --_face-top: var(--fader-color-cream-face-top);
-    --_wall: var(--fader-color-cream-wall);
-    --_rim: var(--fader-color-cream-rim);
-    --_text: var(--fader-color-cream-text);
+    /* Private material roles: the theme's neutral unless a tone is set. */
+    --_face: var(--fader-color-neutral-face);
+    --_face-top: var(--fader-color-neutral-face-top);
+    --_wall: var(--fader-color-neutral-wall);
+    --_rim: var(--fader-color-neutral-rim);
+    --_text: var(--fader-color-neutral-text);
     --_press: 0rem;
 
     position: relative;
@@ -17,9 +17,10 @@
     gap: var(--fader-space-2);
     box-sizing: border-box;
     min-inline-size: var(--fader-key-min-inline-size);
-    block-size: var(--fader-key-block-size);
-    margin: 0 0 var(--fader-depth-raised-high);
-    padding: var(--fader-space-3) var(--fader-space-4);
+
+    /* The wall sits inside the box, below the face, so the focus ring goes round it. */
+    block-size: calc(var(--fader-key-block-size) + var(--fader-depth-raised-high));
+    padding: var(--fader-space-3) var(--fader-space-4) calc(var(--fader-space-3) + var(--fader-depth-raised-high));
     border: 0;
     border-radius: var(--fader-radius-key);
     background: none;
@@ -40,16 +41,16 @@
      * wall (::before) below face (::after) below the content.
      */
 
-    /* The wall: the key's side, visible below the face. */
+    /* The wall: the key's side, visible below the face. It stays put while the key goes down. */
     &::before {
       content: '';
       position: absolute;
-      inset: 0;
+      inset: var(--fader-depth-raised-high) 0 0;
       z-index: var(--fader-z-control-wall);
       border-radius: inherit;
       background-color: var(--_wall);
       box-shadow: var(--fader-shadow-raised-high);
-      transform: translateY(calc(var(--fader-depth-raised-high) - var(--_press)));
+      transform: translateY(calc(-1 * var(--_press)));
       transition: transform var(--fader-duration-press) var(--fader-easing-press);
     }
 
@@ -57,7 +58,7 @@
     &::after {
       content: '';
       position: absolute;
-      inset: 0;
+      inset: 0 0 var(--fader-depth-raised-high);
       z-index: var(--fader-z-control-face);
       border-radius: inherit;
       box-sizing: border-box;
@@ -66,6 +67,14 @@
       border-block-start: var(--fader-border-width-hairline) solid var(--_rim);
       background-color: var(--_face);
       background-image: linear-gradient(180deg, var(--_face-top), var(--_face));
+    }
+
+    &[data-tone='cream'] {
+      --_face: var(--fader-color-cream-face);
+      --_face-top: var(--fader-color-cream-face-top);
+      --_wall: var(--fader-color-cream-wall);
+      --_rim: var(--fader-color-cream-rim);
+      --_text: var(--fader-color-cream-text);
     }
 
     &[data-tone='orange'] {
@@ -125,9 +134,11 @@
 }
 
 @layer fader.states {
+  /* Two-tone ring: the outline, and the edge tone in the gap and just outside (the root's own box-shadow is free for it). */
   .root:focus-visible {
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
     outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
   }
 
   /* Going down is quick and plain; the springy easing-press only plays on the way back up. */
