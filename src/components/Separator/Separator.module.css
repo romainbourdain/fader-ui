@@ -1,0 +1,19 @@
+@layer fader.components {
+  /* A border, not a fill: forced colours keep borders visible in a system colour. */
+  .root {
+    flex: none;
+    align-self: stretch;
+    margin: 0;
+    border: 0 solid var(--fader-color-glass-separator);
+  }
+
+  .root:not([data-orientation='vertical']) {
+    block-size: 0;
+    border-block-start-width: var(--fader-border-width-hairline);
+  }
+
+  .root[data-orientation='vertical'] {
+    inline-size: 0;
+    border-inline-start-width: var(--fader-border-width-hairline);
+  }
+}

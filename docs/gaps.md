@@ -22,7 +22,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 6 | `separator` | Separator | 1 | S | separator | - |  |
 | 7 | `kbd` | Kbd | 1 | S | custom | - |  |
 | 8 | `badge` | Badge | 1 | S | custom | - |  |
 | 9 | `spinner` | Spinner | 1 | S | custom | - |  |
