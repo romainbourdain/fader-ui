@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Knob, type KnobRootProps } from './Knob';
 import styles from './Knob.module.css';
@@ -93,6 +93,37 @@ describe('Knob', () => {
     drag(dial, [40, 0]);
     expect(root).not.toHaveAttribute('data-dragging');
     expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  // Invariant: Base UI's own changes (keys) go through the root's value: an uncontrolled knob turns,
+  // and a controlled one reports the change and keeps its value prop. Breaks if onValueChange reaches Base UI directly (keys stop turning an uncontrolled
+  // knob), or a controlled value is overwritten; every story is uncontrolled and static.
+  it('turns with the keys whether uncontrolled or controlled', () => {
+    const onValueChange = vi.fn();
+    const uncontrolled = renderKnob({ defaultValue: 50 });
+    fireEvent.keyDown(uncontrolled.input, { key: 'ArrowRight' });
+    expect(uncontrolled.input).toHaveAttribute('aria-valuenow', '51');
+    cleanup();
+
+    const controlled = renderKnob({ value: 50, onValueChange });
+    fireEvent.keyDown(controlled.input, { key: 'ArrowUp' });
+    expect(onValueChange.mock.calls[0]?.[0]).toBe(51);
+    expect(onValueChange.mock.calls[0]?.[1].reason).toBe('keyboard');
+    expect(controlled.input).toHaveAttribute('aria-valuenow', '50');
+  });
+
+  // Invariant: one pointer turns the knob at a time. Breaks if a second press restarts the drag, so
+  // the first drag's commit is lost; only this test presses twice.
+  it('keeps the first drag when a second pointer presses', () => {
+    const onValueCommitted = vi.fn();
+    const { dial } = renderKnob({ defaultValue: 50, onValueCommitted });
+    fireEvent.pointerDown(dial, { button: 0, pointerId: 1, clientX: 0, clientY: 0 });
+    fireEvent.pointerMove(dial, { pointerId: 1, clientX: 40, clientY: 0 });
+    fireEvent.pointerDown(dial, { button: 0, pointerId: 2, clientX: 0, clientY: 0 });
+    fireEvent.pointerUp(dial, { pointerId: 2 });
+    fireEvent.pointerUp(dial, { pointerId: 1 });
+    expect(onValueCommitted).toHaveBeenCalledTimes(1);
+    expect(onValueCommitted.mock.calls[0]?.[0]).toBe(70);
   });
 
   // Invariant: one formatValue on the root gives the readout and aria-valuetext the same text.

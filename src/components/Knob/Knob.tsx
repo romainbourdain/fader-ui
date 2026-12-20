@@ -13,9 +13,9 @@ import styles from './Knob.module.css';
 /** Turns the value into the text read out and shown (for example "-6 dB"). */
 export type KnobFormatValue = (value: number) => string;
 
-/** The details Base UI gives with every value change: `reason` is `drag` or `keyboard`. */
+/** The details Base UI gives with every value change: `reason` is `drag`, `keyboard` or `input-change`. */
 export type KnobChangeEventDetails = BaseSlider.Root.ChangeEventDetails;
-/** The details given when a change is committed (end of a drag, or a key press). */
+/** The details given when a change is committed (end of a drag, a key press or an input change). */
 export type KnobCommitEventDetails = BaseSlider.Root.CommitEventDetails;
 
 export type KnobSize = 'sm' | 'md';
@@ -109,11 +109,12 @@ export interface KnobRootProps
   /** The value when first rendered, for an uncontrolled knob. Defaults to `min`. */
   defaultValue?: number;
   /**
-   * Called each time the value changes: while dragging (reason `drag`, with the pointer event) and
-   * on each key press (reason `keyboard`). Call `eventDetails.cancel()` to keep the current value.
+   * Called each time the value changes: while dragging (reason `drag`, with the pointer event), on
+   * each key press (reason `keyboard`) and when assistive technology sets the range input (reason
+   * `input-change`). Call `eventDetails.cancel()` to keep the current value.
    */
   onValueChange?: (value: number, eventDetails: KnobChangeEventDetails) => void;
-  /** Called once when a drag ends, only if it changed the value, and after each key press that did. */
+  /** Called once when a drag ends, only if it changed the value, and after each key press or input change that did. */
   onValueCommitted?: (value: number, eventDetails: KnobCommitEventDetails) => void;
   /** `sm`: a cap about 2.5x body text across, with major ticks only. `md` (default): about 5x. */
   size?: KnobSize;
@@ -227,7 +228,7 @@ interface Drag {
  * shows the value. It hosts Base UI's range input (the focusable slider); give it `aria-label` when
  * the knob has no `Knob.Label`.
  */
-function Dial({ className, getAriaValueText, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture, ...props }: KnobDialProps) {
+function Dial({ className, style, getAriaValueText, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture, ...props }: KnobDialProps) {
   const { value, min, max, step, formatValue, change, commit, setDragging } = useKnob('Dial');
   const drag = useRef<Drag | null>(null);
 
@@ -235,7 +236,8 @@ function Dial({ className, getAriaValueText, onPointerDown, onPointerMove, onPoi
   const start = (event: DialPointerEvent) => {
     onPointerDown?.(event);
     const input = event.currentTarget.querySelector('input');
-    if (event.defaultPrevented || event.button !== 0 || !input || input.disabled) return;
+    // One pointer turns the knob at a time: a second finger does not take over a drag in progress.
+    if (drag.current || event.defaultPrevented || event.button !== 0 || !input || input.disabled) return;
     // No text selection or native focus change: grab the knob without changing its value, and focus
     // the range input as Base UI's slider control does, without showing the focus ring.
     event.preventDefault();
@@ -286,9 +288,9 @@ function Dial({ className, getAriaValueText, onPointerDown, onPointerMove, onPoi
         end(event);
       }}
       className={merge(styles.dial, className)}
-      // The thumb only hosts the input here: drop the inline position Base UI gives a thumb on a
-      // straight track, so the dial lays itself out and the input covers the whole dial.
-      render={(renderProps) => <div {...renderProps} style={undefined} />}
+      // The thumb only hosts the input here: replace the inline position Base UI gives a thumb on a
+      // straight track with the consumer's own style, so the dial lays itself out and the input covers it.
+      render={(renderProps, state) => <div {...renderProps} style={typeof style === 'function' ? style(state) : style} />}
     >
       <span className={styles.scale} aria-hidden>
         {TICKS.map(({ angle, major }) => (

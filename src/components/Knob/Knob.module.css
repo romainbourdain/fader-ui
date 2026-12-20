@@ -234,8 +234,17 @@
     box-shadow: var(--fader-shadow-focus-edge);
   }
 
-  /* Dragging: the cap settles a third of its wall and its shadow tightens; a knob never pushes in. */
-  .root[data-dragging] {
+  /* The shared fade on the dial; the label and readout keep their contrast. */
+  .root[data-disabled] .dial {
+    opacity: var(--fader-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  /*
+   * Dragging: the cap settles a third of its wall and its shadow tightens; a knob never pushes in.
+   * A knob disabled mid-drag stops turning and no longer looks grabbed.
+   */
+  .root[data-dragging]:not([data-disabled]) {
     --_settle: calc(var(--_skirt) * var(--fader-depth-drag-travel));
 
     & .dial {
@@ -245,12 +254,6 @@
     & .cap::before {
       box-shadow: var(--fader-shadow-raised-high-pressed);
     }
-  }
-
-  /* The shared fade on the dial; the label and readout keep their contrast. */
-  .root[data-disabled] .dial {
-    opacity: var(--fader-opacity-disabled);
-    cursor: not-allowed;
   }
 
   @media (prefers-reduced-motion: reduce) {
