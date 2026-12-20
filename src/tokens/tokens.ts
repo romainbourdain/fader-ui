@@ -72,6 +72,8 @@ export const base = {
 
   // Radius by role, not by size (visual-language *Shape*). Nested shapes stay concentric.
   'radius-key': '1.125rem',
+  // Decision (kbd PR): Kbd is a miniature keycap; its radius keeps the keycap's ratio, about a fifth of its height.
+  'radius-kbd': '0.3125rem',
   'radius-control': '0.5rem',
   // The radius of a checkbox's box. Decision (operator, 2026-12-20, PR #25): the control radius would make the
   // 1.25rem box read as a circle, which is the radio's shape.
