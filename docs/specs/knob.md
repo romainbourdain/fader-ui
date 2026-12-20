@@ -13,7 +13,7 @@ A rotary control that sets one value in a range (level, gain, tone, speed), for 
 From back to front. Only the Base UI range input is exposed to assistive technology; every drawn part is `aria-hidden`.
 
 1. **Scale**: ticks and end marks printed straight onto whatever the knob sits on (see *Scale*).
-2. **Collar**: a shallow round well, a little wider than the cap, with the dark *Well interior* of visual-language. The cap's shadow lands in it.
+2. **Collar**: a shallow round well, a little wider than the cap, with the dark *Well interior* of visual-language. The cap's shadow lands in it. **Decision:** unlike other wells and grooves it has no edge line, because it is not the control's boundary: the pale cap is (see *Accessibility*), and the collar only frames it.
 3. **Cap**: a *raised high* metal cylinder. The **skirt** (its wall) shows as a band below the face, with fine knurled ridges all round. The **face** is a disc of fine circular brushing (*Metal* in visual-language).
 4. **Pointer**: a short rounded line on the face, pointing outward. It is the value indicator.
 5. **Label** (optional): the visible name, caption or legend size, below the dial. Base UI `Slider.Label`.
@@ -24,9 +24,9 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 ### Scale
 
 - **Arc**: about 270°, centred on the top: minimum at about 7:30 on a clock face, maximum at about 4:30, the gap at the bottom (as in both references).
-- **Ticks** on a ring outside the cap and collar. Major ticks are about twice as long as minor ones and a little thicker. Default: a major tick at each end and every eighth of a turn, three minor ticks between majors. The compact size has major ticks only.
+- **Ticks** on a ring outside the cap and collar. Major ticks are about twice as long as minor ones and a little thicker. Default: a major tick at each end and every eighth of a turn, three minor ticks between majors. The small size has major ticks only.
 - **End marks**: "−" just inside the gap under the minimum end, "+" under the maximum end, caption size. They are text.
-- **Ink**: ticks use the muted text role and end marks the text role of the surface the knob is printed on: chrome text on the canvas and on glass, the material's text on a module panel. They inherit that colour from the surface (as any text does), so the knob needs no knowledge of its surface.
+- **Ink**: ticks use the **muted text** role and end marks the **text** role **provided by the surface the knob sits on**: a module card, a glass card and the canvas each provide both roles to their contents (see the [card spec](card.md)). The knob reads those two roles and never needs to know which surface it is on.
 
 ## States and variants
 
@@ -38,7 +38,7 @@ Shared states apply, with these specifics:
 - **Focus visible**: the two-tone ring (visual-language *Focus*) is a circle drawn **outside the whole dial**, around the tick ring, with the end marks inside it. It never has to fit between the cap and the ticks.
 - **Disabled**: shared fade; no drag or keys.
 - Only the pointer (and the knurl) turns with the value. The brushed highlight stays put because it reflects a fixed light; that is what makes the cap read as metal.
-- **Sizes** (**Decision**): *compact* (cap about 2.5× body text across) and *instrument* (default, about 5×). The dial area is never under 24 CSS px.
+- **Sizes** (**Decision**): *small* (cap about 2.5× body text across) and *medium* (default, about 5×). The dial area is never under 24 CSS px.
 - **Finish** (**Decision**): one, *aluminium*: pale brushed metal with an ink pointer, sitting in the dark collar. See *Accessibility* for why this one works everywhere.
 
 ## Interaction and keyboard
@@ -56,7 +56,7 @@ Pattern: **WAI-ARIA slider**. Base UI `slider`: Root holds the value model, Thum
 
 **Right-to-left** (**Decision**): the keys follow Base UI, which takes the direction from its `DirectionProvider` (not from the `dir` attribute): under right-to-left, Arrow Left increases and Arrow Right decreases. The drawing never mirrors: clockwise is always more, the minimum stays at the lower left, and drag directions do not change.
 
-**Value text**: Base UI's own `format` prop only takes number-format options, which cannot say "−6 dB" or "30 % left". The consumer gives one function that turns a value into text; the knob feeds it to the Thumb's `getAriaValueText` (for `aria-valuetext`) and to `Slider.Value`'s render function (for the readout), so both always say the same. Without it, the plain formatted number is used.
+**Value text**: Base UI's own `format` prop only takes number-format options, which cannot say "−6 dB" or "30 % left". The consumer gives one function that turns a value into text; the knob feeds it to the Thumb's `getAriaValueText` (for `aria-valuetext`) and to `Slider.Value` as its `children` function (for the readout), so both always say the same. Without it, the plain formatted number is used.
 
 ## Motion
 
@@ -67,7 +67,7 @@ Drag and keys turn the pointer at once, without easing (visual-language *Motion*
 - **Proportions**: collar outer radius about 1.1× the cap radius; tick ring from about 1.2× to 1.4× the cap radius (majors reach the outer edge); end marks inside the ring's bottom gap; the focus ring just outside the tick ring. Skirt band about a twelfth of the cap diameter; pointer from about 55 % to 85 % of the face radius, about a twentieth of the diameter thick.
 - **Light**: the face brightens towards the top, and the brushing shows two soft opposite highlight bands (upper left, lower right). The knurl is bright at the top of the skirt and fades downward. The shadow falls straight down into the collar.
 - **Finish**: aluminium face in a pale cool-to-neutral grey family, skirt a shade darker, pointer in ink. The collar's dark interior shows as a ring around the cap.
-- **On glass and on a module panel** the knob is identical: collar, cap and pointer do not change; only the scale's inherited ink follows the surface.
+- **On glass and on a module panel** the knob is identical: collar, cap and pointer do not change; only the scale's ink follows the roles the surface provides.
 - **Themes**: the cap and collar are objects and do not change with the theme; shadows deepen and the face's highlight dims slightly in the dark theme.
 
 ## Accessibility
@@ -75,7 +75,7 @@ Drag and keys turn the pointer at once, without easing (visual-language *Motion*
 - Role `slider` with min, max, now and value text from the Base UI input. Name from `Slider.Label`, or `aria-label` when there is no visible label.
 - **Control boundary on every surface**: the knob is a pale cap inside a dark collar, so one of the two always stands out. On pale surfaces (cream, orange, lilac, milky glass, light canvas) the dark collar reaches 3:1 against the surface; on dark ones (ink, smoked glass, dark canvas) the pale cap reaches 3:1 against the collar and the surface. A dark finish (graphite, as in the reference) would vanish on ink and smoked glass, which is why it is not used.
 - **Pointer**: ink, 3:1 against the face at its brightest point (the highlight band) and its darkest. It is the graphic that conveys the value.
-- **Ticks** reach 3:1 and **end marks** (text) reach 4.5:1 against the surface they are printed on; this holds because they use that surface's own text roles, which are already checked at those ratios.
+- **Ticks** reach 3:1 and **end marks** (text) reach 4.5:1 against the surface they are printed on; this holds because they use the text roles that surface provides, which are already checked at those ratios.
 - The value is shown by the pointer's angle against the scale and as text, never by colour.
 - **Focus**: the two-tone ring around the whole dial, 3:1 on every material, glass tint and canvas. Target at least 24 × 24 CSS px.
 - **Forced colours**: gradients and shadows disappear; the cap is a circle with a system-text border, pointer and ticks in system text, focus in system highlight.
