@@ -93,8 +93,9 @@ export const base = {
   // The radius of a Kbd, a miniature keycap: the keycap's ratio, about a fifth of its height. Decision
   // (operator, 2026-12-20, PR #31): the key radius would make the inline cap read as a pill.
   'radius-kbd': '0.3125rem',
-  // The radius of a fader cap: the key radius's ratio, about a fifth of the cap's length along the groove.
-  // The key radius itself would turn the short cap into a pill (as with Kbd above).
+  // The radius of a fader cap, one for both sizes (radius by role): the key radius's ratio on the medium
+  // cap, about a fifth of its length along the groove (a third on the small cap). The key radius itself
+  // would turn the short cap into a pill, as with Kbd above.
   'radius-fader-cap': '0.3125rem',
   'radius-control': '0.5rem',
   // The radius of a checkbox's box. Decision (operator, 2026-12-20, PR #25): the control radius would make the
