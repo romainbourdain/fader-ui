@@ -22,9 +22,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 8 | `badge` | Badge | 1 | S | custom | - |  |
-| 9 | `spinner` | Spinner | 1 | S | custom | - |  |
-| 10 | `slider` | Slider | 1 | M | slider | - | Instrument: groove, fill and thumb from the [fader spec](specs/fader.md), *Reuse by Slider and Progress*. |
 | 11 | `led` | Led | 1 | S | custom | - | Standalone status light; reused by Keycap and Switch. |
 | 12 | `switch` | Switch | 1 | M | switch | `led` | Instrument: sunken pill track with its own bezel, a sliding cap, the orange fill when on and an optional LED. |
 | 13 | `card` | Card | 1 | S | custom | - | Glass surface by default (header, body, footer); `variant="module"` is the opaque hardware panel that hosts instruments. |
