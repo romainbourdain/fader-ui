@@ -27,7 +27,7 @@ const meta = {
   title: 'Display/Badge',
   component: Badge,
   args: { children: 'Draft' },
-  argTypes: { tone: { control: 'inline-radio', options: ['neutral', 'lilac', 'success', 'warning', 'danger'] } },
+  argTypes: { tone: { control: 'inline-radio', options: ['neutral', 'teal', 'coral', 'orange', 'lilac', 'success', 'warning', 'danger'] } },
 } satisfies Meta<typeof Badge>;
 
 export default meta;
@@ -43,6 +43,18 @@ export const Tones: Story = {
       <Badge tone="success">Synced</Badge>
       <Badge tone="warning">Clipping</Badge>
       <Badge tone="danger">Offline</Badge>
+    </div>
+  ),
+};
+
+/** The accent plates, to tag or group: they say nothing about status. */
+export const Accents: Story = {
+  render: () => (
+    <div style={row}>
+      <Badge tone="teal">Drums</Badge>
+      <Badge tone="coral">Bass</Badge>
+      <Badge tone="orange">Synth</Badge>
+      <Badge tone="lilac">Voice</Badge>
     </div>
   ),
 };

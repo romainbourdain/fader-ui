@@ -63,6 +63,18 @@ export const Range: Story = {
   ),
 };
 
+/** The fill in each accent material; teal is the default. */
+export const Tones: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      <Example label="Teal" defaultValue={60} />
+      <Example label="Coral" tone="coral" defaultValue={60} />
+      <Example label="Orange" tone="orange" defaultValue={60} />
+      <Example label="Lilac" tone="lilac" defaultValue={60} />
+    </div>
+  ),
+};
+
 /** At the ends the thumb stays over the groove; the fill is empty or full. */
 export const Ends: Story = {
   render: () => (

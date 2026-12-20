@@ -7,6 +7,9 @@ export type SliderFormatValue = (value: number, index: number) => string;
 
 const FormatContext = createContext<SliderFormatValue | undefined>(undefined);
 
+/** The accent material of the fill. */
+export type SliderTone = 'teal' | 'coral' | 'orange' | 'lilac';
+
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
 
 export interface SliderRootProps extends Omit<ComponentProps<typeof BaseSlider.Root>, 'className' | 'orientation' | 'thumbAlignment'> {
@@ -16,6 +19,8 @@ export interface SliderRootProps extends Omit<ComponentProps<typeof BaseSlider.R
    * each thumb its own name with `getAriaLabel`, since the formatted text no longer says which end it is.
    */
   formatValue?: SliderFormatValue;
+  /** The accent material of the fill, between the minimum and the thumb (or the two thumbs). */
+  tone?: SliderTone;
   /** Extra class names, appended after the component's own class. */
   className?: string;
 }
@@ -25,10 +30,10 @@ export interface SliderRootProps extends Omit<ComponentProps<typeof BaseSlider.R
  * with two thumbs, by sliding a thumb along a groove. Built on Base UI's Slider; the thumb stays
  * inside the groove at both ends.
  */
-function Root({ formatValue, className, ...props }: SliderRootProps) {
+function Root({ formatValue, tone = 'teal', className, ...props }: SliderRootProps) {
   return (
     <FormatContext value={formatValue}>
-      <BaseSlider.Root {...props} thumbAlignment="edge" className={merge(styles.root, className)} />
+      <BaseSlider.Root {...props} thumbAlignment="edge" data-tone={tone} className={merge(styles.root, className)} />
     </FormatContext>
   );
 }
@@ -84,7 +89,7 @@ export interface SliderIndicatorProps extends Omit<ComponentProps<typeof BaseSli
   className?: string;
 }
 
-/** The orange fill, from the minimum to the thumb, or between the two thumbs of a range. */
+/** The fill in the root's accent `tone`, from the minimum to the thumb, or between the two thumbs of a range. */
 function Indicator({ className, ...props }: SliderIndicatorProps) {
   return <BaseSlider.Indicator {...props} className={merge(styles.indicator, className)} />;
 }
@@ -111,7 +116,7 @@ function Thumb({ className, getAriaValueText, ...props }: SliderThumbProps) {
 
 /**
  * A horizontal instrument slider, built from the fader's parts: a dark groove with a pale edge
- * line, an orange fill and a small cream thumb. Compose its parts:
+ * line, a fill in one of the accent materials (teal by default) and a small cream thumb. Compose its parts:
  * `Slider.Root` > (`Slider.Label`, `Slider.Value`, `Slider.Control` > `Slider.Track` > (`Slider.Indicator`, `Slider.Thumb`)).
  */
 export const Slider = { Root, Label, Value, Control, Track, Indicator, Thumb };

@@ -53,6 +53,24 @@ const palette = {
   lilac800: '#5b3a92',
   lilac900: '#3f2a5c',
 
+  teal200: '#a6d2ca',
+  teal250: '#98c8bf',
+  teal300: '#86bfb5',
+  teal350: '#7cb3a9',
+  teal600: '#4f877d',
+  teal650: '#487d73',
+  teal800: '#1e5a51',
+  teal950: '#163a34',
+
+  coral200: '#f6beb5',
+  coral250: '#f0b1a7',
+  coral300: '#f0a398',
+  coral350: '#e8968a',
+  coral600: '#b5675c',
+  coral650: '#a95e53',
+  coral800: '#9a3a2e',
+  coral950: '#4a1f1a',
+
   amber200: '#fff3b0',
   amber300: '#ffe27a',
   amber500: '#ffb020',
@@ -197,6 +215,10 @@ export const base = {
   'color-text-lilac-on-dark': '#d6bbf5',
   'color-text-orange-on-light': palette.orange800,
   'color-text-orange-on-dark': '#f9a678',
+  'color-text-teal-on-light': palette.teal800,
+  'color-text-teal-on-dark': '#8fd3c7',
+  'color-text-coral-on-light': palette.coral800,
+  'color-text-coral-on-dark': '#f4ada3',
   'color-text-success-on-light': '#225c2c',
   'color-text-success-on-dark': '#86dc96',
   'color-text-warning-on-light': '#6e4800',
@@ -290,12 +312,46 @@ const lilacDark: Material = {
   rim: 'rgb(255 255 255 / 50%)',
 };
 
+const teal: Material = {
+  face: palette.teal300,
+  'face-top': palette.teal200,
+  wall: palette.teal600,
+  rim: 'rgb(255 255 255 / 75%)',
+  text: palette.ink900,
+  'text-muted': palette.teal950,
+};
+const tealDark: Material = {
+  ...teal,
+  face: palette.teal350,
+  'face-top': palette.teal250,
+  wall: palette.teal650,
+  rim: 'rgb(255 255 255 / 50%)',
+};
+
+const coral: Material = {
+  face: palette.coral300,
+  'face-top': palette.coral200,
+  wall: palette.coral600,
+  rim: 'rgb(255 255 255 / 75%)',
+  text: palette.ink900,
+  'text-muted': palette.coral950,
+};
+const coralDark: Material = {
+  ...coral,
+  face: palette.coral350,
+  'face-top': palette.coral250,
+  wall: palette.coral650,
+  rim: 'rgb(255 255 255 / 50%)',
+};
+
 /** Light theme: cream hardware and milky glass on a warm pale canvas. */
 export const light = {
   ...material('cream', cream),
   ...material('ink', ink),
   ...material('orange', orange),
   ...material('lilac', lilac),
+  ...material('teal', teal),
+  ...material('coral', coral),
   // The default material of neutral instruments: cream in the light theme.
   ...material('neutral', cream),
 
@@ -322,6 +378,8 @@ export const light = {
   'color-text-muted-current': 'var(--fader-color-text-muted)',
   'color-text-lilac': base['color-text-lilac-on-light'],
   'color-text-orange': base['color-text-orange-on-light'],
+  'color-text-teal': base['color-text-teal-on-light'],
+  'color-text-coral': base['color-text-coral-on-light'],
   'color-text-success': base['color-text-success-on-light'],
   'color-text-warning': base['color-text-warning-on-light'],
   'color-text-danger': base['color-text-danger-on-light'],
@@ -356,6 +414,12 @@ export const light = {
   // Tinted plates: glass with a little colour, text in that colour's shade.
   'color-plate-lilac': 'rgb(236 224 250 / 92%)',
   'color-plate-lilac-text': base['color-text-lilac-on-light'],
+  'color-plate-teal': 'rgb(218 240 235 / 92%)',
+  'color-plate-teal-text': base['color-text-teal-on-light'],
+  'color-plate-coral': 'rgb(252 226 220 / 92%)',
+  'color-plate-coral-text': base['color-text-coral-on-light'],
+  'color-plate-orange': 'rgb(252 228 210 / 92%)',
+  'color-plate-orange-text': base['color-text-orange-on-light'],
   'color-plate-success': 'rgb(224 242 225 / 92%)',
   'color-plate-success-text': base['color-text-success-on-light'],
   'color-plate-warning': 'rgb(251 238 205 / 92%)',
@@ -429,6 +493,8 @@ export const dark = {
   ...material('ink', inkDark),
   ...material('orange', orangeDark),
   ...material('lilac', lilacDark),
+  ...material('teal', tealDark),
+  ...material('coral', coralDark),
   // The default material of neutral instruments: ink in the dark theme.
   ...material('neutral', inkDark),
 
@@ -450,6 +516,8 @@ export const dark = {
   'color-text-muted-current': 'var(--fader-color-text-muted)',
   'color-text-lilac': base['color-text-lilac-on-dark'],
   'color-text-orange': base['color-text-orange-on-dark'],
+  'color-text-teal': base['color-text-teal-on-dark'],
+  'color-text-coral': base['color-text-coral-on-dark'],
   'color-text-success': base['color-text-success-on-dark'],
   'color-text-warning': base['color-text-warning-on-dark'],
   'color-text-danger': base['color-text-danger-on-dark'],
@@ -477,6 +545,12 @@ export const dark = {
 
   'color-plate-lilac': 'rgb(50 38 70 / 92%)',
   'color-plate-lilac-text': base['color-text-lilac-on-dark'],
+  'color-plate-teal': 'rgb(22 50 46 / 92%)',
+  'color-plate-teal-text': base['color-text-teal-on-dark'],
+  'color-plate-coral': 'rgb(66 32 28 / 92%)',
+  'color-plate-coral-text': base['color-text-coral-on-dark'],
+  'color-plate-orange': 'rgb(66 38 20 / 92%)',
+  'color-plate-orange-text': base['color-text-orange-on-dark'],
   'color-plate-success': 'rgb(28 50 33 / 92%)',
   'color-plate-success-text': base['color-text-success-on-dark'],
   'color-plate-warning': 'rgb(56 43 16 / 92%)',
