@@ -16,6 +16,7 @@
     --fader-depth-raised-low: 0.125rem;
     --fader-depth-press-travel: 0.75;
     --fader-depth-latch-travel: 0.5;
+    --fader-depth-drag-travel: 0.33;
     --fader-gutter: 0.75rem;
     --fader-well-inset: 0.75rem;
     --fader-scale-glass-press: 0.98;
@@ -28,6 +29,9 @@
     --fader-control-block-size-lg: 3rem;
     --fader-control-check-size: 1.25rem;
     --fader-target-size-min: 1.5rem;
+    --fader-slider-groove-size: 0.375rem;
+    --fader-slider-thumb-length: 1rem;
+    --fader-slider-thumb-breadth: 1.5rem;
     --fader-blur-glass-surface: 1.5rem;
     --fader-blur-glass-floating: 2rem;
     --fader-blur-scrim: 0.25rem;
@@ -118,6 +122,7 @@
     --fader-color-chassis-rim: #f6f1e6;
     --fader-color-well: #262321;
     --fader-color-well-edge: #b3aa98;
+    --fader-color-cap-outline: #1b1917;
     --fader-color-display-glass: #0b0a09;
     --fader-color-display-cell: #1e1c1a;
     --fader-color-scrim: rgb(38 32 26 / 40%);
@@ -219,6 +224,7 @@
     --fader-color-chassis-rim: #2a2724;
     --fader-color-well: #1b1917;
     --fader-color-well-edge: #b3aa98;
+    --fader-color-cap-outline: #1b1917;
     --fader-color-display-glass: #0b0a09;
     --fader-color-display-cell: #1e1c1a;
     --fader-color-scrim: rgb(0 0 0 / 55%);
@@ -321,6 +327,7 @@
       --fader-color-chassis-rim: #2a2724;
       --fader-color-well: #1b1917;
       --fader-color-well-edge: #b3aa98;
+      --fader-color-cap-outline: #1b1917;
       --fader-color-display-glass: #0b0a09;
       --fader-color-display-cell: #1e1c1a;
       --fader-color-scrim: rgb(0 0 0 / 55%);

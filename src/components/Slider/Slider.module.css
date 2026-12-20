@@ -1,0 +1,141 @@
+@layer fader.components {
+  /* Label and value share the first row; the control spans the second. */
+  .root {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--fader-space-2) var(--fader-space-3);
+    align-items: baseline;
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+  }
+
+  .label {
+    grid-column: 1;
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  .value {
+    grid-column: 2;
+    color: var(--fader-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The hit area: the thumb's height (with its wall), at least the minimum target, across the whole groove. */
+  .control {
+    grid-column: 1 / -1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    block-size: max(var(--fader-target-size-min), calc(var(--fader-slider-thumb-breadth) + var(--fader-depth-raised-low)));
+    touch-action: none;
+    cursor: pointer;
+  }
+
+  /* The groove: a dark sunken interior with a pale edge line all round (fader spec, *Visual description*). */
+  .track {
+    inline-size: 100%;
+    block-size: var(--fader-slider-groove-size);
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
+    background-color: var(--fader-color-well);
+    box-shadow: var(--fader-shadow-sunken);
+  }
+
+  /* The fill: orange material inset from the edge by a hairline of dark interior, lit along its top. */
+  .indicator {
+    box-sizing: border-box;
+    border-block: var(--fader-border-width-hairline) solid transparent;
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-orange-face);
+    background-image: linear-gradient(180deg, var(--fader-color-orange-face-top), var(--fader-color-orange-face));
+    background-clip: padding-box;
+  }
+
+  /* The thumb: a small cream cap, raised low, with a dark outline; its wall shows below the face. */
+  .thumb {
+    box-sizing: border-box;
+    inline-size: var(--fader-slider-thumb-length);
+    block-size: calc(var(--fader-slider-thumb-breadth) + var(--fader-depth-raised-low));
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-cream-rim);
+    border-block-end: var(--fader-depth-raised-low) solid var(--fader-color-cream-wall);
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-cap-outline);
+    background-color: var(--fader-color-cream-face);
+    background-image: linear-gradient(180deg, var(--fader-color-cream-face-top), var(--fader-color-cream-face));
+    box-shadow: var(--fader-shadow-raised-low);
+    cursor: grab;
+    transition:
+      transform var(--fader-duration-press) var(--fader-easing-out),
+      box-shadow var(--fader-duration-press) var(--fader-easing-out);
+
+    /* The thumb is narrower than the minimum target: widen what the pointer can grab. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc((var(--fader-slider-thumb-length) - var(--fader-target-size-min)) / 2);
+    }
+  }
+}
+
+@layer fader.states {
+  /* The face brightens slightly: its top tone all the way down. */
+  @media (hover: hover) {
+    .thumb:hover:not([data-disabled]) {
+      background-image: linear-gradient(180deg, var(--fader-color-cream-face-top), var(--fader-color-cream-face-top));
+    }
+  }
+
+  /*
+   * Two-tone ring round the focused thumb, drawn on a pseudo-element that covers the whole cap
+   * (face and wall), so the cap keeps its own outline and shadow under the ring.
+   */
+  .thumb:has(:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset-block: calc(-1 * var(--fader-border-width-hairline)) calc(-1 * var(--fader-depth-raised-low));
+    inset-inline: 0;
+    border-radius: inherit;
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: calc(var(--fader-focus-gap) + var(--fader-border-width-hairline));
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* The dragged thumb settles a third of its wall; a slider thumb never takes the full press. */
+  .thumb[data-dragging]:focus-within {
+    box-shadow: var(--fader-shadow-raised-low-pressed);
+    cursor: grabbing;
+    transform: translateY(calc(var(--fader-depth-raised-low) * var(--fader-depth-drag-travel)));
+  }
+
+  /* The shared fade on the groove, fill and thumb; the label and value keep their contrast. */
+  .root[data-disabled] {
+    & .control {
+      opacity: var(--fader-opacity-disabled);
+    }
+
+    & .control,
+    & .thumb {
+      cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thumb {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours drop the fills and shadows but keep borders and outlines in the system text
+   * colour: the groove stays an outline (its edge line), the thumb an outlined block, and the fill
+   * becomes a solid bar drawn with borders that fill its height.
+   */
+  @media (forced-colors: active) {
+    .indicator {
+      border-block: calc(var(--fader-slider-groove-size) / 2) solid currentcolor;
+      background-image: none;
+    }
+  }
+}
