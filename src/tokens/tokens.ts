@@ -245,6 +245,9 @@ export const light = {
   // The default material of neutral instruments: cream in the light theme.
   ...material('neutral', cream),
 
+  // The scheme the browser draws native parts in (date and number pickers, autofill, scrollbars).
+  'scheme': 'light',
+
   // Surroundings.
   'color-canvas': palette.cream200,
   'color-chassis': palette.cream250,
@@ -354,6 +357,8 @@ export const dark = {
   ...material('lilac', lilacDark),
   // The default material of neutral instruments: ink in the dark theme.
   ...material('neutral', inkDark),
+
+  'scheme': 'dark',
 
   'color-canvas': '#141210',
   'color-chassis': palette.ink950,
