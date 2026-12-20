@@ -94,4 +94,4 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 | 68 | `marker` | Marker | 4 | S | custom | - |  |
 | 69 | `questionnaire` | Questionnaire | 4 | M | radio-group | - |  |
 | 70 | `trace` | Trace | 4 | M | collapsible | - |  |
-| 71 | `led-activity` | LedActivity | 4 | M | custom | `led` | Blinking, pulsing and chasing activity lights for `Led` ([spec](specs/led.md), *Out of scope*). Must meet WCAG 2.2.2 (pause, stop, hide) and 2.3.1 (three flashes). Spec needed. |
+| 71 | `led-activity` | LedActivity | 4 | M | custom | `led` | Blinking, pulsing and chasing activity lights for `Led`, deferred in the [LED spec](specs/led.md). Must meet WCAG 2.2.2 (pause, stop, hide) and 2.3.1 (three flashes), and respect reduced motion. Spec needed; it may rename this item, or remove it and fold the modes into `Led`. |

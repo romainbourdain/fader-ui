@@ -43,7 +43,7 @@ export const catalog: CatalogItem[] = [
   { id: 'level-meter', component: 'LevelMeter', source: 'fader', group: 'hardware', base: 'meter', priority: 2, size: 'M', needsSpec: true, note: 'Segmented level meter and dotted speaker-grille display.' },
   { id: 'flip-clock', component: 'FlipClock', source: 'fader', group: 'hardware', base: 'custom', priority: 2, size: 'L', needsSpec: true, note: 'Split-flap digits for times and counters; reduced-motion fallback.' },
   { id: 'dot-matrix', component: 'DotMatrix', source: 'fader', group: 'hardware', base: 'custom', priority: 2, size: 'L', needsSpec: true, note: 'Dot-matrix screen that renders glyphs and pixel art.' },
-  { id: 'led-activity', component: 'LedActivity', source: 'fader', group: 'hardware', base: 'custom', priority: 4, size: 'M', needsSpec: true, note: 'Blinking, pulsing and chasing activity lights for Led; WCAG 2.2.2 and 2.3.1.' },
+  { id: 'led-activity', component: 'LedActivity', source: 'fader', group: 'hardware', base: 'custom', priority: 4, size: 'M', needsSpec: true, note: 'Blinking, pulsing and chasing activity lights for Led; WCAG 2.2.2, 2.3.1 and reduced motion. Its spec may rename it or fold it into Led.' },
 
   // ---- shadcn catalogue: actions ----
   { id: 'button', component: 'Button', source: 'shadcn', group: 'actions', base: 'button', priority: 1, size: 'M' },
