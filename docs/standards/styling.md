@@ -9,7 +9,7 @@ Plain CSS: CSS Modules per component, design tokens as CSS custom properties, ca
 ## Tokens
 
 1. `src/tokens/tokens.ts` is the only place raw values are written: colours, lengths, shadows, fonts, durations, easings, z-indexes. `bun run tokens` writes `src/styles/tokens.css`; `tokens:check` fails CI when it is stale.
-2. Token names are `kebab-case` and read from general to specific: `color-key-orange-top`, `shadow-key-ambient-pressed`, `duration-fast`. The CSS name is `--fader-<name>`.
+2. Token names are `kebab-case`, read from general to specific and name a role, not a size: `color-orange-face-top`, `shadow-raised-high-pressed`, `radius-key`, `duration-press`. The CSS name is `--fader-<name>`.
 3. `base` holds theme-independent tokens; `light` and `dark` hold the same names with different values (the type system enforces it). A component MUST work in every theme without theme-specific CSS.
 4. Add a token when a value is a design decision someone may want to change or theme. A one-off geometric value inside a component (`line-height: 1.1`, `0.75` in a `calc()`) MAY stay a plain number.
 5. Colours inside tokens SHOULD use hex for opaque colours and `rgb(r g b / a%)` for translucent ones.
@@ -23,15 +23,30 @@ Plain CSS: CSS Modules per component, design tokens as CSS custom properties, ca
 5. Classes are camelCase (`.root`, `.ledLight`). The build names them `fader-<component>-<class>` so consumers and tests can target them; never rely on a hash.
 6. No `!important`, no `px` (use `rem` tokens; hairlines use `--fader-border-width-hairline`), no raw colours, shadows, fonts, z-indexes or durations: stylelint enforces all of these in `src/**/*.css` except the generated token file.
 
-## The hardware look
+## The look
 
-The visual language (materials, light direction, depth, glass) will be described in `docs/specs/visual-language.md` (gap F1 in [gaps.md](../gaps.md)). Until it lands, follow these defaults:
+[`docs/specs/visual-language.md`](../specs/visual-language.md) defines how fader-ui looks and moves: two registers (instruments and glass), materials, light, elevation, colour roles, shape, typography and motion. `src/tokens/tokens.ts` holds its values by role. Read the spec before styling a component, and use the tokens of the role you need; these rules say how to draw them in CSS.
 
-- Light comes from above: highlights on top edges (`inset` light shadow, top-down highlight gradient), shade and drop shadows below.
-- A raised control is a face plus a side wall offset by `--fader-key-depth`. Pressing moves the face down and shortens the wall; it never only changes colour.
-- Put both the wall (`::before`, `--fader-z-control-wall`) and the face (`::after`, `--fader-z-control-face`) on pseudo-elements, and keep the root's own background empty. A transformed root is a stacking context, so its background would paint *under* negative z-index children and the wall would cover the face (this happened in the Keycap pilot; the visual tests caught it).
-- Indicators (LEDs, screens) glow through `shadow-*-glow` tokens and have an "off" look that is still visible.
-- Motion is short and physical (`duration-fast`, `easing-press`) and is removed under `prefers-reduced-motion`.
+**Instruments** (Keycap, Knob, Fader, Slider, Progress, Switch, Led, Level meter, Flip clock, Dot matrix, Kbd, Card `module`):
+
+- A material is chosen with `data-tone` and mapped to private roles at the top of the rule: `--_face`, `--_face-top`, `--_wall`, `--_rim`, `--_text` from `--fader-color-<material>-<role>`. The theme's default neutral is `--fader-color-neutral-*` (cream in light, ink in dark).
+- A face is `linear-gradient(180deg, var(--_face-top), var(--_face))`; its rim is a hairline top border in `--_rim`, which follows the rounded corners.
+- A raised control is a face plus a wall, both on pseudo-elements (wall `::before` at `--fader-z-control-wall`, face `::after` at `--fader-z-control-face`), and the root's own background stays empty. A transformed root is a stacking context, so its background would paint *under* negative z-index children and the wall would cover the face (this happened in the Keycap pilot; the visual tests caught it).
+- The wall height is `--fader-depth-raised-high` or `--fader-depth-raised-low`. Pressed travels `depth × --fader-depth-press-travel`, latched `depth × --fader-depth-latch-travel`, with the level's `-pressed` and `-latched` shadows. Going down uses `--fader-easing-out`; the springy `--fader-easing-press` is on the rest state, so it only plays on the way back up.
+- A light sets `color` to its `--fader-color-light-*` token and uses `box-shadow: var(--fader-shadow-glow)`; unlit, it is `--fader-color-lens` with `--fader-shadow-lens`. The two shadow lists line up, so the halo fades with `--fader-duration-light-on` and `--fader-duration-light-off`.
+- Wells and tracks are `--fader-color-well` with `--fader-shadow-sunken` or `-sunken-deep`, and a `--fader-color-well-edge` line so their boundary reaches 3:1 on any face.
+
+**Glass** (every other component):
+
+- A glass part is a tint (`--fader-color-glass-surface`, `-inset`, `-raised`, `-floating`) over `backdrop-filter: blur(var(--fader-blur-glass-surface))` (floating: `--fader-blur-glass-floating`), with a hairline rim in `--fader-color-glass-rim` and, outside it, `--fader-color-glass-outline`. No wall, bevel or gloss; only floating glass casts `--fader-shadow-floating`.
+- Under `@media (prefers-reduced-transparency: reduce)`, under `@supports not (backdrop-filter: blur(0))` and in forced colours, a tint becomes its `-opaque` token and the blur is removed.
+- Hue on glass is a tinted plate (`--fader-color-plate-*` with its `-text`), never a material face.
+
+**Shared:**
+
+- `box-shadow` takes exactly one token (stylelint rejects a list of tokens or a composed shadow). When a part needs another line, draw it with a border or an outline.
+- Radii come from the role: `--fader-radius-key`, `-control`, `-panel`, `-pill`. Nested corners stay concentric.
+- Motion uses the duration of its row in the spec (`--fader-duration-press`, `-hover`, `-enter` …) and is removed under `prefers-reduced-motion`.
 
 ## Layers
 
