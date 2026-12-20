@@ -13,35 +13,52 @@ A small pixel screen behind dark glass that shows a short text, a symbol or a pi
 From back to front:
 
 1. **Bezel**: a thick, rounded ink frame with a lighter rim and a short drop shadow. **Decision:** ink in both themes, like every display.
-2. **Screws** (optional, decorative): small domed heads in the two lower corners of the bezel (*Ornament*: at most two).
-3. **Glass**: the dark glass screen with its soft reflection band across the upper part.
-4. **Pixel grid**: every cell of the grid, visible when unlit as a dim cell of the glass.
-5. **Lit pixels**: a bright core and a short halo that bleeds a little into the gaps around it.
-6. **Text alternative**: not visible (see *Accessibility*).
+2. **Glass**: the dark glass screen with its soft reflection band across the upper part.
+3. **Pixel grid**: every cell of the grid, visible when unlit as a dim cell of the glass.
+4. **Lit pixels**: a bright core and a short halo that bleeds a little into the gaps around it.
+5. **Text alternative**: not visible (see *Accessibility*).
 
 Everything visible is decorative (`aria-hidden`); meaning comes from the text alternative.
 
-**On glass or on a module:** the bezel makes the screen a self-contained object that reads on a translucent glass surface. On a `Card` module it sits in a sunken-deep well, and the module may span rows around it (a large screen is a module of its own, as in the reference).
+**Decision:** the screen looks the same everywhere. Its bezel makes it a self-contained object, so it reads on a translucent glass surface and on a `Card` module alike. It does not know what it sits on and has no prop for it.
 
 ## Data model
 
-- **Grid:** `columns` × `rows`, fixed by the consumer. **Decision:** default 32 × 9, one line of text with a blank row above and below. The screen's size is the grid times the pixel pitch; it does not stretch.
-- **Pixel shape:** **Decision:** square cells with slightly rounded corners by default (as in the reference); round dots as an option.
-- **Pixel size:** **Decision:** a few sizes (small, medium, large), each a pixel pitch; medium makes a glyph about as tall as body text's cap height or more.
+- **Grid:** `columns` × `rows`, fixed by the consumer. **Decision:** default 60 × 11: one line of ten characters (a word, a short status, a time with seconds), with a blank row above and below the line.
+- **Pixels:** **Decision:** square cells with slightly rounded corners (as in the reference).
+- **Pixel size:** **Decision:** two sizes, *medium* (default; a capital is about one and a half times body text size) and *large* (twice the pitch). The screen's size is the grid times the pixel pitch.
+- **Narrow container:** **Decision:** the screen never grows. In a container narrower than itself it scales down as a whole, keeping square pixels and its grid. It never reflows text or changes the column count.
 - **Content**, one of:
-  - **Text**, rendered with fader-ui's own pixel font. **Decision:** a monospaced font on a 5 × 7 cell with one blank column between glyphs and one blank row between lines (so numerals are tabular). It covers printable ASCII, the common accented letters of Western European languages, and a few symbols (arrows, check, cross, heart, note, bullet, degree). Lowercase descenders fit in the 7 rows. The glyphs MUST be designed for fader-ui on this grid, not traced from an existing pixel font or character ROM. A character the font lacks shows a hollow box. Text aligns to the start (default), centre or end, is centred vertically, and new lines stack while rows allow.
-  - **Bitmap**: one frame of pixel art. **Decision:** given as rows of characters, one per pixel: `.` or a space is unlit, `y`, `o` and `l` light the pixel in pale yellow, orange or lilac (*Display pixels*). A bitmap smaller than the grid is centred; a larger one is clipped.
+  - **Text**, rendered with fader-ui's own pixel font (see *Pixel font*). Text aligns to the start (default), centre or end and is centred vertically. Without scrolling, line breaks stack lines while rows allow.
+  - **Bitmap**: one frame of pixel art. **Decision:** given as rows of characters, one per pixel. `.` is unlit; `y`, `o` and `l` light the pixel in pale yellow, orange or lilac (*Display pixels*). Spaces are not accepted, because editors trim them. Any other character is drawn unlit and logs a development warning. A bitmap smaller than the grid is centred; a larger one is clipped.
   - **Frames**: a list of bitmaps played in order, with a frame duration (**Decision:** about 150 ms by default) and an optional duration per frame (to hold a blink, for example).
 - **Colour:** text lights in one display colour, pale yellow by default (orange or lilac on request); a bitmap picks per pixel. No other colours and no brightness levels.
-- **Scrolling text:** opt-in. When the text is wider than the grid, it enters from the inline end and moves one column per step towards the inline start (mirrored in a right-to-left container), at about 15 columns per second.
-- **Playback:** **Decision:** scrolling and frames play once and stop on the **rest frame**: the last frame of a sequence, or the text at its start position for scrolling text. Looping is opt-in. A `playing` control pauses and resumes, and a frame index can be set directly (for stories and visual tests). The current state is exposed as `data-playing`.
+- **Scrolling text:** opt-in, **single line only**. **Decision:** while scrolling, a line break is shown as a space. When the text is wider than the grid, it enters from the inline end and moves one column per step towards the inline start (mirrored in a right-to-left container), at about 15 columns per second.
+- **Playback:**
+  - **Decision:** scrolling and frames play once and stop on the **final frame**. That is the last frame of a sequence, or, for scrolling text, the text at its start position.
+  - Looping is opt-in.
+  - A `playing` prop pauses and resumes.
+  - A frame index can be set directly, for stories and visual tests.
+  - State: `data-playing="true"` while advancing. `data-playing="false"` when paused, ended or under reduced motion. `data-ended` is present once the final frame is reached.
+- **Timers:** **Decision:** internal timers are allowed for playback only: frame steps, scrolling and the flash guard's hold. The component never reads wall-clock time for its content (`components.md`, Behaviour).
+
+### Pixel font
+
+- **Decision:** monospaced, on a cell 5 columns wide and 9 rows tall:
+  - 7 rows from the cap line to the baseline, holding capitals, digits and ascenders, with lowercase x-height at 5 rows;
+  - 2 rows below the baseline for descenders (g, j, p, q, y).
+- Glyphs advance by 6 columns (one blank column between them), so numerals are tabular.
+- Lines are 10 rows apart (one blank row between them).
+- **Decision:** version 1 covers printable ASCII plus a few symbols: arrows, check, cross, heart, note, bullet and degree. A character the font lacks shows a hollow box.
+- It is a glyph table in code, not a font file (the clean-room standard requires an RFC before a font is bundled).
+- The glyphs MUST be designed for fader-ui on this grid, not traced from an existing pixel font or character ROM. The Implementer PR records them as original work (rule 17).
 
 ## States and variants
 
 - **Blank:** no content, the grid of unlit cells visible: a screen that is on but empty.
 - **Still:** text or bitmap.
 - **Playing / paused / ended:** as *Playback*. Paused and ended look like a still frame.
-- **Overflowing text without scrolling:** clipped at the inline end, with the last visible glyph replaced by an ellipsis of three single pixels (**Decision**), so the cut is visible.
+- **Overflowing text without scrolling:** clipped at the inline end, with the last visible glyph replaced by an ellipsis of three single pixels (**Decision**), so the cut is visible. Lines beyond the rows are dropped the same way.
 - No hover, pressed, focus or disabled states: the screen is not interactive.
 
 ## Interaction and keyboard
@@ -51,8 +68,12 @@ None. The screen is not focusable and ignores the pointer. **Decision:** a consu
 ## Motion
 
 - Every change steps frame by frame, never tweened (*Motion*, dot-matrix change). Pixels switch with no fade.
-- **Flashing guard (WCAG 2.3.1):** **Decision:** when two consecutive frames differ in more than half of the grid's pixels, the earlier one is held for at least a third of a second, so the screen never flashes more than three times per second whatever frames it is given. Scrolling text moves a few pixels at a time and is not affected.
-- **Reduced motion:** the screen shows the rest frame directly and stays still: no scrolling, no frame playback. Overflowing text is clipped as above.
+- **Flash guard (WCAG 2.3.1):**
+  - **Decision:** the *changed area* of an update is the total area, in CSS px at the rendered size, of the pixels that turn on, turn off or change colour. When it exceeds the WCAG small-area limit (about a quarter of a 341 × 256 CSS px field), the change is shown no sooner than about a third of a second after the previous such change. Updates that arrive in the meantime collapse into the latest one. So the display never makes more than three large changes in any one-second window.
+  - The guard covers every source of change: frame steps, scrolling, frame-index changes from the consumer, and content swaps.
+  - Changes are counted whatever their brightness or colour, so the red-flash threshold is met as well.
+  - On the default grid at medium size, the whole screen is under the small-area limit, so the guard only acts on larger screens.
+- **Reduced motion:** **Decision:** overrides `playing`. The screen shows the final frame directly and stays still: no scrolling, no frame playback, `data-playing="false"` and `data-ended` present. Overflowing text is clipped as above.
 
 ## Visual description
 
@@ -64,19 +85,20 @@ None. The screen is not focusable and ignores the pointer. **Decision:** a consu
 ## Accessibility
 
 - **Text content:** **Decision:** the full string is present as real, visually hidden text (even when scrolling or clipped), and the pixels are hidden, so screen readers read it in place. It changes when the text changes, not on each scroll step.
-- **Bitmap or frames:** `role="img"` with an accessible name that the consumer must supply; it describes the picture or the whole animation ("Smiling face, blinking"), not each frame. A consumer may instead mark it decorative, hiding it completely.
+- **Bitmap or frames:** `role="img"` with an accessible name; it describes the picture or the whole animation ("Smiling face, blinking"), not each frame. Or the consumer marks it decorative, hiding it completely. **Decision:** the types require either a name or `decorative` for bitmap and frame content.
 - **Live updates:** no live region by default; a consumer whose text is a status message may make it polite.
 - **Images of text (WCAG 1.4.5):** pixel text cannot be resized or restyled by the user, so it suits short strings only (a word, a number); essential or long content also appears as real text. The stories show that use.
 - **Contrast:** lit text pixels reach 4.5:1 against unlit cells and the glass; lit art pixels reach 3:1. All three display colours meet this on the glass, in both themes, and the reflection band never lowers it.
 - **Colour:** a bitmap's meaning never rests on its colours alone (forced colours removes them, below).
-- **Pause (WCAG 2.2.2):** a looping animation or scroll that runs more than five seconds needs a visible pause control; the app provides it with `playing` (the reference has one next to its machine). The default play-once behaviour keeps short content within the rule.
-- **Forced colours:** glass, glows and the reflection disappear. The screen gets a system-colour border, lit pixels use the system text colour on the system background, and unlit cells are not drawn, so text stays legible.
+- **Pause (WCAG 2.2.2):** any playback (once or looped) that runs for more than five seconds needs a pause path. At about 15 columns per second, a scrolling text of a few words already runs that long. The component exposes `playing`; the consumer MUST offer a visible control that drives it, and the stories show one. Reduced motion stops playback on its own (see *Motion*).
+- **Forced colours:** **Decision:** glass, glows and the reflection disappear. The screen gets a system-colour border. Lit pixels use the system text colour on the system background, for the most legible text, rather than the highlight colour used for lit states elsewhere. Unlit cells are not drawn.
 
 ## Out of scope
 
+- Accented and other non-ASCII letters: a later gap (the hollow box stands in until then). Scripts the font does not cover (non-Latin, right-to-left glyph shaping); right-to-left containers mirror alignment and scrolling only.
+- Round dots, bezel screws and a third pixel size, to keep this gap within its size.
 - Brightness levels, greyscale, and colours other than the three display colours.
 - Drawing or editing pixels by the user, and pointer interaction on the screen.
 - Loading fonts or images (GIF, PNG): content comes as text or character rows.
-- Scripts the built-in font does not cover (non-Latin, right-to-left glyph shaping); right-to-left containers mirror alignment and scrolling only.
-- Smooth (sub-pixel) scrolling and vertical scrolling.
+- Smooth (sub-pixel) scrolling, vertical scrolling and multi-line scrolling.
 - Charts with axes and data mapping; a consumer can draw a tiny chart as a bitmap.
