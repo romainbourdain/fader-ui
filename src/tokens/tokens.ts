@@ -4,32 +4,61 @@
  * `bun run tokens` writes src/styles/tokens.css from this file; CI fails when the CSS is stale.
  * Component CSS may only reference these through var(--fader-<name>) (enforced by stylelint).
  *
- * The palette is provisional: our own picks, to be refined from the Observer design spec
- * (docs/specs/visual-language.md). It is not measured from any other product.
+ * The values implement docs/specs/visual-language.md (*For the tokens PR*). They are fader-ui's
+ * own picks, not measured from any other product. `bun run contrast` prints every contrast pair
+ * the spec requires, and scripts/contrast.test.ts fails when a value drops below its minimum.
  */
 
 const palette = {
-  cream50: '#fbf8f1',
-  cream100: '#f3eee2',
+  white: '#ffffff',
+
+  cream50: '#fdfbf6',
+  cream100: '#f6f1e6',
+  cream150: '#ede7d9',
   cream200: '#e6dfcf',
-  cream300: '#d3c9b3',
+  cream250: '#dad2bf',
   cream400: '#aba18b',
+  cream450: '#a29781',
+
+  stone400: '#b3aa98',
+  stone450: '#a39b8c',
+  stone600: '#6f6758',
+
   ink400: '#5b5650',
-  ink500: '#45413c',
-  ink600: '#34302d',
+  ink450: '#4f4a44',
+  ink500: '#47423d',
+  ink600: '#36322e',
   ink700: '#262321',
   ink800: '#1b1917',
+  ink850: '#161412',
   ink900: '#121110',
+  ink950: '#0b0a09',
+
   orange300: '#f9a273',
+  orange350: '#f5945f',
   orange400: '#f2864a',
-  orange500: '#e96b2a',
+  orange450: '#ec7838',
+  orange650: '#9c4018',
   orange700: '#a9461a',
-  lilac200: '#e6d5f8',
+  orange800: '#8c3712',
+  orange950: '#331708',
+
+  lilac200: '#e3cef8',
+  lilac250: '#dac3f5',
   lilac300: '#d2b4f1',
+  lilac350: '#c9a8ed',
   lilac400: '#bb93e8',
   lilac600: '#8a5fc4',
+  lilac650: '#7f55b8',
+  lilac800: '#5b3a92',
+  lilac900: '#3f2a5c',
+
   amber200: '#fff3b0',
   amber300: '#ffe27a',
+  amber500: '#ffb020',
+
+  green400: '#5fd67a',
+  red400: '#ff4d5e',
 } as const;
 
 /** Theme-independent tokens. */
@@ -41,35 +70,84 @@ export const base = {
   'space-5': '1.5rem',
   'space-6': '2rem',
 
-  'radius-sm': '0.375rem',
-  'radius-md': '0.75rem',
-  'radius-lg': '1.125rem',
-  'radius-xl': '1.75rem',
+  // Radius by role, not by size (visual-language *Shape*). Nested shapes stay concentric.
+  'radius-key': '1.125rem',
+  'radius-control': '0.5rem',
+  'radius-panel': '1.25rem',
   'radius-pill': '999rem',
+
+  // Depth: wall heights of the raised levels, and how far a control travels when pressed or latched.
+  'depth-raised-high': '0.5rem',
+  'depth-raised-low': '0.125rem',
+  'depth-press-travel': '0.75',
+  'depth-latch-travel': '0.5',
+  'gutter': '0.75rem',
+  'well-inset': '0.75rem',
+  'scale-glass-press': '0.98',
+  'scale-floating-enter': '0.97',
 
   'border-width-hairline': '0.0625rem',
   'border-width-focus': '0.125rem',
+  'focus-gap': '0.25rem',
 
+  'blur-glass-surface': '1.5rem',
+  'blur-glass-floating': '2rem',
+  'blur-scrim': '0.25rem',
+
+  // Typography roles (visual-language *Typography*); body is the root size.
   'font-family-sans': 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif',
-  'font-size-sm': '0.875rem',
-  'font-size-md': '1rem',
-  'font-size-lg': '1.375rem',
-  'font-weight-medium': '500',
-  'font-weight-semibold': '650',
-  'letter-spacing-tight': '-0.02em',
+  'font-size-display': '3rem',
+  'font-size-legend': '1.375rem',
+  'font-size-title': '1.25rem',
+  'font-size-body': '1rem',
+  'font-size-caption': '0.8125rem',
+  'font-weight-display': '800',
+  'font-weight-legend': '700',
+  'font-weight-title': '600',
+  'font-weight-body': '400',
+  'font-weight-caption': '400',
+  'letter-spacing-large': '-0.02em',
+  'letter-spacing-display': '-0.04em',
 
-  'duration-fast': '90ms',
-  'duration-normal': '160ms',
-  'easing-press': 'cubic-bezier(0.3, 0.7, 0.4, 1)',
+  // Motion (visual-language *Motion*).
+  'duration-press': '90ms',
+  'duration-hover': '120ms',
+  'duration-light-on': '160ms',
+  'duration-light-off': '250ms',
+  'duration-slide': '160ms',
+  'duration-flap': '200ms',
+  'duration-enter': '160ms',
+  'duration-exit': '100ms',
+  'duration-sheet': '200ms',
+  'duration-disclosure': '160ms',
+  'duration-sweep': '1.5s',
+  // Quick, with a slight overshoot on the way back up.
+  'easing-press': 'cubic-bezier(0.3, 1.25, 0.5, 1)',
   'easing-out': 'cubic-bezier(0, 0, 0.58, 1)',
 
   'opacity-disabled': '0.55',
 
-  // Layers inside one control (its own stacking context): wall below face below content.
+  // Stacking. Layers inside one control (its own stacking context): wall below face below content.
   'z-control-wall': '-2',
   'z-control-face': '-1',
+  // Page level: a dialog's scrim sits just below the floating layer.
+  'z-scrim': '1000',
+  'z-floating': '1001',
 
-  'key-depth': '0.5rem',
+  // Accent and status text shades, for pale (cream) and dark (ink) backgrounds. They do not
+  // change with the theme because materials do not either; the themed `color-text-<accent>`
+  // tokens pick the one that suits the theme's chrome.
+  'color-text-lilac-on-light': palette.lilac800,
+  'color-text-lilac-on-dark': '#d6bbf5',
+  'color-text-orange-on-light': palette.orange800,
+  'color-text-orange-on-dark': '#f9a678',
+  'color-text-success-on-light': '#225c2c',
+  'color-text-success-on-dark': '#86dc96',
+  'color-text-warning-on-light': '#6e4800',
+  'color-text-warning-on-dark': '#f2c25a',
+  'color-text-danger-on-light': '#a31c2b',
+  'color-text-danger-on-dark': '#ff9ea6',
+
   'key-min-inline-size': '7.5rem',
   'key-block-size': '6rem',
   'led-inline-size': '1.375rem',
@@ -78,71 +156,256 @@ export const base = {
 
 type ThemeTokens = Record<string, string>;
 
-/** Light theme: cream hardware on a warm canvas. */
+const materialRoles = ['face', 'face-top', 'wall', 'rim', 'text', 'text-muted'] as const;
+type MaterialRole = (typeof materialRoles)[number];
+type Material = Record<MaterialRole, string>;
+
+/** The six roles of one material family, as `color-<name>-<role>` tokens. */
+function material<N extends string>(name: N, values: Material): Record<`color-${N}-${MaterialRole}`, string> {
+  return Object.fromEntries(materialRoles.map((role) => [`color-${name}-${role}`, values[role]])) as Record<
+    `color-${N}-${MaterialRole}`,
+    string
+  >;
+}
+
+// Materials are objects: they keep their identity in both themes (visual-language *Colour roles*),
+// slightly toned down in the dark theme to avoid glare. Ink is the same in both.
+const ink: Material = {
+  face: palette.ink600,
+  'face-top': palette.ink500,
+  wall: palette.ink850,
+  rim: 'rgb(255 248 235 / 20%)',
+  text: palette.cream50,
+  'text-muted': '#c4bcab',
+};
+const inkDark: Material = { ...ink, rim: 'rgb(255 248 235 / 14%)' };
+
+const cream: Material = {
+  face: palette.cream100,
+  'face-top': palette.cream50,
+  wall: palette.cream400,
+  rim: 'rgb(255 255 255 / 85%)',
+  text: palette.ink800,
+  'text-muted': palette.ink400,
+};
+const creamDark: Material = {
+  ...cream,
+  face: palette.cream150,
+  'face-top': palette.cream100,
+  wall: palette.cream450,
+  rim: 'rgb(255 255 255 / 55%)',
+};
+
+const orange: Material = {
+  face: palette.orange400,
+  'face-top': palette.orange300,
+  wall: palette.orange700,
+  rim: 'rgb(255 232 214 / 75%)',
+  text: palette.ink900,
+  'text-muted': palette.orange950,
+};
+const orangeDark: Material = {
+  ...orange,
+  face: palette.orange450,
+  'face-top': palette.orange350,
+  wall: palette.orange650,
+  rim: 'rgb(255 232 214 / 50%)',
+};
+
+const lilac: Material = {
+  face: palette.lilac300,
+  'face-top': palette.lilac200,
+  wall: palette.lilac600,
+  rim: 'rgb(255 255 255 / 75%)',
+  text: palette.ink900,
+  'text-muted': palette.lilac900,
+};
+const lilacDark: Material = {
+  ...lilac,
+  face: palette.lilac350,
+  'face-top': palette.lilac250,
+  wall: palette.lilac650,
+  rim: 'rgb(255 255 255 / 50%)',
+};
+
+/** Light theme: cream hardware and milky glass on a warm pale canvas. */
 export const light = {
+  ...material('cream', cream),
+  ...material('ink', ink),
+  ...material('orange', orange),
+  ...material('lilac', lilac),
+  // The default material of neutral instruments: cream in the light theme.
+  ...material('neutral', cream),
+
+  // Surroundings.
   'color-canvas': palette.cream200,
-  'color-surface': palette.cream100,
+  'color-chassis': palette.cream250,
+  'color-chassis-rim': palette.cream100,
+  'color-well': palette.ink700,
+  // Pale line around wells, tracks and sockets: 3:1 against dark faces (ink, dark glass).
+  'color-well-edge': palette.stone400,
+  'color-display-glass': palette.ink950,
+  'color-display-cell': '#1e1c1a',
+  'color-scrim': 'rgb(38 32 26 / 40%)',
+
+  // Chrome text: on the canvas and on glass. `-current` is the inherited muted role that a
+  // card or module resets for what it contains (card spec, *Text roles*).
   'color-text': palette.ink800,
-  'color-text-muted': palette.ink500,
-  'color-focus': palette.lilac600,
+  'color-text-muted': palette.ink450,
+  'color-text-muted-current': 'var(--fader-color-text-muted)',
+  'color-text-lilac': base['color-text-lilac-on-light'],
+  'color-text-orange': base['color-text-orange-on-light'],
+  'color-text-success': base['color-text-success-on-light'],
+  'color-text-warning': base['color-text-warning-on-light'],
+  'color-text-danger': base['color-text-danger-on-light'],
 
-  'color-key-cream-top': palette.cream50,
-  'color-key-cream-side': palette.cream400,
-  'color-key-cream-text': palette.ink800,
-  'color-key-orange-top': palette.orange400,
-  'color-key-orange-side': palette.orange700,
-  'color-key-orange-text': palette.ink900,
-  'color-key-lilac-top': palette.lilac300,
-  'color-key-lilac-side': palette.lilac600,
-  'color-key-lilac-text': palette.ink900,
-  'color-key-ink-top': palette.ink600,
-  'color-key-ink-side': palette.ink900,
-  'color-key-ink-text': palette.cream50,
-  'color-key-highlight': 'rgb(255 255 255 / 55%)',
+  // Glass: milky tints, whiter as they rise. Each is opaque enough that text keeps 4.5:1
+  // over any backdrop; `-opaque` is the same tint over the canvas, for reduced transparency.
+  // Decision (PR #17, 2026-12-20): raised sits above floating so a highlighted menu row stays a
+  // step up. A raised control's hover is its own step above raised, defined by the Button PR.
+  'color-glass-surface': 'rgb(250 247 240 / 86%)',
+  'color-glass-inset': 'rgb(237 232 221 / 90%)',
+  'color-glass-floating': 'rgb(253 251 247 / 90%)',
+  'color-glass-raised': 'rgb(255 255 255 / 88%)',
+  'color-glass-surface-opaque': '#f7f4eb',
+  'color-glass-inset-opaque': '#ece7dc',
+  'color-glass-floating-opaque': '#fbf8f3',
+  'color-glass-raised-opaque': '#fcfbf9',
+  'color-glass-rim': 'rgb(255 255 255 / 80%)',
+  'color-glass-outline': 'rgb(60 48 36 / 14%)',
+  'color-glass-separator': 'rgb(60 48 36 / 16%)',
+  'color-glass-field-edge': palette.stone600,
 
-  'color-led-off': 'rgb(18 17 16 / 72%)',
-  'color-led-on': palette.amber200,
-  // Dark perimeter so the lit light keeps 3:1 against pale faces (WCAG 1.4.11).
-  'color-led-rim': palette.ink800,
+  // The primary action's solid fill (and a checked checkbox or radio).
+  'color-contrast-fill': palette.ink800,
+  'color-contrast-text': palette.cream50,
 
-  'shadow-key-ambient': '0 0.75rem 1.25rem -0.5rem rgb(40 30 20 / 35%), 0 0.125rem 0.25rem rgb(40 30 20 / 18%)',
-  'shadow-key-ambient-pressed': '0 0.25rem 0.5rem -0.25rem rgb(40 30 20 / 30%)',
-  'shadow-key-face': 'inset 0 0.0625rem 0 rgb(255 255 255 / 60%), inset 0 -0.125rem 0.25rem rgb(0 0 0 / 8%)',
-  'shadow-led-glow': '0 0 0.25rem rgb(255 226 122 / 90%), 0 0 0.75rem rgb(255 226 122 / 55%)',
-  'shadow-led-inset': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%)',
+  // Tinted plates: glass with a little colour, text in that colour's shade.
+  'color-plate-lilac': 'rgb(236 224 250 / 92%)',
+  'color-plate-lilac-text': base['color-text-lilac-on-light'],
+  'color-plate-success': 'rgb(224 242 225 / 92%)',
+  'color-plate-success-text': base['color-text-success-on-light'],
+  'color-plate-warning': 'rgb(251 238 205 / 92%)',
+  'color-plate-warning-text': base['color-text-warning-on-light'],
+  'color-plate-danger': 'rgb(252 228 226 / 92%)',
+  'color-plate-danger-text': base['color-text-danger-on-light'],
+
+  // Emitted light, and the unlit lens (opaque, led spec) with its dark rim.
+  'color-light-on': palette.amber200,
+  'color-light-pixel-yellow': palette.amber300,
+  'color-light-pixel-orange': '#ff9d5c',
+  'color-light-pixel-lilac': '#dcc4f8',
+  'color-light-success': palette.green400,
+  'color-light-warning': palette.amber500,
+  'color-light-danger': palette.red400,
+  'color-lens': '#33302c',
+  // Dark perimeter so a light keeps 3:1 against pale faces (WCAG 1.4.11).
+  'color-lens-rim': palette.ink800,
+
+  // Focus: a deep violet ring with a thin pale edge outside it.
+  'color-focus': palette.lilac800,
+  'color-focus-edge': palette.cream50,
+
+  // Shadows by elevation level (visual-language *Elevation levels*), one light from above.
+  'shadow-sunken-deep':
+    'inset 0 0.25rem 0.5rem rgb(0 0 0 / 50%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 55%), 0 0.0625rem 0 rgb(255 255 255 / 60%)',
+  'shadow-sunken': 'inset 0 0.125rem 0.25rem rgb(0 0 0 / 38%)',
+  'shadow-raised-low': '0 0.125rem 0.25rem rgb(40 30 20 / 30%), 0 0.0625rem 0.0625rem rgb(40 30 20 / 22%)',
+  'shadow-raised-low-pressed': '0 0.0625rem 0.0625rem rgb(40 30 20 / 24%)',
+  'shadow-raised-low-latched': '0 0.0625rem 0.125rem rgb(40 30 20 / 26%)',
+  'shadow-raised-high': '0 0.75rem 1.25rem -0.5rem rgb(40 30 20 / 35%), 0 0.125rem 0.25rem rgb(40 30 20 / 18%)',
+  'shadow-raised-high-pressed': '0 0.25rem 0.5rem -0.25rem rgb(40 30 20 / 30%)',
+  'shadow-raised-high-latched': '0 0.5rem 0.875rem -0.375rem rgb(40 30 20 / 32%), 0 0.0625rem 0.1875rem rgb(40 30 20 / 16%)',
+  'shadow-panel': '0 0.375rem 0.75rem -0.25rem rgb(40 30 20 / 28%), 0 0.0625rem 0.125rem rgb(40 30 20 / 14%)',
+  'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(40 30 20 / 28%)',
+  // The halo of a lit element, in its own colour: set `color` to the light, then use this shadow.
+  // It starts with an empty inset so it lines up with shadow-lens and the halo fades, not snaps.
+  'shadow-glow':
+    'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
+  'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%)',
 } as const satisfies ThemeTokens;
 
 /** Dark theme: same names as light, so every component works in both. */
 export const dark = {
-  'color-canvas': palette.ink900,
-  'color-surface': palette.ink800,
+  ...material('cream', creamDark),
+  ...material('ink', inkDark),
+  ...material('orange', orangeDark),
+  ...material('lilac', lilacDark),
+  // The default material of neutral instruments: ink in the dark theme.
+  ...material('neutral', inkDark),
+
+  'color-canvas': '#141210',
+  'color-chassis': palette.ink950,
+  'color-chassis-rim': '#2a2724',
+  'color-well': palette.ink800,
+  'color-well-edge': palette.stone400,
+  'color-display-glass': palette.ink950,
+  'color-display-cell': '#1e1c1a',
+  'color-scrim': 'rgb(0 0 0 / 55%)',
+
   'color-text': palette.cream100,
-  'color-text-muted': palette.cream300,
+  'color-text-muted': '#c2baa9',
+  'color-text-muted-current': 'var(--fader-color-text-muted)',
+  'color-text-lilac': base['color-text-lilac-on-dark'],
+  'color-text-orange': base['color-text-orange-on-dark'],
+  'color-text-success': base['color-text-success-on-dark'],
+  'color-text-warning': base['color-text-warning-on-dark'],
+  'color-text-danger': base['color-text-danger-on-dark'],
+
+  // Smoked tints, lighter as they rise.
+  'color-glass-surface': 'rgb(30 28 26 / 88%)',
+  'color-glass-inset': 'rgb(14 13 12 / 88%)',
+  'color-glass-floating': 'rgb(40 37 34 / 92%)',
+  'color-glass-raised': 'rgb(54 50 46 / 94%)',
+  'color-glass-surface-opaque': '#1d1b19',
+  'color-glass-inset-opaque': '#0f0e0c',
+  'color-glass-floating-opaque': '#262321',
+  'color-glass-raised-opaque': '#34302c',
+  'color-glass-rim': 'rgb(255 248 235 / 12%)',
+  'color-glass-outline': 'rgb(0 0 0 / 0%)',
+  'color-glass-separator': 'rgb(255 248 235 / 12%)',
+  'color-glass-field-edge': '#9b9384',
+
+  'color-contrast-fill': palette.cream100,
+  'color-contrast-text': palette.ink800,
+
+  'color-plate-lilac': 'rgb(50 38 70 / 92%)',
+  'color-plate-lilac-text': base['color-text-lilac-on-dark'],
+  'color-plate-success': 'rgb(28 50 33 / 92%)',
+  'color-plate-success-text': base['color-text-success-on-dark'],
+  'color-plate-warning': 'rgb(56 43 16 / 92%)',
+  'color-plate-warning-text': base['color-text-warning-on-dark'],
+  'color-plate-danger': 'rgb(64 25 28 / 92%)',
+  'color-plate-danger-text': base['color-text-danger-on-dark'],
+
+  'color-light-on': palette.amber300,
+  'color-light-pixel-yellow': palette.amber300,
+  'color-light-pixel-orange': '#ff9d5c',
+  'color-light-pixel-lilac': '#dcc4f8',
+  'color-light-success': palette.green400,
+  'color-light-warning': palette.amber500,
+  'color-light-danger': palette.red400,
+  'color-lens': '#1f1d1b',
+  'color-lens-rim': palette.ink800,
+
+  // The reverse of the light theme: a pale lilac ring with a dark edge.
   'color-focus': palette.lilac300,
+  'color-focus-edge': palette.ink900,
 
-  'color-key-cream-top': palette.cream100,
-  'color-key-cream-side': palette.cream400,
-  'color-key-cream-text': palette.ink800,
-  'color-key-orange-top': palette.orange500,
-  'color-key-orange-side': palette.orange700,
-  'color-key-orange-text': palette.ink900,
-  'color-key-lilac-top': palette.lilac400,
-  'color-key-lilac-side': palette.lilac600,
-  'color-key-lilac-text': palette.ink900,
-  'color-key-ink-top': palette.ink500,
-  'color-key-ink-side': palette.ink700,
-  'color-key-ink-text': palette.cream50,
-  'color-key-highlight': 'rgb(255 255 255 / 35%)',
-
-  'color-led-off': 'rgb(0 0 0 / 78%)',
-  'color-led-on': palette.amber300,
-  'color-led-rim': palette.ink800,
-
-  'shadow-key-ambient': '0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 70%), 0 0.125rem 0.25rem rgb(0 0 0 / 50%)',
-  'shadow-key-ambient-pressed': '0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%)',
-  'shadow-key-face': 'inset 0 0.0625rem 0 rgb(255 255 255 / 35%), inset 0 -0.125rem 0.25rem rgb(0 0 0 / 18%)',
-  'shadow-led-glow': '0 0 0.25rem rgb(255 226 122 / 95%), 0 0 0.875rem rgb(255 226 122 / 60%)',
-  'shadow-led-inset': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%)',
+  'shadow-sunken-deep':
+    'inset 0 0.25rem 0.5rem rgb(0 0 0 / 70%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0.0625rem 0 rgb(255 248 235 / 14%)',
+  'shadow-sunken': 'inset 0 0.125rem 0.25rem rgb(0 0 0 / 55%)',
+  'shadow-raised-low': '0 0.125rem 0.25rem rgb(0 0 0 / 55%), 0 0.0625rem 0.0625rem rgb(0 0 0 / 40%)',
+  'shadow-raised-low-pressed': '0 0.0625rem 0.0625rem rgb(0 0 0 / 45%)',
+  'shadow-raised-low-latched': '0 0.0625rem 0.125rem rgb(0 0 0 / 50%)',
+  'shadow-raised-high': '0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 70%), 0 0.125rem 0.25rem rgb(0 0 0 / 50%)',
+  'shadow-raised-high-pressed': '0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%)',
+  'shadow-raised-high-latched': '0 0.5rem 1rem -0.375rem rgb(0 0 0 / 65%), 0 0.0625rem 0.1875rem rgb(0 0 0 / 45%)',
+  'shadow-panel': '0 0.375rem 0.875rem -0.25rem rgb(0 0 0 / 60%), 0 0.0625rem 0.125rem rgb(0 0 0 / 40%)',
+  'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(0 0 0 / 65%)',
+  'shadow-glow':
+    'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
+  'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%)',
 } as const satisfies Record<keyof typeof light, string>;
 
 export type BaseToken = keyof typeof base;

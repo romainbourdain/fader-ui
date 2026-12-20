@@ -27,6 +27,7 @@
     "test": "vitest run",
     "tokens": "bun scripts/tokens.ts",
     "tokens:check": "bun scripts/tokens.ts --check",
+    "contrast": "bun scripts/contrast.ts",
     "parity": "bun scripts/parity.ts",
     "parity:check": "bun scripts/parity.ts --check",
     "check:fast": "bun run tokens:check && bun run parity:check && bun run typecheck && bun run lint",

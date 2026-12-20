@@ -1,0 +1,177 @@
+/**
+ * Contrast pairs required by docs/specs/visual-language.md, computed from src/tokens/tokens.ts.
+ *
+ *   bun scripts/contrast.ts   print every pair with its ratio and minimum
+ *
+ * scripts/contrast.test.ts fails when one drops below its minimum. axe cannot measure gradient
+ * faces or translucent glass, so these numbers are the record the spec asks PRs to give.
+ *
+ * - Gradient faces are measured at both ends (face and face-top); the lower ratio is kept.
+ * - Translucent glass is laid over every grey backdrop from pure black to pure white, and the
+ *   lowest ratio is kept. Any backdrop colour composites to a luminance inside that range, and a
+ *   stack of glass layers is bounded by its top layer alone, so this covers every stack too.
+ * - Two-tone parts (the focus ring and its edge, a well's dark interior and its pale edge line)
+ *   pass on a surface when either tone reaches the minimum against it.
+ */
+import { base, dark, light } from '../src/tokens/tokens.ts';
+
+export interface Rgba {
+  r: number;
+  g: number;
+  b: number;
+  a: number;
+}
+
+export function parseColor(value: string): Rgba {
+  const hex = /^#([0-9a-f]{6})$/i.exec(value);
+  if (hex?.[1]) {
+    const n = Number.parseInt(hex[1], 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: 1 };
+  }
+  const rgb = /^rgb\((\d+) (\d+) (\d+) \/ (\d+(?:\.\d+)?)%\)$/.exec(value);
+  if (rgb) return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]), a: Number(rgb[4]) / 100 };
+  throw new Error(`Cannot measure colour "${value}": use #rrggbb or rgb(r g b / a%).`);
+}
+
+/** `top` painted over an opaque `bottom`, as a browser blends in sRGB. */
+export function over(top: Rgba, bottom: Rgba): Rgba {
+  const mix = (t: number, b: number) => t * top.a + b * (1 - top.a);
+  return { r: mix(top.r, bottom.r), g: mix(top.g, bottom.g), b: mix(top.b, bottom.b), a: 1 };
+}
+
+function channel(c: number): number {
+  const s = c / 255;
+  return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+export function luminance({ r, g, b }: Rgba): number {
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+/** WCAG contrast ratio of two opaque colours. */
+export function contrast(a: Rgba, b: Rgba): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const greys: Rgba[] = Array.from({ length: 256 }, (_, v) => ({ r: v, g: v, b: v, a: 1 }));
+
+type Tokens = Record<string, string>;
+
+/** The surfaces a part can sit on, as opaque colours: glass is resolved over every backdrop. */
+function backgrounds(tokens: Tokens, name: string): Rgba[] {
+  const value = parseColor(tokens[name] ?? '');
+  return value.a < 1 ? greys.map((g) => over(value, g)) : [value];
+}
+
+export interface Pair {
+  group: string;
+  theme: 'light' | 'dark' | 'both';
+  label: string;
+  ratio: number;
+  min: number;
+}
+
+const materials = ['cream', 'ink', 'orange', 'lilac'] as const;
+const glassTints = ['surface', 'inset', 'raised', 'floating'] as const;
+
+/** Lowest ratio of one or two tones against every listed surface (two tones: the better one counts). */
+function worst(tokens: Tokens, tones: string[], surfaces: string[]): number {
+  let lowest = Infinity;
+  for (const surface of surfaces) {
+    for (const bg of backgrounds(tokens, surface)) {
+      const best = Math.max(...tones.map((t) => contrast(over(parseColor(tokens[t] ?? ''), bg), bg)));
+      lowest = Math.min(lowest, best);
+    }
+  }
+  return lowest;
+}
+
+function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
+  const pairs: Pair[] = [];
+  const add = (group: string, label: string, tones: string[], surfaces: string[], min: number) =>
+    pairs.push({ group, theme, label, ratio: worst(tokens, tones, surfaces), min });
+
+  const faces = materials.flatMap((m) => [`color-${m}-face`, `color-${m}-face-top`]);
+  const glass = glassTints.map((t) => `color-glass-${t}`);
+  const chrome = ['color-canvas', 'color-chassis', ...glass];
+
+  for (const m of materials) {
+    for (const role of ['text', 'text-muted']) {
+      add('Text on materials', `${m} ${role} on face and face-top`, [`color-${m}-${role}`], [`color-${m}-face`, `color-${m}-face-top`], 4.5);
+    }
+  }
+  for (const role of ['text', 'text-muted', 'text-lilac', 'text-orange', 'text-success', 'text-warning', 'text-danger']) {
+    add('Chrome text', `${role} on canvas, chassis and every glass tint`, [`color-${role}`], chrome, 4.5);
+  }
+  add('Contrast neutral', 'contrast-text on contrast-fill', ['color-contrast-text'], ['color-contrast-fill'], 4.5);
+  for (const plate of ['lilac', 'success', 'warning', 'danger']) {
+    add('Tinted plates', `plate-${plate}-text on plate-${plate}`, [`color-plate-${plate}-text`], [`color-plate-${plate}`], 4.5);
+  }
+  add('Focus', 'focus ring or edge on canvases, materials and glass', ['color-focus', 'color-focus-edge'], [...chrome, ...faces], 3);
+  add('Edges', 'glass-field-edge on canvas, surface and floating glass', ['color-glass-field-edge'], ['color-canvas', 'color-glass-surface', 'color-glass-floating'], 3);
+  add('Edges', 'well interior or well-edge on canvases, materials and glass', ['color-well', 'color-well-edge'], [...chrome, ...faces], 3);
+  add('Edges', 'lens-rim or well-edge on canvases, materials and glass', ['color-lens-rim', 'color-well-edge'], [...chrome, ...faces], 3);
+  // The fill's face carries its boundary; its wall is only a shade along the fill's top inner edge.
+  add('Fills', 'orange face on the track (well)', ['color-orange-face'], ['color-well'], 3);
+  add('Fills', 'orange face-top on the track (well)', ['color-orange-face-top'], ['color-well'], 3);
+  // The menu's highlight marker is drawn in the focus ring's main tone alone.
+  add('Focus', 'focus ring alone on floating and raised glass (menu highlight marker)', ['color-focus'], ['color-glass-floating', 'color-glass-raised'], 3);
+  for (const light of ['on', 'success', 'warning', 'danger']) {
+    add('Lights', `light-${light} against the lens rim`, [`color-light-${light}`], ['color-lens-rim'], 3);
+    // Lit and unlit must differ by 3:1 without the halo (led spec): the lens is measured over any face.
+    add('Lights', `light-${light} against the unlit lens`, [`color-light-${light}`], ['color-lens'], 3);
+    add('Lights', `light-${light} on display glass`, [`color-light-${light}`], ['color-display-glass'], 3);
+  }
+  for (const pixel of ['yellow', 'orange', 'lilac']) {
+    add('Lights', `light-pixel-${pixel} on display glass`, [`color-light-pixel-${pixel}`], ['color-display-glass'], 4.5);
+  }
+  return pairs;
+}
+
+export function contrastPairs(): Pair[] {
+  const pairs: Pair[] = [];
+  // Accent and status text shades are theme-independent: check each against both themes' materials.
+  for (const shade of ['lilac', 'orange', 'success', 'warning', 'danger']) {
+    for (const [side, m] of [['light', 'cream'], ['dark', 'ink']] as const) {
+      const name = `color-text-${shade}-on-${side}`;
+      let lowest = Infinity;
+      for (const tokens of [light, dark] as Tokens[]) {
+        for (const role of ['face', 'face-top']) {
+          const bg = parseColor(tokens[`color-${m}-${role}`] ?? '');
+          lowest = Math.min(lowest, contrast(parseColor(base[name as keyof typeof base]), bg));
+        }
+      }
+      pairs.push({ group: 'Accent text', theme: 'both', label: `text-${shade}-on-${side} on ${m} face and face-top`, ratio: lowest, min: 4.5 });
+    }
+  }
+  return [...pairs, ...themePairs('light', light), ...themePairs('dark', dark)];
+}
+
+/** Each glass tint laid over its theme's canvas, the colour its `-opaque` fallback should have. */
+export function opaqueFallbacks(): { theme: string; tint: string; expected: Rgba; actual: Rgba }[] {
+  return (
+    [
+      ['light', light],
+      ['dark', dark],
+    ] as const
+  ).flatMap(([theme, tokens]) =>
+    glassTints.map((t) => ({
+      theme,
+      tint: t,
+      expected: over(parseColor(tokens[`color-glass-${t}`]), parseColor(tokens['color-canvas'])),
+      actual: parseColor(tokens[`color-glass-${t}-opaque`]),
+    })),
+  );
+}
+
+if (import.meta.main) {
+  const hex = ({ r, g, b }: Rgba) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
+  console.log('| Group | Theme | Pair | Lowest ratio | Min |\n|---|---|---|---:|---:|');
+  for (const p of contrastPairs()) {
+    const flag = p.ratio < p.min ? ' FAIL' : '';
+    console.log(`| ${p.group} | ${p.theme} | ${p.label} | ${p.ratio.toFixed(2)}${flag} | ${p.min} |`);
+  }
+  console.log('\nOpaque fallbacks (tint over canvas):');
+  for (const f of opaqueFallbacks()) console.log(`  ${f.theme} ${f.tint}: expected ${hex(f.expected)}, token ${hex(f.actual)}`);
+}
