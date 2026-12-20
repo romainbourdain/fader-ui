@@ -26,9 +26,9 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 - Ticks on the **inline-start side** of the groove: the left in a left-to-right layout, the right in a right-to-left one. **Decision:** the consumer may hide the scale; it is never on both sides.
 - Major ticks are about twice as long as minor ones and a little thicker. Default: majors at both ends and every quarter of the range, four minor ticks between majors.
 - End marks: "+" beside the maximum end and "−" beside the minimum end, caption size. They are text.
-- Ticks sit exactly where the index line is for that value. The index line travels over the scale's whole span, and the groove extends past each end by half the cap's length so the cap always sits over the groove.
+- Ticks sit exactly where the index line is for that value. The index line travels over the scale's whole span, and the groove extends past each end by half the cap's length so the cap always sits over the groove. This is Base UI's `thumbAlignment="edge"` (the Thumb is inset within the Control); the Implementer does not compute the inset by hand.
 - Ticks start beyond the cap's half-width plus a small gap, so the moving cap never covers them. The focus ring is drawn around the whole control (see *States and variants*), so it never covers them either.
-- **Ink**: ticks use the muted text role and end marks the text role of the surface the fader is printed on: chrome text on the canvas and on glass, the material's text on a module panel. They inherit that colour from the surface, as any text does, so the fader needs no knowledge of its surface.
+- **Ink**: ticks use the **muted text** role and end marks the **text** role **provided by the surface the fader sits on**: a module card, a glass card and the canvas each provide both roles to their contents (see the [card spec](card.md)). The fader reads those two roles and never needs to know which surface it is on.
 
 ### Parts reused by Slider and Progress
 
@@ -55,7 +55,7 @@ Shared states apply, with these specifics:
 - **Focus visible**: the two-tone ring (visual-language *Focus*) is a rounded rectangle drawn **outside the whole control**: groove, cap travel, scale and end marks. It does not move with the cap and never has to fit between parts.
 - **Disabled**: shared fade (cap, fill and scale together); no drag or keys.
 - **Sizes** (**Decision**): small and medium (default). Medium cap: about 2.5× body text across the groove and 1.5× along it (about 5 : 3); small is about two thirds of that. The length is the consumer's choice; the default travel is about 12× body text, the minimum about 6×.
-- **Cap tone** (**Decision**): one, a pale cream cap with a dark outline and an ink index line. See *Accessibility* for why it works on every surface.
+- **Cap tone** (**Decision**): one, a pale cream cap with a dark outline and an ink index line, in both themes. This departs on purpose from visual-language's rule that neutral instruments default to ink in the dark theme: an ink cap would fall below 3:1 against the dark groove under it and against dark surfaces. See *Accessibility*.
 
 ## Interaction and keyboard
 
@@ -64,7 +64,7 @@ Pattern: **WAI-ARIA slider**, vertical. Base UI `slider` with `orientation` vert
 - **Drag** (Base UI): pressing on the cap keeps its value until the pointer moves, and the offset between the pointer and the cap is kept during the drag. Pressing on the groove elsewhere moves the cap there and continues as a drag. The cap follows the pointer along the groove only. Change and commit events are Base UI's (`onValueChange` while dragging, `onValueCommitted` on release).
 - **Keyboard** (Base UI, unchanged): Arrow Up / Right +1 step, Arrow Down / Left −1 step; Page Up / Page Down and Shift + arrow by the large step; Home / End to minimum / maximum.
 - **Right-to-left**: the keys follow Base UI, which takes the direction from its `DirectionProvider` (not from the `dir` attribute): under right-to-left, Arrow Left increases and Arrow Right decreases, even on this vertical slider. The scale moves to the inline-start side (the right). Nothing else mirrors: the maximum stays at the top.
-- **Value text**: Base UI's own `format` prop only takes number-format options, which cannot say "−6 dB". The consumer gives one function that turns a value into text; the fader feeds it to the Thumb's `getAriaValueText` (for `aria-valuetext`) and to `Slider.Value`'s render function (for the readout), so both always say the same. Without it, the plain formatted number is used. Slider and Progress use the same mechanism (Progress through its Root's `getAriaValueText` and its Value's render function).
+- **Value text**: Base UI's own `format` prop only takes number-format options, which cannot say "−6 dB". The consumer gives one function that turns a value into text; the fader feeds it to the Thumb's `getAriaValueText` (for `aria-valuetext`) and to `Slider.Value` as its `children` function (for the readout), so both always say the same. Without it, the plain formatted number is used. Slider and Progress use the same mechanism (Progress through its Root's `getAriaValueText` and its Value's `children` function).
 
 ## Motion
 
@@ -78,7 +78,7 @@ Pattern: **WAI-ARIA slider**, vertical. Base UI `slider` with `orientation` vert
 - **Fill**: the orange face colour, inset from the edge line by a hairline of dark interior, with pill ends and a faint lighter line along its lit side. It is material, not light: no glow.
 - **Cap**: cream matte plastic with the shared vertical gradient and top rim, a darker cream wall below, and a thin dark outline around face and wall. The dish is a soft darker band across the face's middle, lighter towards the cap's ends, so the cap looks shaped for a fingertip. The index line is ink.
 - **Light**: from above, so the cap's wall shows at its bottom edge and its shadow falls downward onto the groove and the surface.
-- **On glass and on a module panel** the fader is identical; only the scale's inherited ink follows the surface. On an orange module the dark groove keeps the orange fill visible.
+- **On glass and on a module panel** the fader is identical; only the scale's ink follows the roles the surface provides. On an orange module the dark groove keeps the orange fill visible.
 - **Themes**: groove, fill and cap are objects and do not change with the theme; shadows deepen and highlights dim slightly in the dark theme.
 
 ## Accessibility
@@ -87,7 +87,7 @@ Pattern: **WAI-ARIA slider**, vertical. Base UI `slider` with `orientation` vert
 - **Groove boundary on every surface**: no single colour reaches 3:1 against both a cream and an ink surface, so the groove has two tones. On pale surfaces (cream, orange, lilac, milky glass, light canvas) the dark interior reaches 3:1 against the surface; on dark ones (ink, smoked glass, dark canvas) the pale edge line does. The edge line and the interior reach 3:1 against each other. This holds for Slider and Progress, including directly on glass.
 - **Cap** (**Decision**: cream, not ink): a pale cap reaches 3:1 against the dark groove under it and against dark surfaces; its dark outline reaches 3:1 against pale surfaces. An ink cap would vanish into the dark groove. The same holds for the Slider thumb.
 - **Fill** at 3:1 against the groove interior (guaranteed by the dark *Well interior*). **Index line** at 3:1 against the cap face at its brightest and darkest points.
-- **Ticks** reach 3:1 and **end marks** (text) reach 4.5:1 against the surface they are printed on; this holds because they use that surface's own text roles.
+- **Ticks** reach 3:1 and **end marks** (text) reach 4.5:1 against the surface they are printed on; this holds because they use the text roles that surface provides, which are already checked at those ratios.
 - The value is shown by the cap's position against the scale, by the fill's length, and as text; never by colour alone.
 - **Focus**: the two-tone ring around the whole control, 3:1 on every material, glass tint and canvas. Target at least 24 × 24 CSS px.
 - **Forced colours**: groove outlined in system text, fill in system highlight, cap as a button-face block with a button-text border and index line, focus in system highlight. Indeterminate progress keeps its dashes (separate shapes), so it never reads as 100 %.
