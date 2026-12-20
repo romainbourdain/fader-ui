@@ -23,7 +23,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
 | 7 | `kbd` | Kbd | 1 | S | custom | - |  |
-| 11 | `led` | Led | 1 | S | custom | - | Standalone status light; reused by Keycap and Switch. |
 | 12 | `switch` | Switch | 1 | M | switch | `led` | Instrument: sunken pill track with its own bezel, a sliding cap, the orange fill when on and an optional LED. |
 | 13 | `card` | Card | 1 | S | custom | - | Glass surface by default (header, body, footer); `variant="module"` is the opaque hardware panel that hosts instruments. |
 | 14 | `fader` | Fader | 1 | M | slider | `slider` | Vertical channel fader with a scale ([spec](specs/fader.md)). |

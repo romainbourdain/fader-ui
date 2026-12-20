@@ -96,6 +96,8 @@ export const base = {
   'color-forced-highlight': 'Highlight',
   'color-forced-button-face': 'ButtonFace',
   'color-forced-button-text': 'ButtonText',
+  'color-forced-canvas': 'Canvas',
+  'color-forced-canvas-text': 'CanvasText',
 
   'border-width-hairline': '0.0625rem',
   'border-width-focus': '0.125rem',
@@ -180,6 +182,11 @@ export const base = {
   'key-block-size': '6rem',
   'led-inline-size': '1.375rem',
   'led-block-size': '0.4375rem',
+  // Led (led spec, *Size*): sized from the surrounding text. Round: about two thirds of the body
+  // text across. Pill: about one and a half body text heights long, four times as long as tall.
+  'led-round-size': '0.6875em',
+  'led-pill-inline-size': '1.5em',
+  'led-pill-block-size': '0.375em',
 } as const;
 
 type ThemeTokens = Record<string, string>;
@@ -341,6 +348,9 @@ export const light = {
   'color-lens': '#33302c',
   // Dark perimeter so a light keeps 3:1 against pale faces (WCAG 1.4.11).
   'color-lens-rim': palette.ink800,
+  // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
+  'color-lens-highlight': 'rgb(255 255 255 / 8%)',
+  'color-light-core': 'rgb(255 255 255 / 60%)',
 
   // Focus: a deep violet ring with a thin pale edge outside it.
   'color-focus': palette.lilac800,
@@ -442,6 +452,9 @@ export const dark = {
   'color-light-danger': palette.red400,
   'color-lens': '#1f1d1b',
   'color-lens-rim': palette.ink800,
+  // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
+  'color-lens-highlight': 'rgb(255 255 255 / 8%)',
+  'color-light-core': 'rgb(255 255 255 / 60%)',
 
   // The reverse of the light theme: a pale lilac ring with a dark edge.
   'color-focus': palette.lilac300,

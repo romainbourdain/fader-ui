@@ -133,6 +133,13 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     add('Lights', `light-${light} against the unlit lens`, [`color-light-${light}`], ['color-lens'], 3);
     add('Lights', `light-${light} on display glass`, [`color-light-${light}`], ['color-display-glass'], 3);
   }
+  // The unlit lens's highlight is its brightest point: a lit light must still differ from it by 3:1
+  // (led spec, *Lit versus unlit*), so the state reads without the halo.
+  const highlightedLens = over(parseColor(tokens['color-lens-highlight'] ?? ''), parseColor(tokens['color-lens'] ?? ''));
+  for (const light of ['on', 'success', 'warning', 'danger']) {
+    const ratio = contrast(parseColor(tokens[`color-light-${light}`] ?? ''), highlightedLens);
+    pairs.push({ group: 'Lights', theme, label: `light-${light} against the unlit lens's highlight`, ratio, min: 3 });
+  }
   for (const pixel of ['yellow', 'orange', 'lilac']) {
     add('Lights', `light-pixel-${pixel} on display glass`, [`color-light-pixel-${pixel}`], ['color-display-glass'], 4.5);
   }

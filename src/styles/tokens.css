@@ -24,6 +24,8 @@
     --fader-color-forced-highlight: Highlight;
     --fader-color-forced-button-face: ButtonFace;
     --fader-color-forced-button-text: ButtonText;
+    --fader-color-forced-canvas: Canvas;
+    --fader-color-forced-canvas-text: CanvasText;
     --fader-border-width-hairline: 0.0625rem;
     --fader-border-width-focus: 0.125rem;
     --fader-focus-gap: 0.25rem;
@@ -85,6 +87,9 @@
     --fader-key-block-size: 6rem;
     --fader-led-inline-size: 1.375rem;
     --fader-led-block-size: 0.4375rem;
+    --fader-led-round-size: 0.6875em;
+    --fader-led-pill-inline-size: 1.5em;
+    --fader-led-pill-block-size: 0.375em;
   }
 
   :root,
@@ -173,6 +178,8 @@
     --fader-color-light-danger: #ff4d5e;
     --fader-color-lens: #33302c;
     --fader-color-lens-rim: #1b1917;
+    --fader-color-lens-highlight: rgb(255 255 255 / 8%);
+    --fader-color-light-core: rgb(255 255 255 / 60%);
     --fader-color-focus: #5b3a92;
     --fader-color-focus-edge: #fdfbf6;
     --fader-shadow-sunken-deep: inset 0 0.25rem 0.5rem rgb(0 0 0 / 50%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 55%), 0 0.0625rem 0 rgb(255 255 255 / 60%);
@@ -275,6 +282,8 @@
     --fader-color-light-danger: #ff4d5e;
     --fader-color-lens: #1f1d1b;
     --fader-color-lens-rim: #1b1917;
+    --fader-color-lens-highlight: rgb(255 255 255 / 8%);
+    --fader-color-light-core: rgb(255 255 255 / 60%);
     --fader-color-focus: #d2b4f1;
     --fader-color-focus-edge: #121110;
     --fader-shadow-sunken-deep: inset 0 0.25rem 0.5rem rgb(0 0 0 / 70%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0.0625rem 0 rgb(255 248 235 / 14%);
@@ -378,6 +387,8 @@
       --fader-color-light-danger: #ff4d5e;
       --fader-color-lens: #1f1d1b;
       --fader-color-lens-rim: #1b1917;
+      --fader-color-lens-highlight: rgb(255 255 255 / 8%);
+      --fader-color-light-core: rgb(255 255 255 / 60%);
       --fader-color-focus: #d2b4f1;
       --fader-color-focus-edge: #121110;
       --fader-shadow-sunken-deep: inset 0 0.25rem 0.5rem rgb(0 0 0 / 70%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0.0625rem 0 rgb(255 248 235 / 14%);

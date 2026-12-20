@@ -6,6 +6,7 @@ export * from './components/Checkbox';
 export * from './components/Input';
 export * from './components/Keycap';
 export * from './components/Label';
+export * from './components/Led';
 export * from './components/Separator';
 export * from './components/Slider';
 export * from './components/Spinner';
