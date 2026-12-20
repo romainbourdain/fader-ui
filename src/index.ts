@@ -5,6 +5,7 @@ export * from './components/Checkbox';
 export * from './components/Input';
 export * from './components/Keycap';
 export * from './components/Label';
+export * from './components/Separator';
 export * from './components/Toggle';
 export { tokenVar } from './tokens/tokens';
 export type { BaseToken, ThemeToken, Token } from './tokens/tokens';
