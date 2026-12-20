@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Card } from './Card';
 import styles from './Card.module.css';
@@ -29,6 +30,26 @@ describe('Card', () => {
     expect(screen.getByRole('region', { name: 'Mixer' })).toBeTruthy();
     expect(screen.getByRole('article', { name: 'Night drive' })).toBeTruthy();
     expect(screen.getByTestId('plain').hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  // Invariant: the server HTML already names a section card by its Title and describes its link by
+  // the Description, before any effect runs. Breaks if the ids are only set by layout effects (they
+  // do not run on the server); the stories and axe only see the hydrated page.
+  it('links the title and description in the server render', () => {
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(
+      <Card.Root render={<section />}>
+        <Card.Title>
+          <Card.Link href="#a">Night drive</Card.Link>
+        </Card.Title>
+        <Card.Description>Eight tracks.</Card.Description>
+      </Card.Root>,
+    );
+    const section = container.querySelector('section');
+    const link = container.querySelector('a');
+    expect(container.querySelector('h3')?.id).toBe(section?.getAttribute('aria-labelledby'));
+    expect(container.querySelector('p')?.id).toBe(link?.getAttribute('aria-describedby'));
+    expect(section?.getAttribute('aria-labelledby')).toBeTruthy();
   });
 
   // Invariant: Card.Link makes a glass card interactive (its hit area covers the card) and is

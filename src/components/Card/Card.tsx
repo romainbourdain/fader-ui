@@ -1,5 +1,5 @@
 import { useRender } from '@base-ui/react/use-render';
-import { createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, isValidElement, useCallback, useContext, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentProps, Ref } from 'react';
 import styles from './Card.module.css';
 
@@ -8,6 +8,9 @@ export type CardTone = 'cream' | 'ink' | 'orange' | 'lilac';
 
 interface CardContextValue {
   variant: CardVariant;
+  /** Ids the Title and Description take unless given their own, so a server render already links them. */
+  defaultTitleId: string;
+  defaultDescriptionId: string;
   setTitleId: (id: string | undefined) => void;
   setDescriptionId: (id: string | undefined) => void;
   descriptionId: string | undefined;
@@ -33,7 +36,7 @@ function warn(message: string): void {
 const NAMEABLE = "section, article, [role]:not([role='none'], [role='presentation'], [role='generic'])";
 const NAMEABLE_ROLES = new Set(['none', 'presentation', 'generic']);
 
-/** A first guess from the props, so the server render is already right for the common cases. */
+/** A first guess from the props, so a server render is already right for `<section />` and `<article />`. */
 function nameableFromProps(render: unknown, role: string | undefined): boolean {
   if (role) return !NAMEABLE_ROLES.has(role);
   if (!isValidElement<{ role?: string }>(render)) return false;
@@ -73,8 +76,27 @@ export interface CardRootProps extends Omit<ComponentProps<'div'>, 'className'> 
  */
 function CardRoot({ variant = 'glass', tone, focusRing = 'outside', render, className, ref, ...props }: CardRootProps) {
   const parent = useContext(CardContext);
-  const [titleId, setTitleId] = useState<string | undefined>();
-  const [descriptionId, setDescriptionId] = useState<string | undefined>();
+  // The first render (on the server too) assumes a Title and a Description with the default ids;
+  // they register their real ids once mounted, and the references are dropped if they are absent.
+  const baseId = useId();
+  const defaultTitleId = `${baseId}title`;
+  const defaultDescriptionId = `${baseId}description`;
+  const [titleId, setTitleIdState] = useState<string | undefined>(defaultTitleId);
+  const [descriptionId, setDescriptionIdState] = useState<string | undefined>(defaultDescriptionId);
+  const registered = useRef({ title: false, description: false });
+  const setTitleId = useCallback((id: string | undefined) => {
+    registered.current.title = id !== undefined;
+    setTitleIdState(id);
+  }, []);
+  const setDescriptionId = useCallback((id: string | undefined) => {
+    registered.current.description = id !== undefined;
+    setDescriptionIdState(id);
+  }, []);
+  // Children's layout effects run first, so by now a mounted Title or Description has registered.
+  useLayoutEffect(() => {
+    if (!registered.current.title) setTitleIdState(undefined);
+    if (!registered.current.description) setDescriptionIdState(undefined);
+  }, []);
   const [interactive, setInteractive] = useState(false);
   const [nameable, setNameable] = useState(() => nameableFromProps(render, props.role));
   const element = useRef<HTMLElement>(null);
@@ -92,13 +114,22 @@ function CardRoot({ variant = 'glass', tone, focusRing = 'outside', render, clas
   }, [render, role]);
 
   const nested = variant === 'glass' && parent?.variant === 'glass';
-  const context: CardContextValue = { variant, setTitleId, setDescriptionId, descriptionId, setInteractive };
+  const context: CardContextValue = {
+    variant,
+    defaultTitleId,
+    defaultDescriptionId,
+    setTitleId,
+    setDescriptionId,
+    descriptionId,
+    setInteractive,
+  };
 
   const rendered = useRender({
     render,
     ref: ref ? [element, ref as Ref<HTMLElement>] : element,
     props: {
-      'aria-labelledby': nameable ? titleId : undefined,
+      // A consumer's own aria-label (or aria-labelledby, spread below) takes precedence.
+      'aria-labelledby': nameable && !props['aria-label'] ? titleId : undefined,
       ...props,
       'data-variant': variant,
       'data-tone': variant === 'module' ? tone : undefined,
@@ -133,7 +164,7 @@ export interface CardTitleProps extends Omit<ComponentProps<'h3'>, 'className'> 
 function CardTitle({ render, className, id, ref, ...props }: CardTitleProps) {
   const card = useContext(CardContext);
   const generated = useId();
-  const titleId = id ?? generated;
+  const titleId = id ?? card?.defaultTitleId ?? generated;
   const setTitleId = card?.setTitleId;
   useLayoutEffect(() => {
     setTitleId?.(titleId);
@@ -197,7 +228,7 @@ export interface CardDescriptionProps extends Omit<ComponentProps<'p'>, 'classNa
 function CardDescription({ className, id, ...props }: CardDescriptionProps) {
   const card = useContext(CardContext);
   const generated = useId();
-  const descriptionId = id ?? generated;
+  const descriptionId = id ?? card?.defaultDescriptionId ?? generated;
   const setDescriptionId = card?.setDescriptionId;
   useLayoutEffect(() => {
     setDescriptionId?.(descriptionId);

@@ -221,7 +221,7 @@ export const OnBackdrop: Story = {
   ),
 };
 
-function Item({ title, description, action, focusRing }: { title: string; description: string; action?: boolean; focusRing?: 'inset' }) {
+function Item({ title, description, action, badge, focusRing }: { title: string; description: string; action?: boolean; badge?: string; focusRing?: 'inset' }) {
   return (
     <Card.Root render={<article />} {...(focusRing ? { focusRing } : {})}>
       <Card.Header>
@@ -229,6 +229,11 @@ function Item({ title, description, action, focusRing }: { title: string; descri
           <Card.Link href="#">{title}</Card.Link>
         </Card.Title>
         <Card.Description>{description}</Card.Description>
+        {badge ? (
+          <Card.Aside>
+            <Badge>{badge}</Badge>
+          </Card.Aside>
+        ) : null}
       </Card.Header>
       {action ? (
         <Card.Footer>
@@ -239,12 +244,15 @@ function Item({ title, description, action, focusRing }: { title: string; descri
   );
 }
 
-/** Interactive glass cards (articles in a feed): the whole card is the link; the footer button stays separate. */
+/**
+ * Interactive glass cards (articles in a feed): the whole card is the link, the badge included; the
+ * footer button stays separate.
+ */
 export const Interactive: Story = {
   parameters: { width: '36rem' },
   render: () => (
     <div style={grid(2)}>
-      <Item title="Night drive" description="Eight tracks, 124 BPM." />
+      <Item title="Night drive" description="Eight tracks, 124 BPM." badge="New" />
       <Item title="Harbour" description="Four tracks, 92 BPM." action />
     </div>
   ),

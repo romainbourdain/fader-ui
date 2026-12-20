@@ -176,6 +176,10 @@ export const base = {
   // Stacking. Layers inside one control (its own stacking context): wall below face below content.
   'z-control-wall': '-2',
   'z-control-face': '-1',
+  // Inside an interactive card (card spec, *Interactive cards*): the link's hit area covers the card's
+  // content, and the controls and instrument modules in the card sit above it.
+  'z-card-link': '1',
+  'z-card-control': '2',
   // Page level: a dialog's scrim sits just below the floating layer.
   'z-scrim': '1000',
   'z-floating': '1001',

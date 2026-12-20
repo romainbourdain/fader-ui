@@ -21,7 +21,10 @@
     /* The title's line height; the aside is centred on its first line. */
     --_title-leading: 1.3;
 
-    /* Where an interactive card's focus ring box sits: on the card's border edge (outside ring). */
+    /*
+     * Where an interactive card's focus ring box sits, from the card's padding edge (inside the
+     * rim): on the card's border edge, for the ring outside.
+     */
     --_ring-inset: calc(-1 * var(--fader-border-width-hairline));
 
     position: relative;
@@ -57,6 +60,8 @@
       --_bg-opaque: var(--fader-color-glass-raised-opaque);
       --_bg-hover-opaque: var(--fader-color-glass-raised-hover-opaque);
 
+      /* Not a stacking context, so the controls inside it rise above an outer card's link. */
+      isolation: auto;
       backdrop-filter: none;
     }
 
@@ -118,9 +123,12 @@
       --_text-muted: var(--fader-color-lilac-text-muted);
     }
 
-    /* The ring drawn just inside the card's edge: the ring and its edge tone fit inside the card. */
+    /*
+     * The ring drawn just inside the card's edge: the box moves in by the ring's gap and width, so the
+     * edge tone's outer hairline lies on the rim and the ring just inside it.
+     */
     &[data-focus-ring='inset'] {
-      --_ring-inset: calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      --_ring-inset: calc(var(--fader-focus-gap) + var(--fader-border-width-focus));
     }
   }
 
@@ -206,19 +214,37 @@
     border-radius: var(--_radius);
   }
 
+  /* The hit area covers the card's content: its text, badges, a nested card that is not interactive. */
+  .link[data-stretched]::before {
+    z-index: var(--fader-z-card-link);
+  }
+
+  /* Concentric with the card: its radius less the box's distance from the card's border edge. */
   .link[data-stretched]::after {
     inset: var(--_ring-inset);
-    border-radius: calc(var(--_radius) - var(--_ring-inset));
+    border-radius: calc(var(--_radius) - var(--_ring-inset) - var(--fader-border-width-hairline));
     pointer-events: none;
   }
 
   /*
-   * Other controls in an interactive card stay above the link's hit area: positioned, they paint
-   * after it (it comes first, in the title). Zero specificity, so a control's own position wins.
+   * Controls, nested interactive cards and modules (which host instruments) stay above the link's
+   * hit area. Zero specificity, so a control's own position (an absolutely placed thumb) wins.
    */
   :where(.root[data-interactive])
-    :where(a[href], button, input, select, textarea, summary, label, [tabindex]):where(:not([data-stretched])) {
+    :where(
+      a[href],
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      label,
+      [tabindex],
+      .root[data-interactive],
+      .root[data-variant='module']
+    ):where(:not([data-stretched])) {
     position: relative;
+    z-index: var(--fader-z-card-control);
   }
 }
 
