@@ -70,7 +70,7 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 57 | `resizable` | Resizable | 3 | L | custom | - |  |
 | 58 | `sidebar` | Sidebar | 3 | L | custom | - |  |
 | 59 | `direction` | DirectionProvider | 3 | S | direction-provider | - |  |
-| 60 | `lever-switch` | LeverSwitch | 3 | M | switch | - | Metal toggle lever that flips up and down; on/off like `Switch`. Spec needed. |
+| 60 | `lever-switch` | LeverSwitch | 3 | M | switch | - | Metal toggle lever that flips up and down; on/off like `Switch` ([spec](specs/lever-switch.md)). |
 | 61 | `rotary-selector` | RotarySelector | 3 | M | radio-group | `knob` | Rotary switch that clicks between labelled positions; reuses the Knob cap and scale. Spec needed. |
 | 62 | `pad` | Pad | 3 | M | toggle | - | Square backlit pad, momentary or latching. Spec needed. |
 | 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass. Spec needed. |
