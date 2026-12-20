@@ -45,9 +45,12 @@ export interface FieldErrorProps extends Omit<ComponentProps<typeof BaseField.Er
 }
 
 /**
- * The error message, in danger caption type after a danger icon, shown while the field is invalid.
- * Without children it shows the validation message (the browser's, or what `Field.Root`'s `validate` returns);
- * `match="valueMissing"` (or another validity state) shows it only for that state, and `match` alone always shows it.
+ * The error message, in danger caption type after a danger icon. Base UI shows it when the control
+ * fails a check (its native constraints or `Field.Root`'s `validate`) or a form error names the field,
+ * and hides it while the field is disabled. `Field.Root invalid` alone does not show it: when you set
+ * the field invalid yourself, add `match`, which always shows it (disabled included).
+ * `match="valueMissing"` (or another validity state) shows it only for that state.
+ * Without children it shows the validation message (the browser's, or what `validate` returns).
  */
 function ErrorMessage({ className, ...props }: FieldErrorProps) {
   return (
