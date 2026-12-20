@@ -1,0 +1,204 @@
+@layer fader.components {
+  /*
+   * The root is the hit area and carries the focus ring: the bezel, and the light when there is
+   * one. Its own box-shadow stays free for the ring's edge tone.
+   */
+  .root {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--fader-switch-track-block-size) / 2);
+    border-radius: var(--fader-radius-pill);
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  /*
+   * The bezel: a pill recess round the track, with the Led socket's pair of edges: a dark rim
+   * (border) for pale surfaces and a pale edge line (outline) for dark ones.
+   */
+  .bezel {
+    --_edge: var(--fader-color-well-edge);
+
+    display: block;
+    padding: var(--fader-switch-inset);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-lens-rim);
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--_edge);
+    background-color: var(--fader-color-well);
+    box-shadow: var(--fader-shadow-sunken);
+  }
+
+  /* The track: the dark well interior when off; the orange fill fades in over it when on. */
+  .track {
+    position: relative;
+    display: block;
+    inline-size: var(--fader-switch-track-inline-size);
+    block-size: var(--fader-switch-track-block-size);
+    border-radius: var(--fader-radius-pill);
+
+    /* The fill: the orange face, shaded by its wall along the top edge under the bezel, brighter below. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: linear-gradient(
+        180deg,
+        var(--fader-color-orange-wall),
+        var(--fader-color-orange-face) 30%,
+        var(--fader-color-orange-face-top)
+      );
+      opacity: 0;
+      transition: opacity var(--fader-duration-slide) var(--fader-easing-out);
+    }
+  }
+
+  /*
+   * The cap: a round cream cap, raised low, with a dark outline and its wall below the face. It
+   * slides by its logical start inset, which follows the writing direction (a `:dir()` selector would
+   * be lowered to a language list by the build), and sinks by a transform, so each keeps its timing.
+   */
+  .cap {
+    --_size: calc(var(--fader-switch-track-block-size) - 2 * var(--fader-switch-inset));
+    --_travel: calc(var(--fader-switch-track-inline-size) - var(--fader-switch-track-block-size));
+    --_press: 0rem;
+
+    position: absolute;
+    inset-block-start: var(--fader-switch-inset);
+    inset-inline-start: var(--fader-switch-inset);
+    box-sizing: border-box;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-cream-rim);
+    border-block-end: var(--fader-depth-raised-low) solid var(--fader-color-cream-wall);
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-cap-outline);
+
+    /* A soft highlight band across the upper side of the curved cap. */
+    background-color: var(--fader-color-cream-face);
+    background-image: linear-gradient(
+      180deg,
+      var(--fader-color-cream-face),
+      var(--fader-color-cream-face-top) 30%,
+      var(--fader-color-cream-face) 85%
+    );
+    box-shadow: var(--fader-shadow-raised-low);
+    transform: translateY(var(--_press));
+    transition:
+      inset-inline-start var(--fader-duration-slide) var(--fader-easing-out),
+      transform var(--fader-duration-press) var(--fader-easing-press),
+      box-shadow var(--fader-duration-press) var(--fader-easing-press);
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring round the bezel and the light. */
+  .root:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* On: the cap slides to the end (it does not also sink) and the fill shows. */
+  .root[data-checked] {
+    & .track::before {
+      opacity: initial; /* fully shown */
+    }
+
+    & .cap {
+      inset-inline-start: calc(var(--fader-switch-inset) + var(--_travel));
+    }
+  }
+
+  /* The cap brightens slightly: its top tone all the way down (forced colours keep the solid cap). */
+  @media (hover: hover) and (forced-colors: none) {
+    .root:hover:not([data-disabled], [data-readonly]) .cap {
+      background-image: linear-gradient(180deg, var(--fader-color-cream-face-top), var(--fader-color-cream-face-top));
+    }
+  }
+
+  /* Pressed: the cap sinks by most of its wall, quickly; the springy easing plays on the way back up. */
+  .root:active:not([data-disabled], [data-readonly]) .cap {
+    --_press: calc(var(--fader-depth-raised-low) * var(--fader-depth-press-travel));
+
+    box-shadow: var(--fader-shadow-raised-low-pressed);
+    transition-timing-function: var(--fader-easing-out);
+  }
+
+  .root[data-readonly] {
+    cursor: default;
+  }
+
+  /* Invalid (a Base UI field, or aria-invalid): the edge line takes the danger text shade; the dark rim stays. */
+  .root:is([data-invalid], [aria-invalid='true']) .bezel {
+    --_edge: var(--fader-color-text-danger);
+  }
+
+  /* The shared fade; the light dims with the rest but keeps its state readable. */
+  .root[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track::before,
+    .cap {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (switch spec, *Accessibility*): the track is a canvas with a button-text outline
+   * and a solid button-text cap; on, it fills with the highlight colour and the cap takes the
+   * highlight text colour. Disabled parts are grey text. The cap's position stays the main cue.
+   */
+  @media (forced-colors: active) {
+    .bezel {
+      --_edge: transparent;
+
+      forced-color-adjust: none;
+      border-color: var(--fader-color-forced-button-text);
+      background-color: var(--fader-color-forced-canvas);
+      box-shadow: none;
+    }
+
+    .track::before {
+      background-color: var(--fader-color-forced-highlight);
+      background-image: none;
+    }
+
+    .cap {
+      border-color: var(--fader-color-forced-button-text);
+      outline: none;
+      background-color: var(--fader-color-forced-button-text);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .root[data-checked] .cap {
+      border-color: var(--fader-color-forced-highlight-text);
+      background-color: var(--fader-color-forced-highlight-text);
+    }
+
+    .root:is([data-invalid], [aria-invalid='true']) .bezel {
+      --_edge: transparent;
+    }
+
+    .root[data-disabled] {
+      & .bezel {
+        border-color: var(--fader-color-forced-gray-text);
+      }
+
+      & .cap {
+        border-color: var(--fader-color-forced-gray-text);
+        background-color: var(--fader-color-forced-gray-text);
+      }
+    }
+
+    .root:focus-visible {
+      outline-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
+    }
+  }
+}

@@ -1,0 +1,188 @@
+import { Field } from '@base-ui/react/field';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ComponentProps } from 'react';
+import { Label } from '../Label';
+import { Switch } from './Switch';
+
+const row = { display: 'flex', gap: '1.5rem', alignItems: 'center', flexWrap: 'wrap' } as const;
+// Inline placement: the switch first, its label right after it, half a track height apart.
+const item = { display: 'inline-flex', gap: '0.75rem', alignItems: 'center' } as const;
+const caption = { margin: 0, color: 'var(--fader-color-text-muted)', fontSize: 'var(--fader-font-size-caption)' } as const;
+const glass = {
+  display: 'grid',
+  gap: '1rem',
+  inlineSize: '22rem',
+  padding: '1rem',
+  borderRadius: 'var(--fader-radius-panel)',
+  border: 'var(--fader-border-width-hairline) solid var(--fader-color-glass-rim)',
+  outline: 'var(--fader-border-width-hairline) solid var(--fader-color-glass-outline)',
+  background: 'var(--fader-color-glass-surface)',
+} as const;
+/* Stand-ins for Card's module panels (not built yet): a material face with its rim. */
+const panel = (material: string) =>
+  ({
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '1rem',
+    borderRadius: 'var(--fader-radius-panel)',
+    borderTop: `var(--fader-border-width-hairline) solid var(--fader-color-${material}-rim)`,
+    background: `linear-gradient(180deg, var(--fader-color-${material}-face-top), var(--fader-color-${material}-face))`,
+    color: `var(--fader-color-${material}-text)`,
+    fontFamily: 'var(--fader-font-family-sans)',
+    fontWeight: 'var(--fader-font-weight-title)',
+  }) as const;
+
+/** A settings row: the label (and its description) at the start, the switch at the end of the row. */
+function SettingsRow({ label, description, ...props }: ComponentProps<typeof Switch> & { label: string; description?: string }) {
+  return (
+    <Field.Root style={{ display: 'grid', gridTemplateColumns: '1fr auto', columnGap: '1rem', alignItems: 'center' }}>
+      <Field.Label render={<Label />}>{label}</Field.Label>
+      <Switch {...props} />
+      {description ? (
+        <Field.Description style={{ ...caption, gridColumn: 1 }}>{description}</Field.Description>
+      ) : null}
+    </Field.Root>
+  );
+}
+
+const meta = {
+  title: 'Inputs/Switch',
+  component: Switch,
+  render: (args) => (
+    <Label style={item}>
+      <Switch {...args} />
+      Auto-save
+    </Label>
+  ),
+} satisfies Meta<typeof Switch>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Checked: Story = { args: { defaultChecked: true } };
+
+/** The optional light beside the track follows the switch: unlit when off, lit when on. */
+export const WithLight: Story = {
+  render: () => (
+    <div style={row}>
+      <Label style={item}>
+        <Switch light />
+        Monitor
+      </Label>
+      <Label style={item}>
+        <Switch light defaultChecked />
+        Monitor
+      </Label>
+    </div>
+  ),
+};
+
+export const Disabled: Story = {
+  render: () => (
+    <div style={row}>
+      <Label style={item}>
+        <Switch disabled />
+        Off
+      </Label>
+      <Label style={item}>
+        <Switch disabled defaultChecked light />
+        On
+      </Label>
+    </div>
+  ),
+};
+
+export const ReadOnly: Story = {
+  render: () => (
+    <div style={row}>
+      <Label style={item}>
+        <Switch readOnly />
+        Off
+      </Label>
+      <Label style={item}>
+        <Switch readOnly defaultChecked />
+        On
+      </Label>
+    </div>
+  ),
+};
+
+export const Invalid: Story = {
+  render: () => (
+    <Field.Root invalid style={{ display: 'grid', gap: '0.5rem', justifyItems: 'start' }}>
+      <Field.Label render={<Label />} style={item}>
+        <Switch />
+        Share usage data
+      </Field.Label>
+      <Field.Error match style={{ ...caption, color: 'var(--fader-color-text-danger)' }}>
+        Turn this on to join the beta.
+      </Field.Error>
+    </Field.Root>
+  ),
+};
+
+/** Settings rows on a glass form: labels and descriptions at the start, switches at the end. */
+export const SettingsOnGlass: Story = {
+  render: () => (
+    <div style={glass}>
+      <SettingsRow label="Auto-save" description="Saves the session every minute." defaultChecked />
+      <SettingsRow label="Metronome" description="Clicks on every beat while recording." />
+      <SettingsRow label="Input monitor" light defaultChecked />
+    </div>
+  ),
+};
+
+/** On every material: the bezel's dark rim or pale edge line keeps the track apart from the panel. */
+export const OnModules: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: '0.75rem', inlineSize: '22rem' }}>
+      {(['cream', 'orange', 'lilac', 'ink'] as const).map((material) => (
+        <div key={material} style={panel(material)}>
+          {material}
+          <span style={{ ...item, gap: '1.5rem' }}>
+            <label style={item}>
+              <Switch light />
+              Off
+            </label>
+            <label style={item}>
+              <Switch light defaultChecked />
+              On
+            </label>
+          </span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** Right to left: off rests on the right, on slides to the left, and the light sits at the left end. */
+export const RightToLeft: Story = {
+  render: () => (
+    <div dir="rtl" style={row}>
+      <Label style={item}>
+        <Switch light />
+        Off
+      </Label>
+      <Label style={item}>
+        <Switch light defaultChecked />
+        On
+      </Label>
+    </div>
+  ),
+};
+
+// Keyboard focus: the two-tone ring round the bezel and the light.
+export const Focused: Story = {
+  render: () => (
+    <Label style={item}>
+      <Switch light defaultChecked />
+      Monitor
+    </Label>
+  ),
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector<HTMLElement>('[role="switch"]')?.focus();
+  },
+};

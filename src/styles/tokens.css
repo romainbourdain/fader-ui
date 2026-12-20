@@ -27,6 +27,8 @@
     --fader-color-forced-button-text: ButtonText;
     --fader-color-forced-canvas: Canvas;
     --fader-color-forced-canvas-text: CanvasText;
+    --fader-color-forced-highlight-text: HighlightText;
+    --fader-color-forced-gray-text: GrayText;
     --fader-border-width-hairline: 0.0625rem;
     --fader-border-width-focus: 0.125rem;
     --fader-focus-gap: 0.25rem;
@@ -38,6 +40,9 @@
     --fader-slider-groove-size: 0.375rem;
     --fader-slider-thumb-length: 1rem;
     --fader-slider-thumb-breadth: 1.5rem;
+    --fader-switch-track-block-size: 1.5rem;
+    --fader-switch-track-inline-size: 2.875rem;
+    --fader-switch-inset: 0.125rem;
     --fader-blur-glass-surface: 1.5rem;
     --fader-blur-glass-floating: 2rem;
     --fader-blur-scrim: 0.25rem;

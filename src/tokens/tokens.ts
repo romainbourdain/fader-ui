@@ -101,6 +101,8 @@ export const base = {
   'color-forced-button-text': 'ButtonText',
   'color-forced-canvas': 'Canvas',
   'color-forced-canvas-text': 'CanvasText',
+  'color-forced-highlight-text': 'HighlightText',
+  'color-forced-gray-text': 'GrayText',
 
   'border-width-hairline': '0.0625rem',
   'border-width-focus': '0.125rem',
@@ -119,6 +121,12 @@ export const base = {
   'slider-groove-size': '0.375rem',
   'slider-thumb-length': '1rem',
   'slider-thumb-breadth': '1.5rem',
+  // Switch (switch spec, *Size*): the track is about 1.5x body text tall (never under the minimum
+  // target) and about 1.9x as wide as tall. The inset is about a tenth of the track's height: the
+  // gap between the cap and the track's edge, and the bezel's width around the track.
+  'switch-track-block-size': '1.5rem',
+  'switch-track-inline-size': '2.875rem',
+  'switch-inset': '0.125rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
