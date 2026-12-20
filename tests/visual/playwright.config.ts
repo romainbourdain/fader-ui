@@ -1,4 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+
+// Resolve `system-ui` to a font with real weights (see fonts.conf); inherited by workers and browsers.
+process.env.FONTCONFIG_FILE = fileURLToPath(new URL('./fonts.conf', import.meta.url));
 
 export default defineConfig({
   testDir: '.',
