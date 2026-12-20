@@ -45,27 +45,35 @@
     }
   }
 
-  /* Forced colours paint every dot in the same system colour, so the lit dot grows instead. */
+  /*
+   * Forced colours: the dots in the system text colour, the lit one in the highlight colour. It
+   * also grows, for palettes where the two colours are close.
+   */
   @keyframes dot-forced {
     0% {
+      color: var(--fader-color-forced-highlight);
       scale: 1.5;
     }
 
     50%,
     100% {
+      color: var(--fader-color-forced-canvas-text);
       scale: 1;
     }
   }
 }
 
 @layer fader.states {
+  /* Lit states use the system highlight colour (visual-language, *Accessibility*). */
   @media (forced-colors: active) {
     .dot {
+      forced-color-adjust: none;
+      color: var(--fader-color-forced-canvas-text);
       animation-name: dot-forced;
     }
   }
 
-  /* After the forced-colours rule, so reduced motion wins when both apply. A still ring: every dot muted. The label still says it is loading. */
+  /* After the forced-colours rule, so reduced motion wins when both apply. A still ring: every dot muted (the system text colour in forced colours). The label still says it is loading. */
   @media (prefers-reduced-motion: reduce) {
     .dot {
       animation: none;
