@@ -12,11 +12,11 @@ When you close an entry, remove its row in the same PR and run `bun run parity`;
 
 | # | Id | Gap | Needs | Notes |
 |---|---|---|---|---|
-| F1 | `visual-language` | Refine `src/tokens/tokens.ts` from [`docs/specs/visual-language.md`](specs/visual-language.md): material, surrounding, glass, light, focus and elevation tokens (see its *For the tokens PR*). | - | Spec merged; the tokens PR is an Implementer session. |
+| F1 | `visual-language` | Refine `src/tokens/tokens.ts` from [`docs/specs/visual-language.md`](specs/visual-language.md): material, surrounding, light, focus and elevation tokens (see its *For the tokens PR*). | - | Spec merged; the tokens PR is an Implementer session. |
 | F2 | `theme-customization` | RFC: how consumers customise colours (accent ramps, `[data-accent]`, a `createTheme` helper or documented token overrides). | F1 | Operator asked for this after the light and dark themes. RFC first, no code. |
 | F3 | `distribution` | Decide package name, npm publishing and versioning (changesets?). The licence is decided: MIT (2026-12-18). | - | **Human**: the operator decides. Until then the package stays `private`. |
 | F4 | `calibration` | After 10 merged component PRs, compare *Size* with real PR durations and recalibrate. | 10 PRs | Record the method and numbers in this file's header. |
-| F5 | `visual-language-standards` | `rules:` PR that points `docs/standards/styling.md` (*The hardware look*, which becomes the instrument and glass registers), the focus rule in `docs/standards/accessibility.md` (two-tone ring) and `docs/specs/keycap.md` at `docs/specs/visual-language.md`. | F1 | Rules PR (RFC-0000). |
+| F5 | `visual-language-standards` | `rules:` PR that points `docs/standards/styling.md` (*The hardware look*), the focus rule in `docs/standards/accessibility.md` (two-tone ring) and `docs/specs/keycap.md` at `docs/specs/visual-language.md`. | F1 | Rules PR (RFC-0000). |
 
 ## Components
 
