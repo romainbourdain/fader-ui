@@ -6,7 +6,7 @@
 
 A small status light, like an indicator lamp on a piece of hardware. It shows that something is on, active or in a given status, next to the thing it describes: in a panel header, beside a switch, on a key. It is an **instrument** part (see [visual-language.md](visual-language.md), *Two registers*).
 
-It is the one light of the library: **Keycap**, **Switch** and later **Level meter** render it instead of drawing their own. It is never interactive. To let the user turn something on, use `Switch` or `Keycap`; to show an amount, use `Progress` or a level meter.
+It is the library's status light: **Keycap** and **Switch** render it instead of drawing their own, and consumers place it anywhere else. The level meter does not render `Led`: it draws its own segments with the same shared light tokens (visual-language *Light colours*), so lit means the same thing everywhere. It is never interactive. To let the user turn something on, use `Switch` or `Keycap`; to show an amount, use `Progress` or a level meter.
 
 ## Anatomy
 
