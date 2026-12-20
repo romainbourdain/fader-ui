@@ -73,7 +73,7 @@ export interface Pair {
 }
 
 const materials = ['cream', 'ink', 'orange', 'lilac'] as const;
-const glassTints = ['surface', 'inset', 'raised', 'floating'] as const;
+const glassTints = ['surface', 'inset', 'raised', 'raised-hover', 'floating'] as const;
 
 /** Lowest ratio of one or two tones against every listed surface (two tones: the better one counts). */
 function worst(tokens: Tokens, tones: string[], surfaces: string[]): number {
@@ -104,7 +104,8 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   for (const role of ['text', 'text-muted', 'text-lilac', 'text-orange', 'text-success', 'text-warning', 'text-danger']) {
     add('Chrome text', `${role} on canvas, chassis and every glass tint`, [`color-${role}`], chrome, 4.5);
   }
-  add('Contrast neutral', 'contrast-text on contrast-fill', ['color-contrast-text'], ['color-contrast-fill'], 4.5);
+  add('Contrast neutral', 'contrast-text on contrast-fill, its hover and pressed', ['color-contrast-text'], ['color-contrast-fill', 'color-contrast-fill-hover', 'color-contrast-fill-pressed'], 4.5);
+  add('Tinted plates', 'plate-danger-text on plate-danger-hover', ['color-plate-danger-text'], ['color-plate-danger-hover'], 4.5);
   for (const plate of ['lilac', 'success', 'warning', 'danger']) {
     add('Tinted plates', `plate-${plate}-text on plate-${plate}`, [`color-plate-${plate}-text`], [`color-plate-${plate}`], 4.5);
   }
