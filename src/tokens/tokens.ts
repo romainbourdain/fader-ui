@@ -99,6 +99,7 @@ export const base = {
   'color-forced-highlight': 'Highlight',
   'color-forced-button-face': 'ButtonFace',
   'color-forced-button-text': 'ButtonText',
+  'color-forced-canvas': 'Canvas',
   'color-forced-canvas-text': 'CanvasText',
 
   'border-width-hairline': '0.0625rem',
@@ -182,8 +183,14 @@ export const base = {
 
   'key-min-inline-size': '7.5rem',
   'key-block-size': '6rem',
+  // Keycap's own status light, until Keycap moves onto Led (led spec, *Out of scope*).
   'led-inline-size': '1.375rem',
   'led-block-size': '0.4375rem',
+  // Led (led spec, *Size*): sized from the surrounding text. Round: about two thirds of the body
+  // text across. Pill: about one and a half body text heights long, four times as long as tall.
+  'led-round-size': '0.6875em',
+  'led-pill-inline-size': '1.5em',
+  'led-pill-block-size': '0.375em',
 } as const;
 
 type ThemeTokens = Record<string, string>;
@@ -345,6 +352,9 @@ export const light = {
   'color-lens': '#33302c',
   // Dark perimeter so a light keeps 3:1 against pale faces (WCAG 1.4.11).
   'color-lens-rim': palette.ink800,
+  // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
+  'color-lens-highlight': 'rgb(255 255 255 / 8%)',
+  'color-light-core': 'rgb(255 255 255 / 60%)',
 
   // Focus: a deep violet ring with a thin pale edge outside it.
   'color-focus': palette.lilac800,
@@ -367,6 +377,9 @@ export const light = {
   'shadow-glow':
     'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%)',
+  // A lit Led: the lens's recess shadow kept under its top edge, then the halo (led spec, *Socket*).
+  'shadow-glow-lens':
+    'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%), 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
   // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
   // is the outline). Its spread is computed from the ring's tokens where the theme is declared, so
   // they move together when overridden there; an override of focus-gap or border-width-focus
@@ -446,6 +459,9 @@ export const dark = {
   'color-light-danger': palette.red400,
   'color-lens': '#1f1d1b',
   'color-lens-rim': palette.ink800,
+  // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
+  'color-lens-highlight': 'rgb(255 255 255 / 8%)',
+  'color-light-core': 'rgb(255 255 255 / 60%)',
 
   // The reverse of the light theme: a pale lilac ring with a dark edge.
   'color-focus': palette.lilac300,
@@ -465,6 +481,8 @@ export const dark = {
   'shadow-glow':
     'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%)',
+  'shadow-glow-lens':
+    'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
   'shadow-focus-edge':
     '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies Record<keyof typeof light, string>;

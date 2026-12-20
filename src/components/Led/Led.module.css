@@ -1,0 +1,95 @@
+/* The lit core's colour, registered so it can fade (a plain custom property would snap). */
+@property --_led-core {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@layer fader.components {
+  /*
+   * One element draws the whole light: the socket's dark rim (border) and pale edge line (outline),
+   * the lens (background colour), the lit core and the domed highlight (two background layers) and
+   * the halo (box-shadow). Nothing is positioned, so text after the light paints above its halo.
+   */
+  .root {
+    /* The light colour while lit; the halo (shadow-glow-lens) takes it through currentcolor. */
+    --_light: var(--fader-color-light-on);
+
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--fader-led-round-size);
+    block-size: var(--fader-led-round-size);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-lens-rim);
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
+    background-color: var(--fader-color-lens);
+    background-image:
+      radial-gradient(ellipse 55% 55% at 50% 40%, var(--_led-core), transparent),
+      radial-gradient(ellipse 60% 45% at 50% 20%, var(--fader-color-lens-highlight), transparent);
+    box-shadow: var(--fader-shadow-lens);
+    color: var(--_light);
+    vertical-align: middle;
+
+    /* Off fades a little slower than on, like an afterglow. `color` carries the halo's colour. */
+    transition:
+      background-color var(--fader-duration-light-off) var(--fader-easing-out),
+      box-shadow var(--fader-duration-light-off) var(--fader-easing-out),
+      color var(--fader-duration-light-off) var(--fader-easing-out),
+      --_led-core var(--fader-duration-light-off) var(--fader-easing-out);
+
+    &[data-shape='pill'] {
+      inline-size: var(--fader-led-pill-inline-size);
+      block-size: var(--fader-led-pill-block-size);
+    }
+
+    &[data-tone='success'] {
+      --_light: var(--fader-color-light-success);
+    }
+
+    &[data-tone='warning'] {
+      --_light: var(--fader-color-light-warning);
+    }
+
+    &[data-tone='danger'] {
+      --_light: var(--fader-color-light-danger);
+    }
+  }
+}
+
+@layer fader.states {
+  /*
+   * Lit: the lens fills with the light, the core shows and the halo spreads, keeping the recess
+   * shadow. On is quicker than off, and a colour change while lit cross-fades with the on timing.
+   */
+  .root[data-lit] {
+    --_led-core: var(--fader-color-light-core);
+
+    background-color: var(--_light);
+    box-shadow: var(--fader-shadow-glow-lens);
+    transition-duration: var(--fader-duration-light-on);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root {
+      transition: none;
+    }
+  }
+
+  /* Forced colours (led spec): the socket is a system-text outline; lit is filled, unlit hollow. */
+  @media (forced-colors: active) {
+    .root {
+      forced-color-adjust: none;
+      border-color: var(--fader-color-forced-canvas-text);
+      outline-color: var(--fader-color-forced-canvas-text);
+      background-color: var(--fader-color-forced-canvas);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .root[data-lit] {
+      background-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
+    }
+  }
+}
