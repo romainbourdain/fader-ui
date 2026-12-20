@@ -38,7 +38,7 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 | 12 | `switch` | Switch | 1 | M | switch | `led` | Instrument: sunken pill track with its own bezel, a sliding cap, the orange fill when on and an optional LED. |
 | 13 | `card` | Card | 1 | S | custom | - | Glass surface by default (header, body, footer); `variant="module"` is the opaque hardware panel that hosts instruments. |
 | 14 | `fader` | Fader | 1 | M | slider | `docs/specs/fader.md`, `slider` | Vertical channel fader with a scale. |
-| 15 | `knob` | Knob | 1 | L | slider | `docs/specs/knob.md`, `slider` | Rotary control with a tick scale; angular pointer and keyboard input. |
+| 15 | `knob` | Knob | 1 | L | slider | `slider` | Rotary control with a tick scale; linear drag, wheel and keyboard input ([spec](specs/knob.md)). |
 | 16 | `field` | Field | 2 | M | field | `label`, `input` |  |
 | 17 | `textarea` | Textarea | 2 | S | custom | `label`, `input` |  |
 | 18 | `radio-group` | RadioGroup | 2 | S | radio-group | - |  |
