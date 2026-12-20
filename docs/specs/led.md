@@ -1,0 +1,93 @@
+# Led spec
+
+> Status: draft · Source: operator's reference screenshot (2026-12-18) and the public reference website listed in [clean-room.md](../standards/clean-room.md), viewed 2026-12-20 (its hardware showcase: lights on keys, on panel headers and in a row of three), described in our own words. Statements marked **Decision** are fader-ui choices that the reference does not show. · Gap: `led`
+
+## Purpose
+
+A small status light, like an indicator lamp on a piece of hardware. It shows that something is on, active or in a given status, next to the thing it describes: in a panel header, beside a switch, on a key, at the start of an alert. It is an **instrument** part (see [visual-language.md](visual-language.md), *Two registers*; the operator has since listed LED among the instruments).
+
+It is the one light of the library: **Keycap**, **Switch** and later **Level meter** and **Alert** render it instead of drawing their own. It is never interactive. To let the user turn something on, use `Switch` or `Keycap`; to show an amount, use `Progress` or a level meter.
+
+## Anatomy
+
+From back to front, all drawn by the component:
+
+1. **Socket**: a small recess cut into the surface the light sits on, the same shape as the lens and slightly larger. Its top inner edge is dark and its bottom lip catches a faint highlight (*Light*, recessed parts). The socket's dark rim is what keeps the light visible on any face. **Decision:** the socket is always drawn, so the light reads the same on a cream key, an orange module, an ink panel or a glass surface.
+2. **Lens**: the light's body, filling the socket. Unlit, it is a dark, slightly domed lens with a small soft highlight on its upper part, still clearly visible. Lit, it is filled with the light colour.
+3. **Core**: when lit, the brightest zone of the lens, a little paler than the lens colour, centred slightly above the middle.
+4. **Halo**: when lit, a short glow on the surface around the socket, in the light colour. It extends roughly half the light's height beyond the socket, never more.
+
+All four parts are one visual unit. See *Accessibility* for when the unit is hidden and when it is announced.
+
+## States and variants
+
+- **Unlit / lit.** Unlit is the dark lens with no core and no halo. Lit adds the colour, the core and the halo. The two differ by brightness and by the halo, not by hue alone.
+- **Colours** (the light colours of visual-language *Light colours*):
+  - **On** (default): the pale, warm yellow-white "on" light. It stays distinct from the orange material, so a lit light on an orange module still reads as light.
+  - **Success**: green.
+  - **Warning**: saturated amber, clearly deeper and more yellow-orange than the on light.
+  - **Danger**: red, with a hue far enough from the orange material that it is not mistaken for it.
+
+  **Decision:** the unlit lens is the same neutral dark lens for every colour. Colour only exists while lit, so "off" looks the same whatever the light means.
+- **Shapes:**
+  - **Round** (default for a standalone light): a circle. Used on panel headers, in rows of status lights, in alerts.
+  - **Pill**: a short horizontal pill, about four times as wide as tall. Used on keys (Keycap's status light) and anywhere the light sits along an edge.
+- **Size. Decision:** no size prop. The light is sized from the text around it: a round light is about two thirds of the body text height across; a pill is about one and a half body text heights long. A host component (Keycap) may size its pill to its own proportions (a fifth of the key width, as the keycap spec says).
+- **Inside a disabled control:** the host fades it with the shared disabled opacity, and it dims but keeps its lit or unlit state readable (visual-language *Shared states*). The light itself has no disabled state.
+
+## Interaction and keyboard
+
+None. The light is not focusable and takes no pointer or keyboard input. It changes only when its `lit` state changes.
+
+There is no Base UI part for a status light; this is a custom, presentational component (accessibility standard, *Behaviour* 2).
+
+## Motion
+
+- **Light on:** the core and halo fade in quickly, about 160 ms.
+- **Light off:** a little slower, about 250 ms, like an afterglow.
+- **Colour change while lit:** a cross-fade with the light-on timing.
+- **Reduced motion:** the light switches on and off instantly, with no fade.
+
+**Decision:** no blinking or pulsing mode (see *Out of scope*).
+
+## Visual description
+
+- **Material:** emitted light (visual-language *Light*, *Materials*). The lens is glassy and domed: the small highlight on the upper part of the lens follows the key light from above, in both states.
+- **Socket depth:** shallow. The rim is a thin dark ring, roughly a tenth of the light's height, all around.
+- **Halo:** short and soft. On pale faces it is a gentle tint. In the dark theme it reads stronger, because there is less ambient light (visual-language *Light*). A large light may faintly tint the nearby surface; at the sizes above it does not.
+- **Rows:** lights placed side by side (as a status row in a panel header) are separated by about one light's width, and sit at the top-right of a panel, on the same line as its title (visual-language *Typography*, placement). Laying out the row is up to the consumer.
+
+### On a Card `module` panel
+
+The socket is cut into the panel's material. The halo tints the panel face slightly around the light. On an orange module, the on light (pale yellow-white) and the dark rim keep it apart from the orange face.
+
+### On a glass surface
+
+The socket keeps its own dark rim and the lens is opaque, so the light never shows the blurred content behind the glass. The halo stays short, so it does not spread a coloured patch across the glass. The socket's bottom lip highlight is kept: it is what separates the light from a dark background showing through.
+
+## Accessibility
+
+**Two modes. Decision:**
+
+1. **Decorative** (default): the whole light is `aria-hidden`. Use it when the state is already given elsewhere: by its host (Keycap's `aria-pressed`, Switch's `aria-checked`) or by visible text next to it ("Connected"). Keycap and Switch always use this mode.
+2. **Meaningful:** when the consumer gives the light a text label, it is exposed as an image (`role="img"`) whose accessible name is that label, which describes the status in words ("Recording", "Connection lost"). The label must change with the status; the colour and lit state are never the only way to know it. The light does not announce changes: if a status change must be announced, the consumer puts the status text in a live region (out of scope here).
+
+**Colour is never the only cue.** Lit and unlit differ by brightness and halo, and in forced colours by filled versus hollow (below). Status colours (success, warning, danger) always come with text or an icon, from the label in meaningful mode or from visible text next to a decorative light.
+
+**Contrast risks**, to be measured in both themes and on every material:
+
+- **Lit light on a pale face** (the on light on cream, or on a glass surface over a light canvas): the lit lens alone can fall well under 3:1. The socket's dark rim must reach 3:1 against the face, as in the keycap spec.
+- **Unlit light on a dark face** (ink panel, dark glass): the dark lens can disappear into the face. The socket's bottom lip highlight, or the rim, must reach 3:1 against the face.
+- **Lit versus unlit:** the lit core and the unlit lens must differ by at least 3:1, so the state reads without the halo (the halo is decoration, not the signal).
+- **Warning versus on, and danger versus orange:** the hues must stay clearly apart (visual-language *Light colours*), and they still never carry meaning without text.
+- **Halo on text:** the halo must not lower the contrast of a label next to the light below 4.5:1.
+
+**Forced colours:** gradients and glows disappear. The socket becomes a visible system-colour outline (`CanvasText`). Lit, the lens is filled with a system highlight colour; unlit, it is hollow. Filled versus hollow is the state cue.
+
+## Out of scope
+
+- **Blinking, pulsing or "activity" animation.** A consumer can toggle `lit` themselves; a built-in mode would need flash-rate rules (WCAG 2.3.1) and a reduced-motion design of its own. It can be a later gap.
+- **Light bars and segment rows** that show an amount: that is `LevelMeter`.
+- **Custom colours** beyond on, success, warning and danger: theming belongs to gap F2.
+- **A status-row component** grouping several lights with a shared label.
+- **Moving Keycap onto this component:** that is a separate refactor PR once `Led` exists; Keycap's look must not change in it.
