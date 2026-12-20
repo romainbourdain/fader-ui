@@ -74,7 +74,7 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 61 | `rotary-selector` | RotarySelector | 3 | M | radio-group | `knob` | Rotary switch that clicks between labelled positions; reuses the Knob cap and scale. Spec needed. |
 | 62 | `pad` | Pad | 3 | M | toggle | - | Square backlit pad, momentary or latching. Spec needed. |
 | 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass. Spec needed. |
-| 64 | `tube-digits` | TubeDigits | 3 | M | custom | - | Numerals glowing inside glass tubes; reduced-motion fallback. Spec needed. |
+| 64 | `tube-digits` | TubeDigits | 3 | M | custom | - | Numerals that glow inside clear glass tubes, one tube per digit; reduced-motion fallback. Spec needed. |
 | 65 | `photo` | Photo | 3 | M | custom | - | An image as a print (white paper border, tape) or on a screen (scanlines). Spec needed. |
 | 66 | `embossed-label` | EmbossedLabel | 3 | S | custom | - | Plastic label tape with raised letters. Spec needed. |
 | 67 | `rack` | Rack | 3 | M | custom | `card` | The chassis as a component: modules in a frame with rack ears. Spec needed. |
