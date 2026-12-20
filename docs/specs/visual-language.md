@@ -13,7 +13,7 @@ It contains no values. Colours are given by role and family, and sizes as ratios
 fader-ui speaks in two registers (see *Two registers*). **Instruments**, the parts meant to be showcased, are physical objects. **Everything else is glass**: calm, translucent and readable. Principles 1 to 6 govern instruments; 7 and 8 govern glass; light (3) is shared.
 
 1. **Every element is a physical part.** It is a panel, a control, an indicator or a display, and it looks like something you could build. Nothing floats without a reason, and nothing is just a flat coloured rectangle.
-2. **Depth means something.** Raised parts can be pushed or moved. Sunken parts hold a value or a reading (tracks, screens). Flush parts are printed or static (legends, scales). A component's height on the panel tells you how to use it. There is one deliberate exception: `Kbd` is a raised key that only depicts a key and does nothing.
+2. **Depth means something.** Raised parts can be pushed or moved. Sunken parts hold a value or a reading (tracks, screens). Flush parts are printed or static (legends, scales). A component's height on the panel tells you how to use it. There are two deliberate exceptions: `Kbd` is a raised key that only depicts a key and does nothing, and (**Decision (operator, 2026-12-21)**) the raised letters of `EmbossedLabel` are relief on a label strip stuck flat on the panel; they are not controls.
 3. **One light, from above.** Every highlight, edge and shadow agrees with a single light source above the panel and slightly in front of it.
 4. **A whole module has one material.** Colour comes from the object itself (an orange panel, a lilac key), not from thin accent strokes on a neutral surface.
 5. **State is physical.** On, pressed or selected is shown by position (lower, latched, moved) and by light (lit, glowing), with colour only as a third cue.
@@ -28,7 +28,7 @@ fader-ui speaks in two registers (see *Two registers*). **Instruments**, the par
 This stack describes instruments. The glass register has its own, shorter stack (canvas → glass surface → inset or raised glass → floating glass), described in *Glass register*. Instruments sit either on a module panel or directly on a glass surface.
 
 1. **Canvas**: the page or app background. It has no texture and no light of its own.
-2. **Chassis** (optional): a large rounded tray that groups panels, slightly darker than the canvas and edged with a thin lighter rim. Panels sit inside it with narrow, even gutters.
+2. **Chassis** (optional): a large rounded tray that groups panels, slightly darker than the canvas and edged with a thin lighter rim. Panels sit inside it with narrow, even gutters. `Rack` is the component that draws it.
 3. **Panel**: a module face (the `module` variant of `Card`). It is raised slightly off the chassis or canvas, with a soft, short shadow below it.
 4. **Well**: a recess cut into a panel, holding keys, a screen, a readout or a track. Its top inner edge is dark and its bottom lip catches a faint highlight.
 5. **Control**: a raised part on a panel or inside a well, such as a key, a knob, a switch cap or a slider thumb.
@@ -68,8 +68,12 @@ Pressing a raised control moves it down by most of its wall height: the wall sho
 | Metal | knob caps, screw heads | fine circular brushing that catches a sweeping highlight; knurled or ridged edge on knobs; small domed heads on screws |
 | Printed ink | scales, ticks, legends, units | flat, sits on the material with no depth; same family as the label colour |
 | Light | LEDs, pixels, grille lights | emissive: core plus halo, see *Light* |
+| Clear glass | tube envelopes (Tube digits), the cover glass over a gauge dial | mostly transparent, so what is behind it reads through: the glowing digits, or a gauge's printed dial; a soft vertical highlight band along the curve facing the light, a faint rim at the top, and a dark socket at the base. **Decision (operator, 2026-12-21):** tubes stand in a dark well inside a bezel, so their glow always has a dark background; the panel shows only around the bezel |
+| Paper | the border of a printed photo (Photo) | matte off-white, flat, no gloss and no wall; it reads as paper through its thinness and a soft, slightly uneven drop shadow, as if the print does not lie perfectly flat |
+| Tape | a strip holding a print (Photo) | translucent, matte and slightly warm, so the paper and the image show through it; short, slightly crooked, with jagged torn ends |
+| Scanlines | a picture on a screen (Photo) | fine, evenly spaced horizontal dark lines drawn over the image, as on an old television; the image stays recognisable between them; drawn, never a bitmap |
 
-**Glass** comes in three forms that must not be confused: dark display glass (instruments only), frosted glass (the whole glass register) and the scrim behind a modal dialog (a smoked, slightly blurred layer that dims what is behind it). Text never sits on frosted glass without the readability guards in *Glass register*.
+**Glass** comes in four forms that must not be confused: dark display glass (instruments only), clear glass (tube envelopes and gauge covers), frosted glass (the whole glass register) and the scrim behind a modal dialog (a smoked, slightly blurred layer that dims what is behind it). Text never sits on frosted glass without the readability guards in *Glass register*.
 
 ## Colour roles
 
@@ -159,9 +163,9 @@ These apply to every interactive component unless its own spec says otherwise.
 
 ## Ornament and iconography
 
-- **Ornaments** are optional, always decorative (`aria-hidden`) and rationed. They are: screw heads in panel corners (at most two per panel), short rows of tick marks or striped tags, tick scales around knobs and beside faders (two lengths: major and minor), perforated grilles, and small "−"/"+" marks at the ends of a scale. They belong to instruments and module panels, never to glass.
+- **Ornaments** are optional, always decorative (`aria-hidden`) and rationed. They are: screw heads in panel corners (at most two per panel) and on rack ears (`Rack`), short rows of tick marks or striped tags, tick scales around knobs and beside faders (two lengths: major and minor), perforated grilles, and small "−"/"+" marks at the ends of a scale. They belong to instruments and module panels, never to glass.
 - **Icons and glyphs** are line drawings made for fader-ui (clean-room rule 17). Stroke weight matches the label weight next to them, ends are rounded, and they are drawn in the label colour.
-- **No photographic textures or bitmaps.** Every material effect is drawn with gradients, shadows and shapes, so it scales and themes.
+- **No photographic textures or bitmaps.** Every material effect is drawn with gradients, shadows and shapes, so it scales and themes. `Photo` shows an image the app supplies; its paper border, tape and scanlines are drawn like every other material.
 
 ## Motion
 
@@ -191,7 +195,7 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 
 **Decision (operator, 2026-12-20):** fader-ui speaks in two registers. Only the parts meant to be showcased are physical objects. The everyday interface around them is calm glass, so that an app built with the library stays readable.
 
-- **Instrument**: Keycap, Knob, Fader, Slider, Progress, Switch, LED, Level meter, Flip clock, Dot matrix, Kbd, and the `module` variant of Card. Everything in *Space and depth*, *Light* and *Materials* (except frosted glass) applies to them: walls, rims, material faces, legends and ornaments. Large instruments (keys, knobs, fader caps) are *raised high*; small parts (switch caps, slider thumbs, `Kbd`) are *raised low*. Every instrument must read both on a module panel and directly on glass: its tracks, screens, caps and lights keep 3:1 against whatever it sits on (a module panel, glass or the canvas), with a bezel, a plate or a well where its own spec calls for one.
+- **Instrument**: Keycap, Knob, Fader, Slider, Progress, Switch, LED, Level meter, Flip clock, Dot matrix, Kbd, the `module` variant of Card, and (**Decision (operator, 2026-12-21)**) Lever switch, Rotary selector, Pad, Gauge, Tube digits, Photo, Embossed label, Rack and Channel strip. Everything in *Space and depth*, *Light* and *Materials* (except frosted glass) applies to them: walls, rims, material faces, legends and ornaments. Large instruments (keys, knobs, fader caps) are *raised high*; small parts (switch caps, slider thumbs, `Kbd`) are *raised low*. Every instrument must read both on a module panel and directly on glass: its tracks, screens, caps and lights keep 3:1 against whatever it sits on (a module panel, glass or the canvas), with a bezel, a plate or a well where its own spec calls for one.
 - **Glass**: every other component (buttons, fields, checkboxes, tabs, menus, dialogs, tables, cards by default…). See *Glass register*.
 - The registers meet by design: a glass app hosts instruments, either directly or on a module panel, as a hardware showcase sits in a calm page. A glass component never gains walls or material faces, and an instrument is never frosted.
 
@@ -250,6 +254,9 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
 | Scroll area, Resizable | glass | a thin pill thumb at 3:1 against what it sits on; a resize handle is a hairline with a small raised grip |
 | Sidebar | glass | a full-height glass surface; its items behave like menu rows, and the current one takes the glass selected state |
 | Keycap, Knob, Fader, LED, Level meter, Flip clock, Dot matrix | instrument | see their own specs |
+| Lever switch, Rotary selector, Pad, Gauge, Tube digits, Embossed label | instrument | see their own specs (**Decision (operator, 2026-12-21)**) |
+| Photo | instrument | an image as a physical object: a print on paper held by tape, or a picture on a screen with horizontal scanlines (see its spec) |
+| Rack, Channel strip | instrument | layouts that hold module panels and instruments: the chassis with rack ears, and a tall channel module (see their specs) |
 
 A component not listed here is glass. Each interactive part inside it takes the treatment of the closest listed part (a button, a field, a menu row). A new instrument needs an operator decision and a spec.
 
@@ -283,6 +290,7 @@ The Implementer turns this spec into values in `src/tokens/tokens.ts`. The group
 - Glass: the four tints (surface, inset, raised, floating) per theme, the rim and the light theme's outer outline, the separator edge tone, the field edge (3:1), the blur amounts (surface and floating), and the opaque fallback for each tint.
 - Contrast neutral: its fill and its text, per theme. Tinted plates: lilac, success, warning and danger, per theme, each with a text shade at 4.5:1 on the plate.
 - Light: on, pixel yellow, pixel orange, pixel lilac, success, warning, danger, plus the unlit lens.
+- Clear glass, paper, tape and scanlines: the roles their specs name (glass highlight and socket; paper face and shadow; tape tint and opacity; scanline tone and spacing).
 - Focus: the two ring tones and the gap width.
 - Shadows per instrument elevation level (sunken deep, sunken, raised low, raised high, panel), the pressed and latched variants of the two raised levels, the glow halo, and the one floating glass shadow.
 - Depth: the wall height of raised low and raised high, the gutter, the well inset, and the glass press scale.
@@ -300,5 +308,4 @@ Values are fader-ui's own picks, checked for contrast in both themes. None is sa
 - Consumer theming (accent ramps, custom materials). That is gap F2.
 - Sound, haptics, and bitmap textures.
 - Reference-only pieces with no catalogue entry (patch cables, paper receipts). They inform the light and material rules above but are not planned as components.
-- The chassis as a component. It is described here so panels look right inside one, but no gap owns it yet; a layout gap can add it later.
 - Canvas glows behind glass. They are an app's choice (see *Glass register*); the library may offer a helper later.

@@ -43,6 +43,16 @@ export const catalog: CatalogItem[] = [
   { id: 'level-meter', component: 'LevelMeter', source: 'fader', group: 'hardware', base: 'meter', priority: 2, size: 'M', needsSpec: true, note: 'Segmented level meter and dotted speaker-grille display.' },
   { id: 'flip-clock', component: 'FlipClock', source: 'fader', group: 'hardware', base: 'custom', priority: 2, size: 'L', needsSpec: true, note: 'Split-flap digits for times and counters; reduced-motion fallback.' },
   { id: 'dot-matrix', component: 'DotMatrix', source: 'fader', group: 'hardware', base: 'custom', priority: 2, size: 'L', needsSpec: true, note: 'Dot-matrix screen that renders glyphs and pixel art.' },
+  // Operator decision 2026-12-21: more instruments in the same family (docs/specs/visual-language.md, *Two registers*).
+  { id: 'lever-switch', component: 'LeverSwitch', source: 'fader', group: 'hardware', base: 'switch', priority: 3, size: 'M', needsSpec: true, note: 'Metal toggle lever that flips up and down on a panel; an on/off setting like Switch.' },
+  { id: 'rotary-selector', component: 'RotarySelector', source: 'fader', group: 'hardware', base: 'radio-group', priority: 3, size: 'M', needsSpec: true, note: 'Rotary switch that clicks between labelled positions; one choice of a few. Shares the Knob cap.' },
+  { id: 'pad', component: 'Pad', source: 'fader', group: 'hardware', base: 'toggle', priority: 3, size: 'M', needsSpec: true, note: 'Square backlit pad that lights when struck; momentary or latching.' },
+  { id: 'gauge', component: 'Gauge', source: 'fader', group: 'hardware', base: 'meter', priority: 3, size: 'M', needsSpec: true, note: 'Analogue dial with a needle over a printed scale, under glass.' },
+  { id: 'tube-digits', component: 'TubeDigits', source: 'fader', group: 'hardware', base: 'custom', priority: 3, size: 'M', needsSpec: true, note: 'Numerals that glow inside clear glass tubes, one tube per digit.' },
+  { id: 'photo', component: 'Photo', source: 'fader', group: 'display', base: 'custom', priority: 3, size: 'M', needsSpec: true, note: 'An image as a physical object: a print with a white paper border and a strip of tape, or a screen with horizontal scanlines.' },
+  { id: 'embossed-label', component: 'EmbossedLabel', source: 'fader', group: 'hardware', base: 'custom', priority: 3, size: 'S', needsSpec: true, note: 'Strip of plastic label tape with raised letters, stuck on a module.' },
+  { id: 'rack', component: 'Rack', source: 'fader', group: 'layout', base: 'custom', priority: 3, size: 'M', needsSpec: true, note: 'The chassis as a component: module panels stacked in a frame with rack ears and screws.' },
+  { id: 'channel-strip', component: 'ChannelStrip', source: 'fader', group: 'hardware', base: 'custom', priority: 3, size: 'M', needsSpec: true, note: 'Mixing-desk channel: a tall module that lays out knobs, a fader, a level meter, keys and LEDs.' },
   { id: 'led-activity', component: 'LedActivity', source: 'fader', group: 'hardware', base: 'custom', priority: 4, size: 'M', needsSpec: true, note: 'Blinking, pulsing and chasing activity lights for Led; WCAG 2.2.2, 2.3.1 and reduced motion. Its spec may rename it or fold it into Led.' },
 
   // ---- shadcn catalogue: actions ----
