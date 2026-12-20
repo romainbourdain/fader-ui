@@ -15,11 +15,11 @@ When you close an entry, remove its row in the same PR and run `bun run parity`;
 | F2 | `theme-customization` | RFC: how consumers customise colours (accent ramps, `[data-accent]`, a `createTheme` helper or documented token overrides). | F1 | Operator asked for this after the light and dark themes. RFC first, no code. |
 | F3 | `distribution` | Decide package name, npm publishing and versioning (changesets?). The licence is decided: MIT (2026-12-18). | - | **Human**: the operator decides. Until then the package stays `private`. |
 | F4 | `calibration` | After 10 merged component PRs, compare *Size* with real PR durations and recalibrate. | 10 PRs | Record the method and numbers in this file's header. |
-| F5 | `visual-language-standards` | `rules:` PR that points `docs/standards/styling.md` (*The hardware look*), the focus rule in `docs/standards/accessibility.md` (two-tone ring) and `docs/specs/keycap.md` at `docs/specs/visual-language.md`. | F1 | Rules PR (RFC-0000). `styling.md` still names tokens that F1 renamed (`color-key-orange-top`, `shadow-key-ambient-pressed`, `duration-fast`, `--fader-key-depth`); the ring's two tones are `color-focus` and `color-focus-edge`, its gap `focus-gap`. |
+| F6 | `focus-ring` | Add the `shadow-focus-edge` token (the edge tone filling the gap and a hairline outside the ring) and draw the focus of every component that exists by then in two tones, as `docs/standards/accessibility.md` *Visual* 2 says: move each raised instrument's wall inside its box (Keycap's today) and its own shadows off the focused element. Also default Keycap's tone to the theme's neutral (keycap spec, *Tones*). | F5 | Code PR after the rules PR. Compute the shadow's spread in `tokens.ts` from `focus-gap`, `border-width-focus` and `border-width-hairline` so it cannot drift. The focus pair in `scripts/contrast.ts` already checks the two tones; also measure, on a screenshot, the ring against the gap under a raised key, where the wall's drop shadow darkens the edge tone. |
 
 ## Components
 
-Every component below also needs F1 and F5: it is built on the visual-language tokens and standards, not on the provisional ones.
+Every component below also needs F5: it is built on the visual-language tokens and standards, not on the provisional ones. F6 does not block them: until it lands they draw the focus ring alone, and F6 adds the edge to every component that exists by then.
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
