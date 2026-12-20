@@ -45,7 +45,7 @@
   /* The fill: orange material inset from the edge by a hairline of dark interior, lit along its top. */
   .indicator {
     box-sizing: border-box;
-    border-block: var(--fader-border-width-hairline) solid transparent;
+    border: var(--fader-border-width-hairline) solid transparent;
     border-radius: var(--fader-radius-pill);
     background-color: var(--fader-color-orange-face);
     background-image: linear-gradient(180deg, var(--fader-color-orange-face-top), var(--fader-color-orange-face));
@@ -69,11 +69,14 @@
       transform var(--fader-duration-press) var(--fader-easing-out),
       box-shadow var(--fader-duration-press) var(--fader-easing-out);
 
-    /* The thumb is narrower than the minimum target: widen what the pointer can grab. */
+    /*
+     * The thumb is narrower than the minimum target: widen what the pointer can grab. Its insets
+     * start inside the borders (the thumb is absolutely positioned), so the block insets add them back.
+     */
     &::before {
       content: '';
       position: absolute;
-      inset-block: 0;
+      inset-block: calc(-1 * var(--fader-border-width-hairline)) calc(-1 * var(--fader-depth-raised-low));
       inset-inline: calc((var(--fader-slider-thumb-length) - var(--fader-target-size-min)) / 2);
     }
   }
@@ -89,16 +92,18 @@
 
   /*
    * Two-tone ring round the focused thumb, drawn on a pseudo-element that covers the whole cap
-   * (face and wall), so the cap keeps its own outline and shadow under the ring.
+   * (face, wall and the cap's outline), so the cap keeps its own outline and shadow under the ring
+   * and the ring's edge tone ends a hairline outside it, as on every other control.
    */
   .thumb:has(:focus-visible)::after {
     content: '';
     position: absolute;
-    inset-block: calc(-1 * var(--fader-border-width-hairline)) calc(-1 * var(--fader-depth-raised-low));
-    inset-inline: 0;
+    inset-block: calc(-2 * var(--fader-border-width-hairline))
+      calc(-1 * (var(--fader-depth-raised-low) + var(--fader-border-width-hairline)));
+    inset-inline: calc(-1 * var(--fader-border-width-hairline));
     border-radius: inherit;
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
-    outline-offset: calc(var(--fader-focus-gap) + var(--fader-border-width-hairline));
+    outline-offset: var(--fader-focus-gap);
     box-shadow: var(--fader-shadow-focus-edge);
   }
 
@@ -128,14 +133,30 @@
   }
 
   /*
-   * Forced colours drop the fills and shadows but keep borders and outlines in the system text
-   * colour: the groove stays an outline (its edge line), the thumb an outlined block, and the fill
-   * becomes a solid bar drawn with borders that fill its height.
+   * Forced colours (fader spec, *Accessibility*): the groove keeps its edge line as an outline in
+   * the system text colour, the fill takes the highlight colour, the thumb is a button face with a
+   * button-text border, and the focus ring is in the highlight colour.
    */
   @media (forced-colors: active) {
     .indicator {
-      border-block: calc(var(--fader-slider-groove-size) / 2) solid currentcolor;
+      forced-color-adjust: none;
+      border-color: transparent;
+      background-color: var(--fader-color-forced-highlight);
       background-image: none;
+    }
+
+    .thumb {
+      forced-color-adjust: none;
+      border-color: var(--fader-color-forced-button-text);
+      outline-color: var(--fader-color-forced-button-text);
+      background-color: var(--fader-color-forced-button-face);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .thumb:has(:focus-visible)::after {
+      outline-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
     }
   }
 }

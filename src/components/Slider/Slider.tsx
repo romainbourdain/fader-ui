@@ -12,7 +12,8 @@ const merge = (own: string | undefined, className: string | undefined) => (class
 export interface SliderRootProps extends Omit<ComponentProps<typeof BaseSlider.Root>, 'className' | 'orientation' | 'thumbAlignment'> {
   /**
    * Turns a value into text. The thumb reads it out (`aria-valuetext`) and `Slider.Value` shows it,
-   * so both always say the same. Without it, the formatted number is used.
+   * so both always say the same. Without it, the formatted number is used. In a range, also give
+   * each thumb its own name with `getAriaLabel`, since the formatted text no longer says which end it is.
    */
   formatValue?: SliderFormatValue;
   /** Extra class names, appended after the component's own class. */

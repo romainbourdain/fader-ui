@@ -21,6 +21,9 @@
     --fader-well-inset: 0.75rem;
     --fader-scale-glass-press: 0.98;
     --fader-scale-floating-enter: 0.97;
+    --fader-color-forced-highlight: Highlight;
+    --fader-color-forced-button-face: ButtonFace;
+    --fader-color-forced-button-text: ButtonText;
     --fader-border-width-hairline: 0.0625rem;
     --fader-border-width-focus: 0.125rem;
     --fader-focus-gap: 0.25rem;

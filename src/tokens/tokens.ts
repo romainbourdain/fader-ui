@@ -91,6 +91,12 @@ export const base = {
   'scale-glass-press': '0.98',
   'scale-floating-enter': '0.97',
 
+  // System colours for forced colours (accessibility standard, 6): components draw lit, checked and
+  // selected states, and the focus ring, in them. Used only inside @media (forced-colors: active).
+  'color-forced-highlight': 'Highlight',
+  'color-forced-button-face': 'ButtonFace',
+  'color-forced-button-text': 'ButtonText',
+
   'border-width-hairline': '0.0625rem',
   'border-width-focus': '0.125rem',
   'focus-gap': '0.25rem',
@@ -104,7 +110,7 @@ export const base = {
   // The smallest pointer target (WCAG 2.5.8): a control drawn smaller extends its hit area to this.
   'target-size-min': '1.5rem',
   // Slider (fader spec, *Parts reused by Slider and Progress*): the groove's dark interior, about
-  // 0.4x body text with its edge line, and the thumb, about 1x body text along the groove and 1.5x across.
+  // 0.4x body text inside its edge line, and the thumb, about 1x body text along the groove and 1.5x across.
   'slider-groove-size': '0.375rem',
   'slider-thumb-length': '1rem',
   'slider-thumb-breadth': '1.5rem',
