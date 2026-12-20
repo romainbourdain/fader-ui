@@ -61,7 +61,7 @@ Every component below also needs F1 and F5: it is built on the visual-language t
 | 35 | `skeleton` | Skeleton | 2 | S | custom | - |  |
 | 36 | `toast` | Toast | 2 | M | toast | - |  |
 | 37 | `input-group` | InputGroup | 2 | M | custom | `label`, `input` |  |
-| 38 | `flip-clock` | FlipClock | 2 | L | custom | `docs/specs/flip-clock.md` | Split-flap digits for times and counters; reduced-motion fallback. |
+| 38 | `flip-clock` | FlipClock | 2 | L | custom | - | Split-flap digits for times and counters; reduced-motion fallback. |
 | 39 | `dot-matrix` | DotMatrix | 2 | L | custom | `docs/specs/dot-matrix.md` | Dot-matrix screen that renders glyphs and pixel art. |
 | 40 | `form` | Form | 3 | M | form | - |  |
 | 41 | `combobox` | Combobox | 3 | L | combobox | `card` |  |
