@@ -1,6 +1,6 @@
 # Tube digits spec
 
-> Status: draft · Source: written from the operator's brief of 2026-12-21 ("numerals that glow like filaments inside clear glass tubes, one tube per digit, for counters and readouts; a reduced-motion fallback for any digit change effect"), with no reference observed. Everything beyond that brief and [visual-language.md](visual-language.md) is a fader-ui choice and is marked **Decision**. · Gap: `tube-digits`
+> Status: draft · Source: written from the operator's brief of 2026-12-21 (paraphrased: numerals glowing inside clear glass tubes, one tube per digit, for counters and readouts, with a reduced-motion fallback for any digit change effect), with no reference observed. Everything beyond that brief and [visual-language.md](visual-language.md) is a fader-ui choice and is marked **Decision**. · Gap: `tube-digits`
 
 Register: **instrument** (operator decision, 2026-12-21). It follows [visual-language.md](visual-language.md): *Clear glass*, *Light*, *Light colours*, *Typography* (numerals) and *Motion*. Its data model, text alternative and announcements are the [flip clock spec](flip-clock.md)'s, and its flash guard is the one shared by [`LevelMeter`](level-meter.md) and [`DotMatrix`](dot-matrix.md), so every numeric display behaves the same way.
 
@@ -16,13 +16,13 @@ From back to front:
 
 1. **Bezel and well**: a thick, rounded ink bezel with a lighter rim and a short drop shadow, around a *sunken deep* well with a near-black interior that holds every tube. **Decision:** ink in both themes, like every display.
 2. **Sockets**: one per tube, a short dark base the tube stands in, at the bottom of the well, with a faint highlight along its top edge.
-3. **Mesh**: inside each tube, behind the numeral, a fine grid of thin dark lines, like the wire screen of a real tube. Faint, decorative, it gives the glass something to sit in front of.
+3. **Mesh** (large displays only, see *Visual description*): inside each tube, behind the numeral, a fine grid of thin dark lines, like the wire screen of a real tube. Faint, decorative, it gives the glass something to sit in front of.
 4. **Numeral**: the lit character, drawn as a single wire-like stroke of even width with rounded ends (see *Glyphs*). Lit, it has a pale bright core along the stroke and a warm glow around it.
-5. **Decimal dot** (when the value has one): a small round lit dot at the lower inline-end corner of the tube before it.
+5. **Decimal dot** (when the value has one): a small round lit dot at the lower right corner of the tube before it (the row always runs left to right, see *Direction*).
 6. **Separator** (optional, decorative): between groups, two small glowing dots stacked vertically (for `:`), standing in the well between tubes, without a tube of their own.
 7. **Envelope**: the clear glass tube around everything above: a tall rounded column with a domed top, mostly transparent, with a soft vertical highlight band along the side facing the light and a faint rim at the dome (*Clear glass*).
 
-**Decision:** the tubes stand in a dark well rather than directly on the surface. A glowing numeral needs a dark background behind it to keep its contrast, and a pale module, milky glass or a light canvas would not give one. So what reads through the clear glass is the well's near-black and the mesh, and the panel itself shows only around the bezel. This narrows the *Clear glass* row of the visual language ("the digits and the panel read through it") for this component, and the operator should confirm it.
+**Decision (operator, 2026-12-21):** the tubes stand in a dark well rather than directly on the surface, and the digits read through the clear glass (*Clear glass* in the visual language). A glowing numeral needs a dark background behind it to keep its contrast, and a pale module, milky glass or a light canvas would not give one. So what reads through the glass is the numeral, the well's near-black and, on large displays, the mesh; the panel itself shows only around the bezel.
 
 Everything drawn is decorative (`aria-hidden`); meaning comes from the text alternative (see *Accessibility*). The bezel makes the display a self-contained object, so it looks the same on a `Card` module and on a glass surface, and it has no prop for what it sits on.
 
@@ -35,9 +35,10 @@ Everything drawn is decorative (`aria-hidden`); meaning comes from the text alte
 ## Data model
 
 - **Value** (**Decision**, as `FlipClock`): a **string** the consumer has already formatted (`"0042"`, `"07:59"`, `"98.6"`, `"-12"`). The component never pads, rounds or localises.
-- **Characters:** each of `0`–`9`, `-` and space (an unlit tube) takes one tube. `.` lights the decimal dot of the tube before it and takes no tube; `:` is a separator between groups and takes no tube. **Decision:** any other character is a consumer error: it shows as an unlit tube, a development warning is logged, and the text alternative reads it as a space (the text alternative always follows the value as drawn).
+- **Characters:** each of `0`–`9`, `-` and space (an unlit tube) takes one tube. `.` lights the decimal dot of the tube before it and takes no tube; `:` is a separator between groups and takes no tube.
+  - **Decision (`.` edge cases):** a `.` after a space lights the dot of that unlit tube (`" .5"` shows a lone dot, then 5). A `.` with no tube before it (at the start, or right after `:`) or whose tube already has a dot (the second `.` of `"1..2"`) cannot attach, and is handled like any other invalid character below; consumers write `"0.5"`, not `".5"`. **Decision:** any other character is a consumer error: it shows as an unlit tube, a development warning is logged, and the text alternative reads it as a space (the text alternative always follows the value as drawn).
 - **Tube count** is the number of tube characters. Consumers keep it fixed (`"0042"`, not `"42"`) so the layout does not jump. When the length changes, the display lays out again with no fade.
-- **Direction** (**Decision**, as `FlipClock`): the tubes always run left to right, also in a right-to-left container, as numerals do; the display's own placement follows the container's direction.
+- **Direction** (**Decision**, as `FlipClock`): the tubes always run left to right, also in a right-to-left container, as numerals do: the tube row carries `dir="ltr"`, while the display's own placement in the page follows the container's direction.
 - **Glow colour** (**Decision**): one, the **pixel orange** display light (*Light colours*), with a paler, almost yellow-white core along the stroke. It is the warm glow the brief asks for and the same light as the flip clock's separators. The decimal dot and separators use the same light.
 
 Proposed API (the Implementer refines it within [components.md](../standards/components.md)): `value` (string), `label` (accessible name, or `aria-labelledby`), `valueText` (spoken text when the characters alone are unclear, such as "98.6 megahertz"), `announce` (`'off' | 'polite'`, default `'off'`), `fade` (boolean, default `true`; `false` changes numerals instantly, see *Motion*). The same names and meanings as `FlipClock`, with `fade` in the place of `flip`.
@@ -45,7 +46,7 @@ Proposed API (the Implementer refines it within [components.md](../standards/com
 ## States and variants
 
 - **Lit:** each tube shows its numeral glowing.
-- **Unlit tube** (space): the mesh and envelope only, no numeral and no glow; the tube still reads as present.
+- **Unlit tube** (space): the envelope and socket only (and the mesh on large displays), no numeral and no glow; the tube still reads as present.
 - **Changing:** a tube whose numeral changed is mid-fade (see *Motion*). Only tubes that change move.
 - **Decision:** no unlit numerals. A real tube shows the other, unlit wires stacked behind the lit one; drawing them would put ten overlapping shapes behind every numeral and lower its legibility, so only the lit numeral is drawn.
 - **Decision:** one look, no tones and no size prop. The numeral's cell is anchored at 1em of the component's font size, so a tube is about 1.6em tall and 0.9em wide; consumers size the display with `font-size`, as on `FlipClock`.
@@ -69,11 +70,11 @@ None. It is not focusable and takes no input. Accessibility pattern: none (prese
 
 ## Visual description
 
-- **Tube:** a tall rounded column about 0.55 as wide as tall, with a full round dome at the top and a straight base into the socket. The numeral fills about 0.6 of the tube's height, centred a little above the middle, with an even margin of glass around it. The stroke is fine, about a fifteenth of the numeral's height; it must stay thick enough to read (see *Accessibility*).
+- **Tube:** a tall rounded column about 0.55 as wide as tall, with a full round dome at the top and a straight base into the socket. The numeral fills about 0.6 of the tube's height, centred a little above the middle, with an even margin of glass around it. The stroke is fine, about a fifteenth of the numeral's height. **Decision:** it is never thinner than about 1.5 CSS px, so at body size it is thicker than that ratio; contrast may ask for more (see *Accessibility*).
 - **Glow:** the core is a narrow pale line along the stroke; the warm orange glow spreads about one stroke width on each side and fades out within the tube, never past the envelope. In the dark theme it reads stronger (*Light*, dark theme). A faint warm tint reaches the inner side of the glass and the top of the socket.
 - **Glass:** the highlight band is a narrow soft streak along one side of every tube, the same side on all of them (towards the upper light), running most of the height; the dome has a faint bright rim. The glass adds no tint of its own. **Decision:** the highlight band never crosses the numeral's area at full strength; where the two meet, the band fades out, so it never lowers the numeral's contrast.
-- **Mesh:** fine lines about a third of the stroke width, spaced about one stroke width apart, slightly lighter than the well so it is just visible when the tube is unlit.
-- **Spacing:** tubes stand about a tenth of a tube width apart; groups are about half a tube width apart, with the separator dots centred in that gap at one third and two thirds of the numeral's height. The decimal dot is about the stroke width across, plus its glow.
+- **Mesh:** fine lines about a third of the stroke width, spaced about one stroke width apart, slightly lighter than the well so it is just visible when the tube is unlit. **Decision:** it is drawn only while its lines can be at least 1 CSS px wide and at least about 3 CSS px apart; below that (displays at or near body size) it is left out and the tube shows the well alone, rather than a grey wash or moiré.
+- **Spacing:** tubes stand about a tenth of a tube width apart; groups are about half a tube width apart, with the separator dots centred in that gap at one third and two thirds of the numeral's height. **Decision:** the decimal dot is about two and a half stroke widths across, never under about 3 CSS px, plus its glow, so "98.6" never reads as "986".
 - **Well and bezel:** the well is inset from the tubes by about a sixth of a tube width; the bezel is about a fifth of a tube width, its radius concentric with the well, its lighter rim on the top edge.
 - **Where it sits:** on a `Card` module, typically under the title with a caption row below. On cream, orange and lilac modules the dark bezel stands out strongly; on an ink module its lighter rim separates it. On glass (smoked or milky), the opaque bezel is not blurred and reads as a solid object set into the glass; the clear tubes show the well behind them, never the blurred backdrop.
 
