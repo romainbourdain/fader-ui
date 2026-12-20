@@ -96,6 +96,7 @@ export const base = {
   'color-forced-highlight': 'Highlight',
   'color-forced-button-face': 'ButtonFace',
   'color-forced-button-text': 'ButtonText',
+  'color-forced-canvas-text': 'CanvasText',
 
   'border-width-hairline': '0.0625rem',
   'border-width-focus': '0.125rem',

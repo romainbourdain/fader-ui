@@ -24,6 +24,7 @@
     --fader-color-forced-highlight: Highlight;
     --fader-color-forced-button-face: ButtonFace;
     --fader-color-forced-button-text: ButtonText;
+    --fader-color-forced-canvas-text: CanvasText;
     --fader-border-width-hairline: 0.0625rem;
     --fader-border-width-focus: 0.125rem;
     --fader-focus-gap: 0.25rem;

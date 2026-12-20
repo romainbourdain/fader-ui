@@ -22,8 +22,6 @@
     /* --_step is the dot's place around the ring, 0 to 1. Negative delays start every dot
        mid-cycle, so the ring is already turning on the first frame. */
     animation-delay: calc(var(--_step) * var(--fader-duration-sweep) - var(--fader-duration-sweep));
-    transform-box: fill-box;
-    transform-origin: center;
   }
 
   /* Read by screen readers, not shown. */
@@ -45,22 +43,25 @@
     }
   }
 
-  /* Forced colours paint every dot in the same system colour, so the lit dot grows instead. */
+  /* Forced colours: the dots in the system text colour, the lit one in the highlight colour. */
   @keyframes dot-forced {
     0% {
-      scale: 1.5;
+      color: var(--fader-color-forced-highlight);
     }
 
     50%,
     100% {
-      scale: 1;
+      color: var(--fader-color-forced-canvas-text);
     }
   }
 }
 
 @layer fader.states {
+  /* Lit states use the system highlight colour (visual-language, *Accessibility*). */
   @media (forced-colors: active) {
     .dot {
+      forced-color-adjust: none;
+      color: var(--fader-color-forced-canvas-text);
       animation-name: dot-forced;
     }
   }
