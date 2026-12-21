@@ -12,8 +12,9 @@ export interface FieldRootProps extends Omit<ComponentProps<typeof BaseField.Roo
 
 /**
  * Groups a form control with its label, help text and error message, stacked in a column. Built on
- * Base UI's Field: the control (fader-ui's `Input` or `Checkbox`, or any Base UI control) takes the
- * field's name, description, disabled and invalid states, and its validation.
+ * Base UI's Field: the control (fader-ui's `Input`, `Checkbox` or `RadioGroup`, or any Base UI control)
+ * takes the field's name, description, disabled and invalid states, and its validation. In a radio
+ * group, the field's label names the group and each option sits in a `Field.Item`.
  */
 function Root({ className, ...props }: FieldRootProps) {
   return <BaseField.Root {...props} className={merge(styles.root, className)} />;
@@ -27,6 +28,20 @@ export interface FieldLabelProps extends Omit<ComponentProps<typeof BaseField.La
 /** The field's visible name, drawn as fader-ui's `Label` and linked to the field's control. It fades when the field is disabled. */
 function Label({ className, ...props }: FieldLabelProps) {
   return <BaseField.Label {...props} render={<LabelText />} className={merge(styles.label, className)} />;
+}
+
+export interface FieldItemProps extends Omit<ComponentProps<typeof BaseField.Item>, 'className'> {
+  /** Extra class names, appended after the component's own class. A string only (Base UI's state function is not supported). */
+  className?: string;
+}
+
+/**
+ * One option of a radio group in a field, holding its own `Field.Label` (which wraps the `Radio`).
+ * Without it, every radio would take the field's label as its name. It disables its option with
+ * `disabled`, and follows the field's disabled state.
+ */
+function Item({ className, ...props }: FieldItemProps) {
+  return <BaseField.Item {...props} className={merge(styles.item, className)} />;
 }
 
 export interface FieldDescriptionProps extends Omit<ComponentProps<typeof BaseField.Description>, 'className'> {
@@ -76,6 +91,7 @@ function ErrorMessage({ className, ...props }: FieldErrorProps) {
 /**
  * A form field: a label, a control, help text and an error message, stacked. Built on Base UI's
  * Field. Compose its parts around one control:
- * `Field.Root` > (`Field.Label`, `<Input />`, `Field.Description`, `Field.Error`).
+ * `Field.Root` > (`Field.Label`, `<Input />`, `Field.Description`, `Field.Error`). For a radio group:
+ * `Field.Root` > (`Field.Label`, `<RadioGroup>` > `Field.Item` > `Field.Label` > (`<Radio />`, text), …).
  */
-export const Field = { Root, Label, Description, Error: ErrorMessage };
+export const Field = { Root, Label, Item, Description, Error: ErrorMessage };
