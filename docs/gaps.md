@@ -62,5 +62,5 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 65 | `photo` | Photo | 3 | M | custom | - | An image as a print (white paper border, tape) or on a screen (scanlines). Spec needed. |
 | 66 | `embossed-label` | EmbossedLabel | 3 | S | custom | - | Plastic label tape with raised letters ([spec](specs/embossed-label.md)). |
 | 67 | `rack` | Rack | 3 | M | custom | `card` | The chassis as a component: modules in a frame with rack ears. Spec needed. |
-| 68 | `channel-strip` | ChannelStrip | 3 | M | custom | `card`, `knob`, `fader`, `level-meter` | Mixing-desk channel laying out existing instruments. Spec needed. |
+| 68 | `channel-strip` | ChannelStrip | 3 | M | custom | `card`, `knob`, `fader`, `level-meter` | Mixing-desk channel laying out existing instruments ([spec](specs/channel-strip.md)). |
 | 80 | `led-activity` | LedActivity | 4 | M | custom | `led` | Blinking, pulsing and chasing activity lights for `Led`, deferred in the [LED spec](specs/led.md). Must meet WCAG 2.2.2 (pause, stop, hide) and 2.3.1 (three flashes), and respect reduced motion. Spec needed; it may rename this item, or remove it and fold the modes into `Led`. |
