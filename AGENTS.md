@@ -60,7 +60,7 @@ Layout:
 - `src/components/<Component>/`: `<Component>.tsx`, `<Component>.module.css`, `<Component>.stories.tsx`, `<Component>.test.tsx` (when rule 19 calls for one), `index.ts`. Export each component from `src/index.ts`.
 - `src/tokens/tokens.ts`: every raw value. `src/styles/tokens.css` is generated from it (`bun run tokens`); never edit it by hand.
 - `src/styles/index.css`: the layer order. Shipped as `fader-ui/styles.css`.
-- `parity/catalog.ts`: the parity target (shadcn/ui catalogue + our hardware components). `docs/parity.md` is generated from it (`bun run parity`).
+- `parity/catalog.ts`: the parity target (the system primitives of the shadcn/ui catalogue + our hardware components; the catalogue names left out are listed, each with its reason, in its `excluded`). `docs/parity.md` is generated from it (`bun run parity`).
 - `docs/gaps.md`: the ranked work list. `docs/specs/`: design specs written by Observers. `docs/standards/`: the detailed rules. `docs/rfcs/`: decisions.
 - `tests/visual/`: Playwright screenshot + axe tests of every story; baselines in `tests/visual/__screenshots__/`. It is a separate npm project that only runs in the Playwright container.
 - `.agents/skills/` (also `.claude/skills/`): the workflow skills: `pick-gap`, `observe`, `implement-gap`, `open-pr`, `review-pr`.
