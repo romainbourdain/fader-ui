@@ -6,9 +6,10 @@ import styles from './Tooltip.module.css';
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
 
 /**
- * How close, in CSS pixels, the arrow may come to the popup's ends. It matches `--fader-radius-panel`
- * (1.25rem at the default root size), so the arrow stays on the straight part of the edge and never
- * hangs off a rounded corner. Base UI takes a number here, not a CSS length.
+ * How close, in CSS pixels, the arrow may come to the popup's ends: `--fader-radius-panel` (1.25rem)
+ * at the default root size, because Base UI takes a number here, not a CSS length. It keeps the arrow
+ * off the rounded corners of a popup that is long enough along that edge; on the short side of a
+ * one-line popup (a pill) the arrow stays centred on the curve.
  */
 const ARROW_PADDING = 20;
 
@@ -63,17 +64,19 @@ export interface TooltipPositionerProps extends Omit<ComponentProps<typeof BaseT
  * `--fader-floating-gap` between them. `side` (default `top`) and `align` choose where; Base UI
  * flips it to the other side when there is no room. `sideOffset` adds to the gap.
  * In a right-to-left app, wrap it in Base UI's `DirectionProvider` so that `inline-start` and
- * `inline-end` sides and `start`/`end` alignment follow the reading direction.
+ * `inline-end` sides and `start`/`end` alignment follow the reading direction; without it, Base UI reads `inline-start` as left.
  */
 function Positioner({ className, arrowPadding = ARROW_PADDING, ...props }: TooltipPositionerProps) {
-  // Base UI places logical sides by its direction context, but the portal leaves the DOM subtree
-  // whose `dir` CSS reads. Carry a right-to-left context over, so the gap, the arrow and the text
-  // follow the same direction as the placement. Without a provider, the page's own `dir` applies.
+  // Base UI resolves logical sides with its direction context, not with the `dir` the CSS reads, and
+  // the portal leaves the subtree anyway. `data-direction` tells the CSS which way Base UI resolved
+  // them, so the gap and the arrow follow the placement. A right-to-left context is also carried
+  // over as `dir`, so the text reads that way in <body>; without a provider the page's `dir` applies.
   const direction = useDirection();
   return (
     <BaseTooltip.Positioner
       dir={direction === 'rtl' ? 'rtl' : undefined}
       {...props}
+      data-direction={direction}
       arrowPadding={arrowPadding}
       className={merge(styles.positioner, className)}
     />

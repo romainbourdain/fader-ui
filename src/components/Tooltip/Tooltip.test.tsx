@@ -21,22 +21,33 @@ function OpenTooltip({ className = '' }: { className?: string }) {
 }
 
 describe('Tooltip', () => {
-  // Invariant: the portaled positioner carries a right-to-left direction context over as `dir`, so
-  // the gap, the arrow and the text follow the side Base UI picked; without a provider it sets no
-  // `dir`, so the page's own applies. Breaks if the `dir` line is dropped (an RTL app gets a
-  // left-to-right popup in <body>) or always set (an RTL page without a provider is forced LTR).
-  // The RightToLeft story cannot catch it: its portal stays inside a `dir="rtl"` element.
-  it('carries a right-to-left direction into the portal, and nothing else', async () => {
+  // Invariant: the positioner tells the CSS which direction Base UI resolved logical sides with
+  // (`data-direction`, from Base UI's context, not from the page), and carries a right-to-left
+  // context over as `dir`; without a provider it sets no `dir`, so the page's own applies to the text.
+  // Breaks if `data-direction` follows anything but Base UI's context (on an RTL page without a
+  // provider, Base UI puts an `inline-start` popup on the left while the CSS would draw the gap and
+  // the arrow for the right), if the `dir` line is dropped, or if `dir` is always set (an RTL page
+  // without a provider would get left-to-right text). The RightToLeft story cannot catch these: its
+  // provider and its `dir="rtl"` wrapper agree.
+  it('follows Base UI\'s direction context, and leaves the page\'s dir alone without one', async () => {
     const { unmount } = render(
       <DirectionProvider direction="rtl">
         <OpenTooltip />
       </DirectionProvider>,
     );
-    expect((await screen.findByTestId('positioner')).getAttribute('dir')).toBe('rtl');
+    const rtl = await screen.findByTestId('positioner');
+    expect(rtl.getAttribute('data-direction')).toBe('rtl');
+    expect(rtl.getAttribute('dir')).toBe('rtl');
     unmount();
 
-    render(<OpenTooltip />);
-    expect((await screen.findByTestId('positioner')).hasAttribute('dir')).toBe(false);
+    render(
+      <div dir="rtl">
+        <OpenTooltip />
+      </div>,
+    );
+    const plain = await screen.findByTestId('positioner');
+    expect(plain.getAttribute('data-direction')).toBe('ltr');
+    expect(plain.hasAttribute('dir')).toBe(false);
   });
 
   // Invariant: a consumer's className is added after each styled part's own class, never instead of

@@ -2,34 +2,16 @@
   /*
    * The positioner is the floating layer's box. The gap to the trigger is padding on the side that
    * faces it, so it comes from a token (Base UI's `sideOffset` takes pixels) and counts when Base UI
-   * checks for room. Base UI reports the side it actually used, logical sides included.
+   * checks for room. The padding lets clicks through, like an empty gap.
+   *
+   * Base UI reports the side it used in `data-side`, logical sides included, and resolves a logical
+   * side with its own direction context, which the component copies to `data-direction`. Every side
+   * below is drawn from those two, in physical terms, so the gap and the arrow land where Base UI put
+   * the popup whatever `dir` the portal's ancestors have. "Left" means the popup sits left of the trigger.
    */
   .positioner {
     z-index: var(--fader-z-floating);
-
-    &[data-side='top'] {
-      padding-block-end: var(--fader-floating-gap);
-    }
-
-    &[data-side='bottom'] {
-      padding-block-start: var(--fader-floating-gap);
-    }
-
-    &[data-side='left'] {
-      padding-right: var(--fader-floating-gap);
-    }
-
-    &[data-side='right'] {
-      padding-left: var(--fader-floating-gap);
-    }
-
-    &[data-side='inline-start'] {
-      padding-inline-end: var(--fader-floating-gap);
-    }
-
-    &[data-side='inline-end'] {
-      padding-inline-start: var(--fader-floating-gap);
-    }
+    pointer-events: none;
   }
 
   /* Floating glass: the floating tint over a strong blur, the rim and outline, one ambient shadow. */
@@ -55,38 +37,17 @@
     font-weight: var(--fader-font-weight-caption);
     line-height: 1.4;
     overflow-wrap: break-word;
+    pointer-events: auto;
     transition:
       opacity var(--fader-duration-enter) var(--fader-easing-out),
       transform var(--fader-duration-enter) var(--fader-easing-out);
-  }
-
-  /* It grows out of the middle of the edge that faces the trigger. */
-  .popup[data-side='top'] {
-    transform-origin: 50% 100%;
-  }
-
-  .popup[data-side='bottom'] {
-    transform-origin: 50% 0;
-  }
-
-  .popup[data-side='left'] {
-    transform-origin: 100% 50%;
-  }
-
-  .popup[data-side='right'] {
-    transform-origin: 0 50%;
-  }
-
-  /* `transform-origin` has no logical keywords, so a logical side grows from the middle. */
-  .popup:is([data-side='inline-start'], [data-side='inline-end']) {
-    transform-origin: 50% 50%;
   }
 
   /*
    * The arrow: a box that sticks out of the popup's edge by `--_depth` and clips a turned square
    * whose centre sits on that edge, so only a triangle shows, with the rim on its two outer sides.
    * It starts at the inner edge of the popup's border, so its tint covers the rim where they join.
-   * Base UI places it along the edge with inline `left`/`top`, which are physical, so its size is too.
+   * Base UI places it along the edge with inline `left`/`top`.
    */
   .arrow {
     --_depth: var(--fader-floating-arrow-depth);
@@ -109,9 +70,17 @@
       background-color: var(--_bg);
       transform: rotate(45deg);
     }
+  }
 
-    /* Popup above the trigger: the arrow hangs from its bottom edge and points down. */
-    &[data-side='top'] {
+  /* Popup above the trigger: the gap below it; it grows from the middle of its bottom edge, where the arrow hangs, pointing down. */
+  .positioner[data-side='top'] {
+    padding-bottom: var(--fader-floating-gap);
+
+    & .popup {
+      transform-origin: 50% 100%;
+    }
+
+    & .arrow {
       top: 100%;
 
       &::before {
@@ -119,8 +88,16 @@
         left: calc(50% - var(--_square) / 2);
       }
     }
+  }
 
-    &[data-side='bottom'] {
+  .positioner[data-side='bottom'] {
+    padding-top: var(--fader-floating-gap);
+
+    & .popup {
+      transform-origin: 50% 0;
+    }
+
+    & .arrow {
       bottom: 100%;
 
       &::before {
@@ -128,46 +105,46 @@
         left: calc(50% - var(--_square) / 2);
       }
     }
+  }
 
-    /* Beside the trigger: the box turns upright, and the square sits on the edge that meets the popup. */
-    &:is([data-side='left'], [data-side='right'], [data-side='inline-start'], [data-side='inline-end']) {
-      width: var(--_depth);
-      height: calc(var(--_depth) * 2);
+  /* Beside the trigger: the arrow's box turns upright, and the square sits on the edge that meets the popup. */
+  .positioner:is([data-side='left'], [data-side='right'], [data-side='inline-start'], [data-side='inline-end']) .arrow {
+    width: var(--_depth);
+    height: calc(var(--_depth) * 2);
 
-      &::before {
-        top: calc(50% - var(--_square) / 2);
-      }
+    &::before {
+      top: calc(50% - var(--_square) / 2);
+    }
+  }
+
+  .positioner:is([data-side='left'], [data-direction='ltr'][data-side='inline-start'], [data-direction='rtl'][data-side='inline-end']) {
+    padding-right: var(--fader-floating-gap);
+
+    & .popup {
+      transform-origin: 100% 50%;
     }
 
-    &[data-side='left'] {
+    & .arrow {
       left: 100%;
 
       &::before {
         left: calc(var(--_square) / -2);
       }
     }
+  }
 
-    &[data-side='right'] {
+  .positioner:is([data-side='right'], [data-direction='ltr'][data-side='inline-end'], [data-direction='rtl'][data-side='inline-start']) {
+    padding-left: var(--fader-floating-gap);
+
+    & .popup {
+      transform-origin: 0 50%;
+    }
+
+    & .arrow {
       right: 100%;
 
       &::before {
         right: calc(var(--_square) / -2);
-      }
-    }
-
-    &[data-side='inline-start'] {
-      inset-inline-start: 100%;
-
-      &::before {
-        inset-inline-start: calc(var(--_square) / -2);
-      }
-    }
-
-    &[data-side='inline-end'] {
-      inset-inline-end: 100%;
-
-      &::before {
-        inset-inline-end: calc(var(--_square) / -2);
       }
     }
   }
