@@ -79,16 +79,20 @@ Pressing a raised control moves it down by most of its wall height: the wall sho
 
 ### Materials
 
-Four material families, each with the same roles: **face** (the main surface), **face top** (the lit end of the gradient), **wall** (a darker, slightly more saturated shade for sides and bevels), **rim** (the highlight on the top edge), **text** (labels printed on the face) and **text muted**.
+Six material families, two neutrals and four accents, each with the same roles: **face** (the main surface), **face top** (the lit end of the gradient), **wall** (a darker, slightly more saturated shade for sides and bevels), **rim** (the highlight on the top edge), **text** (labels printed on the face) and **text muted**.
 
 | Family | Character | Typical use |
 |---|---|---|
 | Cream | warm off-white, like aged hardware plastic; walls a warm grey-beige | the neutral default for panels and keys in the light theme |
 | Ink | deep warm graphite, close to black; walls darker still; text is cream | the neutral for dark modules, displays' surroundings, and the default in the dark theme |
-| Orange | saturated warm orange; walls burnt orange; text is ink | the instrument accent: keys, module panels, fills (switch "on", slider, progress), attention |
-| Lilac | soft, light violet; walls deeper violet; text is ink | the secondary accent: selection, links, focus, a second identity colour |
+| Teal | soft grey-green blue, calm; walls deep teal; text is ink | the default accent: keys, module panels and fills (switch "on", slider, progress) unless a component picks another |
+| Coral | soft pinkish orange, warm; walls deep coral; text is ink | an accent: keys, module panels, fills, a second identity colour |
+| Orange | saturated warm orange; walls burnt orange; text is ink | an accent, the most vivid: keys, panels and fills that must draw the eye (record, solo, attention) |
+| Lilac | soft, light violet; walls deeper violet; text is ink | an accent, and the colour of selection, links and focus |
 
-- **Proportions.** Neutral materials (cream, ink) cover most of a screen. Saturated modules (orange, lilac) take at most about one panel in three and are not placed side by side unless it is deliberate.
+**Decision (operator, 2026-12-21): four accents.** Teal, coral, orange and lilac are all available to every coloured component, which picks one with its `tone`. Teal is the default accent, because orange as the main colour was too loud; orange stays for what must draw the eye. The neutrals (cream, ink) remain the base of every screen, and a component whose material is optional (Keycap, Card module) still defaults to the theme's neutral; teal is the default only where a component always shows an accent, such as a fill.
+
+- **Proportions.** Neutral materials (cream, ink) cover most of a screen. Accent modules (teal, coral, orange, lilac) take at most about one panel in three and are not placed side by side unless it is deliberate.
 - **Decision:** materials do not invert with the theme. A cream panel is cream in the dark theme and an ink panel is ink in the light theme, because they are objects. The theme changes the canvas, the chassis, shadows, light, the glass tints, and the default material of neutral instruments (cream in light, ink in dark). Materials may be toned down slightly in the dark theme to avoid glare.
 - Materials belong to instruments. Glass components never use a material face; they use the glass tints, the contrast neutral and the tinted plates below.
 
@@ -96,31 +100,31 @@ Four material families, each with the same roles: **face** (the main surface), *
 
 - **Canvas:** light theme is a warm pale stone, a little darker than cream panels so that panels stand out. Dark theme is a warm near-black.
 - **Chassis:** a shade darker than the canvas in both themes, with a lighter rim.
-- **Well interior:** dark in both themes and on every material: near-black for displays, deep ink for tracks, so that the orange fill always keeps 3:1 against its track. Key beds are a shade darker than their panel.
+- **Well interior:** dark in both themes and on every material: near-black for displays, deep ink for tracks, so that every accent fill keeps 3:1 against its track. Key beds are a shade darker than their panel.
 - **Chrome text:** text sitting directly on the canvas or on glass: primary and muted, per theme.
 - **Glass tints** (per theme): surface, inset, raised and floating, plus the rim (a light hairline) and, in the light theme, a faint darker outline outside the rim so a milky surface still separates from a pale canvas. See *Glass register*.
 
 ### Contrast neutral
 
-**Decision (operator, 2026-12-20):** the primary action in the glass register is a solid fill in the **contrast neutral**: a pale cream in the dark theme and ink in the light theme, with text in the opposite tone. Among glass controls it is the strongest fill, which is what makes it the primary; only a checked checkbox or radio shares it. Orange is kept for instruments, fills and "on" states.
+**Decision (operator, 2026-12-20):** the primary action in the glass register is a solid fill in the **contrast neutral**: a pale cream in the dark theme and ink in the light theme, with text in the opposite tone. Among glass controls it is the strongest fill, which is what makes it the primary; only a checked checkbox or radio shares it. The accent materials are kept for instruments, fills and "on" states.
 
 ### Tinted plates
 
-Glass that needs a hue uses a **tinted plate**: the glass tint mixed with a little of a colour, with text in that colour's text shade, at 4.5:1 against the plate under the same worst-backdrop rule as other glass (see *Readability guards*). There are plates for lilac (selection), and for success, warning and danger (badges, alerts, destructive actions). A tinted plate is never the only cue: it comes with a mark, an icon, a label or a weight change.
+Glass that needs a hue uses a **tinted plate**: the glass tint mixed with a little of a colour, with text in that colour's text shade, at 4.5:1 against the plate under the same worst-backdrop rule as other glass (see *Readability guards*). There are plates for the four accents (teal, coral, orange, lilac; lilac also marks selection) and for success, warning and danger (badges, alerts, destructive actions). Coral and danger plates are both pale warm pinks: their text shades differ, and a status badge always says its status in words. A tinted plate is never the only cue: it comes with a mark, an icon, a label or a weight change.
 
 ### Accent text
 
-**Decision:** lilac and orange faces are too light to carry small text on cream, so each accent has a **text** shade for use on neutral materials: a deep violet (links, selected text) and a deep burnt orange (attention text), each at 4.5:1 on cream, with a light counterpart at 4.5:1 on ink. Links are also underlined, so they are never identified by colour alone.
+**Decision:** accent faces are too light to carry small text on cream, so each accent has a **text** shade for use on neutral materials: a deep teal, a deep coral, a deep burnt orange (attention text) and a deep violet (links, selected text), each at 4.5:1 on cream, with a light counterpart at 4.5:1 on ink. Links are also underlined, so they are never identified by colour alone.
 
 ### Light colours
 
-- **On light**: the default "on" light. It is a pale, warm yellow-white, distinct from the orange material so that a lit LED on an orange panel still reads as light.
+- **On light**: the default "on" light. It is a pale, warm yellow-white, distinct from every accent material so that a lit LED on an accent panel still reads as light.
 - **Display pixels**: pale yellow, orange and lilac, lit on dark glass; an unlit pixel is a dim cell of the glass.
-- **Status (Decision)**: *success* (green), *warning* (saturated amber, clearly deeper and more yellow-orange than the pale on light) and *danger* (red) exist as light colours for LEDs, meters and alert indicators, and as text shades for messages. Danger red must be clearly distinguishable from the orange material (hue far enough apart). Every status is also paired with an icon or text, never colour alone.
+- **Status (Decision)**: *success* (green), *warning* (saturated amber, clearly deeper and more yellow-orange than the pale on light) and *danger* (red) exist as light colours for LEDs, meters and alert indicators, and as text shades for messages. Danger red must be clearly distinguishable from the orange and coral materials (hue far enough apart); coral, the closer of the two, is never used to mean danger. Every status is also paired with an icon or text, never colour alone.
 
 ### Fills
 
-**Decision:** a fill shows an amount or an on state on a sunken track, such as a switch track that is on, or the filled part of a slider or progress bar (all instruments). It uses the **orange material** (face and wall roles), not a light colour. Lights are kept for indicators and displays (LEDs, level meters, pixels), so "lit" always means emitted light.
+**Decision:** a fill shows an amount or an on state on a sunken track, such as a switch track that is on, or the filled part of a slider or progress bar (all instruments). It uses an **accent material** (face and wall roles), teal unless the component's `tone` picks coral, orange or lilac, not a light colour. Lights are kept for indicators and displays (LEDs, level meters, pixels), so "lit" always means emitted light.
 
 ### Focus
 
@@ -218,7 +222,7 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
   - Buttons are pills at a compact height (a medium control is about two and a half times the body text size).
   - *Primary* is the contrast neutral (see *Colour roles*); *secondary* is raised glass; *ghost* has no fill until hovered; *destructive* is a danger tinted plate with danger text.
   - Labels are body size, and there are no ornaments.
-- **Backdrop (Decision).** Glass only shows its blur over something. Apps may put a few large, very blurred colour glows (orange, lilac) on the canvas; the library does not paint them by default. On a plain canvas, glass is simply a calm tint, which is fine.
+- **Backdrop (Decision).** Glass only shows its blur over something. Apps may put a few large, very blurred colour glows (any of the accents) on the canvas; the library does not paint them by default. On a plain canvas, glass is simply a calm tint, which is fine.
 - **Readability guards (Decision).**
   - Glass can sit over anything: app content, images, instruments, a module panel or a glow. So each tint keeps a minimum opacity high enough that, whatever is behind it, its text reaches 4.5:1 and its edges, markers and the focus ring reach 3:1. In practice glass is mostly tint, with only a softened hint of the backdrop showing through.
   - **How to check:** axe cannot measure translucent surfaces. A component PR computes each contrast against the tint laid over a pure black and over a pure white backdrop, and records the lower value. Stacked glass (a plate on a menu, a button on a card) is measured as the whole stack.
@@ -234,10 +238,10 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
 | Toggle, Toggle group, Tabs | glass | items on an inset bed; the active item is a raised plate with a 3:1 edge and a heavier label; tabs show an underline in the text colour (3:1) instead of the edge |
 | Input, Textarea, Select trigger, OTP | glass | inset glass fields with a hairline edge and a text cursor inside |
 | Checkbox, Radio | glass | small inset boxes (radio: circles); checked fills with the contrast neutral and shows the mark (check, dot) |
-| Switch | instrument | a sunken pill track that fills with the orange material when on, and a raised-low round cap that slides (see the switch spec) |
-| Slider, Progress | instrument | a sunken groove with the orange fill; the slider thumb is raised low (see the fader spec, which defines the shared groove and cap) |
+| Switch | instrument | a sunken pill track that fills with an accent material when on, and a raised-low round cap that slides (see the switch spec) |
+| Slider, Progress | instrument | a sunken groove with an accent fill (teal by default); the slider thumb is raised low (see the fader spec, which defines the shared groove and cap) |
 | Separator | glass | a hairline in the edge tone (light in the dark theme, a faint dark line in the light theme) |
-| Badge | glass | a small pill: raised glass, or a tinted plate (lilac, status) with text in that colour's text shade |
+| Badge | glass | a small pill: raised glass, or a tinted plate (an accent: teal, coral, orange, lilac; or a status) with text in that colour's text shade |
 | Kbd | instrument | a miniature keycap, raised low |
 | Popover, Menu, Tooltip, Hover card, Toast | glass | floating glass |
 | Dialog, Drawer | glass | floating glass over the smoked scrim |
@@ -264,15 +268,15 @@ Both themes have the same token names (styling standard). They differ in canvas,
 
 ## Accessibility
 
-- **Text on materials:** labels on orange and lilac faces are ink. Contrast is measured at both ends of the face gradient (the lit top and the plain bottom), and the lower value is recorded, as [accessibility.md](../standards/accessibility.md) and the keycap spec require. For ink text that is the darker bottom; for cream text on ink it is the lit top. Muted text is the main risk on orange and lilac, so muted roles are defined per material and checked at 4.5:1.
+- **Text on materials:** labels on accent faces (teal, coral, orange, lilac) are ink. Contrast is measured at both ends of the face gradient (the lit top and the plain bottom), and the lower value is recorded, as [accessibility.md](../standards/accessibility.md) and the keycap spec require. For ink text that is the darker bottom; for cream text on ink it is the lit top. Muted text is the main risk on accent faces, so muted roles are defined per material and checked at 4.5:1.
 - **Indicators:** a lit LED keeps 3:1 against its face through a dark rim (as in the keycap spec). The on/off difference never relies on the glow alone: position, a label or a second cue (such as filled vs hollow) also changes.
-- **Fills:** an orange fill needs 3:1 against its track, which is why track interiors are dark everywhere (see *Well interior*).
+- **Fills:** every accent fill needs 3:1 against its track, which is why track interiors are dark everywhere (see *Well interior*).
 - **Control boundaries:** sunken tracks and wells need a boundary of 3:1 against whatever they sit on (a module panel or glass). A subtle inner shadow alone is not enough, so wells also have an edge line. Glass fields, checkboxes and radios need the same 3:1 for their hairline edge against the surface around them; the low-contrast tints themselves do not count as a boundary.
 - **Text on glass:** checked at 4.5:1 over the worst backdrop, as the readability guards in *Glass register* require. Secondary buttons and chips must still be identifiable as controls without their tint (a 3:1 edge, or a label that reads as an action).
 - **Reduced transparency:** when the user asks for it (`prefers-reduced-transparency`), frosted glass becomes opaque and the scrim drops its blur, as *Readability guards* says.
 - **Selection on glass:** a raised or tinted plate always comes with a non-colour cue (see *Shared states*).
 - **Focus:** the two-tone ring described above, checked against every material, every glass tint and both canvases.
-- **Links:** the accent text shade and an underline.
+- **Links:** the lilac text shade and an underline.
 - **Displays:** lit pixels and readout text reach 4.5:1 (text) or 3:1 (graphics) against the dark glass; the reflection band must not lower it below that.
 - **Forced colours** (Windows high contrast): gradients, shadows and glows disappear, and glass is made opaque by the component (see *Readability guards*). Controls, wells and glass surfaces keep a visible system-colour border, lit states use a system highlight colour, and pressed instruments stay visible through position (glass, which does not move, relies on the system colours).
 - **Motion:** see the reduced-motion rules above.
@@ -282,11 +286,11 @@ Both themes have the same token names (styling standard). They differ in canvas,
 
 The Implementer turns this spec into values in `src/tokens/tokens.ts`. The groups it needs, by role (names are suggestions that follow the styling standard):
 
-- Material colours per family: `color-<material>-face`, `-face-top`, `-wall`, `-rim`, `-text`, `-text-muted` for cream, ink, orange and lilac. They replace the current `color-key-*` tokens: the tokens PR renames them and updates Keycap's CSS in the same PR, with no aliases and no visual change to Keycap beyond what this spec asks for.
-- Text shades: lilac and orange accents, and success, warning and danger, each for neutral-light and neutral-dark backgrounds.
+- Material colours per family: `color-<material>-face`, `-face-top`, `-wall`, `-rim`, `-text`, `-text-muted` for cream, ink, teal, coral, orange and lilac. They replace the current `color-key-*` tokens: the tokens PR renames them and updates Keycap's CSS in the same PR, with no aliases and no visual change to Keycap beyond what this spec asks for.
+- Text shades: teal, coral, orange and lilac accents, and success, warning and danger, each for neutral-light and neutral-dark backgrounds.
 - Surroundings: canvas, chassis, chassis rim, well, well edge, display glass, scrim (colour and blur), chrome text and muted text.
 - Glass: the four tints (surface, inset, raised, floating) per theme, the rim and the light theme's outer outline, the separator edge tone, the field edge (3:1), the blur amounts (surface and floating), and the opaque fallback for each tint.
-- Contrast neutral: its fill and its text, per theme. Tinted plates: lilac, success, warning and danger, per theme, each with a text shade at 4.5:1 on the plate.
+- Contrast neutral: its fill and its text, per theme. Tinted plates: teal, coral, orange, lilac, success, warning and danger, per theme, each with a text shade at 4.5:1 on the plate.
 - Light: on, pixel yellow, pixel orange, pixel lilac, success, warning, danger, plus the unlit lens.
 - Clear glass, paper, tape and scanlines: the roles their specs name (glass highlight and socket; paper face and shadow; tape tint and opacity; scanline tone and spacing).
 - Focus: the two ring tones and the gap width.

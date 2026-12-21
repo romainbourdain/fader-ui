@@ -13,10 +13,10 @@ It is the library's status light: **Keycap** and **Switch** render it instead of
 From back to front, all drawn by the component:
 
 1. **Socket**: a small recess cut into the surface the light sits on, the same shape as the lens and slightly larger. It is lit like any recess (*Light*, recessed parts: shadow under the top inner edge) and has two edges, one for each kind of face:
-   - **Dark rim**: a thin dark ring just inside the socket's edge, all around the lens. It carries the 3:1 against pale faces (cream, orange, lilac, glass over a light canvas).
+   - **Dark rim**: a thin dark ring just inside the socket's edge, all around the lens. It carries the 3:1 against pale faces (cream, the accents, glass over a light canvas).
    - **Edge line. Decision:** a thin pale line just outside the dark rim (the same part and token as the well *edge line* in visual-language and the switch bezel's edge line), brightest along the bottom (where a recess catches the light) and at least 3:1 against dark faces all the way round (ink, dark glass, glass over a dark canvas). It is deliberately stronger than the faint bottom lip of other wells, because a small unlit light on a dark face has nothing else to separate it.
 
-   **Decision:** the socket, with both edges, is always drawn, so the light reads the same on a cream key, an orange module, an ink panel or a glass surface. On each face, one of the two edges carries the contrast and the other is simply quiet.
+   **Decision:** the socket, with both edges, is always drawn, so the light reads the same on a cream key, an accent module, an ink panel or a glass surface. On each face, one of the two edges carries the contrast and the other is simply quiet.
 2. **Lens**: the light's body, filling the socket. Unlit, it is a dark, slightly domed lens with a small soft highlight on its upper part, still clearly visible. Lit, it is filled with the light colour.
 3. **Core**: when lit, the brightest zone of the lens, a little paler than the lens colour, centred slightly above the middle.
 4. **Halo**: when lit, a short glow on the surface around the socket, in the light colour. It extends roughly half the light's height beyond the socket, never more.
@@ -27,10 +27,10 @@ All four parts are one visual unit. See *Accessibility* for when the unit is hid
 
 - **Unlit / lit.** Unlit is the dark lens with no core and no halo. Lit adds the colour, the core and the halo. The two differ by brightness and by the halo, not by hue alone.
 - **Colours** (the light colours of visual-language *Light colours*):
-  - **On** (default): the pale, warm yellow-white "on" light. It stays distinct from the orange material, so a lit light on an orange module still reads as light.
+  - **On** (default): the pale, warm yellow-white "on" light. It stays distinct from every accent material, so a lit light on an accent module still reads as light.
   - **Success**: green.
   - **Warning**: saturated amber, clearly deeper and more yellow-orange than the on light.
-  - **Danger**: red, with a hue far enough from the orange material that it is not mistaken for it.
+  - **Danger**: red, with a hue far enough from the orange and coral materials that it is not mistaken for them.
 
   **Decision:** the unlit lens is the same neutral dark lens for every colour. Colour only exists while lit, so "off" looks the same whatever the light means.
 - **Shapes:**
@@ -63,7 +63,7 @@ There is no Base UI part for a status light; this is a custom, presentational co
 
 ### On a Card `module` panel
 
-The socket is cut into the panel's material. The halo tints the panel face slightly around the light. On an orange module, the on light (pale yellow-white) and the dark rim keep it apart from the orange face.
+The socket is cut into the panel's material. The halo tints the panel face slightly around the light. On an accent module, the on light (pale yellow-white) and the dark rim keep it apart from the face.
 
 ### On a glass surface
 
@@ -83,7 +83,7 @@ The socket keeps both its edges and the lens is opaque, so the light never shows
 - **Lit light on a pale face** (the on light on cream, or on a glass surface over a light canvas): the lit lens alone can fall well under 3:1. The socket's dark rim reaches 3:1 against the face, as in the keycap spec.
 - **Unlit light on a dark face** (ink panel, dark glass, glass over a dark canvas): the dark lens and the dark rim can disappear into the face. The socket's edge line reaches 3:1 against the face, all the way round.
 - **Lit versus unlit:** the lit core and the unlit lens must differ by at least 3:1, so the state reads without the halo (the halo is decoration, not the signal).
-- **Warning versus on, and danger versus orange:** the hues must stay clearly apart (visual-language *Light colours*), and they still never carry meaning without text.
+- **Warning versus on, and danger versus orange and coral:** the hues must stay clearly apart (visual-language *Light colours*), and they still never carry meaning without text.
 - **Halo on text:** the halo must not lower the contrast of a label next to the light below 4.5:1.
 
 **Forced colours:** gradients and glows disappear. The socket becomes a visible system-colour outline (`CanvasText`). Lit, the lens is filled with a system highlight colour; unlit, it is hollow. Filled versus hollow is the state cue.

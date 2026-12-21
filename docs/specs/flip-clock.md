@@ -57,7 +57,7 @@ None. It is not focusable and takes no input. Setting a value (as the reference 
 - **Light**: one light from above. Upper halves catch a faint top rim; lower halves fade darker towards the bottom. The lit separator has a small halo. The glass front's reflection band is faint, covers roughly the upper third of the window, and stays the same while the flaps move.
 - **Bezel**: thick and rounded, about a fifth of a tile width, with a lighter rim on its top edge; it frames the well like a display window.
 - **Size** (**Decision**): no size prop. The character is anchored at 1em of the component's font size, so the tile is about 1.4em tall and 0.95em wide; consumers size the display with `font-size`.
-- **Where it sits**: on a `Card` module, typically under the title (top-left) with a status (a switch, LEDs) top-right and a caption row below, as in the reference. On cream, orange and lilac modules the dark bezel stands out strongly; on an ink module its lighter rim separates it. On glass (dark smoked or milky pale), the opaque bezel is not blurred and reads as a solid object set into the glass.
+- **Where it sits**: on a `Card` module, typically under the title (top-left) with a status (a switch, LEDs) top-right and a caption row below, as in the reference. On cream and accent modules the dark bezel stands out strongly; on an ink module its lighter rim separates it. On glass (dark smoked or milky pale), the opaque bezel is not blurred and reads as a solid object set into the glass.
 
 ## Accessibility
 

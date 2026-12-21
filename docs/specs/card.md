@@ -37,9 +37,9 @@ Header, Body and Footer are separated by space only. **Decision:** no rules or h
 ### Module (`variant="module"`)
 
 - *Panel* elevation in one material: a matte face with a gentle vertical gradient, a top rim highlight, a slightly darker bottom bevel, and a short soft shadow below.
-- `tone`: `cream`, `ink`, `orange` or `lilac`. **Decision:** the default is the theme's neutral instrument material (cream in light, ink in dark). An explicit tone stays the same in both themes, because materials do not invert.
+- `tone`: a neutral (`cream`, `ink`) or an accent (`teal`, `coral`, `orange`, `lilac`). **Decision:** the default is the theme's neutral instrument material (cream in light, ink in dark). An explicit tone stays the same in both themes, because materials do not invert.
 - Title and footer name use the material's **text** role; description and footer caption use its **text muted** role.
-- At most about one module in three is orange or lilac (the *Proportions* rule of the visual language).
+- At most about one module in three is an accent (the *Proportions* rule of the visual language).
 - **Decision:** a module is never interactive and has no hover. Its instruments react on their own; a card-wide link under knobs and keys would turn a missed press or a drag that ends off a control into navigation.
 
 ### Text roles for contents
@@ -87,7 +87,7 @@ None, apart from the hover tint change of an interactive glass card (the *Glass 
 - **Interactive card**: the link's name is the title text. Other text in the card is not part of the link's name; the description can be referenced as its description.
 - **Aside**: its content brings its own name (a named switch, an LED with a text label). Colour or glow alone never carries the status.
 - **Contrast on glass**: title, description and footer text reach 4.5:1 following the visual language's *Readability guards*: the tint is measured over pure black and over pure white, the lower value is recorded, in both themes, both at rest and on the hovered (raised) tint of an interactive card. Stacked glass is measured as a whole stack: a nested raised card over a surface card, at rest and hovered. Muted text is the main risk. The card's rim is decorative and does not need 3:1, because the card is not a control.
-- **Contrast on modules**: each tone's text and text-muted roles reach 4.5:1 at both ends of the face gradient; muted text on orange and lilac is the main risk.
+- **Contrast on modules**: each tone's text and text-muted roles reach 4.5:1 at both ends of the face gradient; muted text on the accents is the main risk.
 - **Reduced transparency, no blur support, forced colours**: glass becomes an opaque surface of the same tone (the glass register's fallback). In forced colours both variants become a system-colour surface with a visible border.
 
 ## Out of scope

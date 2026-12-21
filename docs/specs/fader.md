@@ -14,7 +14,7 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 
 1. **Scale**: ticks and end marks printed straight onto whatever the fader sits on (see *Scale*).
 2. **Groove**: a long *sunken deep* slot (visual-language lists fader grooves at that level) with full pill ends, a dark interior (*Well interior*) and an edge line (see *Visual description*).
-3. **Fill**: the orange material inside the groove, from the minimum end (bottom) to the cap's index line (visual-language *Fills*).
+3. **Fill**: an accent material inside the groove (visual-language *Fills*), chosen with the fill tone below, from the minimum end (bottom) to the cap's index line (visual-language *Fills*).
 4. **Cap**: a *raised high* matte plastic block across the groove, with the fader-cap radius (visual language, *Shape*). Its **wall** shows as a band below the face; its **face** has a shallow dish across the middle.
 5. **Index line**: a thin printed line across the cap face, in the dish. It marks the value against the scale.
 6. **Label** and **readout** (optional): the name (Base UI `Slider.Label`) and the value text (`Slider.Value`, see *Value text*), caption size, tabular figures, below the fader (channel-strip style).
@@ -43,6 +43,8 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 | Scale | inline-start side, or none | none | none |
 | Base UI part | `slider`, vertical | `slider`, horizontal | `progress` (Root, Track, Indicator, Label, Value) |
 
+**Fill tone (Decision, operator, 2026-12-21):** Fader, Slider and Progress each take `tone` (`'teal' | 'coral' | 'orange' | 'lilac'`, default `'teal'`) on their root. It sets the fill's accent material only; the cap keeps the one cream tone of *Cap tone*.
+
 A range Slider gives each thumb its own accessible name through the Thumb's `getAriaLabel` ("Minimum price", "Maximum price").
 
 ## States and variants
@@ -70,21 +72,21 @@ Pattern: **WAI-ARIA slider**, vertical. Base UI `slider` with `orientation` vert
 
 - The cap and the fill follow the pointer and the keys at once, without easing (visual-language *Motion*); values set by the app jump too. Hover and the dragging settle use the press timing (about 90 ms) and are instant under reduced motion. Slider behaves the same.
 - **Progress** (**Decision**): a change of value slides the fill's end with an ease-out of about 160 ms, because progress jumps in coarse steps; under reduced motion it jumps.
-- **Indeterminate progress** (**Decision**): a fill segment about a quarter of the groove's length travels from start to end and repeats (about 1.5 s per pass). Under reduced motion it is replaced by a still, **dashed** fill: short orange segments with dark gaps along the whole groove, drawn as separate shapes (not a gradient) so they survive forced colours. It cannot be mistaken for a full bar, and `aria-valuenow` is absent (Base UI omits it when the value is null); the label says the work is in progress.
+- **Indeterminate progress** (**Decision**): a fill segment about a quarter of the groove's length travels from start to end and repeats (about 1.5 s per pass). Under reduced motion it is replaced by a still, **dashed** fill: short segments of the fill's accent with dark gaps along the whole groove, drawn as separate shapes (not a gradient) so they survive forced colours. It cannot be mistaken for a full bar, and `aria-valuenow` is absent (Base UI omits it when the value is null); the label says the work is in progress.
 
 ## Visual description
 
 - **Groove**: about a third of the cap's width thick, pill ends, dark interior in both themes and on every material (*Well interior*). Its top inner edge is shadowed (*Sunken deep*). **Edge line** (**Decision**): a thin pale line all round the groove, a real line rather than a faint lip. The groove is therefore two-toned, a pale edge around a dark interior: on pale surfaces the dark interior stands out, on dark surfaces the pale edge does (see *Accessibility*).
-- **Fill**: the orange face colour, inset from the edge line by a hairline of dark interior, with pill ends and a faint lighter line along its lit side. It is material, not light: no glow.
+- **Fill**: the accent's face colour, inset from the edge line by a hairline of dark interior, with pill ends and a faint lighter line along its lit side. It is material, not light: no glow.
 - **Cap**: cream matte plastic with the shared vertical gradient and top rim, a darker cream wall below, and a thin dark outline around face and wall. The dish is a soft darker band across the face's middle, lighter towards the cap's ends, so the cap looks shaped for a fingertip. The index line is ink.
 - **Light**: from above, so the cap's wall shows at its bottom edge and its shadow falls downward onto the groove and the surface.
-- **On glass and on a module panel** the fader is identical; only the scale's ink follows the roles the surface provides. On an orange module the dark groove keeps the orange fill visible.
+- **On glass and on a module panel** the fader is identical; only the scale's ink follows the roles the surface provides. On an accent module the dark groove keeps a fill of the same accent visible.
 - **Themes**: groove, fill and cap are objects and do not change with the theme; shadows deepen and highlights dim slightly in the dark theme.
 
 ## Accessibility
 
 - Role `slider` with `aria-orientation` vertical and min, max, now and value text from the Base UI input. Name from `Slider.Label`, or `aria-label` when there is no visible label. Progress: role `progressbar` from Base UI `progress`, named by its Label.
-- **Groove boundary on every surface**: no single colour reaches 3:1 against both a cream and an ink surface, so the groove has two tones. On pale surfaces (cream, orange, lilac, milky glass, light canvas) the dark interior reaches 3:1 against the surface; on dark ones (ink, smoked glass, dark canvas) the pale edge line does. The edge line and the interior reach 3:1 against each other. This holds for Slider and Progress, including directly on glass.
+- **Groove boundary on every surface**: no single colour reaches 3:1 against both a cream and an ink surface, so the groove has two tones. On pale surfaces (cream, the accents, milky glass, light canvas) the dark interior reaches 3:1 against the surface; on dark ones (ink, smoked glass, dark canvas) the pale edge line does. The edge line and the interior reach 3:1 against each other. This holds for Slider and Progress, including directly on glass.
 - **Cap** (**Decision**: cream, not ink): a pale cap reaches 3:1 against the dark groove under it and against dark surfaces; its dark outline reaches 3:1 against pale surfaces. An ink cap would vanish into the dark groove. The same holds for the Slider thumb.
 - **Fill** at 3:1 against the groove interior (guaranteed by the dark *Well interior*). **Index line** at 3:1 against the cap face at its brightest and darkest points.
 - **Ticks** reach 3:1 and **end marks** (text) reach 4.5:1 against the surface they are printed on; this holds because they use the text roles that surface provides, which are already checked at those ratios.

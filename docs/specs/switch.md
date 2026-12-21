@@ -6,16 +6,16 @@
 
 An on/off control for a single setting that takes effect immediately, like a toggle on a piece of hardware ("Auto-save: on"). Use it for settings that apply at once, including the rows of a settings form. For a choice that only counts when a form is submitted, or one item of a list of options, use `Checkbox`. To pick one or several modes on a hardware panel, use `Keycap`.
 
-**Register: instrument** ([visual-language.md](visual-language.md), *Two registers* and *Catalogue mapping*). It has the hardware look: a sunken pill track with its own bezel, a raised sliding cap, and the orange fill when on. It still behaves exactly like a standard form switch, and it must sit comfortably inside a glass form next to fields and labels.
+**Register: instrument** ([visual-language.md](visual-language.md), *Two registers* and *Catalogue mapping*). It has the hardware look: a sunken pill track with its own bezel, a raised sliding cap, and an accent fill when on (teal by default). It still behaves exactly like a standard form switch, and it must sit comfortably inside a glass form next to fields and labels.
 
 ## Anatomy
 
 All parts below are inside the switch's root element (Base UI's `Switch.Root`), from back to front:
 
 1. **Bezel**: a pill-shaped recess cut into the surface, a little larger than the track, at the existing *sunken* level (visual-language *Elevation levels*). It is lit like any recess (shadow under the top inner edge). **Decision:** the bezel is always drawn, so the switch carries its own well and reads the same on a module panel or on glass. Its boundary has two named lines, the same pair as the `Led` socket:
-   - **Dark rim**: a thin dark line just inside the bezel's edge, all around. It carries the 3:1 against pale faces (cream, orange, lilac, glass over a light canvas).
+   - **Dark rim**: a thin dark line just inside the bezel's edge, all around. It carries the 3:1 against pale faces (cream, the accents, glass over a light canvas).
    - **Edge line. Decision:** a thin pale line just outside the dark rim (the same part and token as the well *edge line* in visual-language and the `Led` socket's edge line), brightest along the bottom and at least 3:1 against dark faces all the way round (ink, glass over a dark canvas). It is deliberately stronger than the faint bottom lip of other wells. In the invalid state, this is the line that takes the danger text shade (see *States and variants*).
-2. **Track**: the pill inside the bezel. Off, it shows the dark track interior: deep ink in both themes (visual-language *Well interior*). On, it is filled with the orange material (visual-language *Fills*).
+2. **Track**: the pill inside the bezel. Off, it shows the dark track interior: deep ink in both themes (visual-language *Well interior*). On, it is filled with an accent material (visual-language *Fills*): teal by default, or the switch's `tone`.
 3. **Cap**: a round, raised cap that slides along the track, at the *raised low* level. It is matte cream plastic, with a soft highlight band across its upper side (visual-language *Light*, curved parts), a thin darker rim, and a short, tight drop shadow onto the track.
 4. **Light** (optional): a round [`Led`](led.md) beside the bezel, inside the root, lit while the switch is on. Decorative.
 5. **Label**: visible text that names the setting, associated with the switch (see *Accessibility*). It is not drawn by the track.
@@ -29,7 +29,7 @@ Bezel, track, cap and light are decorative. The switch's name and state come fro
 | State | Look |
 |---|---|
 | Off | The cap rests at the start end of the track (left in left-to-right, right in right-to-left). The track shows the dark well interior. The light, if present, is unlit. |
-| On | The cap rests at the end of the track. **Decision:** it does not also sink: the slide replaces the shared instrument *On* latch (visual-language *Shared states*), so the cap stays at its rest height. The track is filled with orange (the face, with the wall shade along its shadowed top inner edge). The light, if present, is lit. Three cues change: position, fill and light. |
+| On | The cap rests at the end of the track. **Decision:** it does not also sink: the slide replaces the shared instrument *On* latch (visual-language *Shared states*), so the cap stays at its rest height. The track is filled with its accent (the face, with the wall shade along its shadowed top inner edge). The light, if present, is lit. Three cues change: position, fill and light. |
 | Hover (pointer only) | As in visual-language *Shared states*: the cap brightens slightly and its rim strengthens. The track does not change. |
 | Pressed | **Decision:** the cap sinks into the track by most of its small wall height, and its drop shadow tightens. It does not stretch or change shape. When the pointer is released, the cap slides to the other end. |
 | Focus visible | The two-tone focus ring (visual-language *Focus*) runs around the root, offset by the standard gap: a pill concentric with the bezel, extended to include the light when there is one. |
@@ -37,9 +37,9 @@ Bezel, track, cap and light are decorative. The switch's name and state come fro
 | Read-only | Like rest, but the cap does not sink and the switch cannot be toggled. The cursor stays default. |
 | Invalid | Inside a field that is invalid, the bezel's edge line takes the danger text shade for that surface (the light counterpart on dark faces), at 3:1 against the surface; the dark rim stays. The field shows a danger icon and an error message below. Nothing shakes or flashes. |
 
-- **Off track:** the dark track interior (deep ink) in both themes, as visual-language *Well interior* sets for tracks. It keeps the cream cap and the orange fill strongly visible, including on a cream panel.
+- **Off track:** the dark track interior (deep ink) in both themes, as visual-language *Well interior* sets for tracks. It keeps the cream cap and the accent fill strongly visible, including on a cream panel.
 - **Cap. Decision:** the cap is cream in both themes, because materials do not invert (visual-language *Colour roles*).
-- **Tones. Decision:** none. The fill is always orange: it is the library's one "on" fill. On an orange module, the dark bezel separates the orange fill from the orange panel around it.
+- **Tones. Decision (operator, 2026-12-21, replacing "none, always orange"):** the fill takes a `tone`, one of the four accents (`teal`, `coral`, `orange`, `lilac`), teal by default, like every coloured component (visual-language *Materials*). On a module of the same accent, the dark bezel separates the fill from the panel around it.
 - **Size. Decision:** one size. The track is about one and a half times the body text height tall, and never less than 24 px whatever the text size (the WCAG 2.5.8 floor), and about 1.9 times as wide as it is tall. The cap's diameter is the track height minus a small inset on each side (about a tenth of the track height). The bezel adds about the same tenth around the track. In a dense glass form, the label row sets the spacing; the switch does not shrink.
 - **Light. Decision:** off by default, because the fill already shows "on". One boolean prop turns it on. It is then a round `Led` with the on colour, in its decorative mode, inside the root on the end side of the bezel, separated by about half the track height and centred vertically on the track. Its lit state always follows the checked state; it has no colour or label of its own.
 
@@ -47,7 +47,7 @@ Bezel, track, cap and light are decorative. The switch's name and state come fro
 
 - **Pattern:** WAI-ARIA APG *Switch*: a `switch` role with `aria-checked` true or false. There is no mixed state.
 - **Base UI part:** `switch` (`Switch.Root` with `Switch.Thumb`, which becomes our cap). Base UI provides the role, the checked state, a hidden input for forms (`name`, `value`, `uncheckedValue`, `form`, `required`), `disabled`, `readOnly`, controlled (`checked`) and uncontrolled (`defaultChecked`) use, and its `data-checked`, `data-unchecked`, `data-disabled`, `data-readonly` and `data-invalid` attributes. We keep its behaviour and ARIA as they are.
-- **Our API. Decision:** one component, `Switch`, not a compound. This departs from [components.md](../standards/components.md) *Shape* 2 (Base UI's switch is compound), because no part needs composing: the bezel, track, cap and light are fixed drawing, and the label is outside the switch. It renders `Switch.Root` with our bezel, track, cap (`Switch.Thumb`) and optional light inside. Its props extend `Switch.Root`'s and are forwarded to it, `className` and `ref` go to the root, and we add only the light's boolean. No part needs to be composed by consumers: the label comes from Base UI's field and label parts or a wrapping `<label>`, as below.
+- **Our API. Decision:** one component, `Switch`, not a compound. This departs from [components.md](../standards/components.md) *Shape* 2 (Base UI's switch is compound), because no part needs composing: the bezel, track, cap and light are fixed drawing, and the label is outside the switch. It renders `Switch.Root` with our bezel, track, cap (`Switch.Thumb`) and optional light inside. Its props extend `Switch.Root`'s and are forwarded to it, `className` and `ref` go to the root, and we add only the light's boolean and the fill's `tone` (see *Tones*). No part needs to be composed by consumers: the label comes from Base UI's field and label parts or a wrapping `<label>`, as below.
 - **Pointer and touch:** a click or tap anywhere on the root (bezel and light) toggles the switch. A click on the associated label also toggles it.
 - **Keyboard:** Tab focuses the switch, and Space toggles it, as the APG pattern requires. Any other key handling is Base UI's own.
 - **Labels:** the label is programmatically associated with the switch, through Base UI's field and label parts or a wrapping `<label>`. Placing text next to the switch is not enough. A description (help text) is associated through the field's description.
@@ -59,7 +59,7 @@ Bezel, track, cap and light are decorative. The switch's name and state come fro
 |---|---|---|
 | Press | the cap sinks quickly | about 90 ms |
 | Cap slide on toggle | ease-out, lands softly at the other end | about 160 ms |
-| Fill | **Decision:** cross-fades between the dark well and the orange fill at the same time as the slide, so the track never looks half-filled | about 160 ms |
+| Fill | **Decision:** cross-fades between the dark well and the accent fill at the same time as the slide, so the track never looks half-filled | about 160 ms |
 | Light | the `Led` timings: on about 160 ms, off about 250 ms | |
 
 **Reduced motion:** the cap jumps to its end, the fill changes at once, and the light switches without a fade.
@@ -79,7 +79,7 @@ Bezel, track, cap and light are decorative. The switch's name and state come fro
 
 ### On a Card `module` panel
 
-The bezel is cut into the panel's material. On cream, the dark track and bezel stand out strongly. On ink, the edge line separates it from the panel. On orange, the dark bezel keeps the orange fill apart from the panel.
+The bezel is cut into the panel's material. On cream, the dark track and bezel stand out strongly. On ink, the edge line separates it from the panel. On an accent panel, the dark bezel keeps the fill apart from the panel.
 
 ### On a glass surface
 
@@ -91,11 +91,11 @@ The bezel brings its own opaque well, so the blurred content behind the glass ne
 - **Role and state:** `switch` with `aria-checked`, from Base UI. Do not change the role to `button` with `aria-pressed`, which is Keycap's pattern.
 - **Decorative parts:** the bezel, track, cap and light are `aria-hidden` or carry no semantics. The `Led` is used in its decorative mode.
 - **Colour is never the only cue:** on and off differ by the cap's position first, then by the fill and by the light. The accessibility standard (*Visual* 3) requires that a checked switch also moves.
-- **Contrast risks**, to be measured at the worst point of each gradient, in both themes, and on cream, ink and orange modules and on glass over both canvases:
+- **Contrast risks**, to be measured at the worst point of each gradient, in both themes, and on cream, ink and accent modules and on glass over both canvases:
   - **Bezel boundary versus the surface** (3:1). On pale faces the dark rim provides it; on ink and on glass over a dark canvas, the edge line does.
-  - **Cap versus the orange fill** (3:1). Cream on orange can fall under 3:1, so the cap's darker rim must reach 3:1 against the fill.
+  - **Cap versus the accent fill** (3:1). Cream on an accent face can fall under 3:1 (the pale teal, coral and lilac faces especially), so the cap's darker rim must reach 3:1 against every fill tone.
   - **Cap versus the off track** (3:1). Cream on deep ink is comfortable; the measured value is still recorded.
-  - **Fill versus the off track** (3:1). The orange fill against the dark well, so on and off differ even in a reduced view of the track.
+  - **Fill versus the off track** (3:1). Each accent fill against the dark well, so on and off differ even in a reduced view of the track.
   - **Invalid edge** (3:1). The edge line in the danger shade against the surface, on pale and dark faces.
   - **Focus ring** (3:1). Against every material and both canvases (visual-language *Focus*).
   - **Label text** (4.5:1) on the surface it sits on, including glass.
@@ -113,7 +113,7 @@ The bezel brings its own opaque well, so the blurred content behind the glass ne
 - **Dragging or swiping the cap.** Base UI's switch toggles on activation, and dragging would need its own pointer and keyboard design. This can be a later gap.
 - **A mixed or indeterminate state.** The APG switch has none; use `Checkbox`.
 - **Text or icons inside the track** ("on", "off", a check mark).
-- **Size and tone variants.**
+- **Size variants.**
 - **Loading or pending states** while a setting is saving.
 - **A vertical switch.**
 - **Making a whole panel header the hit target.** The label association covers it.
