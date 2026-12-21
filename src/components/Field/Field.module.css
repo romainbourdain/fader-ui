@@ -1,0 +1,53 @@
+@layer fader.components {
+  /* A column: label, control, then help and error text below it. The control takes the full width. */
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-space-2);
+    min-inline-size: 0;
+  }
+
+  /* The label hugs its text, so the empty space beside it does not focus the control. */
+  .label {
+    align-self: flex-start;
+  }
+
+  .description,
+  .error {
+    margin: 0;
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-caption);
+    font-weight: var(--fader-font-weight-caption);
+    line-height: 1.25;
+  }
+
+  /* It stays at full strength when the field is disabled: the label and control fade, the help stays readable. */
+  .description {
+    color: var(--fader-color-text-muted);
+  }
+
+  /* The icon sits on the first line; a long message or a list of messages wraps beside it. */
+  .error {
+    display: flex;
+    gap: var(--fader-space-1);
+    align-items: flex-start;
+    color: var(--fader-color-text-danger);
+  }
+
+  .icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .message {
+    min-inline-size: 0;
+
+    /* Several messages (Base UI renders a list): no bullets or indent, one per line. */
+    & ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+}
