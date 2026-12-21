@@ -1,3 +1,4 @@
+import { DirectionProvider } from '@base-ui/react/direction-provider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Toggle } from '../Toggle';
 import { ToggleGroup } from './ToggleGroup';
@@ -151,22 +152,39 @@ export const OnGlass: Story = {
 
 /**
  * In a right-to-left container, the first toggle sits on the right. The arrow keys follow Base UI's
- * `DirectionProvider`, not the `dir` attribute: without it, Arrow Right still moves to the next toggle.
+ * `DirectionProvider`, not the `dir` attribute; with both, as here, Arrow Left moves to the next toggle.
  */
 export const RightToLeft: Story = {
   render: (args) => (
-    <div dir="rtl">
-      <ToggleGroup {...args}>
-        <Toggle value="1/4">1/4</Toggle>
-        <Toggle value="1/8">1/8</Toggle>
-        <Toggle value="1/16">1/16</Toggle>
-      </ToggleGroup>
-    </div>
+    <DirectionProvider direction="rtl">
+      <div dir="rtl">
+        <ToggleGroup {...args}>
+          <Toggle value="1/4">1/4</Toggle>
+          <Toggle value="1/8">1/8</Toggle>
+          <Toggle value="1/16">1/16</Toggle>
+        </ToggleGroup>
+      </div>
+    </DirectionProvider>
   ),
 };
 
 // Keyboard focus on the on toggle: the two-tone ring outside its plate, drawn over the bed and its neighbours.
 export const Focused: Story = {
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
+  },
+};
+
+// Focus beside another on toggle: the ring reaches onto the next plate and stays drawn on top of it.
+export const FocusedBesideOn: Story = {
+  args: { 'aria-label': 'Tracks', multiple: true, defaultValue: ['solo', 'mute'] },
+  render: (args) => (
+    <ToggleGroup {...args}>
+      <Toggle value="solo">Solo</Toggle>
+      <Toggle value="mute">Mute</Toggle>
+      <Toggle value="rec">Rec</Toggle>
+    </ToggleGroup>
+  ),
   play: ({ canvasElement }) => {
     canvasElement.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
   },

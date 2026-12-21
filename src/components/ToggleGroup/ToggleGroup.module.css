@@ -2,7 +2,7 @@
   /*
    * The bed: inset glass (visual language, *Catalogue mapping* and *Glass register*) with the glass rim
    * and outline. Its corner is the control radius of a segmented bed; the toggles inside take the same
-   * corner minus the bed's padding, so the corners stay concentric.
+   * corner minus the bed's rim and padding, so the corners stay concentric.
    */
   .root {
     /* Named apart from Toggle's own roles: custom properties inherit, and the toggles read theirs. */
@@ -26,11 +26,10 @@
     /*
      * The toggles: direct children with `aria-pressed`, which Base UI's Toggle always sets. The attribute
      * also lifts the selector above Toggle's own class, whatever order the two stylesheets load in.
-     * The bed carries the blur, so they do not frost again; that also keeps them out of their own
-     * stacking context, so a focused toggle's ring paints over its neighbours.
+     * The bed carries the blur, so they do not frost again.
      */
     & > [aria-pressed] {
-      border-radius: calc(var(--fader-radius-control) - var(--_bed-pad));
+      border-radius: calc(var(--fader-radius-control) - var(--fader-border-width-hairline) - var(--_bed-pad));
       backdrop-filter: none;
     }
 
@@ -42,6 +41,14 @@
 }
 
 @layer fader.states {
+  /*
+   * The ring reaches past the gap onto the next toggle, and a later sibling's plate paints over it.
+   * A positioned toggle paints after the unpositioned ones, so the focused one draws its ring on top.
+   */
+  .root > [aria-pressed]:focus-visible {
+    position: relative;
+  }
+
   /* Opaque glass when transparency is unwanted, the blur is not supported, or colours are forced. */
   @media (prefers-reduced-transparency: reduce) {
     .root {
