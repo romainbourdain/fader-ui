@@ -5,7 +5,7 @@ description: Open a fader-ui pull request that follows docs/standards/pull-reque
 
 # Open the PR
 
-1. Self-review the diff (`git diff origin/main...HEAD`): identifiers exist, nothing outside the task changed, generated files (`tokens.css`, `parity.md`, baselines) are regenerated not hand-edited, `docs/gaps.md` row removed if the component is done.
+1. Self-review the diff (`git diff origin/main...HEAD`): identifiers exist, nothing outside the task changed, generated files (`tokens.css`, `parity.md`, baselines) are regenerated not hand-edited, `docs/gaps.md` row removed if the component is done, and, if the diff changes a component (rule 14), its docs page under `site/` still matches it.
 2. Run `bun run check`, and `bun run test:visual` if any story, style or token changed. Note exactly what ran and what did not.
 3. Push: `git push -u origin HEAD`.
 4. Create the PR with the template sections filled in order (`.github/pull_request_template.md`): user gain, gap id, before, approach, tests (invariants, changed baselines), verification (what ran, what did not), accessibility (for UI), screenshots.

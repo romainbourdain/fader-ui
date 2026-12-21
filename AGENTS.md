@@ -23,7 +23,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 11. Fix the code a lint reports; you SHOULD NOT silence it with a disable comment, an `ignore` entry or a config edit.
 12. Public APIs follow [docs/standards/components.md](docs/standards/components.md): our own names and props, compound parts where Base UI has them, `className` merged last, state exposed as `data-*` attributes.
 13. You SHOULD NOT present unsupported, partial or placeholder behaviour as finished, in code, stories or PR text.
-14. A user-visible change SHOULD add one fragment file in `changes/unreleased/` (see [changes/README.md](changes/README.md)) instead of editing a shared changelog, so parallel PRs don't conflict.
+14. A user-visible change SHOULD add one fragment file in `changes/unreleased/` (see [changes/README.md](changes/README.md)) instead of editing a shared changelog, so parallel PRs don't conflict. A PR that changes a component (any file in `src/components/<Component>/` except its stories and tests) SHOULD check that the component's docs page still matches it and update the page in the same PR: its entry in `site/src/content/components.tsx` and its examples in `site/src/examples/<id>/`. A PR that changes no component needs no docs change. The docs tests catch a missing page, not a stale one.
 
 ## Clean room
 
@@ -60,6 +60,7 @@ Layout:
 - `src/components/<Component>/`: `<Component>.tsx`, `<Component>.module.css`, `<Component>.stories.tsx`, `<Component>.test.tsx` (when rule 19 calls for one), `index.ts`. Export each component from `src/index.ts`.
 - `src/tokens/tokens.ts`: every raw value. `src/styles/tokens.css` is generated from it (`bun run tokens`); never edit it by hand.
 - `src/styles/index.css`: the layer order. Shipped as `fader-ui/styles.css`.
+- `site/`: the documentation website, a Vite app that imports the library from source. One page per component in `site/src/content/components.tsx`, examples in `site/src/examples/<id>/`; API tables are read from the components' props interfaces.
 - `parity/catalog.ts`: the parity target (the system primitives of the shadcn/ui catalogue + our hardware components; the catalogue names left out are listed, each with its reason, in its `excluded`). `docs/parity.md` is generated from it (`bun run parity`).
 - `docs/gaps.md`: the ranked work list. `docs/specs/`: design specs written by Observers. `docs/standards/`: the detailed rules. `docs/rfcs/`: decisions.
 - `tests/visual/`: Playwright screenshot + axe tests of every story; baselines in `tests/visual/__screenshots__/`. It is a separate npm project that only runs in the Playwright container.
@@ -70,6 +71,7 @@ Commands:
 ```sh
 bun install                  # also installs the lefthook pre-commit hook
 bun run dev                  # Storybook on :6006
+bun run docs:dev             # documentation website on :6007
 bun run check                # tokens:check, parity:check, typecheck, eslint, stylelint, vitest, build
 bun run test:visual          # screenshots + axe, light and dark, in Docker (Playwright v1.66.1 image)
 bun run test:visual:update   # rewrite baselines, then review every changed PNG
