@@ -9,9 +9,9 @@ export function Header({ menuOpen, onMenu }: { menuOpen: boolean; onMenu: () => 
   return (
     <header className="docs-header">
       <div className="docs-header-inner">
-        <Toggle className="docs-menu-button" size="sm" pressed={menuOpen} onPressedChange={onMenu} aria-controls="docs-sidebar">
+        <Button className="docs-menu-button" size="sm" variant="ghost" aria-expanded={menuOpen} aria-controls="docs-sidebar" onClick={onMenu}>
           Menu
-        </Toggle>
+        </Button>
         <Link to="/" className="docs-logo">
           <Led lit />
           Design system

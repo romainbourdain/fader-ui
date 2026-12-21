@@ -39,7 +39,7 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
 
       <Section id="installation" title="Installation">
         <p>
-          {doc.name} ships with the library: import it, and import <code>fader-ui/styles.css</code> once at the entry point of your app.
+          {doc.name} ships with the library: import it, and import <code>fader-ui/styles.css</code> once at the entry point of your app. The package is not published to npm yet.
         </p>
         <CodeBlock language="tsx" code={`import { ${doc.name} } from 'fader-ui';`} />
       </Section>

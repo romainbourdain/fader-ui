@@ -1,4 +1,4 @@
-import { Toggle } from 'fader-ui';
+import { Button } from 'fader-ui';
 import { useId, useState } from 'react';
 import { getExample } from '../lib/examples.ts';
 import { CodeBlock } from './CodeBlock.tsx';
@@ -23,9 +23,9 @@ export function Preview({ example, defaultOpen = false, stack = false }: Preview
         <Component />
       </div>
       <div className="docs-preview-bar">
-        <Toggle size="sm" pressed={open} onPressedChange={setOpen} aria-controls={codeId}>
-          View code
-        </Toggle>
+        <Button size="sm" variant="ghost" aria-expanded={open} aria-controls={open ? codeId : undefined} onClick={() => setOpen((value) => !value)}>
+          {open ? 'Hide code' : 'View code'}
+        </Button>
       </div>
       {open ? (
         <div id={codeId}>

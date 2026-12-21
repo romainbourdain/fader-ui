@@ -6,7 +6,7 @@ export default function CardInteractive() {
       <Card.Root render={<article />}>
         <Card.Header>
           <Card.Title>
-            <Card.Link href="#night-drive">Night drive</Card.Link>
+            <Card.Link href="#/components/card#interactive">Night drive</Card.Link>
           </Card.Title>
           <Card.Description>Eight tracks, 124 BPM.</Card.Description>
           <Card.Aside>
@@ -17,7 +17,7 @@ export default function CardInteractive() {
       <Card.Root render={<article />}>
         <Card.Header>
           <Card.Title>
-            <Card.Link href="#harbour">Harbour</Card.Link>
+            <Card.Link href="#/components/card#interactive">Harbour</Card.Link>
           </Card.Title>
           <Card.Description>Four tracks, 92 BPM.</Card.Description>
         </Card.Header>

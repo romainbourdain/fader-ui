@@ -1,32 +1,47 @@
 /* The docs site's own chrome. It is built from fader-ui's tokens, so it follows the theme like any consumer would. */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/*
+ * Element rules (links, code, box sizing) sit in a layer ordered before the library's (`@layer docs-base, fader`
+ * in index.html), so inside a live example fader-ui's own styles win, as they would in a consumer's app.
+ * Class rules for the site's chrome below stay unlayered.
+ */
+@layer docs-base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-padding-block-start: 5rem;
-}
+  html {
+    scroll-padding-block-start: 5rem;
+  }
 
-body {
-  margin: 0;
-  background: var(--fader-color-canvas);
-  color: var(--fader-color-text);
-  font-family: var(--fader-font-family-sans);
-  font-size: var(--fader-font-size-body);
-  line-height: 1.6;
-  color-scheme: var(--fader-scheme, light dark);
-}
+  body {
+    margin: 0;
+    background: var(--fader-color-canvas);
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    line-height: 1.6;
+    color-scheme: var(--fader-scheme, light dark);
+  }
 
-a {
-  color: inherit;
-}
+  a {
+    color: inherit;
+  }
 
-code,
-pre,
-kbd {
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  code,
+  pre,
+  kbd {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  .docs-prose a {
+    text-underline-offset: 0.2em;
+  }
+  .docs-prose a:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
 }
 
 .docs-sr-only {
@@ -85,19 +100,6 @@ kbd {
   text-decoration: none;
   border-radius: var(--fader-radius-control);
 }
-.docs-header-nav {
-  display: flex;
-  gap: 1rem;
-  margin-inline-start: 1rem;
-}
-.docs-header-nav a {
-  color: var(--fader-color-text-muted);
-  text-decoration: none;
-  border-radius: var(--fader-radius-control);
-}
-.docs-header-nav a:hover {
-  color: var(--fader-color-text);
-}
 .docs-header-actions {
   display: flex;
   align-items: center;
@@ -112,7 +114,6 @@ kbd {
 .docs-header a:focus-visible,
 .docs-sidebar a:focus-visible,
 .docs-toc a:focus-visible,
-.docs-prose a:focus-visible,
 .docs-pager a:focus-visible,
 .docs-skip:focus-visible,
 .docs-code pre:focus-visible,
@@ -261,21 +262,6 @@ main {
   background: var(--fader-color-glass-inset);
   font-size: 0.875em;
 }
-.docs-prose a {
-  text-underline-offset: 0.2em;
-}
-.docs-callout {
-  margin-block: 1.5rem;
-  padding: 1rem 1.25rem;
-  border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
-  outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
-  border-radius: var(--fader-radius-panel);
-  background: var(--fader-color-plate-warning);
-  color: var(--fader-color-plate-warning-text);
-}
-.docs-callout a {
-  color: inherit;
-}
 
 /* Preview and code */
 .docs-preview {
@@ -304,22 +290,6 @@ main {
   justify-content: flex-end;
   padding: 0.5rem;
   border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
-}
-.docs-hero {
-  flex-direction: column;
-  gap: 1.5rem;
-  min-block-size: 16rem;
-}
-.docs-hero-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-.docs-hero-slider {
-  inline-size: 18rem;
-  max-inline-size: 100%;
 }
 
 .docs-code {
@@ -394,29 +364,24 @@ main {
   overflow-x: auto;
   background: var(--fader-color-glass-surface);
 }
-.docs-table-wrap table,
-.docs-plain-table {
+.docs-table-wrap table {
   inline-size: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 .docs-table-wrap th,
-.docs-table-wrap td,
-.docs-plain-table th,
-.docs-plain-table td {
+.docs-table-wrap td {
   padding: 0.625rem 0.875rem;
   text-align: start;
   vertical-align: top;
   border-block-end: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
 }
-.docs-table-wrap thead th,
-.docs-plain-table thead th {
+.docs-table-wrap thead th {
   font-size: var(--fader-font-size-caption);
   color: var(--fader-color-text-muted);
   font-weight: var(--fader-font-weight-title);
 }
-.docs-table-wrap tbody tr:last-child > *,
-.docs-plain-table tbody tr:last-child > * {
+.docs-table-wrap tbody tr:last-child > * {
   border-block-end: 0;
 }
 .docs-table-wrap tbody th {
@@ -433,44 +398,8 @@ main {
 .docs-type {
   overflow-wrap: anywhere;
 }
-.docs-plain-table {
-  margin-block: 1rem 1.5rem;
-}
-.docs-plain-table tbody th {
-  font-weight: var(--fader-font-weight-control-selected);
-}
 
-/* Index of components, previous and next */
-.docs-card-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0;
-  padding: 0;
-  list-style: none;
-}
-.docs-card-list li {
-  max-inline-size: none;
-}
-.docs-card-list a {
-  display: grid;
-  gap: 0.25rem;
-  block-size: 100%;
-  padding: 0.875rem 1rem;
-  border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
-  outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
-  border-radius: var(--fader-radius-panel);
-  background: var(--fader-color-glass-surface);
-  text-decoration: none;
-}
-.docs-card-list a:hover {
-  background: var(--fader-color-glass-raised);
-}
-.docs-card-list span {
-  color: var(--fader-color-text-muted);
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
+/* Previous and next */
 .docs-pager {
   display: flex;
   justify-content: space-between;
@@ -512,9 +441,6 @@ main {
   }
   .docs-menu-button {
     display: inline-flex;
-  }
-  .docs-header-nav {
-    display: none;
   }
   .docs-sidebar {
     display: none;
