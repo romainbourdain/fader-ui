@@ -15,7 +15,7 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 1. **Scale**: ticks and end marks printed straight onto whatever the fader sits on (see *Scale*).
 2. **Groove**: a long *sunken deep* slot (visual-language lists fader grooves at that level) with full pill ends, a dark interior (*Well interior*) and an edge line (see *Visual description*).
 3. **Fill**: the orange material inside the groove, from the minimum end (bottom) to the cap's index line (visual-language *Fills*).
-4. **Cap**: a *raised high* matte plastic block across the groove, with the key radius. Its **wall** shows as a band below the face; its **face** has a shallow dish across the middle.
+4. **Cap**: a *raised high* matte plastic block across the groove, with the fader-cap radius (visual language, *Shape*). Its **wall** shows as a band below the face; its **face** has a shallow dish across the middle.
 5. **Index line**: a thin printed line across the cap face, in the dish. It marks the value against the scale.
 6. **Label** and **readout** (optional): the name (Base UI `Slider.Label`) and the value text (`Slider.Value`, see *Value text*), caption size, tabular figures, below the fader (channel-strip style).
 
