@@ -73,7 +73,7 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 64 | `tube-digits` | TubeDigits | 3 | M | custom | - | Numerals that glow inside clear glass tubes, one tube per digit; reduced-motion fallback ([spec](specs/tube-digits.md)). |
 | 65 | `photo` | Photo | 3 | M | custom | - | An image as a print (white paper border, tape) or on a screen (scanlines). Spec needed. |
 | 66 | `embossed-label` | EmbossedLabel | 3 | S | custom | - | Plastic label tape with raised letters ([spec](specs/embossed-label.md)). |
-| 67 | `rack` | Rack | 3 | M | custom | `card` | The chassis as a component: modules in a frame with rack ears. Spec needed. |
+| 67 | `rack` | Rack | 3 | M | custom | `card` | The chassis as a component: modules in a frame with rack ears ([spec](specs/rack.md)). |
 | 68 | `channel-strip` | ChannelStrip | 3 | M | custom | `card`, `knob`, `fader`, `level-meter` | Mixing-desk channel laying out existing instruments ([spec](specs/channel-strip.md)). |
 | 69 | `calendar` | Calendar | 4 | L | custom | - |  |
 | 70 | `carousel` | Carousel | 4 | L | custom | - |  |
