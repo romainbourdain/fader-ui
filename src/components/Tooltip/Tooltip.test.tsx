@@ -40,14 +40,16 @@ describe('Tooltip', () => {
     expect(rtl.getAttribute('dir')).toBe('rtl');
     unmount();
 
-    render(
-      <div dir="rtl">
-        <OpenTooltip />
-      </div>,
-    );
-    const plain = await screen.findByTestId('positioner');
-    expect(plain.getAttribute('data-direction')).toBe('ltr');
-    expect(plain.hasAttribute('dir')).toBe(false);
+    // A right-to-left page without a provider: Base UI still resolves logical sides left to right.
+    document.documentElement.dir = 'rtl';
+    try {
+      render(<OpenTooltip />);
+      const plain = await screen.findByTestId('positioner');
+      expect(plain.getAttribute('data-direction')).toBe('ltr');
+      expect(plain.hasAttribute('dir')).toBe(false);
+    } finally {
+      document.documentElement.removeAttribute('dir');
+    }
   });
 
   // Invariant: a consumer's className is added after each styled part's own class, never instead of

@@ -2,7 +2,8 @@
   /*
    * The positioner is the floating layer's box. The gap to the trigger is padding on the side that
    * faces it, so it comes from a token (Base UI's `sideOffset` takes pixels) and counts when Base UI
-   * checks for room. The padding lets clicks through, like an empty gap.
+   * checks for room. The gap is part of the positioner, so while the tooltip is open it takes the
+   * pointer like the popup does (Base UI turns both off together when they must let it through).
    *
    * Base UI reports the side it used in `data-side`, logical sides included, and resolves a logical
    * side with its own direction context, which the component copies to `data-direction`. Every side
@@ -11,7 +12,6 @@
    */
   .positioner {
     z-index: var(--fader-z-floating);
-    pointer-events: none;
   }
 
   /* Floating glass: the floating tint over a strong blur, the rim and outline, one ambient shadow. */
@@ -37,7 +37,6 @@
     font-weight: var(--fader-font-weight-caption);
     line-height: 1.4;
     overflow-wrap: break-word;
-    pointer-events: auto;
     transition:
       opacity var(--fader-duration-enter) var(--fader-easing-out),
       transform var(--fader-duration-enter) var(--fader-easing-out);
