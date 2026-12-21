@@ -25,7 +25,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 14 | `fader` | Fader | 1 | M | slider | `slider` | Vertical channel fader with a scale ([spec](specs/fader.md)). |
 | 17 | `textarea` | Textarea | 2 | S | custom | `label`, `input` |  |
 | 18 | `radio-group` | RadioGroup | 2 | S | radio-group | - |  |
-| 19 | `toggle-group` | ToggleGroup | 2 | S | toggle-group | - |  |
 | 21 | `select` | Select | 2 | M | select | - |  |
 | 22 | `native-select` | NativeSelect | 2 | S | custom | - |  |
 | 23 | `tooltip` | Tooltip | 2 | S | tooltip | - |  |

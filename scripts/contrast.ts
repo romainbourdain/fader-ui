@@ -110,7 +110,8 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     add('Tinted plates', `plate-${plate}-text on plate-${plate}`, [`color-plate-${plate}-text`], [`color-plate-${plate}`], 4.5);
   }
   add('Focus', 'focus ring or edge on canvases, materials and glass', ['color-focus', 'color-focus-edge'], [...chrome, ...faces], 3);
-  add('Edges', 'glass-field-edge on canvas, surface and floating glass', ['color-glass-field-edge'], ['color-canvas', 'color-glass-surface', 'color-glass-floating'], 3);
+  // Inset: an on Toggle's edge sits on a Toggle group's inset bed.
+  add('Edges', 'glass-field-edge on canvas, surface, inset and floating glass', ['color-glass-field-edge'], ['color-canvas', 'color-glass-surface', 'color-glass-inset', 'color-glass-floating'], 3);
   add('Edges', 'well interior or well-edge on canvases, materials and glass', ['color-well', 'color-well-edge'], [...chrome, ...faces], 3);
   add('Edges', 'lens-rim or well-edge on canvases, materials and glass', ['color-lens-rim', 'color-well-edge'], [...chrome, ...faces], 3);
   // A fader cap or slider thumb is cream in both themes with a dark outline: one of the two reaches
