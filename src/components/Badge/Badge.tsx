@@ -7,7 +7,8 @@ export interface BadgeProps extends Omit<ComponentProps<'span'>, 'className'> {
   /**
    * The badge's colour. `neutral` is raised glass; the others are tinted plates with text in that
    * colour's shade: an accent (`teal`, `coral`, `orange`, `lilac`) to tag or group, a status
-   * (`success`, `warning`, `danger`) to report. A tone is never the only cue: the badge's text must say what the colour means.
+   * (`success`, `warning`, `danger`) to report. A tone is never the only cue: the badge's text must
+   * say what the colour means. Coral looks close to danger, so never use it for a status.
    */
   tone?: BadgeTone;
   /** Extra class names, appended after the component's own class. */
