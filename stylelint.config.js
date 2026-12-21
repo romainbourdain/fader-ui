@@ -7,7 +7,12 @@ export default {
   plugins: ['stylelint-declaration-strict-value'],
   rules: {
     'selector-class-pattern': ['^[a-z][a-zA-Z0-9]*$', { message: 'CSS Module classes are camelCase (e.g. .root, .ledLight).' }],
-    'custom-property-pattern': ['^(fader-[a-z0-9-]+|_[a-z0-9-]+)$', { message: 'Custom properties are --fader-* (public tokens) or --_* (private to one component).' }],
+    // Base UI sets its own read-only variables on its parts (positioner sizes, panel heights, tab indicator, toasts…);
+    // they are read with var(), never set (docs/standards/styling.md).
+    'custom-property-pattern': [
+      '^(fader-[a-z0-9-]+|_[a-z0-9-]+|transform-origin|(anchor|available|popup|positioner)-(width|height)|(accordion|collapsible)-panel-(width|height)|active-tab-(top|right|bottom|left|width|height)|scroll-area-[a-z-]+|toast-[a-z-]+|drawer-[a-z-]+|nested-(dialogs|drawers))$',
+      { message: "Custom properties are --fader-* (public tokens), --_* (private to one component), or a variable Base UI sets on its parts (read only)." },
+    ],
     'layer-name-pattern': '^fader\\.[a-z]+$',
     'color-no-hex': true,
     'color-named': 'never',

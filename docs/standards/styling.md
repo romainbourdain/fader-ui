@@ -20,8 +20,9 @@ Plain CSS: CSS Modules per component, design tokens as CSS custom properties, ca
 2. Style Base UI's state through its data attributes (`[data-pressed]`, `[data-checked]`, `[data-dragging]`, `[data-disabled]`, `[data-orientation]`) and CSS variables (for example `--anchor-width`), not through extra React state.
 3. Variants are `data-*` attributes set by the component (`data-tone="orange"`, `data-size="lg"`), each mapping to private custom properties (`--_face`, `--_wall`) at the top of the rule. Do not multiply classes per variant.
 4. Values computed at runtime (a knob's angle, a meter's level) go through inline custom properties: `style={{ '--_angle': `${deg}deg` }}`. ESLint rejects any other inline style key.
-5. Classes are camelCase (`.root`, `.ledLight`). The build names them `fader-<component>-<class>` so consumers and tests can target them; never rely on a hash.
-6. No `!important`, no `px` (use `rem` tokens; hairlines use `--fader-border-width-hairline`), no raw colours, shadows, fonts, z-indexes or durations: stylelint enforces all of these in `src/**/*.css` except the generated token file.
+5. Variables that Base UI sets on its parts (`--anchor-width`, `--available-height`, `--transform-origin`, `--accordion-panel-height`, `--active-tab-left`, `--toast-index` and the like) may be read with `var()`; never set or override them. `stylelint.config.js` lists the allowed families.
+6. Classes are camelCase (`.root`, `.ledLight`). The build names them `fader-<component>-<class>` so consumers and tests can target them; never rely on a hash.
+7. No `!important`, no `px` (use `rem` tokens; hairlines use `--fader-border-width-hairline`), no raw colours, shadows, fonts, z-indexes or durations: stylelint enforces all of these in `src/**/*.css` except the generated token file.
 
 ## The look
 
