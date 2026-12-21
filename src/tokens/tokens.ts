@@ -127,6 +127,11 @@ export const base = {
   'switch-track-block-size': '1.5rem',
   'switch-track-inline-size': '2.875rem',
   'switch-inset': '0.125rem',
+  // Knob (knob spec, *Sizes* and *Scale*): the cap is about 2.5x (small) or 5x (medium) body text
+  // across; the dial around it is 1.4x the cap. Major ticks are a little thicker than the hairline minors.
+  'knob-cap-size-sm': '2.5rem',
+  'knob-cap-size-md': '5rem',
+  'knob-tick-width-major': '0.125rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
@@ -364,6 +369,18 @@ export const light = {
   'color-lens-highlight': 'rgb(255 255 255 / 8%)',
   'color-light-core': 'rgb(255 255 255 / 60%)',
 
+  // The knob's aluminium cap (knob spec, *Finish*): an object, the same in both themes except its
+  // brushed highlight, which dims slightly in the dark theme. The pointer is ink on the face.
+  'color-aluminium-face': '#c4c8cb',
+  'color-aluminium-face-top': '#e6e8e9',
+  'color-aluminium-wall': '#989da2',
+  'color-aluminium-rim': 'rgb(255 255 255 / 80%)',
+  'color-aluminium-brush': 'rgb(80 86 92 / 8%)',
+  'color-aluminium-knurl': 'rgb(40 44 48 / 40%)',
+  'color-aluminium-highlight': 'rgb(255 255 255 / 60%)',
+  'color-aluminium-highlight-hover': 'rgb(255 255 255 / 85%)',
+  'color-aluminium-pointer': palette.ink800,
+
   // Focus: a deep violet ring with a thin pale edge outside it.
   'color-focus': palette.lilac800,
   'color-focus-edge': palette.cream50,
@@ -470,6 +487,17 @@ export const dark = {
   // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
   'color-lens-highlight': 'rgb(255 255 255 / 8%)',
   'color-light-core': 'rgb(255 255 255 / 60%)',
+
+  // The knob's aluminium cap: as in the light theme, with a dimmer brushed highlight.
+  'color-aluminium-face': '#c4c8cb',
+  'color-aluminium-face-top': '#e6e8e9',
+  'color-aluminium-wall': '#989da2',
+  'color-aluminium-rim': 'rgb(255 255 255 / 80%)',
+  'color-aluminium-brush': 'rgb(80 86 92 / 8%)',
+  'color-aluminium-knurl': 'rgb(40 44 48 / 40%)',
+  'color-aluminium-highlight': 'rgb(255 255 255 / 45%)',
+  'color-aluminium-highlight-hover': 'rgb(255 255 255 / 65%)',
+  'color-aluminium-pointer': palette.ink800,
 
   // The reverse of the light theme: a pale lilac ring with a dark edge.
   'color-focus': palette.lilac300,

@@ -1,0 +1,302 @@
+/* The brushed highlight's colour, registered so hover can fade it (a plain custom property would snap). */
+@property --_knob-highlight {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@layer fader.components {
+  /*
+   * The dial on the first row; the label and the readout centred together on the second. The two
+   * outer columns take the spare width, so the pair stays next to each other under the dial.
+   * The root sets no colour: the scale and the label take the text roles of the surface the knob
+   * sits on (`color` and --fader-color-text-muted-current, card spec *Text roles for contents*).
+   */
+  .root {
+    /* The cap's diameter; every part of the dial is sized from it (knob spec, *Proportions*). */
+    --_cap: var(--fader-knob-cap-size-md);
+    --_r: calc(var(--_cap) / 2);
+
+    /* The skirt (the cap's wall) shows as a band below the face; dragging settles the face into it. */
+    --_skirt: calc(var(--_cap) / 12);
+    --_settle: 0rem;
+    --_knob-highlight: var(--fader-color-aluminium-highlight);
+
+    display: inline-grid;
+    grid-template-columns: 1fr auto auto 1fr;
+    gap: var(--fader-space-3) var(--fader-space-1);
+    align-items: baseline;
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-caption);
+
+    &[data-size='sm'] {
+      --_cap: var(--fader-knob-cap-size-sm);
+    }
+  }
+
+  .label {
+    grid-column: 2;
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  .value {
+    grid-column: 3;
+    color: var(--fader-color-text-muted-current);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * The dial: the tick ring's outer circle (1.4x the cap radius). It takes the pointer and hosts
+   * Base UI's visually hidden range input, which covers it. Drawn parts are placed with physical
+   * properties because the drawing never mirrors in right-to-left (knob spec, *Right-to-left*).
+   */
+  .dial {
+    position: relative;
+    grid-column: 1 / -1;
+    justify-self: center;
+    inline-size: calc(var(--_r) * 2.8);
+    block-size: calc(var(--_r) * 2.8);
+    border-radius: var(--fader-radius-pill);
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .scale {
+    position: absolute;
+    inset: 0;
+    color: inherit;
+  }
+
+  /* A tick: a short rounded line on the ring, turned about the dial's centre to its angle. */
+  .major,
+  .minor {
+    --_outer: calc(var(--_r) * 1.4);
+    --_length: calc(var(--_r) * 0.2);
+    --_width: var(--fader-knob-tick-width-major);
+
+    position: absolute;
+    top: calc(50% - var(--_outer));
+    left: calc(50% - var(--_width) / 2);
+    inline-size: var(--_width);
+    block-size: var(--_length);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-text-muted-current);
+    transform-origin: 50% var(--_outer);
+    rotate: var(--_tick);
+  }
+
+  /* Minor ticks are half as long, on the ring's inner edge; majors reach its outer edge. */
+  .minor {
+    --_outer: calc(var(--_r) * 1.3);
+    --_length: calc(var(--_r) * 0.1);
+    --_width: var(--fader-border-width-hairline);
+  }
+
+  .root[data-size='sm'] .minor {
+    display: none;
+  }
+
+  /*
+   * End marks: text in the bottom gap, just past each end of the scale. Each is centred half its
+   * size outside the collar, 25° either side of the bottom, so it clears the collar and the end ticks at both sizes.
+   */
+  .minimum,
+  .maximum {
+    --_distance: calc(var(--_r) * 1.1 + 0.5em);
+
+    position: absolute;
+    top: calc(50% + var(--_distance) * 0.906);
+    font-size: var(--fader-font-size-caption);
+    line-height: 1;
+    translate: -50% -50%;
+  }
+
+  .minimum {
+    left: calc(50% - var(--_distance) * 0.423);
+  }
+
+  .maximum {
+    left: calc(50% + var(--_distance) * 0.423);
+  }
+
+  /*
+   * The collar: a shallow dark well round the cap, with no edge line (the pale cap is the boundary).
+   * The cap stands in it, and the collar keeps the cap's shadow inside.
+   */
+  .collar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    inline-size: calc(var(--_r) * 2.2);
+    block-size: calc(var(--_r) * 2.2);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-well);
+    box-shadow: var(--fader-shadow-sunken);
+    overflow: clip;
+    translate: -50% -50%;
+  }
+
+  /*
+   * The cap: a raised metal cylinder standing in the middle of the collar, seen from just above. Its
+   * outline is the wall (::before), with knurled ridges that turn with the value; the face covers
+   * all of it but a band at the bottom, the skirt, as the top of a cylinder does.
+   */
+  .cap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    isolation: isolate;
+    inline-size: var(--_cap);
+    block-size: var(--_cap);
+    translate: -50% -50%;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: var(--fader-z-control-wall);
+      border-radius: var(--fader-radius-pill);
+      background-color: var(--fader-color-aluminium-wall);
+      background-image:
+        linear-gradient(180deg, transparent calc(100% - var(--_skirt) * 1.6), var(--fader-color-aluminium-rim) calc(100% - var(--_skirt)), transparent),
+        repeating-conic-gradient(from var(--_angle), var(--fader-color-aluminium-knurl) 0deg 1.5deg, transparent 1.5deg 4deg);
+      box-shadow: var(--fader-shadow-raised-high);
+      transition: box-shadow var(--fader-duration-press) var(--fader-easing-out);
+    }
+  }
+
+  /*
+   * The face: fine circular brushing over a face lit from above, with two soft highlight bands
+   * (upper left, lower right) that stay put because they reflect a fixed light. A top rim catches the light.
+   */
+  .face {
+    position: absolute;
+    top: 0;
+    left: calc(var(--_skirt) / 2);
+    inline-size: calc(var(--_cap) - var(--_skirt));
+    block-size: calc(var(--_cap) - var(--_skirt));
+    z-index: var(--fader-z-control-face);
+    box-sizing: border-box;
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-aluminium-rim);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-aluminium-face);
+    background-image:
+      conic-gradient(
+        from 135deg,
+        var(--_knob-highlight),
+        transparent 55deg,
+        transparent 125deg,
+        var(--_knob-highlight) 180deg,
+        transparent 235deg,
+        transparent 305deg,
+        var(--_knob-highlight)
+      ),
+      repeating-radial-gradient(circle, var(--fader-color-aluminium-brush) 0 0.0625rem, transparent 0.0625rem 0.125rem),
+      linear-gradient(180deg, var(--fader-color-aluminium-face-top), var(--fader-color-aluminium-face));
+    translate: 0 var(--_settle);
+    transition:
+      translate var(--fader-duration-press) var(--fader-easing-out),
+      --_knob-highlight var(--fader-duration-press) var(--fader-easing-out);
+  }
+
+  /* The pointer turns about the face's centre; it runs from 55 % to 85 % of the face radius. */
+  .pointer {
+    position: absolute;
+    inset: 0;
+    rotate: var(--_angle);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 7.5%;
+      left: calc(50% - var(--_cap) / 40);
+      inline-size: calc(var(--_cap) / 20);
+      block-size: 15%;
+      border-radius: var(--fader-radius-pill);
+      background-color: var(--fader-color-aluminium-pointer);
+    }
+  }
+}
+
+@layer fader.states {
+  /* The face's highlight strengthens slightly, as if tilted towards the light. */
+  @media (hover: hover) {
+    .dial:hover:not([data-disabled]) {
+      --_knob-highlight: var(--fader-color-aluminium-highlight-hover);
+    }
+  }
+
+  /* Two-tone ring outside the whole dial, round the tick ring, with the end marks inside it. */
+  .dial:has(:focus-visible) {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* The shared fade on the dial; the label and readout keep their contrast. */
+  .root[data-disabled] .dial {
+    opacity: var(--fader-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  /*
+   * Dragging: the cap settles a third of its wall and its shadow tightens; a knob never pushes in.
+   * A knob disabled mid-drag stops turning and no longer looks grabbed.
+   */
+  .root[data-dragging]:not([data-disabled]) {
+    --_settle: calc(var(--_skirt) * var(--fader-depth-drag-travel));
+
+    & .dial {
+      cursor: grabbing;
+    }
+
+    & .cap::before {
+      box-shadow: var(--fader-shadow-raised-high-pressed);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .face,
+    .cap::before {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (knob spec, *Accessibility*): no gradients or shadows; the cap is a circle with a
+   * system-text border, the pointer and ticks are system text, and the focus ring is the highlight.
+   */
+  @media (forced-colors: active) {
+    .major,
+    .minor,
+    .collar,
+    .cap::before,
+    .face,
+    .pointer::before {
+      forced-color-adjust: none;
+    }
+
+    .major,
+    .minor,
+    .pointer::before {
+      background-color: var(--fader-color-forced-canvas-text);
+    }
+
+    .collar,
+    .cap::before {
+      background: none;
+      box-shadow: none;
+    }
+
+    .face {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+      background: var(--fader-color-forced-canvas);
+    }
+
+    .dial:has(:focus-visible) {
+      outline-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
+    }
+  }
+}
