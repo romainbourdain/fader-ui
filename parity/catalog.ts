@@ -116,6 +116,7 @@ export const catalog: CatalogItem[] = [
  * shadcn/ui catalogue names that are not a target: compositions of our primitives or surfaces
  * specific to one kind of app, which consumers build from the library rather than get from it.
  * `bun run parity` accepts these names as accounted for. Each maps to the reason it is out.
+ * **Decision (operator, 2026-12-21):** do not move a name back without the operator's say.
  */
 export const excluded: Record<string, string> = {
   'aspect-ratio': 'The CSS `aspect-ratio` property covers it.',
