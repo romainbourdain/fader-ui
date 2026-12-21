@@ -1,3 +1,5 @@
+/* Mirrors Input.module.css (tints, states, fallbacks): a fix to one belongs in the other too. */
+
 @layer fader.components {
   .root {
     /* Private roles: inset glass at rest, one tint step up on hover (see fader.states), as on Input. */

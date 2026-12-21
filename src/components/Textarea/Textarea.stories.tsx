@@ -30,7 +30,7 @@ export const Default: Story = {};
 
 export const Filled: Story = { args: { defaultValue: notes } };
 
-/** One row of each size is exactly as tall as the Input of that size, so the two line up in a form. */
+/** One row of each size is as tall as the Input of that size (checked in Chromium), so the two line up in a form. */
 export const Sizes: Story = {
   render: () => (
     <>
