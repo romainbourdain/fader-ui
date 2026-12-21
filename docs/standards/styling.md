@@ -45,7 +45,7 @@ Plain CSS: CSS Modules per component, design tokens as CSS custom properties, ca
 **Shared:**
 
 - `box-shadow` takes exactly one token (stylelint rejects a list of tokens or a composed shadow). When a part needs another line, draw it with a border or an outline.
-- Radii come from the role: `--fader-radius-key`, `-kbd`, `-control`, `-check`, `-panel`, `-pill`. Nested corners stay concentric.
+- Radii come from the role: `--fader-radius-key`, `-fader-cap`, `-kbd`, `-control`, `-check`, `-panel`, `-pill`. Nested corners stay concentric.
 - Motion uses the duration of its row in the spec (`--fader-duration-press`, `-hover`, `-enter` …) and is removed under `prefers-reduced-motion`.
 
 ## Layers
