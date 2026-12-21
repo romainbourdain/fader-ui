@@ -118,9 +118,9 @@ Glass that needs a hue uses a **tinted plate**: the glass tint mixed with a litt
 
 ### Light colours
 
-- **On light**: the default "on" light. It is a pale, warm yellow-white, distinct from the orange material so that a lit LED on an orange panel still reads as light.
+- **On light**: the default "on" light. It is a pale, warm yellow-white, distinct from every accent material so that a lit LED on an accent panel still reads as light.
 - **Display pixels**: pale yellow, orange and lilac, lit on dark glass; an unlit pixel is a dim cell of the glass.
-- **Status (Decision)**: *success* (green), *warning* (saturated amber, clearly deeper and more yellow-orange than the pale on light) and *danger* (red) exist as light colours for LEDs, meters and alert indicators, and as text shades for messages. Danger red must be clearly distinguishable from the orange material (hue far enough apart). Every status is also paired with an icon or text, never colour alone.
+- **Status (Decision)**: *success* (green), *warning* (saturated amber, clearly deeper and more yellow-orange than the pale on light) and *danger* (red) exist as light colours for LEDs, meters and alert indicators, and as text shades for messages. Danger red must be clearly distinguishable from the orange and coral materials (hue far enough apart); coral, the closer of the two, is never used to mean danger. Every status is also paired with an icon or text, never colour alone.
 
 ### Fills
 
@@ -222,7 +222,7 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
   - Buttons are pills at a compact height (a medium control is about two and a half times the body text size).
   - *Primary* is the contrast neutral (see *Colour roles*); *secondary* is raised glass; *ghost* has no fill until hovered; *destructive* is a danger tinted plate with danger text.
   - Labels are body size, and there are no ornaments.
-- **Backdrop (Decision).** Glass only shows its blur over something. Apps may put a few large, very blurred colour glows (orange, lilac) on the canvas; the library does not paint them by default. On a plain canvas, glass is simply a calm tint, which is fine.
+- **Backdrop (Decision).** Glass only shows its blur over something. Apps may put a few large, very blurred colour glows (any of the accents) on the canvas; the library does not paint them by default. On a plain canvas, glass is simply a calm tint, which is fine.
 - **Readability guards (Decision).**
   - Glass can sit over anything: app content, images, instruments, a module panel or a glow. So each tint keeps a minimum opacity high enough that, whatever is behind it, its text reaches 4.5:1 and its edges, markers and the focus ring reach 3:1. In practice glass is mostly tint, with only a softened hint of the backdrop showing through.
   - **How to check:** axe cannot measure translucent surfaces. A component PR computes each contrast against the tint laid over a pure black and over a pure white backdrop, and records the lower value. Stacked glass (a plate on a menu, a button on a card) is measured as the whole stack.
@@ -241,7 +241,7 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
 | Switch | instrument | a sunken pill track that fills with an accent material when on, and a raised-low round cap that slides (see the switch spec) |
 | Slider, Progress | instrument | a sunken groove with an accent fill (teal by default); the slider thumb is raised low (see the fader spec, which defines the shared groove and cap) |
 | Separator | glass | a hairline in the edge tone (light in the dark theme, a faint dark line in the light theme) |
-| Badge | glass | a small pill: raised glass, or a tinted plate (lilac, status) with text in that colour's text shade |
+| Badge | glass | a small pill: raised glass, or a tinted plate (an accent: teal, coral, orange, lilac; or a status) with text in that colour's text shade |
 | Kbd | instrument | a miniature keycap, raised low |
 | Popover, Menu, Tooltip, Hover card, Toast | glass | floating glass |
 | Dialog, Drawer | glass | floating glass over the smoked scrim |
@@ -290,7 +290,7 @@ The Implementer turns this spec into values in `src/tokens/tokens.ts`. The group
 - Text shades: teal, coral, orange and lilac accents, and success, warning and danger, each for neutral-light and neutral-dark backgrounds.
 - Surroundings: canvas, chassis, chassis rim, well, well edge, display glass, scrim (colour and blur), chrome text and muted text.
 - Glass: the four tints (surface, inset, raised, floating) per theme, the rim and the light theme's outer outline, the separator edge tone, the field edge (3:1), the blur amounts (surface and floating), and the opaque fallback for each tint.
-- Contrast neutral: its fill and its text, per theme. Tinted plates: lilac, success, warning and danger, per theme, each with a text shade at 4.5:1 on the plate.
+- Contrast neutral: its fill and its text, per theme. Tinted plates: teal, coral, orange, lilac, success, warning and danger, per theme, each with a text shade at 4.5:1 on the plate.
 - Light: on, pixel yellow, pixel orange, pixel lilac, success, warning, danger, plus the unlit lens.
 - Clear glass, paper, tape and scanlines: the roles their specs name (glass highlight and socket; paper face and shadow; tape tint and opacity; scanline tone and spacing).
 - Focus: the two ring tones and the gap width.

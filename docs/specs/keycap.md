@@ -20,7 +20,7 @@ From back to front:
 
 ## States and variants
 
-- **Tones**: the four materials of visual-language *Colour roles* (cream, orange, lilac, ink), each with its face, face top, wall, rim and text roles; the label keeps at least 4.5:1 on both ends of the face. Without a tone, the key takes the theme's neutral material (cream in the light theme, ink in the dark theme).
+- **Tones**: the six materials of visual-language *Colour roles* (the neutrals cream and ink, the accents teal, coral, orange and lilac), each with its face, face top, wall, rim and text roles; the label keeps at least 4.5:1 on both ends of the face. Without a tone, the key takes the theme's neutral material (cream in the light theme, ink in the dark theme).
 - **Rest**: the face sits a full wall height above the base.
 - **Pressed (pointer down)**: the face travels most of the way down; the wall shortens and the drop shadow tightens.
 - **On**: the face rests halfway down (latched) and the light glows. Off and on are distinguishable without colour (position and glow).

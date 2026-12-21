@@ -8,7 +8,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 2. Simple components are a single function (`<Keycap>`). Components whose Base UI part is compound stay compound, with our parts attached as properties (`<Dialog.Root>`, `<Dialog.Popup>`), so consumers can compose them.
 3. Props extend the Base UI part's props (`ComponentProps<typeof Toggle>`), minus what we own (`className`, `render` when we fix the element, `children` when we type it). Forward everything else to the Base UI part.
 4. `className` is accepted as a string and appended after ours. Consumers override styles through their own (unlayered) CSS, our `fader-<component>-<class>` class names, or tokens.
-5. Variants are typed string unions (`tone?: 'teal' | 'coral' | 'orange' | 'lilac'`) with a default, rendered as `data-*` attributes. Prefer a few meaningful variants over many flags.
+5. Variants are typed string unions (`tone?: 'cream' | 'ink' | 'teal' | 'coral' | 'orange' | 'lilac'`) with a default, rendered as `data-*` attributes. Prefer a few meaningful variants over many flags.
 6. Components are function components; React 19 passes `ref` as a prop, so no `forwardRef`.
 7. Each component has a TSDoc comment that says what it is in one or two sentences, and each prop we add has one.
 
