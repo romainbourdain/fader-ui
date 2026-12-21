@@ -80,6 +80,8 @@
     --fader-opacity-disabled: 0.55;
     --fader-z-control-wall: -2;
     --fader-z-control-face: -1;
+    --fader-z-card-link: 1;
+    --fader-z-card-control: 2;
     --fader-z-scrim: 1000;
     --fader-z-floating: 1001;
     --fader-color-text-lilac-on-light: #5b3a92;

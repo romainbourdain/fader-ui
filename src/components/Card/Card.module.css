@@ -1,0 +1,317 @@
+@layer fader.components {
+  .root {
+    /*
+     * Padding is concentric with what usually sits at the inset (card spec, *Visual description*):
+     * the panel radius minus the control radius on glass (fields, segmented beds).
+     */
+    --_pad: calc(var(--fader-radius-panel) - var(--fader-radius-control));
+    --_radius: var(--fader-radius-panel);
+
+    /* Private glass roles: the tint at rest and on hover (interactive cards), and their opaque fallbacks. */
+    --_bg: var(--fader-color-glass-surface);
+    --_bg-hover: var(--fader-color-glass-raised);
+    --_bg-opaque: var(--fader-color-glass-surface-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-raised-opaque);
+
+    /* Text roles the card gives everything inside it (card spec, *Text roles for contents*). */
+    --_text: var(--fader-color-text);
+    --_text-muted: var(--fader-color-text-muted);
+    --fader-color-text-muted-current: var(--_text-muted);
+
+    /* The title's line height; the aside is centred on its first line. */
+    --_title-leading: 1.3;
+
+    /*
+     * Where an interactive card's focus ring box sits, from the card's padding edge (inside the
+     * rim): on the card's border edge, for the ring outside.
+     */
+    --_ring-inset: calc(-1 * var(--fader-border-width-hairline));
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--_pad) / 2);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--_pad);
+
+    /* Glass edges, not walls: a hairline rim inside, a faint outline outside (light theme). */
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--_radius);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    color: var(--_text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+    line-height: 1.5;
+    transition: background-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    /*
+     * Glass in glass: one step lighter, concentric with its parent, and no second blur (blur over
+     * blur turns muddy and is costly). It keeps its rim and its parent's padding.
+     */
+    &[data-nested] {
+      --_radius: calc(var(--fader-radius-panel) - var(--_pad));
+      --_bg: var(--fader-color-glass-raised);
+      --_bg-hover: var(--fader-color-glass-raised-hover);
+      --_bg-opaque: var(--fader-color-glass-raised-opaque);
+      --_bg-hover-opaque: var(--fader-color-glass-raised-hover-opaque);
+
+      /* Not a stacking context, so the controls inside it rise above an outer card's link. */
+      isolation: auto;
+      backdrop-filter: none;
+    }
+
+    /*
+     * Module: an opaque panel in one material, the theme's neutral unless a tone is set. Its wells
+     * sit at the well inset; a top rim, a darker bottom bevel and the panel shadow.
+     */
+    &[data-variant='module'] {
+      --_face: var(--fader-color-neutral-face);
+      --_face-top: var(--fader-color-neutral-face-top);
+      --_wall: var(--fader-color-neutral-wall);
+      --_rim: var(--fader-color-neutral-rim);
+      --_text: var(--fader-color-neutral-text);
+      --_text-muted: var(--fader-color-neutral-text-muted);
+      --_pad: var(--fader-well-inset);
+
+      border-color: transparent;
+      border-block-start-color: var(--_rim);
+      border-block-end-color: var(--_wall);
+      outline: none;
+      background: linear-gradient(180deg, var(--_face-top), var(--_face));
+      backdrop-filter: none;
+      box-shadow: var(--fader-shadow-panel);
+    }
+
+    &[data-tone='cream'] {
+      --_face: var(--fader-color-cream-face);
+      --_face-top: var(--fader-color-cream-face-top);
+      --_wall: var(--fader-color-cream-wall);
+      --_rim: var(--fader-color-cream-rim);
+      --_text: var(--fader-color-cream-text);
+      --_text-muted: var(--fader-color-cream-text-muted);
+    }
+
+    &[data-tone='ink'] {
+      --_face: var(--fader-color-ink-face);
+      --_face-top: var(--fader-color-ink-face-top);
+      --_wall: var(--fader-color-ink-wall);
+      --_rim: var(--fader-color-ink-rim);
+      --_text: var(--fader-color-ink-text);
+      --_text-muted: var(--fader-color-ink-text-muted);
+    }
+
+    &[data-tone='orange'] {
+      --_face: var(--fader-color-orange-face);
+      --_face-top: var(--fader-color-orange-face-top);
+      --_wall: var(--fader-color-orange-wall);
+      --_rim: var(--fader-color-orange-rim);
+      --_text: var(--fader-color-orange-text);
+      --_text-muted: var(--fader-color-orange-text-muted);
+    }
+
+    &[data-tone='lilac'] {
+      --_face: var(--fader-color-lilac-face);
+      --_face-top: var(--fader-color-lilac-face-top);
+      --_wall: var(--fader-color-lilac-wall);
+      --_rim: var(--fader-color-lilac-rim);
+      --_text: var(--fader-color-lilac-text);
+      --_text-muted: var(--fader-color-lilac-text-muted);
+    }
+
+    /*
+     * The ring drawn just inside the card's edge: the box moves in by the ring's gap and width, so the
+     * edge tone's outer hairline lies on the rim and the ring just inside it.
+     */
+    &[data-focus-ring='inset'] {
+      --_ring-inset: calc(var(--fader-focus-gap) + var(--fader-border-width-focus));
+    }
+  }
+
+  /* Title and description at the start, the aside at the end of the first row. */
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-columns: auto;
+    gap: var(--fader-space-1) var(--fader-space-3);
+    align-items: start;
+  }
+
+  .title {
+    grid-column: 1;
+    margin: 0;
+    font-size: var(--fader-font-size-title);
+    font-weight: var(--fader-font-weight-title);
+    line-height: var(--_title-leading);
+    overflow-wrap: break-word;
+  }
+
+  .description {
+    grid-column: 1;
+    margin: 0;
+    color: var(--fader-color-text-muted-current);
+  }
+
+  /*
+   * One title line tall, its content centred in it: a taller aside (a button) overflows evenly into
+   * the padding above and below, so it stays centred on the title's first line.
+   */
+  .aside {
+    grid-row: 1;
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--fader-space-2);
+    block-size: calc(var(--fader-font-size-title) * var(--_title-leading));
+  }
+
+  /* Grows so that modules stretched to a grid row keep their footers aligned. */
+  .body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fader-space-2) var(--fader-space-3);
+    color: var(--fader-color-text-muted-current);
+    font-size: var(--fader-font-size-caption);
+    font-weight: var(--fader-font-weight-caption);
+
+    /* A module's name: body size, semibold, in the material's text role. */
+    & :where(strong, b) {
+      color: var(--_text);
+      font-size: var(--fader-font-size-body);
+      font-weight: var(--fader-font-weight-title);
+    }
+  }
+
+  .root[data-variant='module'] > .footer {
+    justify-content: space-between;
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /*
+   * An interactive card: the link's ::before is its hit area over the whole card, and its ::after
+   * draws the focus ring around the card. Both resolve against the card, the nearest positioned box.
+   * They are keyed on the card's data-interactive too, which the link sets once mounted, so a server
+   * render shows a plain title link and leaves the card's other controls usable until then.
+   */
+  .root[data-interactive] .link[data-stretched]::before,
+  .root[data-interactive] .link[data-stretched]::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--fader-border-width-hairline));
+    border-radius: var(--_radius);
+  }
+
+  /* The hit area covers the card's content: its text, badges, a nested card that is not interactive. */
+  .root[data-interactive] .link[data-stretched]::before {
+    z-index: var(--fader-z-card-link);
+  }
+
+  /* Concentric with the card: its radius less the box's distance from the card's border edge. */
+  .root[data-interactive] .link[data-stretched]::after {
+    inset: var(--_ring-inset);
+    border-radius: calc(var(--_radius) - var(--_ring-inset) - var(--fader-border-width-hairline));
+    pointer-events: none;
+  }
+
+  /*
+   * Controls, groups of controls (a slider, whose track and thumb are plain elements, a radio group,
+   * a toolbar), nested interactive cards and modules (which host instruments) stay above the link's
+   * hit area. Zero specificity, so a control's own position (an absolutely placed thumb) wins.
+   */
+  :where(.root[data-interactive])
+    :where(
+      a[href],
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      label,
+      [tabindex],
+      [role='group'],
+      [role='radiogroup'],
+      [role='toolbar'],
+      .root[data-interactive],
+      .root[data-variant='module']
+    ):where(:not([data-stretched])) {
+    position: relative;
+    z-index: var(--fader-z-card-control);
+  }
+}
+
+@layer fader.states {
+  /* A plain link (a module's title link): the two-tone ring on the link itself. */
+  .link:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* An interactive card: the ring goes round the whole card, not the title text. */
+  .root[data-interactive] .link[data-stretched]:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .root[data-interactive] .link[data-stretched]:focus-visible::after {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* One tint step up, pointer only; a card never moves or shrinks. */
+  @media (hover: hover) {
+    .root[data-interactive]:hover {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+    }
+  }
+
+  /* Forced colours keep a fill's transparency: make glass opaque, and give both variants a visible border. */
+  @media (forced-colors: active) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+
+      border-color: currentcolor;
+      backdrop-filter: none;
+    }
+  }
+}
