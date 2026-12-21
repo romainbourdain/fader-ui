@@ -16,6 +16,7 @@ export * from './components/Separator';
 export * from './components/Slider';
 export * from './components/Spinner';
 export * from './components/Switch';
+export * from './components/Textarea';
 export * from './components/Toggle';
 export * from './components/ToggleGroup';
 export * from './components/Tooltip';
