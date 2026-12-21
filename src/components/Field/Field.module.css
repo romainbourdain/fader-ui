@@ -12,6 +12,13 @@
     align-self: flex-start;
   }
 
+  /* One option of a group: its label, then any help text of its own. */
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-space-1);
+  }
+
   .description,
   .error {
     margin: 0;

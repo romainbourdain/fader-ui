@@ -1,0 +1,186 @@
+@layer fader.components {
+  /* Stacked by default; a row that wraps when horizontal (fader.states has no rule for it: it is a layout). */
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-space-2);
+    align-items: flex-start;
+
+    &[data-orientation='horizontal'] {
+      flex-flow: row wrap;
+      gap: var(--fader-space-2) var(--fader-space-5);
+    }
+  }
+
+  /*
+   * A label that wraps a radio is a row: the circle, then its text, far enough apart for the focus ring.
+   * At body size the text's line box is as tall as the circle, so aligning to the start keeps the circle
+   * on the first line of a long label.
+   */
+  label:has(> .radio) {
+    display: inline-flex;
+    gap: var(--fader-space-3);
+    align-items: flex-start;
+  }
+
+  .radio {
+    /* Private roles: an inset circle when not chosen, the contrast fill when chosen (see fader.states). */
+    --_bg: var(--fader-color-glass-inset);
+    --_bg-hover: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-inset-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    --_bg-pressed: var(--fader-color-glass-inset);
+    --_bg-pressed-opaque: var(--fader-color-glass-inset-opaque);
+    --_edge: var(--fader-color-glass-field-edge);
+    --_blur: blur(var(--fader-blur-glass-surface));
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--fader-control-check-size);
+    block-size: var(--fader-control-check-size);
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--_bg);
+    backdrop-filter: var(--_blur);
+    color: var(--fader-color-contrast-text);
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out),
+      transform var(--fader-duration-press) var(--fader-easing-out);
+
+    /* The hit area reaches the minimum target size (WCAG 2.5.8) round the smaller circle, without changing its look. */
+    &::before {
+      position: absolute;
+      inset: calc((var(--fader-control-check-size) - var(--fader-target-size-min)) / 2);
+      border-radius: var(--fader-radius-pill);
+      content: '';
+    }
+  }
+
+  /* Out of flow, so mounting the dot never moves the circle's baseline. */
+  .indicator {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  .dot {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring; the radio's own box-shadow is free for its edge. */
+  .radio:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* Chosen: the opaque contrast fill, which is its own 3:1 boundary, and the dot. */
+  .radio[data-checked] {
+    --_bg: var(--fader-color-contrast-fill);
+    --_bg-hover: var(--fader-color-contrast-fill-hover);
+    --_bg-opaque: var(--fader-color-contrast-fill);
+    --_bg-hover-opaque: var(--fader-color-contrast-fill-hover);
+    --_bg-pressed: var(--fader-color-contrast-fill-pressed);
+    --_bg-pressed-opaque: var(--fader-color-contrast-fill-pressed);
+    --_edge: transparent;
+    --_blur: none;
+  }
+
+  .radio[data-readonly] {
+    cursor: default;
+  }
+
+  /* Invalid (a Base UI field, or aria-invalid): the edge takes the danger text shade, at 3:1 or more. */
+  .radio:is([data-invalid], [aria-invalid='true']) {
+    --_edge: var(--fader-color-text-danger);
+  }
+
+  /* Read-only: off the inset, on the surface tint, with the edge kept. */
+  .radio[data-readonly]:not([data-checked]) {
+    --_bg: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-surface-opaque);
+  }
+
+  @media (hover: hover) {
+    .radio:hover:not([data-disabled], [data-readonly]) {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  /* No vertical travel on glass: a slight shrink. */
+  .radio:active:not([data-disabled], [data-readonly]) {
+    background-color: var(--_bg-pressed);
+    transform: scale(var(--fader-scale-glass-press));
+  }
+
+  /*
+   * Disabled: the label that wraps the radio fades with it, circle and text together; a radio on its
+   * own (named by aria-label) fades by itself. Fading both would stack the two opacities.
+   */
+  label:has(> .radio[data-disabled]),
+  .radio[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  label:has(> .radio[data-disabled]),
+  .radio[data-disabled]:not(label > .radio) {
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .radio {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .radio,
+    .radio[data-readonly]:not([data-checked]) {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .radio,
+    .radio[data-readonly]:not([data-checked]) {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+    }
+  }
+
+  /*
+   * Forced colours keep a fill's transparency, so the glass is made opaque; the fill itself becomes a
+   * system colour, so the dot (in currentcolor) carries the chosen state. An invalid radio draws a
+   * thicker edge instead of a danger one.
+   */
+  @media (forced-colors: active) {
+    .radio,
+    .radio[data-readonly]:not([data-checked]) {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+      --_bg-pressed: var(--_bg-pressed-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .radio:is([data-invalid], [aria-invalid='true']) {
+      border-width: var(--fader-border-width-focus);
+    }
+  }
+}

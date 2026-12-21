@@ -11,6 +11,7 @@ export * from './components/Keycap';
 export * from './components/Knob';
 export * from './components/Label';
 export * from './components/Led';
+export * from './components/RadioGroup';
 export * from './components/Separator';
 export * from './components/Slider';
 export * from './components/Spinner';
