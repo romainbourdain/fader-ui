@@ -7,7 +7,7 @@
  *                                  target name, or docs/gaps.md disagrees with the tree
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { catalog, type CatalogItem } from '../parity/catalog.ts';
+import { catalog, excluded, type CatalogItem } from '../parity/catalog.ts';
 import shadcn from '../parity/shadcn-catalogue.json' with { type: 'json' };
 
 const PARITY = 'docs/parity.md';
@@ -52,26 +52,37 @@ export function itemState(item: CatalogItem, exists: (path: string) => boolean, 
   return { item, status, spec, missing };
 }
 
-function catalogueErrors(): string[] {
+/**
+ * Checks the catalogue against the shadcn target: every target name is either covered by an item
+ * or excluded, and an excluded name is a real target name that no item covers.
+ */
+export function catalogueErrors(items: CatalogItem[], out: Record<string, string>, targetNames: string[]): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
   const components = new Set<string>();
-  for (const item of catalog) {
+  for (const item of items) {
     if (ids.has(item.id)) errors.push(`Duplicate id in parity/catalog.ts: ${item.id}`);
     if (components.has(item.component)) errors.push(`Duplicate component in parity/catalog.ts: ${item.component}`);
     ids.add(item.id);
     components.add(item.component);
   }
-  const covered = new Set(catalog.filter((i) => i.source === 'shadcn').flatMap((i) => [i.id, ...(i.alsoCovers ?? [])]));
-  for (const name of shadcn.names) {
-    if (!covered.has(name)) errors.push(`Target "${name}" (parity/shadcn-catalogue.json) has no item in parity/catalog.ts.`);
+  const covered = new Set(items.filter((i) => i.source === 'shadcn').flatMap((i) => [i.id, ...(i.alsoCovers ?? [])]));
+  const targets = new Set(targetNames);
+  for (const name of targetNames) {
+    if (!covered.has(name) && !(name in out)) {
+      errors.push(`Target "${name}" (parity/shadcn-catalogue.json) has no item in parity/catalog.ts and is not excluded.`);
+    }
+  }
+  for (const name of Object.keys(out)) {
+    if (covered.has(name)) errors.push(`"${name}" is both a catalogue item and excluded in parity/catalog.ts.`);
+    if (!targets.has(name)) errors.push(`Excluded "${name}" is not a name in parity/shadcn-catalogue.json.`);
   }
   return errors;
 }
 
 const ICON: Record<Status, string> = { done: '✅ done', partial: '🟡 partial', missing: '⬜ missing' };
 
-export function renderParity(states: ItemState[]): string {
+export function renderParity(states: ItemState[], out: Record<string, string> = {}): string {
   const count = (pred: (s: ItemState) => boolean) => states.filter(pred).length;
   const lines: string[] = [
     '# fader-ui parity',
@@ -102,6 +113,20 @@ export function renderParity(states: ItemState[]): string {
     const specCell = item.needsSpec ? (spec ? 'yes' : '**needed**') : '-';
     lines.push(`| \`${item.id}\` | ${item.component} | ${item.source} | ${item.group} | ${item.base} | ${item.priority} | ${item.size} | ${specCell} | ${ICON[status]} |`);
   }
+  const outNames = Object.keys(out).sort();
+  if (outNames.length > 0) {
+    lines.push(
+      '',
+      '## Out of scope',
+      '',
+      'shadcn/ui catalogue names that are not a target: compositions or app-specific surfaces, not',
+      'system primitives (`excluded` in `parity/catalog.ts`).',
+      '',
+      '| Id | Why |',
+      '|---|---|',
+      ...outNames.map((name) => `| \`${name}\` | ${out[name]} |`),
+    );
+  }
   return `${lines.join('\n')}\n`;
 }
 
@@ -130,7 +155,7 @@ export function gapsErrors(states: ItemState[], gapsSource: string): string[] {
 function main(): void {
   const indexSource = existsSync('src/index.ts') ? readFileSync('src/index.ts', 'utf8') : '';
   const states = catalog.map((item) => itemState(item, existsSync, indexSource));
-  const expected = renderParity(states);
+  const expected = renderParity(states, excluded);
 
   if (!process.argv.includes('--check')) {
     writeFileSync(PARITY, expected);
@@ -138,7 +163,7 @@ function main(): void {
     return;
   }
 
-  const errors = catalogueErrors();
+  const errors = catalogueErrors(catalog, excluded, shadcn.names);
   const current = existsSync(PARITY) ? readFileSync(PARITY, 'utf8') : '';
   if (current !== expected) errors.push(`${PARITY} is stale. Run \`bun run parity\` and commit the result.`);
   errors.push(...gapsErrors(states, existsSync(GAPS) ? readFileSync(GAPS, 'utf8') : ''));

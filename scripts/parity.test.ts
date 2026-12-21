@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CatalogItem } from '../parity/catalog.ts';
-import { gapsErrors, itemState } from './parity.ts';
+import { catalogueErrors, gapsErrors, itemState } from './parity.ts';
 
 const item = (id: string, component: string): CatalogItem => ({
   id, component, source: 'fader', group: 'hardware', base: 'custom', priority: 1, size: 'S',
@@ -33,5 +33,15 @@ describe('parity', () => {
     expect(gapsErrors([open, done], gaps('knob'))).toEqual([]);
     expect(gapsErrors([open, done], gaps())).toHaveLength(1);
     expect(gapsErrors([open, done], gaps('knob', 'led'))).toHaveLength(1);
+  });
+
+  // Invariant: every shadcn name is accounted for exactly once, as an item or as excluded.
+  // Breaks if exclusion silently hides a covered item, a typo, or a forgotten target name.
+  it('accounts for every target name once, as an item or excluded', () => {
+    const button = { ...item('button', 'Button'), source: 'shadcn' as const };
+    expect(catalogueErrors([button], { sidebar: 'app layout' }, ['button', 'sidebar'])).toEqual([]);
+    expect(catalogueErrors([button], {}, ['button', 'sidebar'])).toHaveLength(1);
+    expect(catalogueErrors([button], { button: 'dup', sidebar: 'app layout' }, ['button', 'sidebar'])).toHaveLength(1);
+    expect(catalogueErrors([button], { sidebar: 'app layout', sidbar: 'typo' }, ['button', 'sidebar'])).toHaveLength(1);
   });
 });
