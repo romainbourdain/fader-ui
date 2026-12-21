@@ -51,7 +51,7 @@ Header, Body and Footer are separated by space only. **Decision:** no rules or h
 - **Glass in glass** (**Decision**): one level of nesting. The inner card uses the *raised* tint, a step lighter than its parent, and keeps the hairline rim. Fields inside it stay on the *inset* tint, and their edge keeps 3:1 against the raised tint (*Control boundaries*). The inner card does not blur again, because blur over blur turns muddy and is costly. Deeper nesting is not supported: use space, a `Separator` or a list instead.
 - **Module in glass**: the intended way to show instruments in an app. The module stays opaque with its own panel shadow; the glass around it does not tint or blur it.
 - **Glass in module** (**Decision**): not supported. Glass needs a backdrop to frost, and translucency breaks the instrument look. Subdivide a module with its instruments' own wells.
-- **Module in module** (**Decision**): not a pattern. Group modules side by side (a future chassis), or use wells inside one module.
+- **Module in module** (**Decision**): not a pattern. Group modules side by side in a `Rack` (see the [rack spec](rack.md)), or use wells inside one module.
 - **Inside floating glass**: a card in a popover or dialog follows the glass-in-glass rule.
 
 ### Interactive cards (glass only)
@@ -96,5 +96,5 @@ None, apart from the hover tint change of an interactive glass card (the *Glass 
 - Interactive module cards.
 - Selectable or checkable cards, drag and reorder, collapsible cards (put a `Collapsible` inside), loading states (use `Skeleton`).
 - Tinted glass cards and media that bleed to the card's edges.
-- The chassis that groups modules (see the visual language's *Out of scope*).
+- The chassis that groups modules: that is `Rack` (see the [rack spec](rack.md)).
 - Floating layers: their own components, as described above.
