@@ -5,7 +5,11 @@ import styles from './RadioGroup.module.css';
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
 
 export interface RadioGroupProps<Value = unknown> extends Omit<BaseRadioGroup.Props<Value>, 'className'> {
-  /** How the radios are laid out: stacked in a column, or in a row that wraps. Arrow keys move in both directions either way. */
+  /**
+   * How the radios are laid out: stacked in a column, or in a row that wraps. Arrow keys move in both
+   * directions either way. In a right-to-left page, Left and Right follow Base UI's `DirectionProvider`,
+   * not the `dir` attribute, so without that provider they move against the row.
+   */
   orientation?: 'vertical' | 'horizontal';
   /** Extra class names, appended after the component's own class. A string only (Base UI's state function is not supported). */
   className?: string;

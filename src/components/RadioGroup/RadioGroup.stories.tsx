@@ -151,6 +151,8 @@ const channels = [
 /**
  * In a right-to-left container, each circle leads its label on the right and the row starts on the right.
  * The labels are words without digits: a right-to-left line would put "kHz" before "44.1".
+ * The layout follows `dir`, but Base UI's arrow keys do not: Left and Right still move as in a
+ * left-to-right row here, until a `DirectionProvider` wraps the group (the `direction` gap).
  */
 export const RightToLeft: Story = {
   render: () => (
