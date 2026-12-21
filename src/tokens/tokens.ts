@@ -132,6 +132,12 @@ export const base = {
   'knob-cap-size-sm': '2.5rem',
   'knob-cap-size-md': '5rem',
   'knob-tick-width-major': '0.125rem',
+  // Floating layer: the gap between a popup and the control it points at, and how far an arrow
+  // sticks out of a popup into that gap (its base is twice as long). The arrow stops short of the control.
+  'floating-gap': '0.5rem',
+  'floating-arrow-depth': '0.375rem',
+  // Tooltip: the longest line before its text wraps, about 40 characters of caption text.
+  'tooltip-max-inline-size': '16rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',

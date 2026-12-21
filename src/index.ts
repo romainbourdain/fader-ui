@@ -18,5 +18,6 @@ export * from './components/Spinner';
 export * from './components/Switch';
 export * from './components/Toggle';
 export * from './components/ToggleGroup';
+export * from './components/Tooltip';
 export { tokenVar } from './tokens/tokens';
 export type { BaseToken, ThemeToken, Token } from './tokens/tokens';
