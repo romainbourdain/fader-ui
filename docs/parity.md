@@ -49,7 +49,7 @@ one) `docs/specs/<id>.md` exists. The work list is [`gaps.md`](gaps.md).
 | `select` | Select | shadcn | inputs | select | 2 | M | - | ⬜ missing |
 | `skeleton` | Skeleton | shadcn | feedback | custom | 2 | S | - | ⬜ missing |
 | `tabs` | Tabs | shadcn | navigation | tabs | 2 | M | - | ⬜ missing |
-| `textarea` | Textarea | shadcn | inputs | custom | 2 | S | - | ⬜ missing |
+| `textarea` | Textarea | shadcn | inputs | input | 2 | S | - | ✅ done |
 | `toast` | Toast | shadcn | feedback | toast | 2 | M | - | ⬜ missing |
 | `toggle-group` | ToggleGroup | shadcn | actions | toggle-group | 2 | S | - | ✅ done |
 | `tooltip` | Tooltip | shadcn | overlays | tooltip | 2 | S | - | ✅ done |

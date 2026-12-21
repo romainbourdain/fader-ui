@@ -63,7 +63,7 @@ export const catalog: CatalogItem[] = [
 
   // ---- inputs ----
   { id: 'input', component: 'Input', source: 'shadcn', group: 'inputs', base: 'input', priority: 1, size: 'S' },
-  { id: 'textarea', component: 'Textarea', source: 'shadcn', group: 'inputs', base: 'custom', priority: 2, size: 'S' },
+  { id: 'textarea', component: 'Textarea', source: 'shadcn', group: 'inputs', base: 'input', priority: 2, size: 'S', note: 'Base UI has no textarea part; its Input renders as a `<textarea>` (`render`), so it works inside a field.' },
   { id: 'input-otp', component: 'OtpInput', source: 'shadcn', group: 'inputs', base: 'otp-field', priority: 3, size: 'M' },
   { id: 'label', component: 'Label', source: 'shadcn', group: 'inputs', base: 'custom', priority: 1, size: 'S', note: 'Native label; Base UI has no label part outside a field. Inside one: `<Field.Label render={<Label />}>`.' },
   { id: 'field', component: 'Field', source: 'shadcn', group: 'inputs', base: 'field', priority: 2, size: 'M' },
