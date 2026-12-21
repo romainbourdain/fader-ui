@@ -121,6 +121,9 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   // The fill's face carries its boundary; its wall is only a shade along the fill's top inner edge.
   add('Fills', 'orange face on the track (well)', ['color-orange-face'], ['color-well'], 3);
   add('Fills', 'orange face-top on the track (well)', ['color-orange-face-top'], ['color-well'], 3);
+  // A switch that is on: its cream cap sits on the orange fill, including the wall shade along the
+  // fill's top edge. Cream on orange can fall under 3:1, so the cap's dark outline carries it (switch spec).
+  add('Fills', 'cap outline or cream cap face on the orange fill (switch on)', ['color-cap-outline', 'color-cream-face'], ['color-orange-face', 'color-orange-face-top', 'color-orange-wall'], 3);
   // A checked checkbox (and radio) is the contrast fill: its fill is its boundary.
   for (const step of ['', '-hover', '-pressed']) {
     add('Fills', `contrast-fill${step} (checked box) on canvas, surface and floating glass`, [`color-contrast-fill${step}`], ['color-canvas', 'color-glass-surface', 'color-glass-floating'], 3);
