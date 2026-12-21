@@ -1,0 +1,67 @@
+@layer fader.components {
+  /*
+   * The bed: inset glass (visual language, *Catalogue mapping* and *Glass register*) with the glass rim
+   * and outline. Its corner is the control radius of a segmented bed; the toggles inside take the same
+   * corner minus the bed's padding, so the corners stay concentric.
+   */
+  .root {
+    /* Named apart from Toggle's own roles: custom properties inherit, and the toggles read theirs. */
+    --_bed: var(--fader-color-glass-inset);
+    --_bed-pad: var(--fader-space-1);
+
+    display: inline-flex;
+    gap: var(--fader-space-1);
+    box-sizing: border-box;
+    padding: var(--_bed-pad);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--fader-radius-control);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bed);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+    }
+
+    /*
+     * The toggles: direct children with `aria-pressed`, which Base UI's Toggle always sets. The attribute
+     * also lifts the selector above Toggle's own class, whatever order the two stylesheets load in.
+     * The bed carries the blur, so they do not frost again; that also keeps them out of their own
+     * stacking context, so a focused toggle's ring paints over its neighbours.
+     */
+    & > [aria-pressed] {
+      border-radius: calc(var(--fader-radius-control) - var(--_bed-pad));
+      backdrop-filter: none;
+    }
+
+    /* Off, a toggle is the bed itself: its own inset pill would be a second inset on the inset bed. */
+    & > [aria-pressed]:not([data-pressed]) {
+      background-color: transparent;
+    }
+  }
+}
+
+@layer fader.states {
+  /* Opaque glass when transparency is unwanted, the blur is not supported, or colours are forced. */
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --_bed: var(--fader-color-glass-inset-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root {
+      --_bed: var(--fader-color-glass-inset-opaque);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .root {
+      --_bed: var(--fader-color-glass-inset-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+}
