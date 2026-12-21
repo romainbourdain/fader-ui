@@ -23,7 +23,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 11. Fix the code a lint reports; you SHOULD NOT silence it with a disable comment, an `ignore` entry or a config edit.
 12. Public APIs follow [docs/standards/components.md](docs/standards/components.md): our own names and props, compound parts where Base UI has them, `className` merged last, state exposed as `data-*` attributes.
 13. You SHOULD NOT present unsupported, partial or placeholder behaviour as finished, in code, stories or PR text.
-14. A user-visible change SHOULD add one fragment file in `changes/unreleased/` (see [changes/README.md](changes/README.md)) instead of editing a shared changelog, so parallel PRs don't conflict. A PR that changes a component (any file in `src/components/<Component>/` except its stories and tests) SHOULD check that the component's docs page still matches it and update the page in the same PR: its entry in `site/src/content/components.tsx` and its examples in `site/src/examples/<id>/`. A PR that changes no component needs no docs change. The docs tests catch a missing page, not a stale one.
+14. A user-visible change SHOULD add one fragment file in `changes/unreleased/` (see [changes/README.md](changes/README.md)) instead of editing a shared changelog, so parallel PRs don't conflict.
 
 ## Clean room
 
@@ -50,6 +50,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 26. If two different fixes for the same failing check have not worked, leave the PR as a draft, say what fails and what you tried, and stop. A failure that also happens on `main` is not yours to fix: link the `main` run.
 27. You SHOULD NOT commit scratch files, `plan/`, or local agent-tool files (`.claude/settings.local.json`, `.codex/`), and MUST NOT pass `--no-verify`. `CLAUDE.md` and the `.claude/skills` link are part of the repository.
 28. When a mistake could recur, prefer a mechanical guard (lint rule, test, check script) over a new sentence here. Propose it in a rules PR.
+29. A PR that changes a component (any file in `src/components/<Component>/` except its stories and tests) SHOULD check that the component's docs page still matches it and update the page in the same PR: its entry in `site/src/content/components.tsx` and its examples in `site/src/examples/<slug>/`. A PR that changes no component needs no docs change. `site/src/docs.test.tsx` fails on a missing page, example or API table, and typecheck fails on an example that uses a removed prop; neither sees prose that is no longer true.
 
 ## This repository
 

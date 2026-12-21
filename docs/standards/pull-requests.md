@@ -29,7 +29,7 @@ Review your own diff against the gap or spec:
 - a required test fails with the change reverted (run it once that way);
 - nothing outside the task changed;
 - `docs/parity.md` and `docs/gaps.md` are updated when a component reaches done;
-- when the PR changes a component, its docs page under `site/` still matches it (`AGENTS.md` rule 14);
+- when the PR changes a component, its docs page under `site/` still matches it (`AGENTS.md` rule 29);
 - the description is true.
 
 Open as draft only while the work is unfinished; mark it ready when it is done and checks pass.
