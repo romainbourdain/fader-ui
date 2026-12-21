@@ -134,7 +134,7 @@ These apply to every interactive component unless its own spec says otherwise.
 |---|---|
 | Hover (pointer only) | **Decision:** *instrument*: the face brightens slightly and its top rim gets stronger, as if tilted towards the light; no movement, no change of hue. *Glass*: the tint moves one step up (lighter in the dark theme, whiter in the light theme): a ghost control gains the raised tint, and a raised control gains a hover step of its own above raised (**Decision**, tokens PR #17: raised is the lightest glass tint, above floating, so a highlighted row stays a step up on a menu). The primary's opaque fill moves a little towards the canvas tone instead. Nothing happens on touch in either register. |
 | Pressed | *Instrument*: moves down by most of its wall height (see *Elevation levels*). *Glass* (**Decision**): the tint moves one step down from rest (a ghost shows the inset tint; the primary's fill moves a little further than on hover) and the control shrinks to about 98 %; no vertical travel. |
-| On, selected, checked | *Instrument*: latched about halfway down, and lit or marked (a light, a fill or a printed mark). *Glass*: a raised or tinted plate **and** a non-colour cue at 3:1: a check mark or dot, a 3:1 edge around a selected segment or current page, an underline under the active tab, or a 3:1 edge around the plate of the current item in a navigation menu or sidebar (the leading marker stays reserved for the keyboard highlight, so an item that is both current and highlighted shows the edge and the marker). A heavier label alone is not enough. Current pages and items also set `aria-current`. |
+| On, selected, checked | *Instrument*: latched about halfway down, and lit or marked (a light, a fill or a printed mark). *Glass*: a raised or tinted plate **and** a non-colour cue at 3:1: a check mark or dot, a 3:1 edge around a selected segment, an underline under the active tab, or a 3:1 edge around the plate of the current item in a navigation menu (the leading marker stays reserved for the keyboard highlight, so an item that is both current and highlighted shows the edge and the marker). A heavier label alone is not enough. Current pages and items also set `aria-current`. |
 | Focus visible | the focus ring, see *Focus* |
 | Disabled | **Decision:** the whole control fades (one shared disabled opacity), its lights dim but keep their on or off state readable, it does not move on press, and the cursor shows it is not allowed (as Keycap does). Disabled text is exempt from contrast rules but stays legible. |
 | Invalid | **Decision:** the control's boundary (a well's edge line, a glass field's edge, or the outline of a checkbox, radio or switch) turns to the danger text shade, at 3:1 against the surface around it, and a danger icon plus a message appear next to it. The control does not shake or flash. |
@@ -184,7 +184,7 @@ Motion imitates mechanics. It is short, it has weight, and it never decorates.
 | Dot-matrix change | steps frame by frame, never tweened, because pixels are discrete | per frame |
 | Floating layer in | fades in while growing from slightly smaller (about 97 %); the blur behind it is present from the first frame | about 160 ms |
 | Floating layer out | faster than in | about 100 ms |
-| Sheet, Drawer in | slides in from its edge, ease-out | about 200 ms |
+| Drawer in | slides in from its edge, ease-out | about 200 ms |
 | Accordion, Collapsible | the content area opens and closes by height, ease-out; the chevron turns | about 160 ms |
 | Skeleton sweep | a faint light band crosses the shape, then pauses | about 1.5 s per loop |
 
@@ -240,19 +240,17 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
 | Badge | glass | a small pill: raised glass, or a tinted plate (lilac, status) with text in that colour's text shade |
 | Kbd | instrument | a miniature keycap, raised low |
 | Popover, Menu, Tooltip, Hover card, Toast | glass | floating glass |
-| Dialog, Sheet, Drawer | glass | floating glass over the smoked scrim |
+| Dialog, Drawer | glass | floating glass over the smoked scrim |
 | Skeleton | glass | an inset shape with a slow, faint light sweep (static under reduced motion) |
 | Label, Field | glass | text; field help and error text in caption size below the field |
-| Input group, Native select, Combobox, Command | glass | inset fields as above; the lists of Combobox and Command are floating glass (a native select's list is drawn by the browser and is not styled) |
+| Native select, Combobox | glass | inset fields as above; the list of a Combobox is floating glass (a native select's list is drawn by the browser and is not styled) |
 | Context menu, Menubar, Navigation menu | glass | items as highlighted rows; submenus are floating glass; a menubar or navigation bar is a glass surface pill, like a header bar; the current item takes the glass selected state |
 | Accordion, Collapsible | glass | rows separated by hairlines; the trigger is a ghost button |
 | Alert | glass | a glass surface with a status tinted plate behind its icon, the status icon and the text |
 | Spinner | glass | a ring of small dots in the muted text colour that brighten in turn (a static ring under reduced motion) |
 | Avatar | glass | a round inset holding the image or initials |
 | Table | glass | rows separated by hairlines inside a glass surface; the header row in caption style |
-| Breadcrumb, Pagination | glass | text links; the current page of a pagination is a raised glass pill with a 3:1 edge |
-| Scroll area, Resizable | glass | a thin pill thumb at 3:1 against what it sits on; a resize handle is a hairline with a small raised grip |
-| Sidebar | glass | a full-height glass surface; its items behave like menu rows, and the current one takes the glass selected state |
+| Scroll area | glass | a thin pill thumb at 3:1 against what it sits on |
 | Keycap, Knob, Fader, LED, Level meter, Flip clock, Dot matrix | instrument | see their own specs |
 | Lever switch, Rotary selector, Pad, Gauge, Tube digits, Embossed label | instrument | see their own specs (**Decision (operator, 2026-12-21)**) |
 | Photo | instrument | an image as a physical object: a print on paper held by tape, or a picture on a screen with horizontal scanlines (see its spec) |
