@@ -73,7 +73,7 @@ Drag and keys turn the pointer at once, without easing (visual-language *Motion*
 ## Accessibility
 
 - Role `slider` with min, max, now and value text from the Base UI input. Name from `Slider.Label`, or `aria-label` when there is no visible label.
-- **Control boundary on every surface**: the knob is a pale cap inside a dark collar, so one of the two always stands out. On pale surfaces (cream, orange, lilac, milky glass, light canvas) the dark collar reaches 3:1 against the surface; on dark ones (ink, smoked glass, dark canvas) the pale cap reaches 3:1 against the collar and the surface. A dark finish (graphite, as in the reference) would vanish on ink and smoked glass, which is why it is not used.
+- **Control boundary on every surface**: the knob is a pale cap inside a dark collar, so one of the two always stands out. On pale surfaces (cream, the accents, milky glass, light canvas) the dark collar reaches 3:1 against the surface; on dark ones (ink, smoked glass, dark canvas) the pale cap reaches 3:1 against the collar and the surface. A dark finish (graphite, as in the reference) would vanish on ink and smoked glass, which is why it is not used.
 - **Pointer**: ink, 3:1 against the face at its brightest point (the highlight band) and its darkest. It is the graphic that conveys the value.
 - **Ticks** reach 3:1 and **end marks** (text) reach 4.5:1 against the surface they are printed on; this holds because they use the text roles that surface provides, which are already checked at those ratios.
 - The value is shown by the pointer's angle against the scale and as text, never by colour.

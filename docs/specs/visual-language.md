@@ -90,7 +90,7 @@ Six material families, two neutrals and four accents, each with the same roles: 
 | Orange | saturated warm orange; walls burnt orange; text is ink | an accent, the most vivid: keys, panels and fills that must draw the eye (record, solo, attention) |
 | Lilac | soft, light violet; walls deeper violet; text is ink | an accent, and the colour of selection, links and focus |
 
-**Decision (operator, 2026-12-21): four accents.** Teal, coral, orange and lilac are all available to every coloured component, which picks one with its `tone`. Teal is the default accent, because orange as the main colour was too loud; orange stays for what must draw the eye. The neutrals (cream, ink) remain the base of every screen.
+**Decision (operator, 2026-12-21): four accents.** Teal, coral, orange and lilac are all available to every coloured component, which picks one with its `tone`. Teal is the default accent, because orange as the main colour was too loud; orange stays for what must draw the eye. The neutrals (cream, ink) remain the base of every screen, and a component whose material is optional (Keycap, Card module) still defaults to the theme's neutral; teal is the default only where a component always shows an accent, such as a fill.
 
 - **Proportions.** Neutral materials (cream, ink) cover most of a screen. Accent modules (teal, coral, orange, lilac) take at most about one panel in three and are not placed side by side unless it is deliberate.
 - **Decision:** materials do not invert with the theme. A cream panel is cream in the dark theme and an ink panel is ink in the light theme, because they are objects. The theme changes the canvas, the chassis, shadows, light, the glass tints, and the default material of neutral instruments (cream in light, ink in dark). Materials may be toned down slightly in the dark theme to avoid glare.
@@ -276,7 +276,7 @@ Both themes have the same token names (styling standard). They differ in canvas,
 - **Reduced transparency:** when the user asks for it (`prefers-reduced-transparency`), frosted glass becomes opaque and the scrim drops its blur, as *Readability guards* says.
 - **Selection on glass:** a raised or tinted plate always comes with a non-colour cue (see *Shared states*).
 - **Focus:** the two-tone ring described above, checked against every material, every glass tint and both canvases.
-- **Links:** the accent text shade and an underline.
+- **Links:** the lilac text shade and an underline.
 - **Displays:** lit pixels and readout text reach 4.5:1 (text) or 3:1 (graphics) against the dark glass; the reflection band must not lower it below that.
 - **Forced colours** (Windows high contrast): gradients, shadows and glows disappear, and glass is made opaque by the component (see *Readability guards*). Controls, wells and glass surfaces keep a visible system-colour border, lit states use a system highlight colour, and pressed instruments stay visible through position (glass, which does not move, relies on the system colours).
 - **Motion:** see the reduced-motion rules above.

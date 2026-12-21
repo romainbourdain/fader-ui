@@ -14,7 +14,7 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 
 1. **Scale**: ticks and end marks printed straight onto whatever the fader sits on (see *Scale*).
 2. **Groove**: a long *sunken deep* slot (visual-language lists fader grooves at that level) with full pill ends, a dark interior (*Well interior*) and an edge line (see *Visual description*).
-3. **Fill**: an accent material inside the groove (teal by default, or the `tone` the component takes: coral, orange, lilac), from the minimum end (bottom) to the cap's index line (visual-language *Fills*).
+3. **Fill**: an accent material inside the groove (visual-language *Fills*), chosen with the fill tone below, from the minimum end (bottom) to the cap's index line (visual-language *Fills*).
 4. **Cap**: a *raised high* matte plastic block across the groove, with the fader-cap radius (visual language, *Shape*). Its **wall** shows as a band below the face; its **face** has a shallow dish across the middle.
 5. **Index line**: a thin printed line across the cap face, in the dish. It marks the value against the scale.
 6. **Label** and **readout** (optional): the name (Base UI `Slider.Label`) and the value text (`Slider.Value`, see *Value text*), caption size, tabular figures, below the fader (channel-strip style).
@@ -42,6 +42,8 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 | Cap | *raised high*, dish and index line | **thumb**: a smaller cap, *raised low*, a short pill about 1.5× body text across the groove and 1× along it, no dish or index line (the fill's end marks the value); same tone and outline as the fader cap; at least 24 × 24 CSS px of hit area | none |
 | Scale | inline-start side, or none | none | none |
 | Base UI part | `slider`, vertical | `slider`, horizontal | `progress` (Root, Track, Indicator, Label, Value) |
+
+**Fill tone (Decision, operator, 2026-12-21):** Fader, Slider and Progress each take `tone` (`'teal' | 'coral' | 'orange' | 'lilac'`, default `'teal'`) on their root. It sets the fill's accent material only; the cap keeps the one cream tone of *Cap tone*.
 
 A range Slider gives each thumb its own accessible name through the Thumb's `getAriaLabel` ("Minimum price", "Maximum price").
 

@@ -47,7 +47,7 @@ Bezel, track, cap and light are decorative. The switch's name and state come fro
 
 - **Pattern:** WAI-ARIA APG *Switch*: a `switch` role with `aria-checked` true or false. There is no mixed state.
 - **Base UI part:** `switch` (`Switch.Root` with `Switch.Thumb`, which becomes our cap). Base UI provides the role, the checked state, a hidden input for forms (`name`, `value`, `uncheckedValue`, `form`, `required`), `disabled`, `readOnly`, controlled (`checked`) and uncontrolled (`defaultChecked`) use, and its `data-checked`, `data-unchecked`, `data-disabled`, `data-readonly` and `data-invalid` attributes. We keep its behaviour and ARIA as they are.
-- **Our API. Decision:** one component, `Switch`, not a compound. This departs from [components.md](../standards/components.md) *Shape* 2 (Base UI's switch is compound), because no part needs composing: the bezel, track, cap and light are fixed drawing, and the label is outside the switch. It renders `Switch.Root` with our bezel, track, cap (`Switch.Thumb`) and optional light inside. Its props extend `Switch.Root`'s and are forwarded to it, `className` and `ref` go to the root, and we add only the light's boolean. No part needs to be composed by consumers: the label comes from Base UI's field and label parts or a wrapping `<label>`, as below.
+- **Our API. Decision:** one component, `Switch`, not a compound. This departs from [components.md](../standards/components.md) *Shape* 2 (Base UI's switch is compound), because no part needs composing: the bezel, track, cap and light are fixed drawing, and the label is outside the switch. It renders `Switch.Root` with our bezel, track, cap (`Switch.Thumb`) and optional light inside. Its props extend `Switch.Root`'s and are forwarded to it, `className` and `ref` go to the root, and we add only the light's boolean and the fill's `tone` (see *Tones*). No part needs to be composed by consumers: the label comes from Base UI's field and label parts or a wrapping `<label>`, as below.
 - **Pointer and touch:** a click or tap anywhere on the root (bezel and light) toggles the switch. A click on the associated label also toggles it.
 - **Keyboard:** Tab focuses the switch, and Space toggles it, as the APG pattern requires. Any other key handling is Base UI's own.
 - **Labels:** the label is programmatically associated with the switch, through Base UI's field and label parts or a wrapping `<label>`. Placing text next to the switch is not enough. A description (help text) is associated through the field's description.
@@ -113,7 +113,7 @@ The bezel brings its own opaque well, so the blurred content behind the glass ne
 - **Dragging or swiping the cap.** Base UI's switch toggles on activation, and dragging would need its own pointer and keyboard design. This can be a later gap.
 - **A mixed or indeterminate state.** The APG switch has none; use `Checkbox`.
 - **Text or icons inside the track** ("on", "off", a check mark).
-- **Size and tone variants.**
+- **Size variants.**
 - **Loading or pending states** while a setting is saving.
 - **A vertical switch.**
 - **Making a whole panel header the hit target.** The label association covers it.
