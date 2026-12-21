@@ -37,8 +37,9 @@ export interface FieldItemProps extends Omit<ComponentProps<typeof BaseField.Ite
 
 /**
  * One option of a radio group in a field, holding its own `Field.Label` (which wraps the `Radio`).
- * Without it, every radio would take the field's label as its name. It disables its option with
- * `disabled`, and follows the field's disabled state.
+ * Without it, the field's label and the options' labels would share one naming scope, and the group
+ * and its radios would take each other's names. `disabled` disables its option; it also follows the
+ * field's disabled state.
  */
 function Item({ className, ...props }: FieldItemProps) {
   return <BaseField.Item {...props} className={merge(styles.item, className)} />;
