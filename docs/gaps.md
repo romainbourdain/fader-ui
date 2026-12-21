@@ -26,7 +26,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 17 | `textarea` | Textarea | 2 | S | custom | `label`, `input` |  |
 | 21 | `select` | Select | 2 | M | select | - |  |
 | 22 | `native-select` | NativeSelect | 2 | S | custom | - |  |
-| 23 | `tooltip` | Tooltip | 2 | S | tooltip | - |  |
 | 24 | `popover` | Popover | 2 | S | popover | - |  |
 | 25 | `dialog` | Dialog | 2 | M | dialog | - |  |
 | 26 | `alert-dialog` | AlertDialog | 2 | S | alert-dialog | - |  |
