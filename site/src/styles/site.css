@@ -1,4 +1,8 @@
-/* The docs site's own chrome. It is built from fader-ui's tokens, so it follows the theme like any consumer would. */
+/*
+ * The docs site's own chrome. It is built from fader-ui's tokens, so it follows the theme like any consumer would.
+ * Prose rules on elements skip the live examples (`:not(.docs-preview-stage *)`), so a component's own headings,
+ * paragraphs and links (a Card title, a Card link) look as they ship.
+ */
 /*
  * Element rules (links, code, box sizing) sit in a layer ordered before the library's (`@layer docs-base, fader`
  * in index.html), so inside a live example fader-ui's own styles win, as they would in a consumer's app.
@@ -34,10 +38,10 @@
   kbd {
     font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   }
-  .docs-prose a {
+  .docs-prose a:not(.docs-preview-stage *) {
     text-underline-offset: 0.2em;
   }
-  .docs-prose a:focus-visible {
+  .docs-prose a:not(.docs-preview-stage *):focus-visible {
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
     outline-offset: var(--fader-focus-gap);
     box-shadow: var(--fader-shadow-focus-edge);
@@ -205,7 +209,7 @@ main {
 .docs-prose {
   max-inline-size: 48rem;
 }
-.docs-prose h1 {
+.docs-prose h1:not(.docs-preview-stage *) {
   margin: 0;
   font-size: var(--fader-font-size-display);
   font-weight: var(--fader-font-weight-display);
@@ -228,7 +232,7 @@ main {
   text-decoration: none;
   border-radius: var(--fader-radius-pill);
 }
-.docs-prose h2 {
+.docs-prose h2:not(.docs-preview-stage *) {
   margin: 3rem 0 1rem;
   padding-block-end: 0.5rem;
   border-block-end: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
@@ -236,7 +240,7 @@ main {
   font-weight: var(--fader-font-weight-legend);
   letter-spacing: var(--fader-letter-spacing-large);
 }
-.docs-prose h3 {
+.docs-prose h3:not(.docs-preview-stage *) {
   margin: 2rem 0 0.75rem;
   font-size: var(--fader-font-size-title);
   font-weight: var(--fader-font-weight-title);
@@ -252,11 +256,11 @@ main {
 .docs-section {
   display: block;
 }
-.docs-prose p,
-.docs-prose li {
+.docs-prose p:not(.docs-preview-stage *),
+.docs-prose li:not(.docs-preview-stage *) {
   max-inline-size: 42rem;
 }
-.docs-prose :not(pre) > code {
+.docs-prose :not(pre) > code:not(.docs-preview-stage *) {
   padding: 0.1em 0.35em;
   border-radius: var(--fader-radius-check);
   background: var(--fader-color-glass-inset);
@@ -454,7 +458,7 @@ main {
   .docs-sidebar[data-open] {
     display: block;
   }
-  .docs-prose h1 {
+  .docs-prose h1:not(.docs-preview-stage *) {
     font-size: 2.25rem;
   }
   main {

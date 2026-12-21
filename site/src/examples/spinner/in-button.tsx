@@ -9,8 +9,8 @@ export default function SpinnerInButton() {
     window.setTimeout(() => setBusy(false), 2000);
   };
 
-  // While busy, the spinner's label names the button and is announced once; the visible word is
-  // hidden from screen readers so it is not read twice. The button keeps focus while disabled.
+  // While busy, the spinner's label names the button; the visible word is hidden from screen readers
+  // so the name is not doubled. The button keeps focus while disabled.
   return (
     <Button variant="primary" onClick={publish} disabled={busy} focusableWhenDisabled aria-busy={busy}>
       {busy ? (
