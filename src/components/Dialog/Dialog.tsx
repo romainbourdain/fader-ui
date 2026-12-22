@@ -1,4 +1,5 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
+import { useDirection } from '@base-ui/react/direction-provider';
 import type { ComponentProps } from 'react';
 import styles from './Dialog.module.css';
 
@@ -44,7 +45,8 @@ export interface DialogBackdropProps extends Omit<ComponentProps<typeof BaseDial
 
 /**
  * The scrim: a smoked, slightly blurred layer over the whole viewport, just below the dialog
- * (`--fader-z-scrim`). It fades in and out with the dialog. A nested dialog draws none.
+ * (`--fader-z-scrim`). It fades in and out with the dialog. A nested dialog draws none unless
+ * given `forceRender`.
  */
 function Backdrop({ className, ...props }: DialogBackdropProps) {
   return <BaseDialog.Backdrop {...props} className={merge(styles.backdrop, className)} />;
@@ -60,9 +62,20 @@ export interface DialogPopupProps extends Omit<ComponentProps<typeof BaseDialog.
  * (`--fader-z-floating`), `--fader-dialog-inline-size` wide at most. Its parts stack from top to
  * bottom; content taller than the viewport scrolls inside it. It fades and grows in, and fades out
  * faster; under reduced motion it appears and disappears at once.
+ * In a right-to-left app that sets `dir` on a container rather than on `<html>`, wrap it in Base UI's
+ * `DirectionProvider`: the portal leaves that container, and the popup takes its direction from the provider.
  */
 function Popup({ className, ...props }: DialogPopupProps) {
-  return <BaseDialog.Popup {...props} className={merge(styles.popup, className)} />;
+  // The portal moves the popup out of the subtree whose `dir` it would inherit. A right-to-left
+  // context from Base UI's provider is carried over as `dir`; without one, the page's `dir` applies.
+  const direction = useDirection();
+  return (
+    <BaseDialog.Popup
+      dir={direction === 'rtl' ? 'rtl' : undefined}
+      {...props}
+      className={merge(styles.popup, className)}
+    />
+  );
 }
 
 export interface DialogTitleProps extends Omit<ComponentProps<typeof BaseDialog.Title>, 'className'> {

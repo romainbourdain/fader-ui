@@ -36,9 +36,17 @@ function Stage({ children, blockSize = '32rem' }: { children: ReactNode; blockSi
   );
 }
 
+interface ExampleProps {
+  trigger: string;
+  /** Focus the popup itself on open, instead of its first control (Base UI's default). */
+  focusPopup?: boolean;
+  children: ReactNode;
+}
+
 /** One dialog, open from the start so the screenshot is deterministic. */
-function Example({ trigger, children }: { trigger: string; children: ReactNode }) {
+function Example({ trigger, focusPopup = false, children }: ExampleProps) {
   const stage = use(StageContext);
+  const popup = useRef<HTMLDivElement>(null);
   return (
     <Dialog.Root defaultOpen>
       <div style={{ padding: '0 1rem' }}>
@@ -46,7 +54,9 @@ function Example({ trigger, children }: { trigger: string; children: ReactNode }
       </div>
       <Dialog.Portal container={stage}>
         <Dialog.Backdrop />
-        <Dialog.Popup>{children}</Dialog.Popup>
+        <Dialog.Popup ref={popup} initialFocus={focusPopup ? popup : undefined}>
+          {children}
+        </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
   );
@@ -98,13 +108,14 @@ export const WithForm: Story = {
 
 /**
  * Content taller than the viewport scrolls inside the dialog, which keeps a margin from the
- * viewport's edges. Base UI focuses the first control on open, here Done, and scrolls it into view;
- * pass `initialFocus` to `Dialog.Popup` to start elsewhere.
+ * viewport's edges. Base UI would focus the first control, here Done at the bottom, and scroll to
+ * it; `initialFocus` on `Dialog.Popup` focuses the popup instead, so reading starts at the title.
+ * The focused popup wears the focus ring.
  */
 export const LongContent: Story = {
   render: () => (
     <Stage blockSize="24rem">
-      <Example trigger="Release notes">
+      <Example trigger="Release notes" focusPopup>
         <Dialog.Title>What changed in this version</Dialog.Title>
         {[
           'Faders follow the pointer directly, with no lag, and snap to unity gain when you hold the modifier key.',
