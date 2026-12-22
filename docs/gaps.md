@@ -22,7 +22,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 21 | `select` | Select | 2 | M | select | - |  |
 | 22 | `native-select` | NativeSelect | 2 | S | custom | - |  |
 | 26 | `alert-dialog` | AlertDialog | 2 | S | alert-dialog | - |  |
 | 27 | `dropdown-menu` | DropdownMenu | 2 | M | menu | - |  |
