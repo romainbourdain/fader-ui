@@ -178,6 +178,8 @@ export const base = {
   'fader-travel-min': '6rem',
   'fader-tick-length': '0.375rem',
   'fader-line-width': '0.125rem',
+  // Popover: the widest a popover grows before its content wraps, about 40 characters of body text.
+  'popover-max-inline-size': '20rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
