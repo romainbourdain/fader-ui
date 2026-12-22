@@ -10,6 +10,13 @@
    * the popup whatever `dir` the portal's ancestors have. "Left" means the popup sits left of the trigger.
    */
   .positioner {
+    /*
+     * The room Base UI measured for the positioner on the side it chose, less the gap, which is part
+     * of the positioner: across a top or bottom popup, and along a left or right one (see below).
+     */
+    --_room-inline: var(--available-width);
+    --_room-block: calc(var(--available-height) - var(--fader-floating-gap));
+
     z-index: var(--fader-z-floating);
   }
 
@@ -17,6 +24,7 @@
    * Floating glass: the floating tint over a strong blur, the rim and outline, one ambient shadow.
    * The shadow is drawn by `::before`, so that the popup's own `box-shadow` is free for the focus
    * ring's edge when Base UI focuses the popup itself (it does when nothing inside can take focus).
+   * The popup never grows past the room Base UI measured; its content scrolls instead (see `.content`).
    */
   .popup {
     /* The tint, shared with the arrow (which inherits it), and its opaque fallback. */
@@ -26,9 +34,8 @@
     display: flex;
     box-sizing: border-box;
     flex-direction: column;
-    gap: var(--fader-space-2);
-    max-inline-size: min(var(--fader-popover-max-inline-size), 100vw - 2 * var(--fader-space-4));
-    padding: var(--fader-space-4);
+    max-block-size: var(--_room-block);
+    max-inline-size: min(var(--fader-popover-max-inline-size), var(--_room-inline));
     border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
     border-radius: var(--fader-radius-panel);
     outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
@@ -42,6 +49,9 @@
     font-weight: var(--fader-font-weight-body);
     line-height: 1.5;
     overflow-wrap: break-word;
+
+    /* Base UI's origin: the edge facing the trigger, at the arrow or the aligned end. */
+    transform-origin: var(--transform-origin);
     transition:
       opacity var(--fader-duration-enter) var(--fader-easing-out),
       transform var(--fader-duration-enter) var(--fader-easing-out);
@@ -55,6 +65,21 @@
       box-shadow: var(--fader-shadow-floating);
       pointer-events: none;
     }
+  }
+
+  /*
+   * The popup's content, stacked, in a box that scrolls when it is taller than the popup may grow.
+   * It is not positioned, so it does not clip the arrow, whose containing block is the popup.
+   */
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-space-2);
+    min-block-size: 0;
+    padding: var(--fader-space-4);
+    border-radius: calc(var(--fader-radius-panel) - var(--fader-border-width-hairline));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .title {
@@ -98,13 +123,9 @@
     }
   }
 
-  /* Popup above the trigger: the gap below it; it grows from the middle of its bottom edge, where the arrow hangs, pointing down. */
+  /* Popup above the trigger: the gap below it, where the arrow hangs from its bottom edge, pointing down. */
   .positioner[data-side='top'] {
     padding-bottom: var(--fader-floating-gap);
-
-    & .popup {
-      transform-origin: 50% 100%;
-    }
 
     & .arrow {
       top: 100%;
@@ -119,10 +140,6 @@
   .positioner[data-side='bottom'] {
     padding-top: var(--fader-floating-gap);
 
-    & .popup {
-      transform-origin: 50% 0;
-    }
-
     & .arrow {
       bottom: 100%;
 
@@ -131,6 +148,12 @@
         left: calc(50% - var(--_square) / 2);
       }
     }
+  }
+
+  /* Beside the trigger, the gap takes up width, not height. */
+  .positioner:is([data-side='left'], [data-side='right'], [data-side='inline-start'], [data-side='inline-end']) {
+    --_room-inline: calc(var(--available-width) - var(--fader-floating-gap));
+    --_room-block: var(--available-height);
   }
 
   /* Beside the trigger: the arrow's box turns upright, and the square sits on the edge that meets the popup. */
@@ -146,10 +169,6 @@
   .positioner:is([data-side='left'], [data-direction='ltr'][data-side='inline-start'], [data-direction='rtl'][data-side='inline-end']) {
     padding-right: var(--fader-floating-gap);
 
-    & .popup {
-      transform-origin: 100% 50%;
-    }
-
     & .arrow {
       left: 100%;
 
@@ -161,10 +180,6 @@
 
   .positioner:is([data-side='right'], [data-direction='ltr'][data-side='inline-end'], [data-direction='rtl'][data-side='inline-start']) {
     padding-left: var(--fader-floating-gap);
-
-    & .popup {
-      transform-origin: 0 50%;
-    }
 
     & .arrow {
       right: 100%;

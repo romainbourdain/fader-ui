@@ -81,12 +81,17 @@ export interface PopoverPopupProps extends Omit<ComponentProps<typeof BasePopove
 }
 
 /**
- * The popover itself: a panel of floating glass that stacks its content with a small gap and grows
- * up to `--fader-popover-max-inline-size` wide. It fades and grows in, and fades out faster; under
- * reduced motion it appears and disappears at once. Name it with `Popover.Title` (or `aria-label`).
+ * The popover itself: a panel of floating glass that stacks its content with a small gap. It grows
+ * up to `--fader-popover-max-inline-size` wide, and never past the room next to the trigger: taller
+ * content scrolls inside it. It fades and grows in, and fades out faster; under reduced motion it
+ * appears and disappears at once. Name it with `Popover.Title` (or `aria-label`).
  */
-function Popup({ className, ...props }: PopoverPopupProps) {
-  return <BasePopover.Popup {...props} className={merge(styles.popup, className)} />;
+function Popup({ className, children, ...props }: PopoverPopupProps) {
+  return (
+    <BasePopover.Popup {...props} className={merge(styles.popup, className)}>
+      <div className={styles.content}>{children}</div>
+    </BasePopover.Popup>
+  );
 }
 
 export interface PopoverArrowProps extends Omit<ComponentProps<typeof BasePopover.Arrow>, 'className' | 'children'> {
