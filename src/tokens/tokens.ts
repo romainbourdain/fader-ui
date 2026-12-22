@@ -93,6 +93,10 @@ export const base = {
   // The radius of a Kbd, a miniature keycap: the keycap's ratio, about a fifth of its height. Decision
   // (operator, 2026-12-20, PR #31): the key radius would make the inline cap read as a pill.
   'radius-kbd': '0.3125rem',
+  // The radius of a fader cap, one for both sizes: the key radius's ratio on the medium cap, about a fifth
+  // of its length along the groove (a third on the small cap). Decision (operator, 2026-12-21, visual-language
+  // *Shape*, PR #56): the key radius made the short cap read as a pill.
+  'radius-fader-cap': '0.3125rem',
   'radius-control': '0.5rem',
   // The radius of a checkbox's box. Decision (operator, 2026-12-20, PR #25): the control radius would make the
   // 1.25rem box read as a circle, which is the radio's shape.
@@ -160,6 +164,18 @@ export const base = {
   // from the viewport's edges (on a small screen it narrows, and long content scrolls inside it).
   'dialog-inline-size': '32rem',
   'dialog-viewport-margin': '1rem',
+  // Fader (fader spec, *States and variants*): the cap, about 2.5x body text across the groove and
+  // 1.5x along it (5:3), small about two thirds of that; the travel of the index line, about 12x
+  // body text by default and never under 6x; minor scale ticks (majors are twice as long) and the
+  // thickness shared by major ticks and the cap's index line.
+  'fader-cap-breadth-md': '2.5rem',
+  'fader-cap-length-md': '1.5rem',
+  'fader-cap-breadth-sm': '1.625rem',
+  'fader-cap-length-sm': '1rem',
+  'fader-travel': '12rem',
+  'fader-travel-min': '6rem',
+  'fader-tick-length': '0.375rem',
+  'fader-line-width': '0.125rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
@@ -240,6 +256,9 @@ export const base = {
   'led-round-size': '0.6875em',
   'led-pill-inline-size': '1.5em',
   'led-pill-block-size': '0.375em',
+
+  // The dish across a fader cap's face: a soft darker band (the cap is cream in both themes).
+  'color-cap-dish': 'rgb(90 70 40 / 24%)',
 } as const;
 
 type ThemeTokens = Record<string, string>;

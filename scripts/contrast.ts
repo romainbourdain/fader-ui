@@ -133,6 +133,13 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     const ratio = contrast(parseColor(tokens['color-aluminium-pointer'] ?? ''), lit);
     pairs.push({ group: 'Knob', theme, label: `aluminium pointer on face-top under the ${step} band`, ratio, min: 3 });
   }
+  // A fader cap's index line is printed in the cream material's ink. At its brightest the face is a
+  // plain cream face (the cream text pairs above cover it); at its darkest the dish's band lies over it.
+  for (const face of ['face', 'face-top']) {
+    const dished = over(parseColor(base['color-cap-dish']), parseColor(tokens[`color-cream-${face}`] ?? ''));
+    const ratio = contrast(parseColor(tokens['color-cream-text'] ?? ''), dished);
+    pairs.push({ group: 'Edges', theme, label: `cream-text (fader index line) on cream ${face} under the cap dish`, ratio, min: 3 });
+  }
   // The fill's face carries its boundary; its wall is only a shade along the fill's top inner edge.
   for (const accent of accents) {
     add('Fills', `${accent} face on the track (well)`, [`color-${accent}-face`], ['color-well'], 3);
