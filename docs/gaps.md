@@ -28,7 +28,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 26 | `alert-dialog` | AlertDialog | 2 | S | alert-dialog | - |  |
 | 27 | `dropdown-menu` | DropdownMenu | 2 | M | menu | - |  |
 | 28 | `tabs` | Tabs | 2 | M | tabs | - |  |
-| 29 | `accordion` | Accordion | 2 | S | accordion | - |  |
 | 30 | `collapsible` | Collapsible | 2 | S | collapsible | - |  |
 | 31 | `progress` | Progress | 2 | S | progress | - | Instrument: groove and fill from the [fader spec](specs/fader.md), *Reuse by Slider and Progress*. |
 | 32 | `level-meter` | LevelMeter | 2 | M | meter | - | Segmented level meter and dotted speaker-grille display. |

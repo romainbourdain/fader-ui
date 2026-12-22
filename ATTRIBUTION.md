@@ -5,6 +5,7 @@ Every asset in this repository, with its source and licence (docs/standards/clea
 | Path | What | Author / source | Licence | How it was made |
 |---|---|---|---|---|
 | `assets/icon.svg` | Repository icon | fader-ui | MIT | Drawn in SVG for this project |
+| `src/components/Accordion/Accordion.tsx` (trigger chevron) | Icon | fader-ui | MIT | Drawn in SVG for this project |
 | `src/components/Keycap/Keycap.stories.tsx` (`Spark`, `Wave`, `Dot`) | Story glyphs | fader-ui | MIT | Drawn in SVG for this project |
 
 Dependencies are listed in `package.json`; Base UI is MIT-licensed.
