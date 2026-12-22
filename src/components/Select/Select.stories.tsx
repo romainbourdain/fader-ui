@@ -1,8 +1,8 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { CSSProperties, ReactNode } from 'react';
+import { createContext, use, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Field } from '../Field';
-import { Select, type SelectTriggerSize } from './Select';
+import { Select, type SelectPopupProps, type SelectTriggerSize } from './Select';
 
 const rates = [
   { value: '44100', label: '44.1 kHz' },
@@ -22,18 +22,36 @@ const outputs = [
 
 const column = { display: 'flex', flexDirection: 'column', gap: '0.5rem', inlineSize: '16rem' } as const;
 
+// The stories portal their lists into the story itself rather than into <body>, so the visual
+// tests' screenshot and axe run (which only cover the story root) include the open list. Apps keep the default.
+const StageContext = createContext<RefObject<HTMLDivElement | null> | null>(null);
+
 /**
- * Room for an open list below the trigger. The list stays in its portal at the end of <body>, as in
- * an app: the screenshot covers the story root's box, so it shows the list drawn over it.
+ * Room for an open list below the trigger, and the list's container.
  *
  * The open select is modal: Base UI covers the page with a transparent layer, cut out around the
- * trigger, and leaves hidden focus guards next to the trigger. axe reports those guards as
- * "incomplete" when it sees a modal layer at all five of its sample points, and as a violation when
- * a sample point falls in the cut-out. The top padding keeps the trigger below the upper sample
- * points (12.5 % of the viewport's height), as most triggers in an app would be.
+ * trigger, and puts hidden focus guards (`aria-hidden`, `tabindex="0"`) next to the trigger and
+ * around the list. axe reports those guards as "incomplete" when it sees a modal layer at all five
+ * of its sample points, and as a violation when a sample point falls in the cut-out. The top padding
+ * keeps the trigger below the upper sample points (12.5 % of the viewport's height), as most
+ * triggers in an app would be.
  */
 function Stage({ children, style }: { children: ReactNode; style?: CSSProperties }) {
-  return <div style={{ ...column, minBlockSize: '19rem', paddingBlockStart: '4rem', ...style }}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <StageContext value={ref}>
+      <div style={{ position: 'relative' }}>
+        <div style={{ ...column, minBlockSize: '19rem', paddingBlockStart: '4rem', ...style }}>{children}</div>
+        <div ref={ref} />
+      </div>
+    </StageContext>
+  );
+}
+
+/** The list, in the stage when there is one. */
+function Popup(props: SelectPopupProps) {
+  const stage = use(StageContext);
+  return <Select.Popup container={stage} {...props} />;
 }
 
 interface ExampleProps {
@@ -53,13 +71,13 @@ function Example({ label = 'Sample rate', placeholder = 'Choose a rate', size = 
         <Select.Icon />
       </Select.Trigger>
       {children ?? (
-        <Select.Popup>
+        <Popup>
           {rates.map((rate) => (
             <Select.Item key={rate.value} value={rate.value}>
               {rate.label}
             </Select.Item>
           ))}
-        </Select.Popup>
+        </Popup>
       )}
     </>
   );
@@ -116,13 +134,29 @@ export const Open: Story = {
   ),
 };
 
+/** The highlight moved off the chosen option (the Down arrow key): the plate and marker move, the check stays. */
+export const Highlighted: Story = {
+  render: () => (
+    <Stage>
+      <Select.Root items={rates} defaultValue="48000" defaultOpen>
+        <Example />
+      </Select.Root>
+    </Stage>
+  ),
+  play: async ({ canvasElement }) => {
+    const highlighted = () => canvasElement.querySelector('[role="option"][data-highlighted]');
+    for (let i = 0; i < 50 && !highlighted(); i++) await new Promise((resolve) => setTimeout(resolve, 20));
+    highlighted()?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+  },
+};
+
 /** Options under group headings, with a separator before an option that stands apart. */
 export const Groups: Story = {
   render: () => (
     <Stage style={{ minBlockSize: '25rem' }}>
       <Select.Root items={outputs} defaultValue="phones" defaultOpen>
         <Example label="Output" placeholder="Choose an output">
-          <Select.Popup>
+          <Popup>
             <Select.Group>
               <Select.GroupLabel>Hardware</Select.GroupLabel>
               <Select.Item value="main">Main out 1–2</Select.Item>
@@ -135,7 +169,7 @@ export const Groups: Story = {
             </Select.Group>
             <Select.Separator />
             <Select.Item value="none">No output</Select.Item>
-          </Select.Popup>
+          </Popup>
         </Example>
       </Select.Root>
     </Stage>
@@ -148,13 +182,13 @@ export const DisabledItems: Story = {
     <Stage>
       <Select.Root items={rates} defaultValue="44100" defaultOpen>
         <Example>
-          <Select.Popup>
+          <Popup>
             {rates.map((rate) => (
               <Select.Item key={rate.value} value={rate.value} disabled={Number(rate.value) > 48000}>
                 {rate.label}
               </Select.Item>
             ))}
-          </Select.Popup>
+          </Popup>
         </Example>
       </Select.Root>
     </Stage>
@@ -168,13 +202,13 @@ export const LongList: Story = {
       <Select.Root defaultValue="Track 3" defaultOpen>
         <Example label="Track" placeholder="Choose a track">
           {/* Keeps the list's foot inside the screenshot: the room it may take ends 8rem above the viewport's foot. */}
-          <Select.Popup collisionPadding={{ bottom: 128 }}>
+          <Popup collisionPadding={{ bottom: 128 }}>
             {Array.from({ length: 24 }, (_, i) => `Track ${i + 1}`).map((track) => (
               <Select.Item key={track} value={track}>
                 {track}
               </Select.Item>
             ))}
-          </Select.Popup>
+          </Popup>
         </Example>
       </Select.Root>
     </Stage>
@@ -241,13 +275,13 @@ export const AlignedWithTrigger: Story = {
     <Stage>
       <Select.Root items={rates} defaultValue="88200" defaultOpen>
         <Example>
-          <Select.Popup alignItemWithTrigger>
+          <Popup alignItemWithTrigger>
             {rates.map((rate) => (
               <Select.Item key={rate.value} value={rate.value}>
                 {rate.label}
               </Select.Item>
             ))}
-          </Select.Popup>
+          </Popup>
         </Example>
       </Select.Root>
     </Stage>
@@ -266,13 +300,13 @@ export const RightToLeft: Story = {
           {/* Labels that start with a letter: a leading number would be moved to the right end by bidi rules. */}
           <Select.Root items={outputs} defaultValue="phones" defaultOpen>
             <Example label="Output" placeholder="Choose an output">
-              <Select.Popup>
+              <Popup>
                 {outputs.map((output) => (
                   <Select.Item key={output.value} value={output.value}>
                     {output.label}
                   </Select.Item>
                 ))}
-              </Select.Popup>
+              </Popup>
             </Example>
           </Select.Root>
         </Stage>

@@ -83,26 +83,37 @@ function Icon({ className, children, ...props }: SelectIconProps) {
 }
 
 type PositionerProps = ComponentProps<typeof BaseSelect.Positioner>;
+type PortalProps = ComponentProps<typeof BaseSelect.Portal>;
 
-export interface SelectPopupProps extends Omit<ComponentProps<typeof BaseSelect.Popup>, 'className'> {
+/** The positioner's placement props, forwarded as they are (its element, class and style stay ours; there is no arrow). */
+type SelectPlacementProps = Pick<
+  PositionerProps,
+  | 'alignItemWithTrigger'
+  | 'disableAnchorTracking'
+  | 'side'
+  | 'align'
+  | 'sideOffset'
+  | 'alignOffset'
+  | 'anchor'
+  | 'collisionAvoidance'
+  | 'collisionBoundary'
+  | 'collisionPadding'
+  | 'sticky'
+  | 'positionMethod'
+>;
+
+export interface SelectPopupProps
+  extends Omit<ComponentProps<typeof BaseSelect.Popup>, 'className'>,
+    SelectPlacementProps,
+    Pick<PortalProps, 'container'> {
   /**
    * Whether the list overlaps the trigger so that the chosen item sits over the trigger's value
    * (Base UI's item-aligned mode, mouse only, with a fallback when there is no room). Off by default:
    * the list opens below the trigger, at least as wide as it, and the trigger stays visible.
    */
   alignItemWithTrigger?: PositionerProps['alignItemWithTrigger'];
-  /** The side of the trigger the list opens on (default `bottom`). Base UI flips it when there is no room. */
-  side?: PositionerProps['side'];
-  /** How the list lines up with the trigger along that side (default `start`). */
+  /** How the list lines up with the trigger along its side (default `start`). */
   align?: PositionerProps['align'];
-  /** Extra distance from the trigger, in pixels, added to `--fader-floating-gap`. */
-  sideOffset?: PositionerProps['sideOffset'];
-  /** Offset along the alignment axis, in pixels. */
-  alignOffset?: PositionerProps['alignOffset'];
-  /** Space, in pixels, the list keeps from the edges of the viewport. */
-  collisionPadding?: PositionerProps['collisionPadding'];
-  /** Where the open list is placed in the DOM: the end of `<body>` by default. */
-  container?: ComponentProps<typeof BaseSelect.Portal>['container'];
   /** Extra class names, appended after the popup's own class. A string only (Base UI's state function is not supported). */
   className?: string;
 }
@@ -113,16 +124,24 @@ export interface SelectPopupProps extends Omit<ComponentProps<typeof BaseSelect.
  * `--fader-floating-gap` between them, and scrolls when it is taller than the room left in the
  * viewport. It fades and grows in, and fades out faster; under reduced motion it appears at once.
  * Put `Select.Item`, `Select.Group` and `Select.Separator` in it.
+ * It takes Base UI's positioner props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…;
+ * `sideOffset` adds to the gap) and the portal's `container`; the rest go to the popup.
  * In a right-to-left app, wrap it in Base UI's `DirectionProvider` so that `inline-start` and
  * `inline-end` sides and `start`/`end` alignment follow the reading direction.
  */
 function Popup({
   alignItemWithTrigger = false,
+  disableAnchorTracking,
   side,
   align = 'start',
   sideOffset,
   alignOffset,
+  anchor,
+  collisionAvoidance,
+  collisionBoundary,
   collisionPadding,
+  sticky,
+  positionMethod,
   container,
   className,
   children,
@@ -137,11 +156,17 @@ function Popup({
         dir={direction === 'rtl' ? 'rtl' : undefined}
         data-direction={direction}
         alignItemWithTrigger={alignItemWithTrigger}
+        disableAnchorTracking={disableAnchorTracking}
         side={side}
         align={align}
         sideOffset={sideOffset}
         alignOffset={alignOffset}
+        anchor={anchor}
+        collisionAvoidance={collisionAvoidance}
+        collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
+        sticky={sticky}
+        positionMethod={positionMethod}
         className={styles.positioner}
       >
         <BaseSelect.Popup {...props} className={merge(styles.popup, className)}>

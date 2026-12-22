@@ -127,6 +127,9 @@
     backdrop-filter: blur(var(--fader-blur-glass-floating));
     box-shadow: var(--fader-shadow-floating);
     color: var(--fader-color-text);
+
+    /* The list's scrollbar follows the theme. */
+    color-scheme: var(--fader-scheme);
     font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-body);
     font-weight: var(--fader-font-weight-body);
