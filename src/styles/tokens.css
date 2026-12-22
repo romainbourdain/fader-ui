@@ -61,6 +61,7 @@
     --fader-fader-travel-min: 6rem;
     --fader-fader-tick-length: 0.375rem;
     --fader-fader-line-width: 0.125rem;
+    --fader-popover-max-inline-size: 20rem;
     --fader-blur-glass-surface: 1.5rem;
     --fader-blur-glass-floating: 2rem;
     --fader-blur-scrim: 0.25rem;
