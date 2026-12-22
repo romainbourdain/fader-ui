@@ -70,8 +70,8 @@
 
   /*
    * Opens and closes by height. Base UI measures the content into --accordion-panel-height (`auto`
-   * once settled) and marks the first and last frames; a Collapsible panel can reuse this block by
-   * pointing --_open-height at its own variable.
+   * once settled) and marks the first and last frames. Collapsible.module.css repeats the trigger,
+   * chevron, panel and content rules with its own variable; keep the two in step.
    */
   .panel {
     --_open-height: var(--accordion-panel-height);
