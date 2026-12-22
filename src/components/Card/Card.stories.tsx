@@ -156,8 +156,8 @@ const toneContent: Record<CardTone, ReactNode> = {
 /**
  * Every tone, the same in both themes: the two neutrals, then the four accents. A swatch sheet, so
  * the accents sit side by side on purpose; a real layout keeps them to about one module in three
- * (see `ModuleProportions`). Each aside holds the on light and the danger light, which stay apart
- * from every material. In a grid, modules stretch to the row and their footers line up.
+ * (see `ModuleProportions`). Each aside holds a lit on light and a lit danger light, to check both
+ * against every material. In a grid, modules stretch to the row and their footers line up.
  */
 export const ModuleTones: Story = {
   parameters: { width: '44rem' },
