@@ -7,6 +7,7 @@ export type {
   FaderRootProps,
   FaderScaleProps,
   FaderThumbProps,
+  FaderTone,
   FaderTrackProps,
   FaderValueProps,
 } from './Fader';

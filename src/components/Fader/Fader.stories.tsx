@@ -1,30 +1,10 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
+import { Card } from '../Card';
 import { Fader } from './Fader';
 
 const row = { display: 'flex', gap: '1.5rem', alignItems: 'flex-end' } as const;
-const glass = {
-  padding: '1rem',
-  borderRadius: 'var(--fader-radius-panel)',
-  border: 'var(--fader-border-width-hairline) solid var(--fader-color-glass-rim)',
-  outline: 'var(--fader-border-width-hairline) solid var(--fader-color-glass-outline)',
-  background: 'var(--fader-color-glass-surface)',
-} as const;
-/*
- * Stand-ins for Card's module panels (not built yet): a material face with its rim, providing its
- * text role as `color` and its muted role as --fader-color-text-muted-current (card spec, *Text roles*).
- */
-const panel = (material: string) =>
-  ({
-    padding: '1rem',
-    borderRadius: 'var(--fader-radius-panel)',
-    borderTop: `var(--fader-border-width-hairline) solid var(--fader-color-${material}-rim)`,
-    background: `linear-gradient(180deg, var(--fader-color-${material}-face-top), var(--fader-color-${material}-face))`,
-    color: `var(--fader-color-${material}-text)`,
-    '--fader-color-text-muted-current': `var(--fader-color-${material}-text-muted)`,
-  }) as const;
-
 type RootProps = ComponentProps<typeof Fader.Root>;
 
 /** The usual composition: the scale and groove, then the label and readout below. */
@@ -68,6 +48,18 @@ export const Bank: Story = {
       {[80, 55, 65, 30, 90].map((value, i) => (
         <Example key={value} label={`Ch ${i + 1}`} defaultValue={value} />
       ))}
+    </div>
+  ),
+};
+
+/** The fill in each accent material; teal is the default. The cap stays cream. */
+export const Tones: Story = {
+  render: () => (
+    <div style={row}>
+      <Example label="Teal" defaultValue={60} />
+      <Example label="Coral" tone="coral" defaultValue={60} />
+      <Example label="Orange" tone="orange" defaultValue={60} />
+      <Example label="Lilac" tone="lilac" defaultValue={60} />
     </div>
   ),
 };
@@ -124,17 +116,24 @@ export const Focused: Story = {
   },
 };
 
-/** The same fader on glass and on module panels; only the scale's ink and the text follow the surface. */
+/**
+ * The same fader on a glass card and on module cards; only the scale's ink and the text follow the
+ * text roles each card provides. The orange module carries an orange fill (spec: the dark groove keeps it visible).
+ */
 export const Surfaces: Story = {
   render: () => (
     <div style={row}>
-      <div style={glass}>
-        <Example label="Glass" defaultValue={70} />
-      </div>
-      {['cream', 'ink', 'orange', 'lilac'].map((material) => (
-        <div key={material} style={panel(material)}>
-          <Example label={material[0]?.toUpperCase() + material.slice(1)} defaultValue={70} />
-        </div>
+      <Card.Root>
+        <Card.Body>
+          <Example label="Glass" defaultValue={70} />
+        </Card.Body>
+      </Card.Root>
+      {(['cream', 'ink', 'orange', 'lilac'] as const).map((tone) => (
+        <Card.Root key={tone} variant="module" tone={tone}>
+          <Card.Body>
+            <Example label={tone[0]?.toUpperCase() + tone.slice(1)} defaultValue={70} tone={tone === 'orange' ? 'orange' : 'teal'} />
+          </Card.Body>
+        </Card.Root>
       ))}
     </div>
   ),

@@ -7,6 +7,9 @@ export type FaderFormatValue = (value: number) => string;
 
 const FormatContext = createContext<FaderFormatValue | undefined>(undefined);
 
+/** The accent material of the fill. */
+export type FaderTone = 'teal' | 'coral' | 'orange' | 'lilac';
+
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
 
 type BaseRootProps = ComponentProps<typeof BaseSlider.Root>;
@@ -26,6 +29,11 @@ export interface FaderRootProps
    * @default 'md'
    */
   size?: 'sm' | 'md';
+  /**
+   * The accent material of the fill, from the minimum to the cap's index line. The cap stays cream.
+   * @default 'teal'
+   */
+  tone?: FaderTone;
   /** Extra class names, appended after the component's own class. */
   className?: string;
 }
@@ -37,7 +45,7 @@ export interface FaderRootProps
  * `--fader-fader-travel` token (12x the body text by default, never under `--fader-fader-travel-min`);
  * override it on the root or an ancestor.
  */
-function Root({ formatValue, size = 'md', className, ...props }: FaderRootProps) {
+function Root({ formatValue, size = 'md', tone = 'teal', className, ...props }: FaderRootProps) {
   return (
     <FormatContext value={formatValue}>
       <BaseSlider.Root
@@ -45,6 +53,7 @@ function Root({ formatValue, size = 'md', className, ...props }: FaderRootProps)
         orientation="vertical"
         thumbAlignment="edge"
         data-size={size}
+        data-tone={tone}
         className={merge(styles.root, className)}
       />
     </FormatContext>
@@ -145,7 +154,7 @@ export interface FaderIndicatorProps extends Omit<ComponentProps<typeof BaseSlid
   className?: string;
 }
 
-/** The orange fill, from the minimum end of the groove to the cap's index line. */
+/** The fill, in the root's accent `tone`, from the minimum end of the groove to the cap's index line. */
 function Indicator({ className, ...props }: FaderIndicatorProps) {
   return <BaseSlider.Indicator {...props} className={merge(styles.indicator, className)} />;
 }
@@ -174,7 +183,7 @@ function Thumb({ className, getAriaValueText, ...props }: FaderThumbProps) {
 }
 
 /**
- * A vertical channel fader: a cream cap sliding along a dark groove with an orange fill, beside a
+ * A vertical channel fader: a cream cap sliding along a dark groove with an accent fill, beside a
  * printed scale. Compose its parts:
  * `Fader.Root` > (`Fader.Control` > (`Fader.Scale`, `Fader.Track` > (`Fader.Indicator`, `Fader.Thumb`)), `Fader.Label`, `Fader.Value`).
  */
