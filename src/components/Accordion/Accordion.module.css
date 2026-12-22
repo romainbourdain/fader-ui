@@ -86,9 +86,12 @@
     }
   }
 
-  /* The padding lives here, not on the animated box; it leaves room for focus rings inside the clipped panel. */
+  /*
+   * The padding lives here, not on the animated box. Every side is at least the focus ring's reach
+   * (gap + ring + edge, 0.4375rem), so a control inside the clipped panel keeps its whole ring.
+   */
   .content {
-    padding: var(--fader-space-1) var(--fader-space-4) var(--fader-space-3);
+    padding: var(--fader-space-2) var(--fader-space-4) var(--fader-space-3);
     line-height: 1.5;
   }
 }

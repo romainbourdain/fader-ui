@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '../Button';
 import { Accordion, type AccordionRootProps } from './Accordion';
 
 const p = { margin: 0 } as const;
@@ -93,10 +94,32 @@ export const RightToLeft: Story = {
   ),
 };
 
-/** Keyboard focus on a closed trigger: the two-tone ring round the whole row, clear of the hairlines. */
+/** Keyboard focus on a closed trigger: the two-tone ring round the whole row, drawn over the hairlines. */
 export const Focused: Story = {
   render: () => <Sections defaultValue={['input']} />,
   play: ({ canvasElement }) => {
     canvasElement.querySelectorAll<HTMLElement>('button')[1]?.focus();
+  },
+};
+
+/** Keyboard focus on a control at the top of an open panel: the panel clips its content, but not the ring. */
+export const FocusedInPanel: Story = {
+  render: () => (
+    <Accordion.Root defaultValue={['input']}>
+      <Accordion.Item value="input">
+        <Accordion.Header>
+          <Accordion.Trigger>Input routing</Accordion.Trigger>
+        </Accordion.Header>
+        <Accordion.Panel>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem' }}>
+            <Button size="sm">Choose input</Button>
+            <p style={p}>Mono inputs are panned to the centre until you move the pan knob.</p>
+          </div>
+        </Accordion.Panel>
+      </Accordion.Item>
+    </Accordion.Root>
+  ),
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector<HTMLElement>('[role="region"] button')?.focus();
   },
 };
