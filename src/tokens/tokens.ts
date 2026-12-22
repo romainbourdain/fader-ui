@@ -156,6 +156,10 @@ export const base = {
   'floating-arrow-depth': '0.375rem',
   // Tooltip: the longest line before its text wraps, about 40 characters of caption text.
   'tooltip-max-inline-size': '16rem',
+  // Dialog: the popup's width, about 60 characters of body text, and the space it always keeps
+  // from the viewport's edges (on a small screen it narrows, and long content scrolls inside it).
+  'dialog-inline-size': '32rem',
+  'dialog-viewport-margin': '1rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
