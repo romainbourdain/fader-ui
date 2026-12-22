@@ -24,7 +24,9 @@
     --_tab-pad: var(--fader-space-4);
     --_tab-radius: calc(var(--fader-radius-control) - var(--fader-border-width-hairline) - var(--_bed-pad));
 
+    /* Its own stacking context, even when the fallbacks drop the blur, so the plate stays above its background. */
     position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-self: flex-start;
     gap: var(--fader-space-1);
@@ -45,10 +47,12 @@
    * The plate under the active tab: raised glass with its rim, and an underline in the text colour, the
    * non-colour cue tabs show instead of the toggle's edge (visual language, *Catalogue mapping*). Base UI
    * measures the active tab from the list's left and top edges in both reading directions, so the plate is
-   * placed with physical `left`/`top`, not logical properties. The bed carries the blur.
+   * placed with physical `left`/`top`, not logical properties. The bed carries the blur. It sits on the face
+   * layer of the list's stacking context, under the tabs' labels.
    */
   .indicator {
     position: absolute;
+    z-index: var(--fader-z-control-face);
     top: 0;
     left: 0;
     box-sizing: border-box;
@@ -75,11 +79,10 @@
   }
 
   /*
-   * A tab: a label on the bed. Positioned, so it paints after the plate that comes first in the list.
-   * Its height is a medium control's; the bed adds its padding around it, as in ToggleGroup.
+   * A tab: a label on the bed. Its height is a medium control's; the bed adds its padding around it, as in
+   * ToggleGroup.
    */
   .tab {
-    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -118,6 +121,7 @@
    * `hidden`; the active tab then draws the same plate and underline itself, at the same place.
    */
   .list:has(> .indicator[hidden]) > .tab[data-active] {
+    position: relative;
     background-color: var(--_plate);
 
     &::after {
@@ -158,6 +162,14 @@
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
     outline-offset: var(--fader-focus-gap);
     box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /*
+   * The ring reaches past the gap onto the next tab, whose hover or pressed tint would paint over it. A
+   * positioned tab paints after the unpositioned ones, so the focused one draws its ring on top.
+   */
+  .tab:focus-visible {
+    position: relative;
   }
 
   /*

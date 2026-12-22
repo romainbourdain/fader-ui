@@ -32,7 +32,6 @@ export interface TabsListProps extends Omit<ComponentProps<typeof BaseTabs.List>
 function List({ className, children, ...props }: TabsListProps) {
   return (
     <BaseTabs.List {...props} className={merge(styles.list, className)}>
-      {/* First, so the tabs, which come later in the same stacking context, paint over the plate. */}
       <BaseTabs.Indicator className={styles.indicator} />
       {children}
     </BaseTabs.List>
