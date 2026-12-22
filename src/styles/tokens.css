@@ -49,6 +49,8 @@
     --fader-floating-gap: 0.5rem;
     --fader-floating-arrow-depth: 0.375rem;
     --fader-tooltip-max-inline-size: 16rem;
+    --fader-dialog-inline-size: 32rem;
+    --fader-dialog-viewport-margin: 1rem;
     --fader-blur-glass-surface: 1.5rem;
     --fader-blur-glass-floating: 2rem;
     --fader-blur-scrim: 0.25rem;
