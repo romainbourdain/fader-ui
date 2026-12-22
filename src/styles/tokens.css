@@ -32,6 +32,7 @@
     --fader-color-forced-gray-text: GrayText;
     --fader-border-width-hairline: 0.0625rem;
     --fader-border-width-focus: 0.125rem;
+    --fader-border-width-underline: 0.125rem;
     --fader-focus-gap: 0.25rem;
     --fader-control-block-size-sm: 2rem;
     --fader-control-block-size-md: 2.5rem;

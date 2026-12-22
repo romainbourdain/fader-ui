@@ -1,0 +1,241 @@
+@layer fader.components {
+  /* The list above its panels, or beside them when vertical. */
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-space-3);
+
+    &[data-orientation='vertical'] {
+      flex-direction: row;
+    }
+  }
+
+  /*
+   * The bed: inset glass (visual language, *Catalogue mapping* and *Glass register*) with the glass rim and
+   * outline, like ToggleGroup's. Its corner is the control radius of a segmented bed; the tabs and the plate
+   * take the same corner minus the bed's rim and padding, so the corners stay concentric.
+   */
+  .list {
+    --_bed: var(--fader-color-glass-inset);
+    --_plate: var(--fader-color-glass-raised);
+    --_hover: var(--fader-color-glass-floating);
+    --_pressed: var(--fader-color-glass-inset);
+    --_bed-pad: var(--fader-space-1);
+    --_tab-pad: var(--fader-space-4);
+    --_tab-radius: calc(var(--fader-radius-control) - var(--fader-border-width-hairline) - var(--_bed-pad));
+
+    /* Its own stacking context, even when the fallbacks drop the blur, so the plate stays above its background. */
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-self: flex-start;
+    gap: var(--fader-space-1);
+    box-sizing: border-box;
+    padding: var(--_bed-pad);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--fader-radius-control);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bed);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+    }
+  }
+
+  /*
+   * The plate under the active tab: raised glass with its rim, and an underline in the text colour, the
+   * non-colour cue tabs show instead of the toggle's edge (visual language, *Catalogue mapping*). Base UI
+   * measures the active tab from the list's left and top edges in both reading directions, so the plate is
+   * placed with physical `left`/`top`, not logical properties. The bed carries the blur. It sits on the face
+   * layer of the list's stacking context, under the tabs' labels.
+   */
+  .indicator {
+    position: absolute;
+    z-index: var(--fader-z-control-face);
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: var(--active-tab-width);
+    height: var(--active-tab-height);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--_tab-radius);
+    background-color: var(--_plate);
+    translate: var(--active-tab-left) var(--active-tab-top);
+    transition:
+      translate var(--fader-duration-slide) var(--fader-easing-out),
+      width var(--fader-duration-slide) var(--fader-easing-out),
+      height var(--fader-duration-slide) var(--fader-easing-out);
+
+    /* Under the label, inside the tab's padding (less the plate's own rim). */
+    &::after {
+      position: absolute;
+      inset-inline: calc(var(--_tab-pad) - var(--fader-border-width-hairline));
+      inset-block-end: var(--fader-space-1);
+      border-block-end: var(--fader-border-width-underline) solid var(--fader-color-text);
+      border-radius: var(--fader-radius-pill);
+      content: '';
+    }
+  }
+
+  /*
+   * A tab: a label on the bed. Its height is a medium control's; the bed adds its padding around it, as in
+   * ToggleGroup.
+   */
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fader-space-2);
+    box-sizing: border-box;
+    block-size: var(--fader-control-block-size-md);
+    margin: 0;
+    padding: 0 var(--_tab-pad);
+    border: 0;
+    border-radius: var(--_tab-radius);
+    background-color: transparent;
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-control);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    & svg {
+      flex: none;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+
+    /* In a column, the labels line up at the start and every tab takes the widest one's width. */
+    &[data-orientation='vertical'] {
+      justify-content: flex-start;
+    }
+  }
+
+  /*
+   * Until Base UI has measured the active tab (before hydration, or without layout), the indicator stays
+   * `hidden`; the active tab then draws the same plate and underline itself, at the same place.
+   */
+  .list:has(> .indicator[hidden]) > .tab[data-active] {
+    position: relative;
+    background-color: var(--_plate);
+
+    &::after {
+      position: absolute;
+      inset-inline: var(--_tab-pad);
+      inset-block-end: calc(var(--fader-space-1) + var(--fader-border-width-hairline));
+      border-block-end: var(--fader-border-width-underline) solid var(--fader-color-text);
+      border-radius: var(--fader-radius-pill);
+      content: '';
+    }
+  }
+
+  /* No surface of its own; `hidden` (set by Base UI) still hides it, as `display` is left alone. */
+  .panel {
+    border-radius: var(--fader-radius-control);
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+  }
+}
+
+@layer fader.states {
+  /* Active: a heavier label, on the plate drawn by the indicator. */
+  .tab[data-active] {
+    font-weight: var(--fader-font-weight-control-selected);
+  }
+
+  /* Hover lifts an inactive tab one step, to the floating tint, as it does an off toggle in a group. */
+  @media (hover: hover) {
+    .tab:hover:not([data-active], [data-disabled]) {
+      background-color: var(--_hover);
+    }
+  }
+
+  /* Two-tone ring; the tab's own box-shadow is free for its edge. */
+  .tab:focus-visible,
+  .panel:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /*
+   * The ring reaches past the gap onto the next tab, whose hover or pressed tint would paint over it. A
+   * positioned tab paints after the unpositioned ones, so the focused one draws its ring on top.
+   */
+  .tab:focus-visible {
+    position: relative;
+  }
+
+  /*
+   * Pressed (Base UI activates on click, so this shows while the pointer is down): one step down, an inset
+   * tint on the inset bed. No shrink: Base UI's indicator would measure the scaled tab and could land a
+   * pixel off.
+   */
+  .tab:active:not([data-active], [data-disabled]) {
+    background-color: var(--_pressed);
+  }
+
+  .tab[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .indicator,
+    .tab {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .list {
+      --_bed: var(--fader-color-glass-inset-opaque);
+      --_plate: var(--fader-color-glass-raised-opaque);
+      --_hover: var(--fader-color-glass-floating-opaque);
+      --_pressed: var(--fader-color-glass-inset-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .list {
+      --_bed: var(--fader-color-glass-inset-opaque);
+      --_plate: var(--fader-color-glass-raised-opaque);
+      --_hover: var(--fader-color-glass-floating-opaque);
+      --_pressed: var(--fader-color-glass-inset-opaque);
+    }
+  }
+
+  /*
+   * Forced colours keep a fill's transparency, so the bed is made opaque. The plate is drawn in system
+   * colours: a canvas with a highlight border and a highlight underline, so the active tab stays marked.
+   */
+  @media (forced-colors: active) {
+    .list {
+      --_bed: var(--fader-color-glass-inset-opaque);
+      --_plate: var(--fader-color-glass-raised-opaque);
+      --_hover: var(--fader-color-glass-floating-opaque);
+      --_pressed: var(--fader-color-glass-inset-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .indicator {
+      forced-color-adjust: none;
+      border-color: var(--fader-color-forced-highlight);
+      background-color: var(--fader-color-forced-canvas);
+
+      &::after {
+        border-block-end-color: var(--fader-color-forced-highlight);
+      }
+    }
+  }
+}
