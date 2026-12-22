@@ -17,6 +17,9 @@
    */
   .list {
     --_bed: var(--fader-color-glass-inset);
+    --_plate: var(--fader-color-glass-raised);
+    --_hover: var(--fader-color-glass-floating);
+    --_pressed: var(--fader-color-glass-inset);
     --_bed-pad: var(--fader-space-1);
     --_tab-pad: var(--fader-space-4);
     --_tab-radius: calc(var(--fader-radius-control) - var(--fader-border-width-hairline) - var(--_bed-pad));
@@ -45,8 +48,6 @@
    * placed with physical `left`/`top`, not logical properties. The bed carries the blur.
    */
   .indicator {
-    --_plate: var(--fader-color-glass-raised);
-
     position: absolute;
     top: 0;
     left: 0;
@@ -112,6 +113,23 @@
     }
   }
 
+  /*
+   * Until Base UI has measured the active tab (before hydration, or without layout), the indicator stays
+   * `hidden`; the active tab then draws the same plate and underline itself, at the same place.
+   */
+  .list:has(> .indicator[hidden]) > .tab[data-active] {
+    background-color: var(--_plate);
+
+    &::after {
+      position: absolute;
+      inset-inline: var(--_tab-pad);
+      inset-block-end: calc(var(--fader-space-1) + var(--fader-border-width-hairline));
+      border-block-end: var(--fader-border-width-underline) solid var(--fader-color-text);
+      border-radius: var(--fader-radius-pill);
+      content: '';
+    }
+  }
+
   /* No surface of its own; `hidden` (set by Base UI) still hides it, as `display` is left alone. */
   .panel {
     border-radius: var(--fader-radius-control);
@@ -130,7 +148,7 @@
   /* Hover lifts an inactive tab one step, to the floating tint, as it does an off toggle in a group. */
   @media (hover: hover) {
     .tab:hover:not([data-active], [data-disabled]) {
-      background-color: var(--fader-color-glass-floating);
+      background-color: var(--_hover);
     }
   }
 
@@ -140,6 +158,15 @@
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
     outline-offset: var(--fader-focus-gap);
     box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /*
+   * Pressed (Base UI activates on click, so this shows while the pointer is down): one step down, an inset
+   * tint on the inset bed. No shrink: Base UI's indicator would measure the scaled tab and could land a
+   * pixel off.
+   */
+  .tab:active:not([data-active], [data-disabled]) {
+    background-color: var(--_pressed);
   }
 
   .tab[data-disabled] {
@@ -158,34 +185,20 @@
   @media (prefers-reduced-transparency: reduce) {
     .list {
       --_bed: var(--fader-color-glass-inset-opaque);
+      --_plate: var(--fader-color-glass-raised-opaque);
+      --_hover: var(--fader-color-glass-floating-opaque);
+      --_pressed: var(--fader-color-glass-inset-opaque);
 
       backdrop-filter: none;
-    }
-
-    .indicator {
-      --_plate: var(--fader-color-glass-raised-opaque);
-    }
-
-    @media (hover: hover) {
-      .tab:hover:not([data-active], [data-disabled]) {
-        background-color: var(--fader-color-glass-floating-opaque);
-      }
     }
   }
 
   @supports not (backdrop-filter: blur(0)) {
     .list {
       --_bed: var(--fader-color-glass-inset-opaque);
-    }
-
-    .indicator {
       --_plate: var(--fader-color-glass-raised-opaque);
-    }
-
-    @media (hover: hover) {
-      .tab:hover:not([data-active], [data-disabled]) {
-        background-color: var(--fader-color-glass-floating-opaque);
-      }
+      --_hover: var(--fader-color-glass-floating-opaque);
+      --_pressed: var(--fader-color-glass-inset-opaque);
     }
   }
 
@@ -196,6 +209,9 @@
   @media (forced-colors: active) {
     .list {
       --_bed: var(--fader-color-glass-inset-opaque);
+      --_plate: var(--fader-color-glass-raised-opaque);
+      --_hover: var(--fader-color-glass-floating-opaque);
+      --_pressed: var(--fader-color-glass-inset-opaque);
 
       backdrop-filter: none;
     }
