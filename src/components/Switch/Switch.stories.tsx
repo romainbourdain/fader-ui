@@ -1,6 +1,7 @@
 import { Field } from '@base-ui/react/field';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
+import { Card } from '../Card';
 import { Label } from '../Label';
 import { Switch } from './Switch';
 
@@ -63,6 +64,37 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Checked: Story = { args: { defaultChecked: true } };
+
+/**
+ * Each accent fill, teal by default. On a module of the same accent (here the orange and lilac
+ * Card modules), the dark bezel keeps the fill apart from the panel; the panel's title names the switch.
+ */
+export const Tones: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem', justifyItems: 'start' }}>
+      <div style={row}>
+        {(['teal', 'coral', 'orange', 'lilac'] as const).map((tone) => (
+          <Label key={tone} style={item}>
+            <Switch tone={tone} defaultChecked />
+            {tone[0]?.toUpperCase() + tone.slice(1)}
+          </Label>
+        ))}
+      </div>
+      <div style={row}>
+        {(['orange', 'lilac'] as const).map((tone) => (
+          <Card.Root key={tone} variant="module" tone={tone}>
+            <Card.Header>
+              <Card.Title id={`switch-tones-${tone}`}>Solo</Card.Title>
+              <Card.Aside>
+                <Switch tone={tone} defaultChecked aria-labelledby={`switch-tones-${tone}`} />
+              </Card.Aside>
+            </Card.Header>
+          </Card.Root>
+        ))}
+      </div>
+    </div>
+  ),
+};
 
 /** The optional light beside the track follows the switch: unlit when off, lit when on. */
 export const WithLight: Story = {
