@@ -142,23 +142,36 @@ export const Module: Story = {
   ),
 };
 
+const tones = ['cream', 'ink', 'teal', 'coral', 'orange', 'lilac'] as const satisfies readonly CardTone[];
+
 const toneContent: Record<CardTone, ReactNode> = {
   cream: <p style={text}>Longer content in this module makes it the tallest of the row.</p>,
   ink: <p style={text}>One line.</p>,
+  teal: <p style={text}>One line.</p>,
+  coral: <p style={text}>Longer content, so the second row stretches too.</p>,
   orange: <p style={text}>One line.</p>,
   lilac: <p style={text}>One line.</p>,
 };
 
-/** Every tone, the same in both themes. In a grid, modules stretch to the row and their footers line up. */
+/**
+ * Every tone, the same in both themes: the two neutrals, then the four accents. A swatch sheet, so
+ * the accents sit side by side on purpose; a real layout keeps them to about one module in three
+ * (see `ModuleProportions`). Each aside holds the on light and the danger light, which stay apart
+ * from every material. In a grid, modules stretch to the row and their footers line up.
+ */
 export const ModuleTones: Story = {
   parameters: { width: '44rem' },
   render: () => (
-    <div style={grid(4)}>
-      {(['cream', 'ink', 'orange', 'lilac'] as const).map((tone) => (
+    <div style={grid(3)}>
+      {tones.map((tone) => (
         <Card.Root key={tone} variant="module" tone={tone}>
           <Card.Header>
             <Card.Title>{tone[0]?.toUpperCase() + tone.slice(1)}</Card.Title>
             <Card.Description>Muted text</Card.Description>
+            <Card.Aside>
+              <Led lit label="Power: on" />
+              <Led lit tone="danger" label="Clip: on" />
+            </Card.Aside>
           </Card.Header>
           <Card.Body>{toneContent[tone]}</Card.Body>
           <Card.Footer>
@@ -167,6 +180,57 @@ export const ModuleTones: Story = {
           </Card.Footer>
         </Card.Root>
       ))}
+    </div>
+  ),
+};
+
+/**
+ * Modules in a layout: neutral panels carry most of it, and one accent (here teal) marks the module
+ * that matters, about one panel in three.
+ */
+export const ModuleProportions: Story = {
+  parameters: { width: '44rem' },
+  render: () => (
+    <div style={grid(3)}>
+      <Card.Root variant="module">
+        <Card.Header>
+          <Card.Title>Clock</Card.Title>
+        </Card.Header>
+        <Card.Body style={row}>
+          <Keycap defaultPressed>Run</Keycap>
+        </Card.Body>
+        <Card.Footer>
+          <strong>CK-1</strong>
+          <span>124 BPM</span>
+        </Card.Footer>
+      </Card.Root>
+      <Card.Root variant="module" tone="teal">
+        <Card.Header>
+          <Card.Title>Record</Card.Title>
+          <Card.Aside>
+            <Led lit tone="danger" label="Recording: on" />
+          </Card.Aside>
+        </Card.Header>
+        <Card.Body style={row}>
+          <Keycap defaultPressed>Rec</Keycap>
+        </Card.Body>
+        <Card.Footer>
+          <strong>RC-2</strong>
+          <span>Track 3</span>
+        </Card.Footer>
+      </Card.Root>
+      <Card.Root variant="module">
+        <Card.Header>
+          <Card.Title>Loop</Card.Title>
+        </Card.Header>
+        <Card.Body style={row}>
+          <Keycap>Set</Keycap>
+        </Card.Body>
+        <Card.Footer>
+          <strong>LP-3</strong>
+          <span>4 bars</span>
+        </Card.Footer>
+      </Card.Root>
     </div>
   ),
 };

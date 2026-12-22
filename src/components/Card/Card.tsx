@@ -4,7 +4,7 @@ import type { ComponentProps, Ref } from 'react';
 import styles from './Card.module.css';
 
 export type CardVariant = 'glass' | 'module';
-export type CardTone = 'cream' | 'ink' | 'orange' | 'lilac';
+export type CardTone = 'cream' | 'ink' | 'teal' | 'coral' | 'orange' | 'lilac';
 
 interface CardContextValue {
   variant: CardVariant;
@@ -50,8 +50,10 @@ export interface CardRootProps extends Omit<ComponentProps<'div'>, 'className'> 
   /** `glass` (default): the everyday frosted surface. `module`: an opaque hardware panel that hosts instruments. */
   variant?: CardVariant;
   /**
-   * Material of a module (ignored on glass, which has no tones). Without it, the theme's neutral:
-   * cream in the light theme, ink in the dark theme.
+   * Material of a module (ignored on glass, which has no tones): a neutral (`cream`, `ink`) or an
+   * accent (`teal`, `coral`, `orange`, `lilac`). An explicit tone is the same in both themes. Without
+   * it, the theme's neutral: cream in the light theme, ink in the dark theme. Keep accents to about
+   * one module in three, and avoid placing two side by side.
    */
   tone?: CardTone;
   /**
