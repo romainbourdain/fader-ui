@@ -93,6 +93,22 @@
       --_text: var(--fader-color-lilac-text);
     }
 
+    &[data-tone='teal'] {
+      --_face: var(--fader-color-teal-face);
+      --_face-top: var(--fader-color-teal-face-top);
+      --_wall: var(--fader-color-teal-wall);
+      --_rim: var(--fader-color-teal-rim);
+      --_text: var(--fader-color-teal-text);
+    }
+
+    &[data-tone='coral'] {
+      --_face: var(--fader-color-coral-face);
+      --_face-top: var(--fader-color-coral-face-top);
+      --_wall: var(--fader-color-coral-wall);
+      --_rim: var(--fader-color-coral-rim);
+      --_text: var(--fader-color-coral-text);
+    }
+
     &[data-tone='ink'] {
       --_face: var(--fader-color-ink-face);
       --_face-top: var(--fader-color-ink-face-top);

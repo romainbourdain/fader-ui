@@ -72,7 +72,9 @@ export interface Pair {
   min: number;
 }
 
-const materials = ['cream', 'ink', 'orange', 'lilac'] as const;
+const materials = ['cream', 'ink', 'orange', 'lilac', 'teal', 'coral'] as const;
+/** The accent materials: each can fill a track (slider, switch, progress). */
+const accents = ['orange', 'lilac', 'teal', 'coral'] as const;
 const glassTints = ['surface', 'inset', 'raised', 'raised-hover', 'floating'] as const;
 
 /** Lowest ratio of one or two tones against every listed surface (two tones: the better one counts). */
@@ -101,12 +103,12 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
       add('Text on materials', `${m} ${role} on face and face-top`, [`color-${m}-${role}`], [`color-${m}-face`, `color-${m}-face-top`], 4.5);
     }
   }
-  for (const role of ['text', 'text-muted', 'text-lilac', 'text-orange', 'text-success', 'text-warning', 'text-danger']) {
+  for (const role of ['text', 'text-muted', 'text-lilac', 'text-orange', 'text-teal', 'text-coral', 'text-success', 'text-warning', 'text-danger']) {
     add('Chrome text', `${role} on canvas, chassis and every glass tint`, [`color-${role}`], chrome, 4.5);
   }
   add('Contrast neutral', 'contrast-text on contrast-fill, its hover and pressed', ['color-contrast-text'], ['color-contrast-fill', 'color-contrast-fill-hover', 'color-contrast-fill-pressed'], 4.5);
   add('Tinted plates', 'plate-danger-text on plate-danger-hover', ['color-plate-danger-text'], ['color-plate-danger-hover'], 4.5);
-  for (const plate of ['lilac', 'success', 'warning', 'danger']) {
+  for (const plate of ['lilac', 'teal', 'coral', 'orange', 'success', 'warning', 'danger']) {
     add('Tinted plates', `plate-${plate}-text on plate-${plate}`, [`color-plate-${plate}-text`], [`color-plate-${plate}`], 4.5);
   }
   add('Focus', 'focus ring or edge on canvases, materials and glass', ['color-focus', 'color-focus-edge'], [...chrome, ...faces], 3);
@@ -132,8 +134,10 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     pairs.push({ group: 'Knob', theme, label: `aluminium pointer on face-top under the ${step} band`, ratio, min: 3 });
   }
   // The fill's face carries its boundary; its wall is only a shade along the fill's top inner edge.
-  add('Fills', 'orange face on the track (well)', ['color-orange-face'], ['color-well'], 3);
-  add('Fills', 'orange face-top on the track (well)', ['color-orange-face-top'], ['color-well'], 3);
+  for (const accent of accents) {
+    add('Fills', `${accent} face on the track (well)`, [`color-${accent}-face`], ['color-well'], 3);
+    add('Fills', `${accent} face-top on the track (well)`, [`color-${accent}-face-top`], ['color-well'], 3);
+  }
   // A switch that is on: its cream cap sits on the orange fill, including the wall shade along the
   // fill's top edge. Cream on orange can fall under 3:1, so the cap's dark outline carries it (switch spec).
   add('Fills', 'cap outline or cream cap face on the orange fill (switch on)', ['color-cap-outline', 'color-cream-face'], ['color-orange-face', 'color-orange-face-top', 'color-orange-wall'], 3);
@@ -165,7 +169,7 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
 export function contrastPairs(): Pair[] {
   const pairs: Pair[] = [];
   // Accent and status text shades are theme-independent: check each against both themes' materials.
-  for (const shade of ['lilac', 'orange', 'success', 'warning', 'danger']) {
+  for (const shade of ['lilac', 'orange', 'teal', 'coral', 'success', 'warning', 'danger']) {
     for (const [side, m] of [['light', 'cream'], ['dark', 'ink']] as const) {
       const name = `color-text-${shade}-on-${side}`;
       let lowest = Infinity;

@@ -26,7 +26,7 @@ const meta = {
     // `neutral` stands for no tone: the theme's neutral material.
     tone: {
       control: 'inline-radio',
-      options: ['neutral', 'cream', 'orange', 'lilac', 'ink'],
+      options: ['neutral', 'cream', 'ink', 'teal', 'coral', 'orange', 'lilac'],
       mapping: { neutral: undefined },
     },
   },
@@ -42,8 +42,14 @@ export const Pressed: Story = { args: { defaultPressed: true, icon: <Spark /> } 
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-      <Keycap tone="orange" icon={<Spark />} defaultPressed>
+      <Keycap tone="teal" icon={<Spark />} defaultPressed>
         Synth
+      </Keycap>
+      <Keycap tone="coral" icon={<Wave />}>
+        Bass
+      </Keycap>
+      <Keycap tone="orange" icon={<Dot />}>
+        Record
       </Keycap>
       <Keycap tone="cream" icon={<Wave />}>
         Drums

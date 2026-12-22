@@ -6,6 +6,7 @@ export type {
   SliderLabelProps,
   SliderRootProps,
   SliderThumbProps,
+  SliderTone,
   SliderTrackProps,
   SliderValueProps,
 } from './Slider';
