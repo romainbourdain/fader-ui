@@ -1,5 +1,5 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Popover } from './Popover';
 import styles from './Popover.module.css';
@@ -60,5 +60,17 @@ describe('Popover', () => {
     for (const part of ['popup', 'arrow', 'title', 'description'] as const) {
       expect(screen.getByTestId(part).className).toBe(`${styles[part]} extra`);
     }
+  });
+
+  // Invariant: when focus lands on the popup itself (Base UI does that when nothing inside can take
+  // focus), it moves on to the box inside that scrolls, so the keyboard can scroll long content.
+  // Breaks if the onFocus hand-off is dropped or the box loses its tabIndex; no story moves focus.
+  it('hands focus on the popup to its scrolling content box', async () => {
+    render(<OpenPopover />);
+    const popup = await screen.findByTestId('popup');
+    act(() => popup.focus());
+    expect(document.activeElement).not.toBe(popup);
+    expect(document.activeElement?.parentElement).toBe(popup);
+    expect(document.activeElement?.className).toBe(styles.content);
   });
 });

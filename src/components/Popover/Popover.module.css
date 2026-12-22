@@ -69,7 +69,8 @@
 
   /*
    * The popup's content, stacked, in a box that scrolls when it is taller than the popup may grow.
-   * It is not positioned, so it does not clip the arrow, whose containing block is the popup.
+   * It is not positioned, so it does not clip the arrow, whose containing block is the popup. It takes
+   * focus in the popup's place (see Popover.tsx), and the popup draws the ring for it.
    */
   .content {
     display: flex;
@@ -80,6 +81,7 @@
     border-radius: calc(var(--fader-radius-panel) - var(--fader-border-width-hairline));
     overflow-y: auto;
     overscroll-behavior: contain;
+    outline: none;
   }
 
   .title {
@@ -192,13 +194,6 @@
 }
 
 @layer fader.states {
-  /* Base UI focuses the popup itself when nothing inside it can take focus: the two-tone ring replaces the glass outline. */
-  .popup:focus-visible {
-    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
-    outline-offset: var(--fader-focus-gap);
-    box-shadow: var(--fader-shadow-focus-edge);
-  }
-
   /* In: fades in while growing from slightly smaller. Out: the same, backwards and faster. */
   .popup:is([data-starting-style], [data-ending-style]) {
     opacity: 0;
@@ -212,6 +207,16 @@
   /* Base UI asks for no transition when the popover opens from the keyboard or closes on Escape. */
   .popup[data-instant] {
     transition: none;
+  }
+
+  /*
+   * When nothing inside can take focus, the popup (or its content box, which takes focus in its
+   * place) holds it: the two-tone ring goes round the whole panel and replaces the glass outline.
+   */
+  .popup:is(:focus-visible, :has(> .content:focus-visible)) {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
   }
 
   @media (prefers-reduced-motion: reduce) {

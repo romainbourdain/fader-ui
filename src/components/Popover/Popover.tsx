@@ -1,6 +1,6 @@
 import { useDirection } from '@base-ui/react/direction-provider';
 import { Popover as BasePopover } from '@base-ui/react/popover';
-import type { ComponentProps } from 'react';
+import { useRef, type ComponentProps } from 'react';
 import styles from './Popover.module.css';
 
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
@@ -81,15 +81,29 @@ export interface PopoverPopupProps extends Omit<ComponentProps<typeof BasePopove
 }
 
 /**
- * The popover itself: a panel of floating glass that stacks its content with a small gap. It grows
- * up to `--fader-popover-max-inline-size` wide, and never past the room next to the trigger: taller
- * content scrolls inside it. It fades and grows in, and fades out faster; under reduced motion it
- * appears and disappears at once. Name it with `Popover.Title` (or `aria-label`).
+ * The popover itself: a panel of floating glass. It grows up to `--fader-popover-max-inline-size`
+ * wide, and never past the room next to the trigger. Its children sit in a box inside it,
+ * `fader-popover-content`, that stacks them with a small gap, holds the padding and scrolls when
+ * they are taller than the popup may grow; `className` styles the panel, not that box. It fades and
+ * grows in, and fades out faster; under reduced motion it appears and disappears at once. Name it
+ * with `Popover.Title` (or `aria-label`).
  */
-function Popup({ className, children, ...props }: PopoverPopupProps) {
+function Popup({ className, children, onFocus, ...props }: PopoverPopupProps) {
+  const content = useRef<HTMLDivElement>(null);
   return (
-    <BasePopover.Popup {...props} className={merge(styles.popup, className)}>
-      <div className={styles.content}>{children}</div>
+    <BasePopover.Popup
+      {...props}
+      // Base UI focuses the popup itself when nothing inside can take focus. The box that scrolls is
+      // inside it, and the keyboard scrolls the focused element, so hand focus on to that box.
+      onFocus={(event) => {
+        onFocus?.(event);
+        if (event.target === event.currentTarget) content.current?.focus({ preventScroll: true });
+      }}
+      className={merge(styles.popup, className)}
+    >
+      <div ref={content} tabIndex={-1} className={styles.content}>
+        {children}
+      </div>
     </BasePopover.Popup>
   );
 }

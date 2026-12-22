@@ -148,6 +148,35 @@ export const WithForm: Story = {
   ),
 };
 
+/**
+ * Content taller than the room below the trigger: Base UI moves the popup to the side with the most
+ * room (here beside the trigger), it stops at the edge of the view, and its content scrolls inside it. Tabbing to the button at the end scrolls it into view. With nothing to
+ * focus inside, the content box takes focus instead, so the arrow keys scroll it.
+ */
+export const LongContent: Story = {
+  render: () => (
+    <Stage style={{ minBlockSize: '40rem' }}>
+      <Example arrow trigger={<Button>Signal flow</Button>}>
+        <Popover.Title>Signal flow</Popover.Title>
+        {[
+          'The input stage sets the gain of the microphone or line signal before anything else touches it.',
+          'The filter removes rumble below the cut-off frequency, which keeps the compressor from reacting to it.',
+          'The equaliser shapes the tone in four bands, each with its own frequency, gain and width.',
+          'The compressor evens out the level, so quiet passages stay audible and loud ones do not clip.',
+          'The insert slots hold plug-ins, processed in order from top to bottom.',
+          'The sends feed the effect buses, before or after the fader, as each send chooses.',
+          'The pan control places the signal between the left and right outputs.',
+          'The fader sets the level sent to the bus, and the meter shows it after the fader.',
+          'The output routes the channel to the main mix or to a group, where it is summed with others.',
+        ].map((line) => (
+          <Popover.Description key={line.slice(0, 12)}>{line}</Popover.Description>
+        ))}
+        <Popover.Close render={<Button variant="secondary" />}>Done</Popover.Close>
+      </Example>
+    </Stage>
+  ),
+};
+
 /** The arrow on each side. Base UI flips a popover to the opposite side when its own side has no room. */
 export const Sides: Story = {
   render: () => (
