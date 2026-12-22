@@ -48,10 +48,10 @@ function Stage({ children, style }: { children: ReactNode; style?: CSSProperties
   );
 }
 
-/** The list, in the stage when there is one. */
+/** The list, in the stage when there is one; otherwise at the end of <body> (Base UI waits forever for a `null` container). */
 function Popup(props: SelectPopupProps) {
   const stage = use(StageContext);
-  return <Select.Popup container={stage} {...props} />;
+  return <Select.Popup container={stage ?? undefined} {...props} />;
 }
 
 interface ExampleProps {
