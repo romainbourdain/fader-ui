@@ -79,7 +79,7 @@ bun run parity               # regenerate docs/parity.md
 
 Conventions:
 
-- Class names are generated as `fader-<component>-<class>`; CSS Module classes are camelCase. Private custom properties are `--_*` and live in one component; public tokens are `--fader-*`.
+- Class names are generated as `fader-<component>-<class>`; CSS Module classes are camelCase. Private custom properties are `--_*` and live in one component; public tokens are `--fader-*`. Variables Base UI sets on its parts (e.g. `--anchor-width`) may be read, never set.
 - Themes: `[data-theme='light' | 'dark']` on any ancestor; without it, the OS preference applies. Every theme defines the same token names.
 - Inline `style` may only set custom properties (e.g. `{'--_angle': ...}`), for values computed at runtime.
 - English everywhere: code, docs, commits, PRs. Commits and PR titles follow the style of recent commits on `main` (`feat(keycap): ...`, `fix(...)`, `docs(...)`, `chore(...)`, `rules: ...`).
