@@ -101,15 +101,21 @@ export const Confirmation: Story = {
   ),
 };
 
-/** In a right-to-left page, the text reads from the right and the actions sit at the left, the end edge. */
+/**
+ * In a right-to-left page, the text starts at the right and the actions sit at the left, the end
+ * edge. The English sentences are isolated with `<bdi>` so their punctuation stays at their end, as
+ * an app would show text in a left-to-right language.
+ */
 export const RightToLeft: Story = {
   render: () => (
     <div dir="rtl">
       <Stage>
         <Example trigger={<AlertDialog.Trigger render={<Button variant="destructive" />}>Delete track</AlertDialog.Trigger>}>
-          <AlertDialog.Title>Delete “Bass take 3”?</AlertDialog.Title>
+          <AlertDialog.Title>
+            <bdi>Delete “Bass take 3”?</bdi>
+          </AlertDialog.Title>
           <AlertDialog.Description>
-            The track and its four takes are removed from the project. This cannot be undone.
+            <bdi>The track and its four takes are removed from the project. This cannot be undone.</bdi>
           </AlertDialog.Description>
           <AlertDialog.Actions>
             <AlertDialog.Close render={<Button />}>Cancel</AlertDialog.Close>

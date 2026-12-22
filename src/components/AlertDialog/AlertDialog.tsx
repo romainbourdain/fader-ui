@@ -11,10 +11,10 @@ import {
   type DialogTitleProps,
 } from '../Dialog';
 
-// Base UI's alert dialog shares every part but Root and Trigger with its dialog: the root sets the
-// role (`alertdialog`) and turns off dismissal by a click outside, and the shared parts read both from
-// it. So the parts below are Dialog's own, styles and direction handling included; only their
-// documentation differs.
+// Base UI's alert dialog differs from its dialog only by its Root, which sets the role
+// (`alertdialog`) and turns off dismissal by a click outside; every other part is the dialog's (its
+// Trigger only types `handle` for an alert dialog) and reads both from the root. So the parts below
+// are Dialog's own, styles and direction handling included; only their documentation differs.
 
 export type AlertDialogRootProps = ComponentProps<typeof BaseAlertDialog.Root>;
 
