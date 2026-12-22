@@ -180,6 +180,10 @@ export const base = {
   'fader-line-width': '0.125rem',
   // Popover: the widest a popover grows before its content wraps, about 40 characters of body text.
   'popover-max-inline-size': '20rem',
+  // The highlighted row of a list or menu (visual-language *Shared states*): a short pill at its
+  // leading edge, in the focus ring's main tone, about three quarters of the body text tall.
+  'menu-marker-inline-size': '0.1875rem',
+  'menu-marker-block-size': '0.75rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',

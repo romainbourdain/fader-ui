@@ -62,6 +62,8 @@
     --fader-fader-tick-length: 0.375rem;
     --fader-fader-line-width: 0.125rem;
     --fader-popover-max-inline-size: 20rem;
+    --fader-menu-marker-inline-size: 0.1875rem;
+    --fader-menu-marker-block-size: 0.75rem;
     --fader-blur-glass-surface: 1.5rem;
     --fader-blur-glass-floating: 2rem;
     --fader-blur-scrim: 0.25rem;
