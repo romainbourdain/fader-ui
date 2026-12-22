@@ -4,6 +4,11 @@
    * one. Its own box-shadow stays free for the ring's edge tone.
    */
   .root {
+    /* The fill's accent material (`tone`), read by the track. Teal by default. */
+    --_fill: var(--fader-color-teal-face);
+    --_fill-top: var(--fader-color-teal-face-top);
+    --_fill-wall: var(--fader-color-teal-wall);
+
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -11,6 +16,24 @@
     border-radius: var(--fader-radius-pill);
     vertical-align: middle;
     cursor: pointer;
+
+    &[data-tone='coral'] {
+      --_fill: var(--fader-color-coral-face);
+      --_fill-top: var(--fader-color-coral-face-top);
+      --_fill-wall: var(--fader-color-coral-wall);
+    }
+
+    &[data-tone='orange'] {
+      --_fill: var(--fader-color-orange-face);
+      --_fill-top: var(--fader-color-orange-face-top);
+      --_fill-wall: var(--fader-color-orange-wall);
+    }
+
+    &[data-tone='lilac'] {
+      --_fill: var(--fader-color-lilac-face);
+      --_fill-top: var(--fader-color-lilac-face-top);
+      --_fill-wall: var(--fader-color-lilac-wall);
+    }
   }
 
   /*
@@ -29,7 +52,7 @@
     box-shadow: var(--fader-shadow-sunken);
   }
 
-  /* The track: the dark well interior when off; the orange fill fades in over it when on. */
+  /* The track: the dark well interior when off; the accent fill fades in over it when on. */
   .track {
     position: relative;
     display: block;
@@ -37,7 +60,7 @@
     block-size: var(--fader-switch-track-block-size);
     border-radius: var(--fader-radius-pill);
 
-    /* The fill: the orange face, shaded by its wall along the top edge under the bezel, brighter below. */
+    /* The fill: the root's accent face, shaded by its wall along the top edge under the bezel, brighter below. */
     &::before {
       content: '';
       position: absolute;
@@ -45,9 +68,9 @@
       border-radius: inherit;
       background-image: linear-gradient(
         180deg,
-        var(--fader-color-orange-wall),
-        var(--fader-color-orange-face) 30%,
-        var(--fader-color-orange-face-top)
+        var(--_fill-wall),
+        var(--_fill) 30%,
+        var(--_fill-top)
       );
       opacity: 0;
       transition: opacity var(--fader-duration-slide) var(--fader-easing-out);

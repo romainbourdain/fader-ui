@@ -145,9 +145,11 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     add('Fills', `${accent} face on the track (well)`, [`color-${accent}-face`], ['color-well'], 3);
     add('Fills', `${accent} face-top on the track (well)`, [`color-${accent}-face-top`], ['color-well'], 3);
   }
-  // A switch that is on: its cream cap sits on the orange fill, including the wall shade along the
-  // fill's top edge. Cream on orange can fall under 3:1, so the cap's dark outline carries it (switch spec).
-  add('Fills', 'cap outline or cream cap face on the orange fill (switch on)', ['color-cap-outline', 'color-cream-face'], ['color-orange-face', 'color-orange-face-top', 'color-orange-wall'], 3);
+  // A switch that is on: its cream cap sits on the fill of its tone, including the wall shade along
+  // the fill's top edge. Cream on a pale accent can fall under 3:1, so the cap's dark outline carries it (switch spec).
+  for (const accent of accents) {
+    add('Fills', `cap outline or cream cap face on the ${accent} fill (switch on)`, ['color-cap-outline', 'color-cream-face'], [`color-${accent}-face`, `color-${accent}-face-top`, `color-${accent}-wall`], 3);
+  }
   // A checked checkbox (and radio) is the contrast fill: its fill is its boundary.
   for (const step of ['', '-hover', '-pressed']) {
     add('Fills', `contrast-fill${step} (checked box) on canvas, surface and floating glass`, [`color-contrast-fill${step}`], ['color-canvas', 'color-glass-surface', 'color-glass-floating'], 3);

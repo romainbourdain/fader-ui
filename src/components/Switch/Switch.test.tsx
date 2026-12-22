@@ -10,7 +10,7 @@ describe('Switch', () => {
   it('lights the light while on, as the user toggles it', () => {
     render(<Switch light aria-label="Monitor" />);
     const control = screen.getByRole('switch', { name: 'Monitor' });
-    // The Led is the only part with a tone.
+    // The Led is the only part inside the switch with a tone (the root's own data-tone is not a descendant).
     const light = () => control.querySelector('[data-tone]');
     expect(light()).not.toBeNull();
     expect(light()?.hasAttribute('data-lit')).toBe(false);
