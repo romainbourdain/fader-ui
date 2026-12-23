@@ -164,12 +164,16 @@ describe('DotMatrix', () => {
   });
 
   // Invariant: a bitmap character that is not a pixel code (a space, which editors trim, or a typo)
-  // is drawn unlit and warned about in development. Breaks if spaces are accepted as unlit pixels
-  // silently, or if an unknown character lights.
-  it('draws unknown bitmap characters unlit and warns', () => {
+  // is drawn unlit and warned about once per content in development, however often a looping
+  // animation shows it. Breaks if spaces are accepted as unlit pixels silently, if an unknown
+  // character lights, or if the warning comes from the frame being drawn (once per loop).
+  it('draws unknown bitmap characters unlit and warns once', () => {
+    vi.useFakeTimers();
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    render(<DotMatrix columns={3} rows={1} bitmap={['y x']} decorative />);
+    render(<DotMatrix columns={3} rows={1} frames={[['yyy'], ['y x']]} frameDuration={100} loop decorative />);
+    wait(100);
     expect(picture(3)).toEqual(['y..']);
+    wait(1000);
     expect(warn).toHaveBeenCalledOnce();
     expect(String(warn.mock.calls[0]?.[0])).toContain('" x"');
   });

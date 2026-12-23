@@ -107,16 +107,16 @@ function stillText(lines: readonly (readonly string[])[], columns: number, rows:
   return picture;
 }
 
-interface Art {
-  picture: Code[];
-  /** Characters that are not pixel codes, drawn unlit. */
-  invalid: string[];
+/** The characters of the bitmaps that are not pixel codes, each once. */
+function invalidChars(bitmaps: readonly DotMatrixBitmap[]): string {
+  const found = new Set<string>();
+  for (const bitmap of bitmaps) for (const line of bitmap) for (const char of line) if (!isCode(char)) found.add(char);
+  return [...found].join('');
 }
 
-/** A bitmap, centred on the grid (clipped on every side when larger). */
-function drawBitmap(bitmap: DotMatrixBitmap, columns: number, rows: number): Art {
+/** A bitmap, centred on the grid (clipped on every side when larger). Unknown characters are unlit. */
+function drawBitmap(bitmap: DotMatrixBitmap, columns: number, rows: number): Code[] {
   const picture = blankPicture(columns, rows);
-  const invalid: string[] = [];
   const width = Math.max(0, ...bitmap.map((row) => row.length));
   const top = Math.floor((rows - bitmap.length) / 2);
   const left = Math.floor((columns - width) / 2);
@@ -124,13 +124,12 @@ function drawBitmap(bitmap: DotMatrixBitmap, columns: number, rows: number): Art
     for (let c = 0; c < line.length; c++) {
       const char = line[c] as string;
       const code = isCode(char) ? char : '.';
-      if (!isCode(char)) invalid.push(char);
       const y = top + r;
       const x = left + c;
       if (y >= 0 && y < rows && x >= 0 && x < columns) picture[y * columns + x] = code;
     }
   });
-  return { picture, invalid };
+  return picture;
 }
 
 /**
@@ -144,7 +143,7 @@ interface Sequence {
   /** Frames a loop plays: all of them, or for scrolling text all but the final frame. */
   loopLength: number;
   duration: (index: number) => number;
-  draw: (index: number) => Art;
+  draw: (index: number) => Code[];
 }
 
 const frameBitmap = (frame: DotMatrixBitmap | DotMatrixFrame): DotMatrixBitmap => ('bitmap' in frame ? frame.bitmap : (frame as DotMatrixBitmap));
@@ -154,10 +153,7 @@ const frameDurationOf = (frame: DotMatrixBitmap | DotMatrixFrame, fallback: numb
 function textSequence(text: string, columns: number, rows: number, align: DotMatrixAlign, scroll: boolean, rtl: boolean, code: Code): Sequence {
   // Playback starts again when the text or the grid changes, not on a colour or alignment change.
   const key = `text:${columns}x${rows}:${scroll}:${text}`;
-  const still = (lines: readonly (readonly string[])[], alignment: DotMatrixAlign) => ({
-    picture: stillText(lines, columns, rows, alignment, rtl, code),
-    invalid: [],
-  });
+  const still = (lines: readonly (readonly string[])[], alignment: DotMatrixAlign) => stillText(lines, columns, rows, alignment, rtl, code);
   if (!scroll) {
     const lines = text.split(/\r?\n/).map((line) => Array.from(line));
     return { key, count: 1, loopLength: 1, duration: () => SCROLL_STEP, draw: () => still(lines, align) };
@@ -180,7 +176,7 @@ function textSequence(text: string, columns: number, rows: number, align: DotMat
       const picture = blankPicture(columns, rows);
       const x = rtl ? 1 - width + index : columns - 1 - index;
       drawGlyphs(picture, columns, rows, chars, x, top, code);
-      return { picture, invalid: [] };
+      return picture;
     },
   };
 }
@@ -200,7 +196,7 @@ function framesSequence(frames: readonly (DotMatrixBitmap | DotMatrixFrame)[], f
     },
     draw: (index) => {
       const frame = frames[index];
-      return frame ? drawBitmap(frameBitmap(frame), columns, rows) : { picture: blankPicture(columns, rows), invalid: [] };
+      return frame ? drawBitmap(frameBitmap(frame), columns, rows) : blankPicture(columns, rows);
     },
   };
 }
@@ -343,10 +339,12 @@ export function DotMatrix(props: DotMatrixProps) {
   const contextDirection = useDirection();
   const [computedRtl, setComputedRtl] = useState(false);
   const screen = useRef<HTMLDivElement>(null);
+  // Read when the screen mounts and when its text changes, not on every scroll step.
+  const directionKey = `${columnsProp}:${rowsProp}:${text}`;
   useBeforePaint(() => {
     const node = screen.current;
     if (node) setComputedRtl(getComputedStyle(node).direction === 'rtl');
-  });
+  }, [directionKey]);
   const rtl = contextDirection === 'rtl' || computedRtl;
 
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, reducedMotionNow, reducedMotionOnServer);
@@ -381,10 +379,10 @@ export function DotMatrix(props: DotMatrixProps) {
     return () => clearTimeout(timer);
   }, [advancing, key, step, loop, loopLength, wait]);
 
-  const drawn = sequence.draw(index);
-  const target = drawn.picture.join('');
+  const target = sequence.draw(index).join('');
 
-  const invalid = drawn.invalid.length > 0 ? [...new Set(drawn.invalid)].join('') : '';
+  // Checked over every frame, so a looping animation warns once, not on each pass.
+  const invalid = invalidChars(frames != null ? frames.map(frameBitmap) : bitmap != null ? [bitmap] : []);
   useEffect(() => {
     if (invalid && process.env.NODE_ENV !== 'production') {
       console.warn(`fader-ui DotMatrix: bitmap characters ${JSON.stringify(invalid)} are not pixel codes (. y o l) and are drawn unlit.`);
