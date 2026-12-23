@@ -1,0 +1,149 @@
+@layer fader.components {
+  .root {
+    /*
+     * The icon plate sits at the padding inset, concentric with the panel corner: the panel radius
+     * minus the inset gives the plate's radius (the control radius).
+     */
+    --_pad: calc(var(--fader-radius-panel) - var(--fader-radius-control));
+    --_leading: 1.5;
+    --_plate-size: calc(var(--fader-font-size-body) * 2);
+
+    /* Private glass roles: the surface tint and its opaque fallback. */
+    --_bg: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-surface-opaque);
+
+    /* The icon plate, per tone: raised glass for a note, a status plate otherwise. */
+    --_plate: var(--fader-color-glass-raised);
+    --_plate-opaque: var(--fader-color-glass-raised-opaque);
+    --_plate-text: var(--fader-color-text);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--fader-space-3);
+    align-items: start;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--_pad);
+
+    /* Glass edges, not walls: a hairline rim inside, a faint outline outside (light theme). */
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--fader-radius-panel);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+    line-height: var(--_leading);
+
+    /* Plates are 92 % opaque: they pass over any backdrop, so they are their own fallback. */
+    &[data-tone='success'] {
+      --_plate: var(--fader-color-plate-success);
+      --_plate-opaque: var(--fader-color-plate-success);
+      --_plate-text: var(--fader-color-plate-success-text);
+    }
+
+    &[data-tone='warning'] {
+      --_plate: var(--fader-color-plate-warning);
+      --_plate-opaque: var(--fader-color-plate-warning);
+      --_plate-text: var(--fader-color-plate-warning-text);
+    }
+
+    &[data-tone='danger'] {
+      --_plate: var(--fader-color-plate-danger);
+      --_plate-opaque: var(--fader-color-plate-danger);
+      --_plate-text: var(--fader-color-plate-danger-text);
+    }
+  }
+
+  /* The tinted plate behind the status icon, with the glass rim. */
+  .icon {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--_plate-size);
+    block-size: var(--_plate-size);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--fader-radius-control);
+    background-color: var(--_plate);
+    color: var(--_plate-text);
+
+    & svg {
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+  }
+
+  /* The text column; its first line is centred on the plate. */
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-space-1);
+    min-inline-size: 0;
+    padding-block-start: calc((var(--_plate-size) - 1em * var(--_leading)) / 2);
+    overflow-wrap: break-word;
+  }
+
+  .title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: var(--fader-font-weight-title);
+    line-height: inherit;
+  }
+
+  .description {
+    color: var(--fader-color-text-muted);
+
+    /* Paragraphs and lists inside it lose their own margins and sit a small step apart. */
+    & > :where(p, ul, ol) {
+      margin-block: 0;
+    }
+
+    & > * + * {
+      margin-block-start: var(--fader-space-2);
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fader-space-2);
+    margin-block-start: var(--fader-space-2);
+  }
+}
+
+@layer fader.states {
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_plate: var(--_plate-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_plate: var(--_plate-opaque);
+    }
+  }
+
+  /* Forced colours keep a fill's transparency: make glass opaque and draw the boundaries in the text colour. */
+  @media (forced-colors: active) {
+    .root {
+      --_bg: var(--_bg-opaque);
+      --_plate: var(--_plate-opaque);
+
+      border-color: currentcolor;
+      backdrop-filter: none;
+    }
+
+    .icon {
+      border-color: currentcolor;
+    }
+  }
+}
