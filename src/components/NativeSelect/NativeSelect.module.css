@@ -1,0 +1,175 @@
+/* The select's box mirrors Select's trigger and Input.module.css (tints, states, fallbacks): a fix to one belongs in the others too. */
+
+@layer fader.components {
+  /*
+   * The outer box: the select and its chevron share one grid cell, so the chevron sits over the
+   * select's end (the right in left-to-right text, the left in right-to-left) and the box takes the
+   * select's size. The size's height and padding are set here, for both.
+   */
+  .root {
+    --_height: var(--fader-control-block-size-md);
+    --_pad: var(--fader-space-3);
+    --_icon: 1rem;
+
+    display: inline-grid;
+    grid-template-areas: 'field';
+    align-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    vertical-align: middle;
+
+    &[data-size='sm'] {
+      --_height: var(--fader-control-block-size-sm);
+      --_pad: var(--fader-space-2);
+    }
+
+    &[data-size='lg'] {
+      --_height: var(--fader-control-block-size-lg);
+      --_pad: var(--fader-space-4);
+    }
+  }
+
+  /* The select: an inset glass field like Select's trigger, with room at its end for the chevron. */
+  .select {
+    /* Private roles: inset glass at rest, one tint step up on hover (see fader.states). */
+    --_bg: var(--fader-color-glass-inset);
+    --_bg-hover: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-inset-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    --_edge: var(--fader-color-glass-field-edge);
+
+    grid-area: field;
+    box-sizing: border-box;
+
+    /* No native arrow or system styling: the box is drawn here, the chevron is ours. */
+    appearance: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--_height);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--_pad) calc(var(--_pad) + var(--_icon) + var(--fader-space-2));
+    overflow: hidden;
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: var(--fader-radius-control);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    color: var(--fader-color-text);
+
+    /* The browser draws its list in the theme's scheme (light or dark). */
+    color-scheme: var(--fader-scheme);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: default;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    /*
+     * The options, where the browser draws them with page styles (Chromium and Firefox on Windows
+     * and Linux): the floating tint, opaque because a native list cannot blur, and the theme's text.
+     * Elsewhere (macOS, iOS, Android) the system draws the list and only the scheme applies.
+     */
+    & :is(option, optgroup) {
+      background-color: var(--fader-color-glass-floating-opaque);
+      color: var(--fader-color-text);
+    }
+
+    /* A placeholder option (empty value) is chosen: muted text at full strength, 4.5:1 on every glass tint. */
+    &:has(option[value='']:checked) {
+      color: var(--fader-color-text-muted);
+    }
+  }
+
+  /*
+   * The chevron, over the select's end; clicks pass through it to the select. The select's blur makes
+   * it paint as a positioned layer, so the chevron is positioned too, which puts it on top (it comes later).
+   */
+  .icon {
+    position: relative;
+    grid-area: field;
+    justify-self: end;
+    inline-size: var(--_icon);
+    block-size: var(--_icon);
+    margin-inline-end: var(--_pad);
+    color: var(--fader-color-text-muted);
+    pointer-events: none;
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring; the select's own box-shadow is free for its edge. */
+  .select:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  @media (hover: hover) {
+    .select:hover:not([data-disabled], :disabled) {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  /* Invalid (a Base UI field, or aria-invalid): the edge takes the danger text shade, at 3:1 or more. */
+  .select:is([data-invalid], [aria-invalid='true']) {
+    --_edge: var(--fader-color-text-danger);
+  }
+
+  /* Disabled: the field and its chevron fade together. */
+  .select:is([data-disabled], :disabled) {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  .select:is([data-disabled], :disabled) + .icon {
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .select {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .select {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .select {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+    }
+  }
+
+  /*
+   * Forced colours keep a fill's transparency, so the glass is made opaque. Every border becomes a
+   * system colour, so an invalid field draws a thicker edge instead of a danger one (the focus width,
+   * as on Input), and its padding shrinks by the difference so the text does not move.
+   */
+  @media (forced-colors: active) {
+    .select {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .select:is([data-invalid], [aria-invalid='true']) {
+      padding-inline: calc(var(--_pad) - var(--fader-border-width-focus) + var(--fader-border-width-hairline))
+        calc(var(--_pad) + var(--_icon) + var(--fader-space-2) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      border-width: var(--fader-border-width-focus);
+    }
+  }
+}
