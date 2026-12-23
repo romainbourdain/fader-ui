@@ -38,7 +38,15 @@ export function App() {
 
   return (
     <>
-      <a className="docs-skip" href="#main">
+      {/* The router reads every hash as a page address, so the skip link moves focus itself instead of navigating to `#main`. */}
+      <a
+        className="docs-skip"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
         Skip to content
       </a>
       <Header menuOpen={menuOpen} onMenu={() => setMenuOpen((open) => !open)} />

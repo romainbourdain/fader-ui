@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import * as library from 'fader-ui';
 import fader from 'virtual:fader-props';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -66,5 +66,17 @@ describe('every page renders', () => {
     window.location.hash = `#${path}`;
     render(<App />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(title);
+  });
+
+  // Invariant: the skip link moves focus to the main content and leaves the page in place.
+  // Breaking change: a plain `href="#main"`, which the hash router reads as a page address ("Page not found").
+  // Only this test: nothing else activates the skip link.
+  it('skip link keeps the page and focuses the main content', () => {
+    window.location.hash = '#/components/button';
+    render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Skip to content' }));
+    expect(window.location.hash).toBe('#/components/button');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Button');
+    expect(document.activeElement).toBe(screen.getByRole('main'));
   });
 });

@@ -13,7 +13,7 @@ function scopedName(name: string, filename: string): string {
 export default defineConfig({
   // The props plugin and the `fader-ui` alias are for the docs site's tests (site/); the library build ignores them.
   plugins: [react(), propsPlugin(resolve(import.meta.dirname, 'src/components'))],
-  resolve: { alias: { 'fader-ui': resolve(import.meta.dirname, 'src/index.ts') } },
+  resolve: { alias: [{ find: /^fader-ui$/, replacement: resolve(import.meta.dirname, 'src/index.ts') }] },
   css: {
     modules: { generateScopedName: scopedName },
   },

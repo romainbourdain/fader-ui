@@ -71,7 +71,16 @@ export function PropsTable({ folder }: { folder: string }) {
                         </p>
                       ) : null}
                     </td>
-                    <td>{prop.default ? <code>{prop.default}</code> : <span aria-label="No default">&mdash;</span>}</td>
+                    <td>
+                      {prop.default ? (
+                        <code>{prop.default}</code>
+                      ) : (
+                        <>
+                          <span aria-hidden="true">&mdash;</span>
+                          <span className="docs-sr-only">No default</span>
+                        </>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

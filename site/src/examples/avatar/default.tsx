@@ -9,7 +9,9 @@ export default function AvatarDefault() {
   return (
     <Avatar.Root>
       <Avatar.Image src={portrait} alt="Ada Moreau" />
-      <Avatar.Fallback>AM</Avatar.Fallback>
+      <Avatar.Fallback role="img" aria-label="Ada Moreau">
+        AM
+      </Avatar.Fallback>
     </Avatar.Root>
   );
 }

@@ -3,7 +3,7 @@ import { Button, Kbd, Tooltip } from 'fader-ui';
 export default function TooltipWithShortcut() {
   return (
     <Tooltip.Root>
-      <Tooltip.Trigger render={<Button aria-keyshortcuts="M" />}>Mute</Tooltip.Trigger>
+      <Tooltip.Trigger render={<Button />}>Mute</Tooltip.Trigger>
       <Tooltip.Portal>
         <Tooltip.Positioner>
           <Tooltip.Popup>

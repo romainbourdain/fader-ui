@@ -103,7 +103,7 @@ export const components: ComponentDoc[] = [
       {
         id: 'avatar/initials',
         title: 'Initials',
-        description: 'The fallback shows while the image loads, when it fails and when there is none. `delay` (ms) holds it back, so a fast image does not flash the initials first.',
+        description: 'With no `Avatar.Image`, the fallback shows. It also stands in while an image loads and if it fails; `delay` (ms, as in the usage above) holds it back, so a fast image does not flash the initials first.',
       },
       { id: 'avatar/tones', title: 'Tones', description: '`tone` colours the fallback: inset glass (`neutral`) or an accent plate, to tell people apart. The image covers it once loaded.' },
       { id: 'avatar/sizes', title: 'Sizes', description: '`sm` and `md` match the heights of small and medium controls, so an avatar lines up with buttons in a row; `lg` is for a profile header.' },
@@ -861,7 +861,7 @@ export const components: ComponentDoc[] = [
         title: 'With an arrow',
         description: '`Tooltip.Arrow` adds a glass point aimed at the trigger, and `side` on the positioner chooses where the tooltip opens (`top` by default). Long text wraps at `--fader-tooltip-max-inline-size`.',
       },
-      { id: 'tooltip/with-shortcut', title: 'With a shortcut', description: 'A keyboard shortcut drawn with `Kbd`. Give it to assistive technology as well, here with `aria-keyshortcuts`.' },
+      { id: 'tooltip/with-shortcut', title: 'With a shortcut', description: 'A keyboard shortcut drawn with `Kbd`. When your app handles that key, name it on the control too, with `aria-keyshortcuts`.' },
       {
         id: 'tooltip/provider',
         title: 'Provider',
