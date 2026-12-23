@@ -156,6 +156,11 @@ export const base = {
   'knob-cap-size-sm': '2.5rem',
   'knob-cap-size-md': '5rem',
   'knob-tick-width-major': '0.125rem',
+  // Avatar (visual-language *Catalogue mapping*: a round inset): small matches a small control's height so
+  // it sits in a row of buttons, medium a medium control's; large is for a profile header.
+  'avatar-size-sm': '2rem',
+  'avatar-size-md': '2.5rem',
+  'avatar-size-lg': '4rem',
   // Floating layer: the gap between a popup and the control it points at, and how far an arrow
   // sticks out of a popup into that gap (its base is twice as long). The arrow stops short of the control.
   'floating-gap': '0.5rem',

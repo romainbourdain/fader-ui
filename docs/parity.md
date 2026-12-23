@@ -34,7 +34,7 @@ one) `docs/specs/<id>.md` exists. The work list is [`gaps.md`](gaps.md).
 | `accordion` | Accordion | shadcn | navigation | accordion | 2 | S | - | ✅ done |
 | `alert` | Alert | shadcn | feedback | custom | 2 | S | - | ✅ done |
 | `alert-dialog` | AlertDialog | shadcn | overlays | alert-dialog | 2 | S | - | ✅ done |
-| `avatar` | Avatar | shadcn | display | avatar | 2 | S | - | ⬜ missing |
+| `avatar` | Avatar | shadcn | display | avatar | 2 | S | - | ✅ done |
 | `collapsible` | Collapsible | shadcn | navigation | collapsible | 2 | S | - | ✅ done |
 | `dialog` | Dialog | shadcn | overlays | dialog | 2 | M | - | ✅ done |
 | `dot-matrix` | DotMatrix | fader | hardware | custom | 2 | L | yes | 🟡 partial |

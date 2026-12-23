@@ -1,0 +1,117 @@
+@layer fader.components {
+  .root {
+    /* Private roles: the diameter, the fallback's surface (and its opaque fallback) and its text. */
+    --_size: var(--fader-avatar-size-md);
+    --_bg: var(--fader-color-glass-inset);
+    --_bg-opaque: var(--fader-color-glass-inset-opaque);
+    --_text: var(--fader-color-text);
+
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    overflow: hidden;
+
+    /* Glass edges, not walls: a hairline rim inside, a faint outline outside (light theme). */
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    color: var(--_text);
+    font-family: var(--fader-font-family-sans);
+
+    /* Initials scale with the circle: two letters fit with room round them. */
+    font-size: calc(var(--_size) * 0.4);
+    font-weight: var(--fader-font-weight-title);
+    line-height: 1;
+    vertical-align: middle;
+
+    &[data-size='sm'] {
+      --_size: var(--fader-avatar-size-sm);
+    }
+
+    &[data-size='lg'] {
+      --_size: var(--fader-avatar-size-lg);
+    }
+
+    /* Plates are 92 % opaque: they pass over any backdrop, so they are their own fallback. */
+    &[data-tone='teal'] {
+      --_bg: var(--fader-color-plate-teal);
+      --_bg-opaque: var(--fader-color-plate-teal);
+      --_text: var(--fader-color-plate-teal-text);
+    }
+
+    &[data-tone='coral'] {
+      --_bg: var(--fader-color-plate-coral);
+      --_bg-opaque: var(--fader-color-plate-coral);
+      --_text: var(--fader-color-plate-coral-text);
+    }
+
+    &[data-tone='orange'] {
+      --_bg: var(--fader-color-plate-orange);
+      --_bg-opaque: var(--fader-color-plate-orange);
+      --_text: var(--fader-color-plate-orange-text);
+    }
+
+    &[data-tone='lilac'] {
+      --_bg: var(--fader-color-plate-lilac);
+      --_bg-opaque: var(--fader-color-plate-lilac);
+      --_text: var(--fader-color-plate-lilac-text);
+    }
+  }
+
+  /* Fills the circle and covers the fallback's surface; the rim stays round it. */
+  .image {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    white-space: nowrap;
+
+    & svg {
+      inline-size: 60%;
+      block-size: 60%;
+    }
+  }
+}
+
+@layer fader.states {
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --_bg: var(--_bg-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root {
+      --_bg: var(--_bg-opaque);
+    }
+  }
+
+  /* Forced colours drop the tint; keep the circle's boundary in the text colour. */
+  @media (forced-colors: active) {
+    .root {
+      --_bg: var(--_bg-opaque);
+
+      border-color: currentcolor;
+      backdrop-filter: none;
+    }
+  }
+}
