@@ -5,12 +5,13 @@ import { NativeSelect } from './NativeSelect';
 import styles from './NativeSelect.module.css';
 
 describe('NativeSelect', () => {
-  // Invariant: a consumer's className goes on the outer box after ours, and every other prop reaches
-  // the <select>. Breaks if the props are spread on the box (the select would lose its name and value)
-  // or className replaces our class; no story passes a className.
-  it('puts className on its box and the other props on the select', () => {
+  // Invariant: a consumer's className (after ours) and style go on the outer box, so the chevron
+  // follows a width set there, and every other prop reaches the <select>. Breaks if the props are
+  // spread on the box (the select would lose its name and value), className replaces our class, or
+  // style is left in the select's props; no story passes a className or a style.
+  it('puts className and style on its box and the other props on the select', () => {
     render(
-      <NativeSelect aria-label="Sample rate" name="rate" defaultValue="b" className="extra">
+      <NativeSelect aria-label="Sample rate" name="rate" defaultValue="b" className="extra" style={{ inlineSize: '12rem' }}>
         <option value="a">A</option>
         <option value="b">B</option>
       </NativeSelect>,
@@ -19,6 +20,8 @@ describe('NativeSelect', () => {
     expect(select.getAttribute('name')).toBe('rate');
     expect((select as HTMLSelectElement).value).toBe('b');
     expect(select.parentElement?.className).toBe(`${styles.root} extra`);
+    expect(select.parentElement?.style.inlineSize).toBe('12rem');
+    expect(select.getAttribute('style')).toBeNull();
   });
 
   // Invariant: in a field, the <select> itself is the control the field validates, so `required`
