@@ -671,6 +671,33 @@ export const components: ComponentDoc[] = [
     accessibility: ['It is exposed as `role="separator"` with its orientation.'],
   },
   {
+    slug: 'skeleton',
+    name: 'Skeleton',
+    folder: 'Skeleton',
+    description: 'A placeholder in the shape of content that is still loading: the surface’s muted text colour, ghosted, with a faint light band crossing it now and then.',
+    hero: { id: 'skeleton/default', title: 'Default' },
+    usage: 'skeleton/usage',
+    examples: [
+      {
+        id: 'skeleton/shapes',
+        title: 'Shapes',
+        description: '`text` (default) is one line of the surrounding text; `block` is an image or a panel, 16:9; `circle` is an avatar or an icon, a control’s height across. Size them with `className` or `style`.',
+      },
+      { id: 'skeleton/matches-text', title: 'Matches the text', description: 'A `text` skeleton is as tall as its line box, so a stack of them takes the height the lines will take.' },
+      { id: 'skeleton/in-card', title: 'In a card', description: 'The card is marked `aria-busy`, and a `Spinner` with a label says what is loading.' },
+      { id: 'skeleton/on-module', title: 'On a module', description: 'The shape takes the muted text colour of the surface it sits on, so it reads on glass, the canvas and every module tone.' },
+    ],
+    accessibility: [
+      'It is decoration, hidden from assistive technology (`aria-hidden`).',
+      'Mark the region that is loading with `aria-busy="true"`, and set it back to `false` when the content arrives. To announce the wait, add a status message there too, such as a `Spinner` with a `label`.',
+      'Under reduced motion the band is removed and the shape stays still. In forced colours the shape is drawn in the system’s grey text colour.',
+    ],
+    notes: [
+      'Its colour is the surface’s muted text, ghosted, not the inset glass tint the visual language first named: an operator decision (recorded with the `opacity-skeleton` token) so that a module looks the same in both themes. On dark glass the shape reads lighter than the glass.',
+      'There is no `lines` prop, `render` prop or wrapper that swaps the content in: compose skeletons as above.',
+    ],
+  },
+  {
     slug: 'slider',
     name: 'Slider',
     folder: 'Slider',
