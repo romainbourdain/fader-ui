@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Design system: React components with a hardware-inspired look, built on Base UI." />
+    <title>Design system</title>
+    <!-- Layer order before any stylesheet loads: the site's element rules lose to fader-ui's (see site.css). -->
+    <style>
+      @layer docs-base, fader;
+    </style>
+    <script>
+      // Apply the saved theme before first paint, so there is no flash. Without a saved choice the OS preference applies.
+      try {
+        var saved = localStorage.getItem('fader-docs-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

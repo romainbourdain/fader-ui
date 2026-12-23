@@ -6,7 +6,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'storybook-static', 'node_modules', 'tests/visual/node_modules', 'coverage'] },
+  { ignores: ['dist', 'site-dist', 'storybook-static', 'node_modules', 'tests/visual/node_modules', 'coverage'] },
   js.configs.recommended,
   ...tseslint.configs.strict,
   reactHooks.configs.flat['recommended-latest'],

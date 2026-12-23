@@ -16,8 +16,9 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "types": ["bun", "vite/client"],
+    "paths": { "fader-ui": ["./src/index.ts"], "fader-ui/styles.css": ["./src/styles/index.css"] },
     "noEmit": true
   },
-  "include": ["src", "scripts", "parity", ".storybook", "vite.config.ts", "vitest.setup.ts"],
-  "exclude": ["node_modules", "dist", "storybook-static", "tests/visual"]
+  "include": ["src", "scripts", "parity", ".storybook", "site", "vite.config.ts", "vitest.setup.ts"],
+  "exclude": ["node_modules", "dist", "site-dist", "storybook-static", "tests/visual"]
 }
