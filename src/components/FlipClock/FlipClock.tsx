@@ -196,6 +196,12 @@ function Tile({ char, order, animate }: { char: string; order: number; animate: 
  */
 function useAnnouncement(spoken: string, enabled: boolean): string {
   const [said, setSaid] = useState('');
+  // Turned off: forget what was said, so the region comes back empty if it is turned on again.
+  const [wasEnabled, setWasEnabled] = useState(enabled);
+  if (enabled !== wasEnabled) {
+    setWasEnabled(enabled);
+    if (!enabled) setSaid('');
+  }
   const timers = useRef<{ say?: ReturnType<typeof setTimeout>; clear?: ReturnType<typeof setTimeout> }>({});
   // What the user last heard (or found on the page at mount), when, and since when a newer value waits.
   const heard = useRef({ text: spoken, at: -Infinity, waitingSince: null as number | null });
@@ -204,6 +210,7 @@ function useAnnouncement(spoken: string, enabled: boolean): string {
     const h = heard.current;
     if (!enabled) {
       clearTimeout(timers.current.say);
+      clearTimeout(timers.current.clear);
       h.text = spoken;
       h.waitingSince = null;
       return;

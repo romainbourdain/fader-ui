@@ -28,9 +28,13 @@
     font-size: var(--fader-flip-clock-font-size);
   }
 
-  /* The value as text, for assistive technology only (and the polite live region, when there is one). */
+  /*
+   * The value as text, for assistive technology only (and the polite live region, when there is one).
+   * Kept inside the display's box, so a long text never widens a scrolling container.
+   */
   .text {
     position: absolute;
+    inset: 0;
     overflow: hidden;
     white-space: nowrap;
     clip-path: inset(50%);

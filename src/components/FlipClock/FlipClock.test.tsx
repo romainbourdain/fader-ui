@@ -52,13 +52,15 @@ describe('FlipClock', () => {
   });
 
   // Invariant: digits, "-" and space take a tile each, ":" and "." take none, and any other character
-  // is a blank tile while the text alternative reads it as a space (it follows the value as drawn).
-  // Breaks if a separator becomes a tile, an unsupported character is dropped (the layout shifts) or
-  // the text alternative reads the raw value; no story renders an unsupported character, and a
-  // screenshot cannot tell a dropped blank tile from a narrower value.
+  // is a blank tile while the text alternative reads it as a space (it follows the value as drawn),
+  // with one development warning per set of unsupported characters, not one per value. Breaks if a
+  // separator becomes a tile, an unsupported character is dropped (the layout shifts), the text
+  // alternative reads the raw value, or the warning follows every tick; no story renders an
+  // unsupported character, and a screenshot cannot tell a dropped blank tile from a narrower value.
   it('draws one tile per digit, minus or space, and reads the value as drawn', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
-    render(<FlipClock value="-1:2a.3" label="Reading" />);
+    const { rerender } = render(<FlipClock value="-1:2a.4" label="Reading" />);
+    rerender(<FlipClock value="-1:2a.3" label="Reading" />);
     expect(drawn()).toBe('−|1|2| |3');
     expect(document.querySelectorAll(`.${styles.separator}`)).toHaveLength(2);
     const group = screen.getByRole('group', { name: 'Reading' });
@@ -155,9 +157,10 @@ describe('FlipClock', () => {
 
   // Invariant: with `announce="polite"`, the live region exists empty from the first render, says a
   // value once it has been steady for a second, at most once every five seconds with the latest
-  // value, and is emptied after it has spoken; the initial value is never announced. Breaks if every
-  // change is written at once (a running counter would speak on every step), the throttle drops the
-  // latest value, or the region keeps its text (browse mode reads the value twice).
+  // value, and is emptied after it has spoken or been turned off; the initial value is never
+  // announced. Breaks if every change is written at once (a running counter would speak on every
+  // step), the throttle drops the latest value, or the region keeps its text (browse mode reads the
+  // value twice, or a region turned on again starts filled).
   it('announces politely: a second after the value settles, at most every five seconds', () => {
     vi.useFakeTimers();
     const { rerender } = render(<FlipClock value="10" announce="polite" label="Score" />);
@@ -181,5 +184,10 @@ describe('FlipClock', () => {
       act(() => vi.advanceTimersByTime(500));
     }
     expect(region).toHaveTextContent(/^21$/);
+
+    // Turned off and on again before the region was emptied: it comes back empty.
+    rerender(<FlipClock value="21" label="Score" />);
+    rerender(<FlipClock value="21" announce="polite" label="Score" />);
+    expect(liveRegion()).toBeEmptyDOMElement();
   });
 });
