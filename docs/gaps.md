@@ -24,7 +24,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 |---:|---|---|---:|---|---|---|---|
 | 27 | `dropdown-menu` | DropdownMenu | 2 | M | menu | - |  |
 | 32 | `level-meter` | LevelMeter | 2 | M | meter | - | Segmented level meter and dotted speaker-grille display. |
-| 35 | `skeleton` | Skeleton | 2 | S | custom | - |  |
 | 36 | `toast` | Toast | 2 | M | toast | - |  |
 | 38 | `flip-clock` | FlipClock | 2 | L | custom | - | Split-flap digits for times and counters; reduced-motion fallback. |
 | 39 | `dot-matrix` | DotMatrix | 2 | L | custom | - | Dot-matrix screen that renders glyphs and pixel art. |

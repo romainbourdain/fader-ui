@@ -229,6 +229,15 @@ export const base = {
   'easing-out': 'cubic-bezier(0, 0, 0.58, 1)',
 
   'opacity-disabled': '0.55',
+  // How much of its surface's muted text colour a skeleton takes: the shape is that text, ghosted.
+  // Decision (operator, 2026-12-23, PR #79): not the inset glass tint the visual language names, which
+  // turned modules dark in the dark theme (and ink modules pale in light) only because of the placeholder;
+  // ghosted muted text keeps a module the same in both themes. On dark glass the shape reads lighter.
+  'opacity-skeleton': '0.2',
+  // The faint light band that crosses a skeleton while content loads (visual-language *Motion*,
+  // Skeleton sweep), blended as soft light so it lightens any surface by a similar, small step.
+  // One value for both themes; decorative, so no contrast pair.
+  'color-skeleton-sweep': 'rgb(255 255 255 / 50%)',
 
   // Stacking. Layers inside one control (its own stacking context): wall below face below content.
   'z-control-wall': '-2',
