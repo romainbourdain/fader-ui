@@ -90,6 +90,14 @@
 }
 
 @layer fader.states {
+  /*
+   * With `keepMounted`, Base UI keeps the image in the page while it loads and after it fails; hide it
+   * then, so the browser's broken-image mark never covers the fallback (visibility keeps lazy loading working).
+   */
+  .image:is([data-loading], [data-error]) {
+    visibility: hidden;
+  }
+
   /* Opaque glass when transparency is unwanted or the blur is not supported. */
   @media (prefers-reduced-transparency: reduce) {
     .root {

@@ -33,11 +33,11 @@ const theo = portrait('#b9c7e6', '#7b8fc2', '#c99a74', '#1d1a18', '#c45a3c');
 /** A data URL that is not a valid image: it fails to load at once, without a request. */
 const broken = 'data:image/png;base64,AAAA';
 
-/* Our own glyph, drawn for these stories: a head and shoulders. */
+/* Our own glyph, drawn for these stories: a head and shoulders, as a line drawing with rounded ends. */
 const Person = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <circle cx="12" cy="8.5" r="4.5" />
-    <path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="8.5" r="4" />
+    <path d="M4.5 20.5c.9-4 3.8-6.5 7.5-6.5s6.6 2.5 7.5 6.5" />
   </svg>
 );
 
@@ -88,6 +88,21 @@ export const BrokenImage: Story = {
   ),
 };
 
+/**
+ * `keepMounted` keeps the image element in the page; once it fails it is hidden, so the fallback shows
+ * instead of the browser's broken-image mark.
+ */
+export const BrokenImageKeptMounted: Story = {
+  render: (args) => (
+    <Avatar.Root {...args}>
+      <Avatar.Image keepMounted src={broken} alt="Theo Marsh" />
+      <Avatar.Fallback role="img" aria-label="Theo Marsh">
+        TM
+      </Avatar.Fallback>
+    </Avatar.Root>
+  ),
+};
+
 /** A glyph instead of initials, when the name is unknown. */
 export const IconFallback: Story = {
   render: (args) => (
@@ -99,6 +114,7 @@ export const IconFallback: Story = {
   ),
 };
 
+/** `sm`, `md` and `lg`, each with an image, initials on inset glass and on a plate, and a glyph. */
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: '0.75rem' }}>

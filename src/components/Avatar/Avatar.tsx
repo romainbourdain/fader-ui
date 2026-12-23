@@ -40,7 +40,8 @@ export interface AvatarImageProps extends Omit<ComponentProps<typeof BaseAvatar.
 
 /**
  * The picture, cropped to the circle. Base UI loads it first and mounts it only once it has loaded; until
- * then, and if it fails, the fallback shows.
+ * then, and if it fails, the fallback shows. With `keepMounted` (for `loading="lazy"` or an image component)
+ * the element stays in the page and loads in place, hidden until it has loaded.
  */
 function Image({ className, ...props }: AvatarImageProps) {
   return <BaseAvatar.Image {...props} className={merge(styles.image, className)} />;
