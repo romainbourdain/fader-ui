@@ -1,13 +1,7 @@
 @layer fader.components {
   /*
-   * The positioner is the floating layer's box. The gap to the trigger is padding on the side that
-   * faces it, so it comes from a token (Base UI's `sideOffset` takes pixels) and counts when Base UI
-   * checks for room.
-   *
-   * Base UI reports the side it used in `data-side`, logical sides included, and resolves a logical
-   * side with its own direction context, which the component copies to `data-direction`. Every side
-   * below is drawn from those two, in physical terms, so the gap and the arrow land where Base UI put
-   * the popup whatever `dir` the portal's ancestors have. "Left" means the popup sits left of the trigger.
+   * The positioner's layer and gap, the popup's glass, motion and fallbacks, and the arrow come from
+   * `_shared/floating.module.css`. Here: the room the popup may take, its shadow, size and content.
    */
   .positioner {
     /*
@@ -16,35 +10,19 @@
      */
     --_room-inline: var(--available-width);
     --_room-block: calc(var(--available-height) - var(--fader-floating-gap));
-
-    z-index: var(--fader-z-floating);
   }
 
   /*
-   * Floating glass: the floating tint over a strong blur, the rim and outline, one ambient shadow.
-   * The shadow is drawn by `::before`, so that the popup's own `box-shadow` is free for the focus
+   * One ambient shadow, at body size. The shadow is drawn by `::before`, so that the popup's own `box-shadow` is free for the focus
    * ring's edge when Base UI focuses the popup itself (it does when nothing inside can take focus).
    * The popup never grows past the room Base UI measured; its content scrolls instead (see `.content`).
    */
   .popup {
-    /* The tint, shared with the arrow (which inherits it), and its opaque fallback. */
-    --_bg: var(--fader-color-glass-floating);
-
     position: relative;
     display: flex;
-    box-sizing: border-box;
     flex-direction: column;
     max-block-size: var(--_room-block);
     max-inline-size: min(var(--fader-popover-max-inline-size), var(--_room-inline));
-    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
-    border-radius: var(--fader-radius-panel);
-    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
-    background-color: var(--_bg);
-
-    /* The blur never animates: it is at full strength from the first frame, and fades with the popup. */
-    backdrop-filter: blur(var(--fader-blur-glass-floating));
-    color: var(--fader-color-text);
-    font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-body);
     font-weight: var(--fader-font-weight-body);
     line-height: 1.5;
@@ -52,9 +30,6 @@
 
     /* Base UI's origin: the edge facing the trigger, at the arrow or the aligned end. */
     transform-origin: var(--transform-origin);
-    transition:
-      opacity var(--fader-duration-enter) var(--fader-easing-out),
-      transform var(--fader-duration-enter) var(--fader-easing-out);
 
     /* Covers the popup's border box; an outer shadow only paints outside it. */
     &::before {
@@ -96,60 +71,9 @@
     color: var(--fader-color-text-muted);
   }
 
-  /*
-   * The arrow: a box that sticks out of the popup's edge by `--_depth` and clips a turned square
-   * whose centre sits on that edge, so only a triangle shows, with the rim on its two outer sides.
-   * It starts at the inner edge of the popup's border, so its tint covers the rim where they join.
-   * Base UI places it along the edge with inline `left`/`top`.
-   */
+  /* The arrow's depth, which the shared arrow is drawn from. */
   .arrow {
     --_depth: var(--fader-floating-arrow-depth);
-
-    /* The square's side, whose diagonal is the arrow's base (twice its depth). */
-    --_square: calc(var(--_depth) * 1.4142);
-
-    overflow: clip;
-    width: calc(var(--_depth) * 2);
-    height: var(--_depth);
-
-    &::before {
-      content: '';
-      position: absolute;
-      box-sizing: border-box;
-      width: var(--_square);
-      height: var(--_square);
-      border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
-      outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
-      background-color: var(--_bg);
-      transform: rotate(45deg);
-    }
-  }
-
-  /* Popup above the trigger: the gap below it, where the arrow hangs from its bottom edge, pointing down. */
-  .positioner[data-side='top'] {
-    padding-bottom: var(--fader-floating-gap);
-
-    & .arrow {
-      top: 100%;
-
-      &::before {
-        top: calc(var(--_square) / -2);
-        left: calc(50% - var(--_square) / 2);
-      }
-    }
-  }
-
-  .positioner[data-side='bottom'] {
-    padding-top: var(--fader-floating-gap);
-
-    & .arrow {
-      bottom: 100%;
-
-      &::before {
-        bottom: calc(var(--_square) / -2);
-        left: calc(50% - var(--_square) / 2);
-      }
-    }
   }
 
   /* Beside the trigger, the gap takes up width, not height. */
@@ -157,58 +81,9 @@
     --_room-inline: calc(var(--available-width) - var(--fader-floating-gap));
     --_room-block: var(--available-height);
   }
-
-  /* Beside the trigger: the arrow's box turns upright, and the square sits on the edge that meets the popup. */
-  .positioner:is([data-side='left'], [data-side='right'], [data-side='inline-start'], [data-side='inline-end']) .arrow {
-    width: var(--_depth);
-    height: calc(var(--_depth) * 2);
-
-    &::before {
-      top: calc(50% - var(--_square) / 2);
-    }
-  }
-
-  .positioner:is([data-side='left'], [data-direction='ltr'][data-side='inline-start'], [data-direction='rtl'][data-side='inline-end']) {
-    padding-right: var(--fader-floating-gap);
-
-    & .arrow {
-      left: 100%;
-
-      &::before {
-        left: calc(var(--_square) / -2);
-      }
-    }
-  }
-
-  .positioner:is([data-side='right'], [data-direction='ltr'][data-side='inline-end'], [data-direction='rtl'][data-side='inline-start']) {
-    padding-left: var(--fader-floating-gap);
-
-    & .arrow {
-      right: 100%;
-
-      &::before {
-        right: calc(var(--_square) / -2);
-      }
-    }
-  }
 }
 
 @layer fader.states {
-  /* In: fades in while growing from slightly smaller. Out: the same, backwards and faster. */
-  .popup:is([data-starting-style], [data-ending-style]) {
-    opacity: 0;
-    transform: scale(var(--fader-scale-floating-enter));
-  }
-
-  .popup[data-ending-style] {
-    transition-duration: var(--fader-duration-exit);
-  }
-
-  /* Base UI asks for no transition when the popover opens from the keyboard or closes on Escape. */
-  .popup[data-instant] {
-    transition: none;
-  }
-
   /*
    * When nothing inside can take focus, the popup (or its content box, which takes focus in its
    * place) holds it: the two-tone ring goes round the whole panel and replaces the glass outline.
@@ -217,40 +92,5 @@
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
     outline-offset: var(--fader-focus-gap);
     box-shadow: var(--fader-shadow-focus-edge);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .popup {
-      transition: none;
-    }
-  }
-
-  /* Opaque glass when transparency is unwanted or the blur is not supported. */
-  @media (prefers-reduced-transparency: reduce) {
-    .popup {
-      --_bg: var(--fader-color-glass-floating-opaque);
-
-      backdrop-filter: none;
-    }
-  }
-
-  @supports not (backdrop-filter: blur(0)) {
-    .popup {
-      --_bg: var(--fader-color-glass-floating-opaque);
-    }
-  }
-
-  /* Forced colours keep a fill's transparency: make the glass opaque, and draw its edge in the text colour. */
-  @media (forced-colors: active) {
-    .popup {
-      --_bg: var(--fader-color-glass-floating-opaque);
-
-      border-color: var(--fader-color-forced-canvas-text);
-      backdrop-filter: none;
-    }
-
-    .arrow::before {
-      border-color: var(--fader-color-forced-canvas-text);
-    }
   }
 }

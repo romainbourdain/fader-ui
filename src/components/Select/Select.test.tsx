@@ -2,6 +2,7 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import labelStyles from '../Label/Label.module.css';
+import floating from '../_shared/floating.module.css';
 import { Select } from './Select';
 import styles from './Select.module.css';
 
@@ -40,7 +41,7 @@ describe('Select', () => {
     expect(screen.getByTestId('trigger').className).toBe(`${styles.trigger} extra`);
     expect(screen.getByTestId('value').className).toBe(`${styles.value} extra`);
     expect(screen.getByTestId('icon').className).toBe(`${styles.icon} extra`);
-    expect(popup.className).toBe(`${styles.popup} extra`);
+    expect(popup.className).toBe(`${floating.popup} ${styles.popup} extra`);
     expect(screen.getByTestId('group').className).toBe(`${styles.group} extra`);
     expect(screen.getByTestId('group-label').className).toBe(`${styles.groupLabel} extra`);
     expect(screen.getByTestId('item').className).toBe(`${styles.item} extra`);
