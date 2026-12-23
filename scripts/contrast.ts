@@ -172,6 +172,21 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   for (const pixel of ['yellow', 'orange', 'lilac']) {
     add('Lights', `light-pixel-${pixel} on display glass`, [`color-light-pixel-${pixel}`], ['color-display-glass'], 4.5);
   }
+  // Level meter (level-meter spec, *Accessibility*). A lit segment differs from an unlit cell by 3:1,
+  // also under the glass's reflection band, which lightens the unlit cell more than it does the light.
+  const reflected = (name: string) => over(parseColor(tokens['color-display-reflection'] ?? ''), parseColor(tokens[name] ?? ''));
+  for (const light of ['pixel-yellow', 'success', 'warning', 'danger']) {
+    add('Level meter', `light-${light} against an unlit segment (display cell)`, [`color-light-${light}`], ['color-display-cell'], 3);
+    const ratio = contrast(reflected(`color-light-${light}`), reflected('color-display-cell'));
+    pairs.push({ group: 'Level meter', theme, label: `light-${light} against an unlit segment, both under the reflection band`, ratio, min: 3 });
+  }
+  // The window's extent: its pale edge line against the dark glass inside and the ink bezel around it.
+  add('Level meter', 'well-edge (window line) against display glass and the ink bezel', ['color-well-edge'], ['color-display-glass', 'color-ink-face', 'color-ink-face-top'], 3);
+  // A grille hole, lit or at half brightness on the disc's edge, against an unlit hole and its own dark wall.
+  for (const light of ['pixel-yellow', 'pixel-yellow-half']) {
+    add('Level meter', `light-${light} against an unlit grille hole (lens)`, [`color-light-${light}`], ['color-lens'], 3);
+    add('Level meter', `light-${light} against its hole's dark wall (lens rim)`, [`color-light-${light}`], ['color-lens-rim'], 3);
+  }
   return pairs;
 }
 
