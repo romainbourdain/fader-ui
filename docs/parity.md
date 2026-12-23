@@ -69,7 +69,7 @@ one) `docs/specs/<id>.md` exists. The work list is [`gaps.md`](gaps.md).
 | `photo` | Photo | fader | display | custom | 3 | M | yes | 🟡 partial |
 | `rack` | Rack | fader | layout | custom | 3 | M | yes | 🟡 partial |
 | `rotary-selector` | RotarySelector | fader | hardware | radio-group | 3 | M | yes | 🟡 partial |
-| `scroll-area` | ScrollArea | shadcn | layout | scroll-area | 3 | S | - | ⬜ missing |
+| `scroll-area` | ScrollArea | shadcn | layout | scroll-area | 3 | S | - | ✅ done |
 | `table` | Table | shadcn | data | custom | 3 | M | - | ⬜ missing |
 | `tube-digits` | TubeDigits | fader | hardware | custom | 3 | M | yes | 🟡 partial |
 | `led-activity` | LedActivity | fader | hardware | custom | 4 | M | **needed** | ⬜ missing |

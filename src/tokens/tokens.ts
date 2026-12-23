@@ -207,6 +207,15 @@ export const base = {
   'toast-gap': '0.75rem',
   'toast-peek': '0.625rem',
   'toast-stack-shrink': '0.05',
+  // Scroll area (visual-language *Catalogue mapping*: a thin pill thumb). The scrollbar is the strip
+  // the pointer can grab along the viewport's edge; the thumb inside it is thinner, centred in it.
+  'scroll-area-scrollbar-size': '0.75rem',
+  'scroll-area-thumb-size': '0.375rem',
+  // How far content fades out at an edge it continues past, so overflow shows on any backdrop
+  // even while the scrollbars are hidden. The fade grows with the distance left to scroll, up to this.
+  'scroll-area-fade-size': '1.5rem',
+  // The opaque stop of a mask gradient: a mask uses only the alpha, so any opaque colour works.
+  'color-mask-opaque': '#000',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
@@ -512,6 +521,10 @@ export const light = {
   'color-glass-outline': 'rgb(60 48 36 / 14%)',
   'color-glass-separator': 'rgb(60 48 36 / 16%)',
   'color-glass-field-edge': palette.stone600,
+  // A scroll area's thumb: 3:1 against the canvas and every glass tint at rest, and the muted text
+  // tone (stronger) while the pointer is on its scrollbar or drags it.
+  'color-scroll-thumb': palette.stone600,
+  'color-scroll-thumb-active': palette.ink450,
 
   // The primary action's solid fill (and a checked checkbox or radio).
   'color-contrast-fill': palette.ink800,
@@ -658,6 +671,8 @@ export const dark = {
   'color-glass-outline': 'rgb(0 0 0 / 0%)',
   'color-glass-separator': 'rgb(255 248 235 / 12%)',
   'color-glass-field-edge': '#9b9384',
+  'color-scroll-thumb': palette.stone450,
+  'color-scroll-thumb-active': '#c2baa9',
 
   'color-contrast-fill': palette.cream100,
   'color-contrast-text': palette.ink800,

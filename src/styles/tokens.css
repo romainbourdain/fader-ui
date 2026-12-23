@@ -75,6 +75,10 @@
     --fader-toast-gap: 0.75rem;
     --fader-toast-peek: 0.625rem;
     --fader-toast-stack-shrink: 0.05;
+    --fader-scroll-area-scrollbar-size: 0.75rem;
+    --fader-scroll-area-thumb-size: 0.375rem;
+    --fader-scroll-area-fade-size: 1.5rem;
+    --fader-color-mask-opaque: #000;
     --fader-blur-glass-surface: 1.5rem;
     --fader-blur-glass-floating: 2rem;
     --fader-blur-scrim: 0.25rem;
@@ -240,6 +244,8 @@
     --fader-color-glass-outline: rgb(60 48 36 / 14%);
     --fader-color-glass-separator: rgb(60 48 36 / 16%);
     --fader-color-glass-field-edge: #6f6758;
+    --fader-color-scroll-thumb: #6f6758;
+    --fader-color-scroll-thumb-active: #4f4a44;
     --fader-color-contrast-fill: #1b1917;
     --fader-color-contrast-text: #fdfbf6;
     --fader-color-contrast-fill-hover: #2e2b28;
@@ -379,6 +385,8 @@
     --fader-color-glass-outline: rgb(0 0 0 / 0%);
     --fader-color-glass-separator: rgb(255 248 235 / 12%);
     --fader-color-glass-field-edge: #9b9384;
+    --fader-color-scroll-thumb: #a39b8c;
+    --fader-color-scroll-thumb-active: #c2baa9;
     --fader-color-contrast-fill: #f6f1e6;
     --fader-color-contrast-text: #1b1917;
     --fader-color-contrast-fill-hover: #e6e0d3;
@@ -519,6 +527,8 @@
       --fader-color-glass-outline: rgb(0 0 0 / 0%);
       --fader-color-glass-separator: rgb(255 248 235 / 12%);
       --fader-color-glass-field-edge: #9b9384;
+      --fader-color-scroll-thumb: #a39b8c;
+      --fader-color-scroll-thumb-active: #c2baa9;
       --fader-color-contrast-fill: #f6f1e6;
       --fader-color-contrast-text: #1b1917;
       --fader-color-contrast-fill-hover: #e6e0d3;
