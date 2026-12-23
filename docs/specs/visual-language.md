@@ -245,7 +245,7 @@ Observed on the reference: around its hardware showcase, the interface is flat, 
 | Kbd | instrument | a miniature keycap, raised low |
 | Popover, Menu, Tooltip, Hover card, Toast | glass | floating glass |
 | Dialog, Drawer | glass | floating glass over the smoked scrim |
-| Skeleton | glass | an inset shape with a slow, faint light sweep (static under reduced motion) |
+| Skeleton | glass | a ghosted shape in the surface's muted text colour, so a module looks the same in both themes, with a slow, faint light sweep (static under reduced motion). **Decision (operator, 2026-12-23):** not the inset glass tint, which turned modules dark in the dark theme only because of the placeholder; PR #79 |
 | Label, Field | glass | text; field help and error text in caption size below the field |
 | Native select, Combobox | glass | inset fields as above; the list of a Combobox is floating glass (a native select's list is drawn by the browser and is not styled) |
 | Context menu, Menubar, Navigation menu | glass | items as highlighted rows; submenus are floating glass; a menubar or navigation bar is a glass surface pill, like a header bar; the current item takes the glass selected state |
