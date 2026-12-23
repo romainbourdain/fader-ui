@@ -539,6 +539,42 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'hover-card',
+    name: 'HoverCard',
+    folder: 'HoverCard',
+    base: { name: 'Preview Card', slug: 'preview-card' },
+    description: 'A preview of what a link leads to, on floating glass, shown while the pointer rests on the link or the link has keyboard focus.',
+    hero: { id: 'hover-card/default', title: 'Default' },
+    usage: 'hover-card/usage',
+    examples: [
+      {
+        id: 'hover-card/with-arrow',
+        title: 'With an arrow',
+        description: '`HoverCard.Arrow` adds a glass point aimed at the link. `side` on the positioner chooses where the card opens (`bottom` by default); it flips when there is no room.',
+      },
+      {
+        id: 'hover-card/delay',
+        title: 'Delay',
+        description: 'The card opens after the pointer rests on the link for `delay` milliseconds (600 by default) and closes `closeDelay` milliseconds (300) after it leaves the link and the card. Set both on `HoverCard.Trigger`.',
+      },
+    ],
+    accessibility: [
+      'The card is a visual extra for sighted pointer and keyboard users. Touch screens do not open it (a tap follows the link), screen readers are not told about it, and the keyboard cannot reach anything inside it. Put nothing in the card that the linked page does not also show, and no controls or links that only it offers.',
+      <>
+        Keyboard focus on the link opens the card after the same delay; <Kbd>Esc</Kbd> closes it, and focus stays on the link.
+      </>,
+      'The trigger is a link: give it an `href` to the page it previews, and link text that names that page.',
+      'The link is the lilac text shade and underlined, so it is not told apart by colour alone. Under the pointer and while its card is open, the underline thickens.',
+      'Under reduced motion the card appears and disappears at once.',
+    ],
+    notes: [
+      'The card grows up to `--fader-hover-card-max-inline-size` and never past the room beside the link. Its children sit in an inner box, `fader-hovercard-content`, that stacks them with a small gap: `className` styles the card, not that box. Content taller than the room scrolls under the pointer’s wheel only, so keep previews short.',
+      'To preview from a picture, put an `Avatar` inside `HoverCard.Trigger`: it is not underlined.',
+      'In a right-to-left app, wrap the positioner in Base UI’s `DirectionProvider` so that `inline-start`, `inline-end`, `start` and `end` follow the reading direction.',
+      'There are no styles for detached triggers (`createHandle`), for the content moving between triggers (Base UI’s `Viewport`), or for a backdrop. For a panel that opens on press and can hold controls, use `Popover`.',
+    ],
+  },
+  {
     slug: 'input',
     name: 'Input',
     folder: 'Input',

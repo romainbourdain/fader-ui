@@ -1,0 +1,93 @@
+@layer fader.components {
+  /*
+   * The link that opens the card (visual-language *Colour roles*): the lilac text shade and an
+   * underline, so it is never told apart by colour alone. It keeps the surrounding text's size and
+   * weight. An avatar or another atomic box inside it is not underlined.
+   */
+  .trigger {
+    border-radius: var(--fader-radius-control);
+    color: var(--fader-color-text-lilac);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--fader-border-width-hairline);
+    text-underline-offset: 0.2em;
+  }
+
+  /*
+   * The positioner's layer and gap, the popup's glass, motion and fallbacks, and the arrow come from
+   * `_shared/floating.module.css`. Here: the room the card may take, its shadow, size and content.
+   */
+  .positioner {
+    /*
+     * The room Base UI measured for the positioner on the side it chose, less the gap, which is part
+     * of the positioner: across a top or bottom card, and along a left or right one (see below).
+     */
+    --_room-inline: var(--available-width);
+    --_room-block: calc(var(--available-height) - var(--fader-floating-gap));
+  }
+
+  /*
+   * One ambient shadow, at body size. Base UI never focuses the card, so its own `box-shadow` carries
+   * the shadow. It never grows past the room Base UI measured; its content scrolls instead.
+   */
+  .popup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-block-size: var(--_room-block);
+    max-inline-size: min(var(--fader-hover-card-max-inline-size), var(--_room-inline));
+    box-shadow: var(--fader-shadow-floating);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+
+    /* Base UI's origin: the edge facing the link, at the arrow or the aligned end. */
+    transform-origin: var(--transform-origin);
+  }
+
+  /*
+   * The card's content, stacked, in a box that scrolls when it is taller than the card may grow. It
+   * is not positioned, so it does not clip the arrow, whose containing block is the popup.
+   */
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-space-2);
+    min-block-size: 0;
+    padding: var(--fader-space-4);
+    border-radius: calc(var(--fader-radius-panel) - var(--fader-border-width-hairline));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* The arrow's depth, which the shared arrow is drawn from. */
+  .arrow {
+    --_depth: var(--fader-floating-arrow-depth);
+  }
+
+  /* Beside the link, the gap takes up width, not height. */
+  .positioner:is([data-side='left'], [data-side='right'], [data-side='inline-start'], [data-side='inline-end']) {
+    --_room-inline: calc(var(--available-width) - var(--fader-floating-gap));
+    --_room-block: var(--available-height);
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring around the link; its own box-shadow is free for the ring's edge. */
+  .trigger:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* Under the pointer, and while its card is open, the underline thickens: the card belongs to this link. */
+  .trigger[data-popup-open] {
+    text-decoration-thickness: var(--fader-border-width-underline);
+  }
+
+  @media (hover: hover) {
+    .trigger:hover {
+      text-decoration-thickness: var(--fader-border-width-underline);
+    }
+  }
+}
