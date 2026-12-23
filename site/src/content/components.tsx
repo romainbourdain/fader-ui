@@ -374,6 +374,40 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'flip-clock',
+    name: 'FlipClock',
+    folder: 'FlipClock',
+    description: 'A split-flap display for a short numeric readout (a time of day, a countdown, a score or a counter): ink flaps with cream digits in a dark bezel, turning when a digit changes. It only displays; your app formats the value and changes it.',
+    hero: { id: 'flip-clock/default', title: 'Default' },
+    usage: 'flip-clock/usage',
+    examples: [
+      {
+        id: 'flip-clock/counters',
+        title: 'Counters',
+        description: 'Digits, `-` and space take a flap each; `:` and `.` separate groups. Keep the length fixed (`"0042"`, not `"42"`) so the display keeps its size. `valueText` says what the number means.',
+      },
+      { id: 'flip-clock/sizes', title: 'Sizes', description: 'Set `font-size` on the display: the flaps, the bezel and the lights scale together. The default is 3rem.', stack: true },
+      {
+        id: 'flip-clock/changing',
+        title: 'Changing value',
+        description: 'Only the flaps whose digit changes turn, the rightmost first. A change during a flip hurries it, then the flap turns once to the latest digit. `flip={false}` changes digits at once. This score is announced politely once it has been steady for a second.',
+      },
+      { id: 'flip-clock/on-module', title: 'On a module', description: 'Under the card’s title, which names it through `aria-labelledby`, with a status at the top right and a caption below. The bezel makes it an object on glass and on every module tone.' },
+    ],
+    accessibility: [
+      'It is not focusable and takes no input. The root is a `group` (or pass `role="timer"` for elapsed or remaining time), named by `label` or `aria-labelledby`; the types require one of them.',
+      'The flaps are hidden from assistive technology. The value as drawn (or `valueText`) is in the page once, as text that is always current.',
+      'By default nothing is announced, so a clock never speaks on its own. `announce="polite"` is for counters whose changes matter: a change is announced once it has been steady for a second, and a value that keeps changing at most once every five seconds, with its latest value.',
+      'Under reduced motion, and with `flip={false}`, digits change at once with no rotation.',
+      'A display that updates by itself for more than five seconds, such as a clock with seconds, is moving content (WCAG 2.2.2): give users a way to pause or hide it, or turn flipping off.',
+    ],
+    notes: [
+      'It never reads the clock or runs a timer, and never pads, rounds or localises: 12- or 24-hour time, leading zeros and an AM/PM marker are yours. Put a marker beside the display, not in the value.',
+      'Any other character shows as a blank flap, is read as a space, and logs a warning in development.',
+      'The digits run left to right in a right-to-left page too; the display itself takes its place from the container. The separator lights do not blink.',
+    ],
+  },
+  {
     slug: 'field',
     name: 'Field',
     folder: 'Field',

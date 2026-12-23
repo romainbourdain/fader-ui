@@ -115,12 +115,6 @@ interface TileState {
   flip: number;
 }
 
-interface TileProps {
-  char: string;
-  order: number;
-  animate: boolean;
-}
-
 /** One printed half of a flap: the upper or lower half of a character, cut at the hinge. */
 function Half({ half, char, flap = false }: { half: 'top' | 'bottom'; char: string; flap?: boolean }) {
   return (
@@ -136,7 +130,7 @@ function Half({ half, char, flap = false }: { half: 'top' | 'bottom'; char: stri
  * half of the old one falls, then the lower half of the new one lands. A change that arrives during
  * a flip hurries it, then the tile flips once to the latest character (the ones between are dropped).
  */
-function Tile({ char, order, animate }: TileProps) {
+function Tile({ char, order, animate }: { char: string; order: number; animate: boolean }) {
   const [state, setState] = useState<TileState>({ target: char, shown: char, from: null, order: 0, flip: 0 });
   const tile = useRef<HTMLSpanElement>(null);
   const animating = useRef(animate);
