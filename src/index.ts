@@ -9,6 +9,7 @@ export * from './components/Button';
 export * from './components/Card';
 export * from './components/Checkbox';
 export * from './components/Collapsible';
+export * from './components/ContextMenu';
 export * from './components/Dialog';
 export * from './components/DotMatrix';
 export * from './components/DropdownMenu';

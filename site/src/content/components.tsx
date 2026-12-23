@@ -262,6 +262,49 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'context-menu',
+    name: 'ContextMenu',
+    folder: 'ContextMenu',
+    base: { name: 'ContextMenu', slug: 'context-menu' },
+    description: 'A list of actions that opens where the user right-clicks or long-presses an area, on the same floating glass and with the same items as a DropdownMenu.',
+    hero: { id: 'context-menu/default', title: 'Default' },
+    usage: 'context-menu/usage',
+    examples: [
+      {
+        id: 'context-menu/checkbox-and-radio',
+        title: 'Checkbox and radio items',
+        description: 'A `CheckboxItem` turns a setting on or off and shows a check when on; the `RadioItem`s of a `RadioGroup` choose one value and show a dot. Choosing either keeps the menu open.',
+      },
+      {
+        id: 'context-menu/submenu',
+        title: 'Submenu',
+        description: 'A `SubmenuRoot` holds a `SubmenuTrigger` and its own `Popup`, which opens beside the item, on hover, on press or with the arrow key towards the reading end.',
+      },
+      {
+        id: 'context-menu/disabled',
+        title: 'Disabled',
+        description: '`disabled` on an item fades it and keeps it from being chosen. On `Root`, the area does not open the menu, and the browser’s own menu shows instead.',
+      },
+    ],
+    accessibility: [
+      'Base UI gives the `menu` and its `menuitem`, `menuitemcheckbox` and `menuitemradio` items their roles and states. Once it is open, focus is in the menu: the arrow keys move the highlight, typing jumps to an item, and Esc closes it.',
+      <>
+        From the keyboard, the menu opens with the <code>contextmenu</code> event the browser fires on the focused element: <Kbd>Shift</Kbd> + <Kbd>F10</Kbd> or the context-menu key in most browsers on Windows and Linux, and the browser chooses the point, near the focused element. So focus must be able to reach the area: put a control in it, or give it{' '}
+        <code>tabIndex={'{0}'}</code>, a role and a name, as in the examples. It then shows the two-tone focus ring.
+      </>,
+      'macOS browsers have no standard key for it, and on touch screens it takes a long press (half a second, without moving). A context menu is hidden until asked for: give each of its actions another way in too, such as a button, a `DropdownMenu` or a keyboard shortcut.',
+      'Checked items show a check or a dot, and the highlighted item a marker at its leading edge, so neither relies on colour.',
+      'Under reduced motion the menu appears and disappears at once.',
+    ],
+    notes: [
+      'It is `DropdownMenu` with another root and trigger: its popup and items render DropdownMenu’s classes (`fader-dropdown-menu-*`) and take DropdownMenu’s props, listed above under ContextMenu’s names.',
+      '`ContextMenu.Trigger` renders a `<div>` that draws nothing but its focus ring: style the area yourself, or render your own element through it with `render`.',
+      'The menu opens at the point asked for, its top start corner just below and after it. `ContextMenu.Popup` takes Base UI’s placement props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…) and `container`.',
+      'In a right-to-left app, wrap it in Base UI’s `DirectionProvider` so that sides, alignment and submenus follow the reading direction.',
+      'There is no arrow, backdrop, filtering or keyboard-shortcut slot.',
+    ],
+  },
+  {
     slug: 'dialog',
     name: 'Dialog',
     folder: 'Dialog',

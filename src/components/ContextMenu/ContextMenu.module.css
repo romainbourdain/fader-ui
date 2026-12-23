@@ -1,0 +1,13 @@
+/*
+ * The popup and items are DropdownMenu's (its module and the shared floating glass). Here: the area
+ * that opens the menu, which draws nothing of its own but the focus ring, for a consumer who makes
+ * it focusable so the keyboard can reach it.
+ */
+@layer fader.states {
+  /* Two-tone ring; the area's own box-shadow is free for its edge. */
+  .trigger:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+}

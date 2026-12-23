@@ -55,7 +55,7 @@ one) `docs/specs/<id>.md` exists. The work list is [`gaps.md`](gaps.md).
 | `tooltip` | Tooltip | shadcn | overlays | tooltip | 2 | S | - | ✅ done |
 | `channel-strip` | ChannelStrip | fader | hardware | custom | 3 | M | yes | 🟡 partial |
 | `combobox` | Combobox | shadcn | inputs | combobox | 3 | L | - | ⬜ missing |
-| `context-menu` | ContextMenu | shadcn | overlays | context-menu | 3 | M | - | ⬜ missing |
+| `context-menu` | ContextMenu | shadcn | overlays | context-menu | 3 | M | - | ✅ done |
 | `direction` | DirectionProvider | shadcn | utilities | direction-provider | 3 | S | - | ⬜ missing |
 | `drawer` | Drawer | shadcn | overlays | drawer | 3 | M | - | ⬜ missing |
 | `embossed-label` | EmbossedLabel | fader | hardware | custom | 3 | S | yes | 🟡 partial |
