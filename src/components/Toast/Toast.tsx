@@ -83,7 +83,8 @@ export interface ToastViewportProps extends Omit<ComponentProps<typeof BaseToast
   /**
    * The corner or edge of the screen the stack sits in (default `bottom-end`). Toasts pile up away
    * from that edge, and can be swiped back towards it or to the side they are aligned to. `start`
-   * and `end` follow the reading direction (see below for right-to-left apps).
+   * and `end` follow the reading direction; the swipe sides read it from Base UI's
+   * `DirectionProvider`, not from `dir`.
    */
   placement?: ToastPlacement;
   /** Extra class names, appended after the component's own class. A string only (Base UI's state function is not supported). */
