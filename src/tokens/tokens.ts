@@ -192,6 +192,15 @@ export const base = {
   // Dropdown menu: the narrowest a menu gets, so a short menu under a small button still reads as a
   // list, about 16 characters of body text.
   'menu-min-inline-size': '10rem',
+  // Toast: the width of a toast, about 40 characters of body text, and the space its stack keeps
+  // from the viewport's edges (on a small screen it narrows to fit). Expanded, toasts sit a gap
+  // apart; collapsed, each toast behind the front one shows a strip of its edge and is drawn a step
+  // narrower (a fraction of its width per place in the stack), so the stack reads as a pile.
+  'toast-inline-size': '22rem',
+  'toast-viewport-margin': '1rem',
+  'toast-gap': '0.75rem',
+  'toast-peek': '0.625rem',
+  'toast-stack-shrink': '0.05',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',
