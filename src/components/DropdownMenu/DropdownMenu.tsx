@@ -102,8 +102,8 @@ function Popup({
 }: DropdownMenuPopupProps) {
   const nested = use(SubmenuContext);
   // As in Select: Base UI resolves logical sides with its direction context, so `data-direction`
-  // tells the CSS which way it did (the gap and the submenu chevron follow it), and a right-to-left
-  // context is carried over as `dir` in <body>.
+  // tells the CSS which way it did (the gap follows it, and the submenu chevron points towards the
+  // reading end), and a right-to-left context is carried over as `dir` in <body>.
   const direction = useDirection();
   return (
     <Menu.Portal container={container}>
@@ -267,8 +267,8 @@ export interface DropdownMenuSubmenuTriggerProps extends Omit<ComponentProps<typ
 
 /**
  * The item that opens a submenu, on hover, on press or with the arrow key towards the reading end.
- * It shows a chevron at its end that points to where the submenu opens, and keeps its plate (without
- * the marker) while its submenu is open.
+ * It shows a chevron at its end that points towards the reading end, where the submenu opens unless
+ * there is no room there, and keeps its plate (without the marker) while its submenu is open.
  */
 function SubmenuTrigger({ className, children, ...props }: DropdownMenuSubmenuTriggerProps) {
   return (

@@ -28,7 +28,7 @@
   /*
    * An item, as Select's option. Its corner is the panel's minus the popup's rim and padding, so the
    * highlight plate is concentric with the glass. The start padding leaves room for the highlight
-   * marker. An icon put before the label takes the text size.
+   * marker. An icon put before the label takes the text size (the marks at the end are that size too).
    */
   .item {
     position: relative;
@@ -45,7 +45,7 @@
     cursor: default;
     user-select: none;
 
-    & > svg {
+    & svg {
       flex: none;
       inline-size: 1rem;
       block-size: 1rem;
@@ -57,8 +57,12 @@
     }
   }
 
+  /* The content of a checkbox, radio or submenu item, laid out like an item's own: an icon, then the text. */
   .label {
+    display: flex;
     flex: 1;
+    gap: var(--fader-space-3);
+    align-items: center;
     min-inline-size: 0;
     overflow-wrap: break-word;
   }

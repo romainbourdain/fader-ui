@@ -122,7 +122,7 @@ export const Default: Story = {
   render: () => <Example open={false}>{actions}</Example>,
 };
 
-/** Open, with nothing highlighted yet (it opened from a pointer press). */
+/** Open, with nothing highlighted yet, as after a pointer press. */
 export const Open: Story = {
   render: () => (
     <Stage>
@@ -182,7 +182,10 @@ export const CheckedHighlighted: Story = {
   play: ({ canvasElement }) => highlight(canvasElement, 0),
 };
 
-/** Items that cannot be chosen fade, and the keyboard skips them. */
+/**
+ * Items that cannot be chosen fade. The keyboard still reaches them, as Base UI's menu does, so the
+ * highlight here is on a disabled item: the plate and marker fade with it.
+ */
 export const DisabledItems: Story = {
   render: () => (
     <Stage>
@@ -202,6 +205,7 @@ export const DisabledItems: Story = {
       </Example>
     </Stage>
   ),
+  play: ({ canvasElement }) => highlight(canvasElement, 2),
 };
 
 /** A submenu, open from its highlighted trigger: it sits beside it, with its first item level with it. */
@@ -210,16 +214,25 @@ export const Submenu: Story = {
     <Stage style={{ minBlockSize: '18rem' }}>
       <Example>
         <Popup>
-          <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+          <DropdownMenu.Item>
+            <CopyIcon />
+            Duplicate
+          </DropdownMenu.Item>
           <DropdownMenu.SubmenuRoot defaultOpen>
-            <DropdownMenu.SubmenuTrigger>Send to</DropdownMenu.SubmenuTrigger>
+            <DropdownMenu.SubmenuTrigger>
+              <ArrowIcon />
+              Send to
+            </DropdownMenu.SubmenuTrigger>
             <Popup>
               <DropdownMenu.Item>Bus A</DropdownMenu.Item>
               <DropdownMenu.Item>Bus B</DropdownMenu.Item>
               <DropdownMenu.Item>Main out 1–2</DropdownMenu.Item>
             </Popup>
           </DropdownMenu.SubmenuRoot>
-          <DropdownMenu.Item>Rename…</DropdownMenu.Item>
+          <DropdownMenu.Item>
+            <PencilIcon />
+            Rename…
+          </DropdownMenu.Item>
         </Popup>
       </Example>
     </Stage>
