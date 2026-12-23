@@ -482,6 +482,62 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'level-meter',
+    name: 'LevelMeter',
+    folder: 'LevelMeter',
+    base: { name: 'Meter', slug: 'meter' },
+    description: 'A level that changes over time (audio, voice, signal), shown as lights: a segmented bar in a dark glass window, or a speaker grille whose holes light from the centre. It is a reading, not a control; your app supplies the value.',
+    hero: { id: 'level-meter/default', title: 'Default' },
+    usage: 'level-meter/usage',
+    examples: [
+      {
+        id: 'level-meter/zones',
+        title: 'Zones',
+        description: 'With `warning` and `danger`, the segments from each threshold light amber and red, a wider gap separates the zones, and the value text adds “high” or “too high” (`zoneLabels` changes the words).',
+      },
+      {
+        id: 'level-meter/peak',
+        title: 'Peak',
+        description: '`peak` lights one segment alone above the bar, in its zone’s colour. You hold and release it; a peak at or below the value is ignored.',
+      },
+      {
+        id: 'level-meter/horizontal',
+        title: 'Horizontal',
+        description: '`orientation="horizontal"` fills from the inline start, with the label and readout on a row above.',
+      },
+      { id: 'level-meter/segments', title: 'Segments', description: '`segments` (12 by default, kept between 5 and 40) sets the bar’s length; each segment keeps its size.' },
+      { id: 'level-meter/sizes', title: 'Sizes', description: '`compact` fits beside a line of text; `instrument` (default) stands beside a fader or a knob.' },
+      {
+        id: 'level-meter/grille',
+        title: 'Grille',
+        description: '`variant="grille"` lights a round speaker grille from the centre outwards, the holes on the edge at half brightness. The bar-only props are type errors on a grille.',
+      },
+      {
+        id: 'level-meter/decorative',
+        title: 'Decorative',
+        description: '`decorative` hides the whole meter from assistive technology, so the same information must be given in text beside it.',
+      },
+      {
+        id: 'level-meter/live',
+        title: 'Changing value',
+        description: 'A light rises at once and fades as it falls. The meter does no smoothing or peak hold of its own: this example holds the peak in its own state.',
+      },
+      { id: 'level-meter/on-module', title: 'On a module', description: 'The bezel and the plaque make the meter an object, so it looks the same on glass and on every module tone.' },
+    ],
+    accessibility: [
+      'It is a `meter`: not focusable, and nothing on it is interactive.',
+      'The types require a name: `label` (a visible caption), `aria-label` or `aria-labelledby`, unless the meter is `decorative`.',
+      'The value text is a percentage by default. For any other unit, pass `formatValue` (or Base UI’s `format`): the readout and the value text then say the same thing, such as “-12 dB”.',
+      'Zones are told by the gap at each boundary and the zone word in the value text, not by colour alone.',
+      'It is not a live region. Under reduced motion the lights change without a transition. If the meter is drawn much larger than its tokens, it limits how fast large areas can change, so it does not flash; the value itself is never delayed.',
+    ],
+    notes: [
+      'One component, not compound: a single component can require a name in its types, and the label and readout sit in fixed places outside the bezel.',
+      'It does not read audio. There is no built-in peak hold or smoothing, no printed scale, no stereo pair and no needle, and the light colours are fixed.',
+      'Values are clamped to `min`–`max`. A segment lights once the value reaches the middle of its slice, and a threshold inside a slice gives the whole segment the higher zone.',
+    ],
+  },
+  {
     slug: 'native-select',
     name: 'NativeSelect',
     folder: 'NativeSelect',
