@@ -15,6 +15,8 @@
     --_bezel: max(2, (min(var(--_columns), var(--_rows)) + 2 * var(--_margin)) / 14);
     --_units: calc(var(--_columns) - 0.25 + 2 * (var(--_margin) + var(--_bezel)));
 
+    /* The containing block of the hidden text, so it stays within the screen. */
+    position: relative;
     container-type: inline-size;
     display: inline-block;
     box-sizing: border-box;

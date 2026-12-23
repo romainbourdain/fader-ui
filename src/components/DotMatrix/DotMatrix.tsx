@@ -3,6 +3,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -382,7 +383,7 @@ export function DotMatrix(props: DotMatrixProps) {
   const target = sequence.draw(index).join('');
 
   // Checked over every frame, so a looping animation warns once, not on each pass.
-  const invalid = invalidChars(frames != null ? frames.map(frameBitmap) : bitmap != null ? [bitmap] : []);
+  const invalid = useMemo(() => invalidChars(frames != null ? frames.map(frameBitmap) : bitmap != null ? [bitmap] : []), [frames, bitmap]);
   useEffect(() => {
     if (invalid && process.env.NODE_ENV !== 'production') {
       console.warn(`fader-ui DotMatrix: bitmap characters ${JSON.stringify(invalid)} are not pixel codes (. y o l) and are drawn unlit.`);
