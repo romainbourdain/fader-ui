@@ -92,6 +92,34 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'avatar',
+    name: 'Avatar',
+    folder: 'Avatar',
+    base: { name: 'Avatar', slug: 'avatar' },
+    description: 'A person’s picture in a round glass inset, or their initials when there is no picture.',
+    hero: { id: 'avatar/default', title: 'Default' },
+    usage: 'avatar/usage',
+    examples: [
+      {
+        id: 'avatar/initials',
+        title: 'Initials',
+        description: 'The fallback shows while the image loads, when it fails and when there is none. `delay` (ms) holds it back, so a fast image does not flash the initials first.',
+      },
+      { id: 'avatar/tones', title: 'Tones', description: '`tone` colours the fallback: inset glass (`neutral`) or an accent plate, to tell people apart. The image covers it once loaded.' },
+      { id: 'avatar/sizes', title: 'Sizes', description: '`sm` and `md` match the heights of small and medium controls, so an avatar lines up with buttons in a row; `lg` is for a profile header.' },
+      { id: 'avatar/with-name', title: 'With a name' },
+    ],
+    accessibility: [
+      '`Avatar.Image` needs an `alt`: the person’s name, or `""` when the name is written next to the avatar, so it is not read twice.',
+      'Screen readers read the initials as they are. When the name is not written next to the avatar, give `Avatar.Fallback` `role="img"` and an `aria-label` with the full name.',
+      'A tone is never the only cue: the initials say who it is.',
+    ],
+    notes: [
+      'It is not interactive: wrap it in a link or a button to make it one.',
+      'There is no stack of overlapping avatars, status dot or initials computed from a name.',
+    ],
+  },
+  {
     slug: 'badge',
     name: 'Badge',
     folder: 'Badge',
