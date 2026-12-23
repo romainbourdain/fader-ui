@@ -18,13 +18,21 @@
       transparent
     );
 
-    /* One line of text: a bar about as tall as the letters, centred in the line box it replaces. */
+    /*
+     * One line of text: a bar about as tall as the letters, centred in the line box it replaces.
+     * The box is the full line tall, and transparent borders above and below leave the bar painted
+     * on its padding box (margins would collapse between stacked lines and lose height). The bar is
+     * a pill: its corners are half the bar across and half the line down, so the padding box, inside
+     * the borders, gets round ends.
+     */
     &[data-shape='text'] {
       --_bar: 0.75em;
 
-      block-size: var(--_bar);
-      margin-block: calc((1lh - var(--_bar)) / 2);
-      border-radius: var(--fader-radius-pill);
+      box-sizing: border-box;
+      block-size: 1lh;
+      border-block: calc((1lh - var(--_bar)) / 2) solid transparent;
+      border-radius: calc(var(--_bar) / 2) / calc(1lh / 2);
+      background-clip: padding-box;
     }
 
     /* An image or a panel: concentric with a card's padding, like the fields the card is sized for. */
@@ -37,7 +45,7 @@
       flex-shrink: 0;
       inline-size: var(--fader-control-block-size-md);
       aspect-ratio: 1;
-      border-radius: 50%;
+      border-radius: var(--fader-radius-pill);
     }
 
     /*
