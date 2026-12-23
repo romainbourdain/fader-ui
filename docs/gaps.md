@@ -24,7 +24,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 |---:|---|---|---:|---|---|---|---|
 | 22 | `native-select` | NativeSelect | 2 | S | custom | - |  |
 | 27 | `dropdown-menu` | DropdownMenu | 2 | M | menu | - |  |
-| 31 | `progress` | Progress | 2 | S | progress | - | Instrument: groove and fill from the [fader spec](specs/fader.md), *Reuse by Slider and Progress*. |
 | 32 | `level-meter` | LevelMeter | 2 | M | meter | - | Segmented level meter and dotted speaker-grille display. |
 | 34 | `avatar` | Avatar | 2 | S | avatar | - |  |
 | 35 | `skeleton` | Skeleton | 2 | S | custom | - |  |

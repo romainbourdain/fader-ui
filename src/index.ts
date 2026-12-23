@@ -18,6 +18,7 @@ export * from './components/Knob';
 export * from './components/Label';
 export * from './components/Led';
 export * from './components/Popover';
+export * from './components/Progress';
 export * from './components/RadioGroup';
 export * from './components/Select';
 export * from './components/Separator';
