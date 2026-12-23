@@ -291,6 +291,57 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'dropdown-menu',
+    name: 'DropdownMenu',
+    folder: 'DropdownMenu',
+    base: { name: 'Menu', slug: 'menu' },
+    description: 'A list of actions that opens from a button, on floating glass: plain items, settings that turn on and off, one choice from a set, and submenus.',
+    hero: { id: 'dropdown-menu/default', title: 'Default' },
+    usage: 'dropdown-menu/usage',
+    examples: [
+      {
+        id: 'dropdown-menu/checkbox-and-radio',
+        title: 'Checkbox and radio items',
+        description: 'A `CheckboxItem` turns a setting on or off and shows a check when on; the `RadioItem`s of a `RadioGroup` choose one value and show a dot. Choosing either keeps the menu open (`closeOnClick` changes that).',
+      },
+      {
+        id: 'dropdown-menu/groups',
+        title: 'Groups',
+        description: 'A `Group` with a `GroupLabel` names a set of items; a `Separator` draws a hairline between sets. A `LinkItem` is an item that goes to a page.',
+      },
+      {
+        id: 'dropdown-menu/submenu',
+        title: 'Submenu',
+        description: 'A `SubmenuRoot` holds a `SubmenuTrigger` and its own `Popup`. The submenu opens beside the item, its first item level with it, on hover, on press or with the arrow key towards the reading end.',
+      },
+      {
+        id: 'dropdown-menu/with-icons',
+        title: 'With icons',
+        description: 'An icon before the label takes the text size. `variant="destructive"` prints the item in the danger shade and highlights it on a danger plate.',
+      },
+      {
+        id: 'dropdown-menu/disabled',
+        title: 'Disabled',
+        description: '`disabled` on an item fades it and keeps it from being chosen; the arrow keys still reach it. On `Root`, the trigger does not open the menu.',
+      },
+    ],
+    accessibility: [
+      'Base UI gives the trigger, the `menu` and its `menuitem`, `menuitemcheckbox` and `menuitemradio` items their roles and states.',
+      <>
+        <Kbd>Enter</Kbd>, <Kbd>Space</Kbd> or <Kbd>ArrowDown</Kbd> on the trigger opens the menu and moves focus into it. The arrow keys move the highlight, typing jumps to an item, and <Kbd>Esc</Kbd> closes the menu and returns focus to the trigger.
+      </>,
+      'The menu is modal by default: while it is open, the rest of the page does not take the pointer and focus stays in it.',
+      'Checked items show a check or a dot, and the highlighted item a marker at its leading edge, so neither relies on colour.',
+      'Under reduced motion the menu appears and disappears at once.',
+    ],
+    notes: [
+      '`DropdownMenu.Trigger` has no style of its own: render a `Button` through it.',
+      '`DropdownMenu.Popup` wraps Base UI’s portal and positioner, so it takes their placement props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…) and `container`. It lines up with the trigger’s start edge by default.',
+      'In a right-to-left app, wrap it in Base UI’s `DirectionProvider` so that sides, alignment and submenus follow the reading direction.',
+      'There is no arrow, backdrop, detached trigger, filtering or keyboard-shortcut slot. A `Kbd` can go in an item, but nothing lays it out.',
+    ],
+  },
+  {
     slug: 'fader',
     name: 'Fader',
     folder: 'Fader',
