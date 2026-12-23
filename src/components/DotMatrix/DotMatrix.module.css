@@ -1,0 +1,149 @@
+@layer fader.components {
+  /*
+   * The screen as a whole. Its size is the grid times the pixel pitch, plus the glass margin and the
+   * bezel; it never grows. In a narrower container it scales down as a whole (max-inline-size), and
+   * every part inside is sized from its actual width (container units), so pixels stay square and the
+   * grid keeps its columns. The component sets the grid (--_columns, --_rows).
+   *
+   * Lengths inside are in pitches: the glass margin is one and a half pitches, the bezel a sixteenth
+   * of the screen's shorter side and never less than two pitches (dot-matrix spec, *Visual
+   * description*). A pixel is three quarters of the pitch and the gap between pixels a quarter.
+   */
+  .root {
+    --_pitch: var(--fader-dot-matrix-pitch);
+    --_margin: 1.5;
+    --_bezel: max(2, (min(var(--_columns), var(--_rows)) + 2 * var(--_margin)) / 14);
+    --_units: calc(var(--_columns) - 0.25 + 2 * (var(--_margin) + var(--_bezel)));
+
+    container-type: inline-size;
+    display: inline-block;
+    box-sizing: border-box;
+    inline-size: calc(var(--_units) * var(--_pitch));
+    max-inline-size: 100%;
+    vertical-align: middle;
+
+    &[data-size='large'] {
+      --_pitch: var(--fader-dot-matrix-pitch-large);
+    }
+  }
+
+  /* Read by screen readers in place, not shown. */
+  .text {
+    position: absolute;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  /*
+   * The bezel: a thick, rounded ink frame (ink in both themes, like every display) with a lighter rim
+   * along its top and a short drop shadow. Its corners stay concentric with the glass's.
+   */
+  .bezel {
+    --_p: calc(100cqi / var(--_units));
+    --_pixel: calc(var(--_p) * 0.75);
+
+    display: block;
+    padding: calc(var(--_bezel) * var(--_p));
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-ink-rim);
+    border-radius: calc((var(--_bezel) + var(--_margin)) * var(--_p));
+    background-color: var(--fader-color-ink-face);
+    background-image: linear-gradient(180deg, var(--fader-color-ink-face-top), var(--fader-color-ink-face));
+    box-shadow: var(--fader-shadow-raised-low);
+    pointer-events: none;
+  }
+
+  /* The glass: deep and sunken, with an even margin around the grid. */
+  .glass {
+    position: relative;
+    padding: calc(var(--_margin) * var(--_p));
+    overflow: hidden;
+    border-radius: calc(var(--_margin) * var(--_p));
+    background-color: var(--fader-color-display-glass);
+    box-shadow: var(--fader-shadow-sunken-deep);
+
+    /* The soft reflection band across the glass's upper part, in front of the pixels. */
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background-image: linear-gradient(180deg, var(--fader-color-display-reflection), transparent 50%);
+    }
+  }
+
+  /*
+   * The pixel grid. Always laid out left to right: the component mirrors alignment and scrolling
+   * itself, and glyphs never mirror.
+   */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--_columns), var(--_pixel));
+    grid-auto-rows: var(--_pixel);
+    gap: calc(var(--_p) * 0.25);
+    direction: ltr;
+  }
+
+  /*
+   * A pixel: a square with slightly rounded corners. Unlit, a dim cell of the glass that stays
+   * visible, so a blank screen still reads as a screen. Its font-size is its own size, so the halo
+   * (in em) scales with it.
+   */
+  .pixel {
+    --_light: var(--fader-color-light-pixel-yellow);
+
+    font-size: var(--_pixel);
+    border-radius: calc(var(--_pixel) / 5);
+    background-color: var(--fader-color-display-cell);
+    color: var(--_light);
+
+    &[data-lit='orange'] {
+      --_light: var(--fader-color-light-pixel-orange);
+    }
+
+    &[data-lit='lilac'] {
+      --_light: var(--fader-color-light-pixel-lilac);
+    }
+  }
+}
+
+@layer fader.states {
+  /*
+   * Lit: a bright core and a short halo that bleeds into the gaps around it, so neighbouring lit
+   * pixels merge a little. Positioned, so every halo paints over the unlit cells after it; the
+   * reflection, positioned later, stays in front. Pixels switch with no fade (dot-matrix spec, *Motion*).
+   */
+  .pixel[data-lit] {
+    position: relative;
+    background-color: var(--_light);
+    box-shadow: var(--fader-shadow-glow-pixel);
+  }
+
+  /*
+   * Forced colours (dot-matrix spec, *Accessibility*): glass, glows and the reflection go. The screen
+   * gets a system-colour border; lit pixels use the system text colour on the system background, and
+   * unlit cells are not drawn.
+   */
+  @media (forced-colors: active) {
+    .bezel,
+    .glass,
+    .pixel {
+      forced-color-adjust: none;
+      background-color: var(--fader-color-forced-canvas);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .bezel {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+    }
+
+    .glass::after {
+      content: none;
+    }
+
+    .pixel[data-lit] {
+      background-color: var(--fader-color-forced-canvas-text);
+      box-shadow: none;
+    }
+  }
+}

@@ -23,7 +23,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
 | 36 | `toast` | Toast | 2 | M | toast | - |  |
-| 39 | `dot-matrix` | DotMatrix | 2 | L | custom | - | Dot-matrix screen that renders glyphs and pixel art. |
 | 41 | `combobox` | Combobox | 3 | L | combobox | - |  |
 | 43 | `context-menu` | ContextMenu | 3 | M | context-menu | - |  |
 | 44 | `menubar` | Menubar | 3 | M | menubar | - |  |
