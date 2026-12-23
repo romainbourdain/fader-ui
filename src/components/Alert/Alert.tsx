@@ -32,8 +32,8 @@ export interface AlertRootProps extends Omit<ComponentProps<'div'>, 'className'>
    */
   tone?: AlertTone;
   /**
-   * Replaces the tone's icon (an inline SVG sized `1em`, in the current colour). It still sits on
-   * the tone's plate and still takes `iconLabel` as its name.
+   * Replaces the tone's icon: an inline SVG drawn in `currentColor`, which the plate sizes to
+   * `1.25em`. It still sits on the tone's plate and still takes `iconLabel` as its name.
    */
   icon?: ReactNode;
   /**
