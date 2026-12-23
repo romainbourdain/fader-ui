@@ -109,6 +109,20 @@ describe('LevelMeter', () => {
     expect(lit()).toBe(5);
   });
 
+  // Invariant: a new segment count is a new layout, shown at once even while a change is held, so
+  // the bar never draws blank cells. Breaks if a held change keeps the old, shorter picture until its
+  // timer fires.
+  it('shows a new segment count at once while a change is held', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ width: 200, height: 40 } as DOMRect);
+    const { rerender } = render(<LevelMeter value={0} segments={10} aria-label="Level" />);
+    rerender(<LevelMeter value={100} segments={10} aria-label="Level" />);
+    rerender(<LevelMeter value={0} segments={10} aria-label="Level" />);
+    rerender(<LevelMeter value={50} segments={20} aria-label="Level" />);
+    expect(segments()).toHaveLength(20);
+    expect(lit()).toBe(10);
+  });
+
   // Invariant: at its real size the meter is far under the small-area limit, so it follows every
   // change at once. Breaks if the guard holds changes whatever their area.
   it('follows fast changes at once when the display is small', () => {
@@ -133,8 +147,10 @@ describe('LevelMeter', () => {
   it('requires a name in its types', () => {
     // @ts-expect-error a meter needs a label, aria-label, aria-labelledby or decorative
     const nameless = <LevelMeter value={50} />;
+    // @ts-expect-error an absent label is no name
+    const unlabelled = <LevelMeter value={50} label={undefined} />;
     // @ts-expect-error zones and peaks are for the bar only
     const zonedGrille = <LevelMeter variant="grille" value={50} danger={90} aria-label="Voice" />;
-    expect([nameless, zonedGrille]).toHaveLength(2);
+    expect([nameless, unlabelled, zonedGrille]).toHaveLength(3);
   });
 });

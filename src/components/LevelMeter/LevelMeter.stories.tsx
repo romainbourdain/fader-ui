@@ -11,7 +11,7 @@ const stack = { display: 'grid', gap: '1rem', justifyItems: 'start' } as const;
 const dB = (v: number) => `${Math.round(v)} dB`;
 
 const meta = {
-  title: 'Display/LevelMeter',
+  title: 'Hardware/LevelMeter',
   component: LevelMeter,
   // Base UI requires a value; every story renders its own.
   args: { value: 60, 'aria-label': 'Level' },

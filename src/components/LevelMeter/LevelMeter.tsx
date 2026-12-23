@@ -1,5 +1,5 @@
 import { Meter } from '@base-ui/react/meter';
-import { useMemo, useRef, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useMemo, useRef, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import styles from './LevelMeter.module.css';
 import { useFlashGuard } from './useFlashGuard';
 
@@ -107,17 +107,20 @@ interface LevelMeterOwnProps
   className?: string;
 }
 
+/** Content that names the meter: never empty (`null`, `undefined` or a boolean renders nothing). */
+type LevelMeterLabel = Exclude<ReactNode, null | undefined | boolean>;
+
 /** A meter is named by a visible label, `aria-label` or `aria-labelledby`, or marked decorative. */
 type LevelMeterName =
   | {
       /** The visible name, in the caption size, under the meter (above a horizontal bar). */
-      label: ReactNode;
+      label: LevelMeterLabel;
       'aria-label'?: string;
       'aria-labelledby'?: string;
       decorative?: false;
     }
-  | { label?: ReactNode; 'aria-label': string; 'aria-labelledby'?: string; decorative?: false }
-  | { label?: ReactNode; 'aria-label'?: string; 'aria-labelledby': string; decorative?: false }
+  | { label?: LevelMeterLabel | undefined; 'aria-label': string; 'aria-labelledby'?: string; decorative?: false }
+  | { label?: LevelMeterLabel | undefined; 'aria-label'?: string; 'aria-labelledby': string; decorative?: false }
   | {
       /**
        * Hides the whole meter from assistive technology (a voice grille next to a visible
@@ -215,9 +218,9 @@ export function LevelMeter(props: LevelMeterProps) {
 
   // The lit cells (segments or holes), which the flash guard measures at their rendered size.
   const cells = useRef<HTMLElement>(null);
-  const setCells = (node: HTMLElement | null) => {
+  const setCells = useCallback((node: HTMLElement | null) => {
     cells.current = node;
-  };
+  }, []);
   const shown = useFlashGuard(target, cells);
 
   const text = (formatted: string) => (formatValue ? formatValue(clamped) : formatted);

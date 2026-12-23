@@ -39,6 +39,11 @@ export function useFlashGuard(target: string, cells: RefObject<HTMLElement | nul
 
   useBeforePaint(() => {
     latest.current = target;
+    // A new cell count is a new layout, not a flash: drop any held change and show it at once.
+    if (target.length !== shownRef.current.length) {
+      clearTimeout(timer.current);
+      timer.current = undefined;
+    }
     // A held change is pending: when it fires, it shows the latest picture.
     if (timer.current !== undefined) return;
 
@@ -53,7 +58,7 @@ export function useFlashGuard(target: string, cells: RefObject<HTMLElement | nul
       const previous = shownRef.current;
       if (next === previous) return;
       const now = performance.now();
-      // A new cell count is a new layout, not a flash: show it at once.
+      // A new layout counts no changed cells, so it is never held.
       const changed = next.length === previous.length ? changedCells(previous, next) : [];
       history.current = history.current.filter((change) => now - change.time < WINDOW);
       const union = new Set(changed);
