@@ -13,8 +13,9 @@
   }
 
   /*
-   * One ambient shadow, at body size. The shadow is drawn by `::before`, so that the popup's own `box-shadow` is free for the focus
-   * ring's edge when Base UI focuses the popup itself (it does when nothing inside can take focus).
+   * One ambient shadow, at body size. The shadow is drawn by `::before`, so that the popup's own
+   * `box-shadow` is free for the focus ring's edge when Base UI focuses the popup itself (it does
+   * when nothing inside can take focus).
    * The popup never grows past the room Base UI measured; its content scrolls instead (see `.content`).
    */
   .popup {
