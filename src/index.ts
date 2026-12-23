@@ -17,6 +17,7 @@ export * from './components/Keycap';
 export * from './components/Knob';
 export * from './components/Label';
 export * from './components/Led';
+export * from './components/NativeSelect';
 export * from './components/Popover';
 export * from './components/Progress';
 export * from './components/RadioGroup';
