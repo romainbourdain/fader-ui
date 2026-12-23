@@ -2,6 +2,7 @@ import { useDirection } from '@base-ui/react/direction-provider';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import type { ComponentProps } from 'react';
 import labelStyles from '../Label/Label.module.css';
+import floating from '../_shared/floating.module.css';
 import styles from './Select.module.css';
 
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
@@ -167,9 +168,9 @@ function Popup({
         collisionPadding={collisionPadding}
         sticky={sticky}
         positionMethod={positionMethod}
-        className={styles.positioner}
+        className={`${floating.positioner} ${styles.positioner}`}
       >
-        <BaseSelect.Popup {...props} className={merge(styles.popup, className)}>
+        <BaseSelect.Popup {...props} className={merge(`${floating.popup} ${styles.popup}`, className)}>
           <BaseSelect.List className={styles.list}>{children}</BaseSelect.List>
         </BaseSelect.Popup>
       </BaseSelect.Positioner>

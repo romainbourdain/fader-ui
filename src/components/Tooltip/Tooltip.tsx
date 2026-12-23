@@ -1,6 +1,7 @@
 import { useDirection } from '@base-ui/react/direction-provider';
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import type { ComponentProps } from 'react';
+import floating from '../_shared/floating.module.css';
 import styles from './Tooltip.module.css';
 
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
@@ -78,7 +79,7 @@ function Positioner({ className, arrowPadding = ARROW_PADDING, ...props }: Toolt
       {...props}
       data-direction={direction}
       arrowPadding={arrowPadding}
-      className={merge(styles.positioner, className)}
+      className={merge(`${floating.positioner} ${styles.positioner}`, className)}
     />
   );
 }
@@ -94,7 +95,7 @@ export interface TooltipPopupProps extends Omit<ComponentProps<typeof BaseToolti
  * motion it appears and disappears at once.
  */
 function Popup({ className, ...props }: TooltipPopupProps) {
-  return <BaseTooltip.Popup {...props} className={merge(styles.popup, className)} />;
+  return <BaseTooltip.Popup {...props} className={merge(`${floating.popup} ${styles.popup}`, className)} />;
 }
 
 export interface TooltipArrowProps extends Omit<ComponentProps<typeof BaseTooltip.Arrow>, 'className' | 'children'> {
@@ -104,7 +105,7 @@ export interface TooltipArrowProps extends Omit<ComponentProps<typeof BaseToolti
 
 /** An optional glass point on the popup's edge, aimed at the trigger. Put it inside `Tooltip.Popup`. */
 function Arrow({ className, ...props }: TooltipArrowProps) {
-  return <BaseTooltip.Arrow {...props} className={merge(styles.arrow, className)} />;
+  return <BaseTooltip.Arrow {...props} className={merge(`${floating.arrow} ${styles.arrow}`, className)} />;
 }
 
 /**

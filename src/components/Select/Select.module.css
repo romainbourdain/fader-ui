@@ -80,64 +80,28 @@
   }
 
   /*
-   * The positioner is the floating layer's box. As in Tooltip, the gap to the trigger is padding on
-   * the side that faces it, so it comes from a token and counts when Base UI checks for room. Sides
-   * are drawn from `data-side` and `data-direction` in physical terms ("left" means the list sits left
-   * of the trigger). In item-aligned mode (`data-side="none"`) the list covers the trigger: no gap.
+   * The positioner's layer and gap, the popup's glass, motion and fallbacks come from
+   * `_shared/floating.module.css`. In item-aligned mode (`data-side="none"`) the list covers the
+   * trigger: no gap. Here: one ambient shadow, body size, and the list's room.
    */
-  .positioner {
-    z-index: var(--fader-z-floating);
-  }
-
-  .positioner[data-side='top'] {
-    padding-bottom: var(--fader-floating-gap);
-  }
-
-  .positioner[data-side='bottom'] {
-    padding-top: var(--fader-floating-gap);
-  }
-
-  .positioner:is([data-side='left'], [data-direction='ltr'][data-side='inline-start'], [data-direction='rtl'][data-side='inline-end']) {
-    padding-right: var(--fader-floating-gap);
-  }
-
-  .positioner:is([data-side='right'], [data-direction='ltr'][data-side='inline-end'], [data-direction='rtl'][data-side='inline-start']) {
-    padding-left: var(--fader-floating-gap);
-  }
-
-  /* Floating glass: the floating tint over a strong blur, the rim and outline, one ambient shadow. */
   .popup {
-    --_bg: var(--fader-color-glass-floating);
     --_pad: var(--fader-space-1);
 
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
     min-inline-size: var(--anchor-width);
 
     /* The room Base UI measured between the trigger and the viewport's edge, less the gap. */
     max-block-size: calc(var(--available-height) - var(--fader-floating-gap));
     padding: var(--_pad);
-    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
-    border-radius: var(--fader-radius-panel);
-    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
-    background-color: var(--_bg);
-
-    /* The blur never animates: it is at full strength from the first frame, and fades with the popup. */
-    backdrop-filter: blur(var(--fader-blur-glass-floating));
     box-shadow: var(--fader-shadow-floating);
-    color: var(--fader-color-text);
 
     /* The list's scrollbar follows the theme. */
     color-scheme: var(--fader-scheme);
-    font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-body);
     font-weight: var(--fader-font-weight-body);
     line-height: 1.25;
     transform-origin: var(--transform-origin);
-    transition:
-      opacity var(--fader-duration-enter) var(--fader-easing-out),
-      transform var(--fader-duration-enter) var(--fader-easing-out);
   }
 
   /*
@@ -280,29 +244,13 @@
     opacity: var(--fader-opacity-disabled);
   }
 
-  /* In: fades in while growing from slightly smaller, from the trigger. Out: the same, backwards and faster. */
-  .popup:is([data-starting-style], [data-ending-style]) {
-    opacity: 0;
-    transform: scale(var(--fader-scale-floating-enter));
-  }
-
-  .popup[data-ending-style] {
-    transition-duration: var(--fader-duration-exit);
-  }
-
   /* Over the trigger (item-aligned mode), growing would shift the chosen option off the value: fade only. */
   .popup[data-side='none']:is([data-starting-style], [data-ending-style]) {
     transform: none;
   }
 
-  /* Base UI asks for no transition in some cases (a dismissal, for example). */
-  .popup[data-instant] {
-    transition: none;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .trigger,
-    .popup {
+    .trigger {
       transition: none;
     }
   }
@@ -313,12 +261,6 @@
     .trigger[data-readonly] {
       --_bg: var(--_bg-opaque);
       --_bg-hover: var(--_bg-hover-opaque);
-
-      backdrop-filter: none;
-    }
-
-    .popup {
-      --_bg: var(--fader-color-glass-floating-opaque);
 
       backdrop-filter: none;
     }
@@ -335,10 +277,6 @@
       --_bg-hover: var(--_bg-hover-opaque);
     }
 
-    .popup {
-      --_bg: var(--fader-color-glass-floating-opaque);
-    }
-
     .item[data-highlighted] {
       background-color: var(--fader-color-glass-raised-opaque);
     }
@@ -346,8 +284,8 @@
 
   /*
    * Forced colours keep a fill's transparency, so the glass is made opaque. An invalid trigger draws a
-   * thicker edge (as Input); the popup's edge is the text colour; the highlighted option is drawn in
-   * the system highlight colours, its marker included.
+   * thicker edge (as Input); the popup's edge is the text colour (shared); the highlighted option is
+   * drawn in the system highlight colours, its marker included.
    */
   @media (forced-colors: active) {
     .trigger,
@@ -361,13 +299,6 @@
     .trigger:is([data-invalid], [aria-invalid='true']) {
       padding-inline: calc(var(--_pad) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
       border-width: var(--fader-border-width-focus);
-    }
-
-    .popup {
-      --_bg: var(--fader-color-glass-floating-opaque);
-
-      border-color: var(--fader-color-forced-canvas-text);
-      backdrop-filter: none;
     }
 
     .item[data-highlighted] {

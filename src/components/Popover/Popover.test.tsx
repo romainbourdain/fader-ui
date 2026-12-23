@@ -2,6 +2,7 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Popover } from './Popover';
+import floating from '../_shared/floating.module.css';
 import styles from './Popover.module.css';
 
 function OpenPopover({ className = '' }: { className?: string }) {
@@ -56,8 +57,11 @@ describe('Popover', () => {
   // it. Breaks with `className ?? styles.popup` on any part; no story passes a className.
   it('keeps each part’s own class when given a className', async () => {
     render(<OpenPopover className="extra" />);
-    expect((await screen.findByTestId('positioner')).className).toBe(`${styles.positioner} extra`);
-    for (const part of ['popup', 'arrow', 'title', 'description'] as const) {
+    expect((await screen.findByTestId('positioner')).className).toBe(`${floating.positioner} ${styles.positioner} extra`);
+    for (const part of ['popup', 'arrow'] as const) {
+      expect(screen.getByTestId(part).className).toBe(`${floating[part]} ${styles[part]} extra`);
+    }
+    for (const part of ['title', 'description'] as const) {
       expect(screen.getByTestId(part).className).toBe(`${styles[part]} extra`);
     }
   });

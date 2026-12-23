@@ -2,6 +2,7 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Tooltip } from './Tooltip';
+import floating from '../_shared/floating.module.css';
 import styles from './Tooltip.module.css';
 
 function OpenTooltip({ className = '' }: { className?: string }) {
@@ -56,8 +57,8 @@ describe('Tooltip', () => {
   // it. Breaks with `className ?? styles.popup` on any part; no story passes a className.
   it('keeps each part’s own class when given a className', async () => {
     render(<OpenTooltip className="extra" />);
-    expect((await screen.findByTestId('positioner')).className).toBe(`${styles.positioner} extra`);
-    expect(screen.getByTestId('popup').className).toBe(`${styles.popup} extra`);
-    expect(screen.getByTestId('arrow').className).toBe(`${styles.arrow} extra`);
+    expect((await screen.findByTestId('positioner')).className).toBe(`${floating.positioner} ${styles.positioner} extra`);
+    expect(screen.getByTestId('popup').className).toBe(`${floating.popup} ${styles.popup} extra`);
+    expect(screen.getByTestId('arrow').className).toBe(`${floating.arrow} ${styles.arrow} extra`);
   });
 });

@@ -1,6 +1,7 @@
 import { useDirection } from '@base-ui/react/direction-provider';
 import { Popover as BasePopover } from '@base-ui/react/popover';
 import { useRef, type ComponentProps } from 'react';
+import floating from '../_shared/floating.module.css';
 import styles from './Popover.module.css';
 
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
@@ -70,7 +71,7 @@ function Positioner({ className, arrowPadding = ARROW_PADDING, ...props }: Popov
       {...props}
       data-direction={direction}
       arrowPadding={arrowPadding}
-      className={merge(styles.positioner, className)}
+      className={merge(`${floating.positioner} ${styles.positioner}`, className)}
     />
   );
 }
@@ -99,7 +100,7 @@ function Popup({ className, children, onFocus, ...props }: PopoverPopupProps) {
         onFocus?.(event);
         if (event.target === event.currentTarget) content.current?.focus({ preventScroll: true });
       }}
-      className={merge(styles.popup, className)}
+      className={merge(`${floating.popup} ${styles.popup}`, className)}
     >
       <div ref={content} tabIndex={-1} className={styles.content}>
         {children}
@@ -115,7 +116,7 @@ export interface PopoverArrowProps extends Omit<ComponentProps<typeof BasePopove
 
 /** An optional glass point on the popup's edge, aimed at the trigger. Put it inside `Popover.Popup`. */
 function Arrow({ className, ...props }: PopoverArrowProps) {
-  return <BasePopover.Arrow {...props} className={merge(styles.arrow, className)} />;
+  return <BasePopover.Arrow {...props} className={merge(`${floating.arrow} ${styles.arrow}`, className)} />;
 }
 
 export interface PopoverTitleProps extends Omit<ComponentProps<typeof BasePopover.Title>, 'className'> {
