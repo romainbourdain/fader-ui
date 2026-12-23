@@ -230,6 +230,10 @@ export const base = {
   // Quick, with a slight overshoot on the way back up.
   'easing-press': 'cubic-bezier(0.3, 1.25, 0.5, 1)',
   'easing-out': 'cubic-bezier(0, 0, 0.58, 1)',
+  // A split-flap digit (visual-language *Motion*): the upper flap's fall accelerates, and the lower
+  // flap lands with a slight settle past rest.
+  'easing-flap-fall': 'cubic-bezier(0.5, 0, 1, 0.6)',
+  'easing-flap-land': 'cubic-bezier(0.2, 1.4, 0.55, 1)',
 
   'opacity-disabled': '0.55',
   // How much of its surface's muted text colour a skeleton takes: the shape is that text, ghosted.
@@ -297,6 +301,17 @@ export const base = {
   'level-meter-zone-gap-compact': '0.3125rem',
   'level-meter-hole-pitch': '0.75rem',
   'level-meter-hole-pitch-compact': '0.5rem',
+  // Flip clock (flip-clock spec, *Visual description*). The root's font size (consumers resize the
+  // display with `font-size`); a tile is about 1.4em tall and two thirds as wide; the digit printed on
+  // it is about 1em tall (0.7 of the tile), so its font size is 1em over the cap height of a sans digit
+  // (about 0.73). Spacing, radii, the well's inset and the bezel are ratios of the tile (in the component).
+  'flip-clock-font-size': '3rem',
+  'flip-clock-tile-block-size': '1.4em',
+  'flip-clock-tile-inline-size': '0.95em',
+  'flip-clock-glyph-size': '1.375em',
+  // The shade a flap takes as it turns away from the light (flip-clock spec, *Motion*). Flaps are ink
+  // in both themes, so one value; decorative and only seen mid-flip, so no contrast pair.
+  'color-flap-shade': 'rgb(0 0 0 / 55%)',
 
   // The dish across a fader cap's face: a soft darker band (the cap is cream in both themes).
   'color-cap-dish': 'rgb(90 70 40 / 24%)',

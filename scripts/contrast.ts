@@ -189,6 +189,22 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     add('Level meter', `light-${light} against an unlit grille hole (lens)`, [`color-light-${light}`], ['color-lens'], 3);
     add('Level meter', `light-${light} against its hole's dark wall (lens rim)`, [`color-light-${light}`], ['color-lens-rim'], 3);
   }
+  // Flip clock (flip-clock spec, *Accessibility*): cream digits on ink flaps, at the lighter upper half,
+  // the lower half's gradient from its face to its wall, and under the glass's reflection band, which
+  // covers the upper third of the window. The separator lights reach 3:1 against the well, also under the band.
+  add('Flip clock', 'ink-text (digits) on the flap halves (ink face-top, face, wall)', ['color-ink-text'], ['color-ink-face-top', 'color-ink-face', 'color-ink-wall'], 4.5);
+  for (const face of ['face-top', 'face']) {
+    const ratio = contrast(reflected('color-ink-text'), reflected(`color-ink-${face}`));
+    pairs.push({ group: 'Flip clock', theme, label: `ink-text (digits) on ink ${face}, both under the reflection band`, ratio, min: 4.5 });
+  }
+  add('Flip clock', 'light-pixel-orange (separator) against the well (display glass)', ['color-light-pixel-orange'], ['color-display-glass'], 3);
+  pairs.push({
+    group: 'Flip clock',
+    theme,
+    label: 'light-pixel-orange (separator) against the well, both under the reflection band',
+    ratio: contrast(reflected('color-light-pixel-orange'), reflected('color-display-glass')),
+    min: 3,
+  });
   return pairs;
 }
 
