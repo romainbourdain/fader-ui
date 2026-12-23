@@ -1,0 +1,325 @@
+@layer fader.components {
+  /*
+   * The fixed area the stack sits in, on the floating layer, a margin from the screen's edges (or the
+   * nearest box with layout containment). It has no height of its own: each toast is placed against
+   * the edge it names, and the stack grows away from that edge.
+   */
+  .viewport {
+    position: fixed;
+    inset-block: auto var(--fader-toast-viewport-margin);
+    inset-inline: auto var(--fader-toast-viewport-margin);
+    z-index: var(--fader-z-floating);
+    inline-size: min(var(--fader-toast-inline-size), 100% - var(--fader-toast-viewport-margin) * 2);
+
+    /*
+     * Base UI focuses the viewport on F6 and hands focus on to the first toast with Tab. The viewport
+     * has no area to draw a ring round; the stack spreads out while focus is in it, and each toast
+     * draws its own ring.
+     */
+    outline: none;
+
+    &[data-placement^='top'] {
+      inset-block: var(--fader-toast-viewport-margin) auto;
+    }
+
+    &[data-placement$='start'] {
+      inset-inline: var(--fader-toast-viewport-margin) auto;
+    }
+
+    &[data-placement$='center'] {
+      inset-inline: 0;
+      margin-inline: auto;
+    }
+  }
+
+  /*
+   * One toast. The glass, its fallbacks and the fade come from `_shared/floating.module.css`; here:
+   * the place in the stack, the shadow, the icon plate and the text.
+   *
+   * Base UI numbers the toasts from the front (`--toast-index`, 0 for the newest) and measures them
+   * (`--toast-height`, and `--toast-frontmost-height` on the viewport). Collapsed, a toast behind is
+   * as tall as the front one, drawn a step narrower, and moved away from the edge so a strip of it
+   * shows past the toast in front (`--_shift`). Expanded, every toast takes its own height and sits a
+   * gap past the ones in front of it (`--toast-offset-y` is their height). `--_toward` is the way
+   * away from the edge: up for a stack at the bottom, down for one at the top.
+   */
+  .root {
+    --_toward: -1;
+    --_scale: max(0, 1 - var(--toast-index) * var(--fader-toast-stack-shrink));
+    --_shift: calc(
+      var(--toast-index) * var(--fader-toast-peek) + (1 - var(--_scale)) * var(--toast-frontmost-height, var(--toast-height, 0rem))
+    );
+
+    /* The extra scale and sideways travel of the fade in and out (see the states layer). */
+    --_grow: 1;
+    --_x: var(--toast-swipe-movement-x);
+    --_y: var(--toast-swipe-movement-y);
+    --_transform: translateX(var(--_x)) translateY(calc(var(--_y) + var(--_toward) * var(--_shift))) scale(calc(var(--_scale) * var(--_grow)));
+
+    /* The plate sits at the padding inset, concentric with the panel corner (as in Alert). */
+    --_pad: calc(var(--fader-radius-panel) - var(--fader-radius-control));
+    --_leading: 1.5;
+    --_plate-size: calc(var(--fader-font-size-body) * 2);
+
+    /* The icon plate, per tone: raised glass for a note, a status plate otherwise. */
+    --_plate: var(--fader-color-glass-raised);
+    --_plate-opaque: var(--fader-color-glass-raised-opaque);
+    --_plate-text: var(--fader-color-text);
+
+    position: absolute;
+    inset-block: auto 0;
+    inset-inline: 0;
+
+    /* The front toast paints over the ones behind it (inside the viewport's own stacking context). */
+    z-index: calc(var(--toast-index) * -1);
+
+    /* Unmeasured, the toast takes its natural height. */
+    block-size: var(--toast-frontmost-height, var(--toast-height));
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+    line-height: var(--_leading);
+    overflow-wrap: break-word;
+    cursor: default;
+
+    /* A press may start a swipe; it does not select the text. */
+    user-select: none;
+    transform: var(--_transform);
+    transform-origin: 50% 100%;
+
+    /*
+     * One ambient shadow, drawn by `::before` so that the toast's own `box-shadow` is free for the
+     * focus ring's edge (a toast takes focus). It covers the border box; an outer shadow only
+     * paints outside it.
+     */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--fader-border-width-hairline) * -1);
+      border-radius: inherit;
+      box-shadow: var(--fader-shadow-floating);
+      pointer-events: none;
+    }
+
+    /*
+     * Fills the gap to the toast in front while the stack is spread out, so the pointer does not
+     * leave the stack (and collapse it) on its way from one toast to the next. Only a toast behind
+     * another has it, and only then: the front toast leaves the page by the screen edge free.
+     */
+    &[data-expanded]:has(> .content[data-behind])::after {
+      content: '';
+    }
+
+    &::after {
+      position: absolute;
+      inset-block: 100% auto;
+      inset-inline: 0;
+      block-size: calc(var(--fader-toast-gap) + var(--fader-border-width-hairline) * 2);
+    }
+
+    /* Plates are 92 % opaque: they pass over any backdrop, so they are their own fallback. */
+    &[data-tone='success'] {
+      --_plate: var(--fader-color-plate-success);
+      --_plate-opaque: var(--fader-color-plate-success);
+      --_plate-text: var(--fader-color-plate-success-text);
+    }
+
+    &[data-tone='warning'] {
+      --_plate: var(--fader-color-plate-warning);
+      --_plate-opaque: var(--fader-color-plate-warning);
+      --_plate-text: var(--fader-color-plate-warning-text);
+    }
+
+    &[data-tone='danger'] {
+      --_plate: var(--fader-color-plate-danger);
+      --_plate-opaque: var(--fader-color-plate-danger);
+      --_plate-text: var(--fader-color-plate-danger-text);
+    }
+
+    &[data-expanded] {
+      --_scale: 1;
+      --_shift: calc(var(--toast-offset-y) + var(--toast-index) * var(--fader-toast-gap));
+
+      block-size: var(--toast-height);
+    }
+  }
+
+  /*
+   * Moving in the stack and changing height take the floating layer's time, after the shared fade
+   * (more specific than its `transition`). A toast being swiped follows the pointer: Base UI turns
+   * the transition off.
+   */
+  .viewport .root {
+    transition:
+      opacity var(--fader-duration-enter) var(--fader-easing-out),
+      transform var(--fader-duration-enter) var(--fader-easing-out),
+      block-size var(--fader-duration-enter) var(--fader-easing-out);
+  }
+
+  /* A stack at the top grows downwards: the toasts hang from the top edge, and the gap is above each. */
+  .viewport[data-placement^='top'] .root {
+    --_toward: 1;
+
+    inset-block: 0 auto;
+    transform-origin: 50% 0;
+
+    &::after {
+      inset-block: auto 100%;
+    }
+  }
+
+  /*
+   * The toast's parts, beside the icon, clipped to the toast while it is as short as the front one.
+   * Behind the front toast they fade out, so only its edge shows; they fade back in as the stack
+   * spreads out.
+   */
+  .content {
+    display: flex;
+    gap: var(--fader-space-3);
+    align-items: flex-start;
+    box-sizing: border-box;
+    block-size: 100%;
+    padding: var(--_pad);
+    border-radius: inherit;
+    overflow: hidden;
+    transition: opacity var(--fader-duration-enter) var(--fader-easing-out);
+  }
+
+  /* The tinted plate behind the status icon, with the glass rim (as in Alert). */
+  .icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--_plate-size);
+    block-size: var(--_plate-size);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--fader-radius-control);
+    background-color: var(--_plate);
+    color: var(--_plate-text);
+
+    & svg {
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+  }
+
+  /* The text column; its first line is centred on the plate. */
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--fader-space-1);
+    min-inline-size: 0;
+    padding-block-start: calc((var(--_plate-size) - 1em * var(--_leading)) / 2);
+  }
+
+  /* The close button takes the top-end corner: the text keeps clear of it. */
+  .content:has(.close) .body {
+    padding-inline-end: calc(var(--fader-control-block-size-sm) + var(--fader-space-1));
+  }
+
+  .title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: var(--fader-font-weight-title);
+    line-height: inherit;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--fader-color-text-muted);
+  }
+
+  .action {
+    align-self: flex-start;
+    margin-block-start: var(--fader-space-2);
+  }
+
+  /*
+   * A round ghost button at the padding inset, level with the plate. Placed on the toast, not on
+   * the clipped content box, so its ring is never cut. More specific than Button's own padding.
+   */
+  .content .close {
+    position: absolute;
+    inset-block-start: var(--_pad);
+    inset-inline-end: var(--_pad);
+    inline-size: var(--fader-control-block-size-sm);
+    padding: 0;
+  }
+}
+
+@layer fader.states {
+  .content[data-behind]:not([data-expanded]) {
+    opacity: 0;
+  }
+
+  /* Hidden once the provider's `limit` is reached; Base UI makes it inert until there is room. */
+  .root[data-limited] {
+    opacity: 0;
+  }
+
+  /* Two-tone ring; the toast's own box-shadow is free for its edge (the shadow is on `::before`). */
+  .root:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /*
+   * In: fades in while growing from slightly smaller, at its place in the stack. Out: the same,
+   * backwards and faster (the shared rules set the opacity and the shorter time). More specific than
+   * the shared scale, which would drop the toast's place in the stack.
+   */
+  .viewport .root:is([data-starting-style], [data-ending-style]) {
+    --_grow: var(--fader-scale-floating-enter);
+
+    transform: var(--_transform);
+  }
+
+  /* Swiped away: it carries on a little the way it was thrown as it fades. */
+  .viewport .root[data-ending-style][data-swipe-direction='right'] {
+    --_x: calc(var(--toast-swipe-movement-x) + 25%);
+  }
+
+  .viewport .root[data-ending-style][data-swipe-direction='left'] {
+    --_x: calc(var(--toast-swipe-movement-x) - 25%);
+  }
+
+  .viewport .root[data-ending-style][data-swipe-direction='down'] {
+    --_y: calc(var(--toast-swipe-movement-y) + 25%);
+  }
+
+  .viewport .root[data-ending-style][data-swipe-direction='up'] {
+    --_y: calc(var(--toast-swipe-movement-y) - 25%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewport .root,
+    .content {
+      transition: none;
+    }
+  }
+
+  /* Opaque plates when transparency is unwanted or the blur is not supported (the glass is shared). */
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --_plate: var(--_plate-opaque);
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root {
+      --_plate: var(--_plate-opaque);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .root {
+      --_plate: var(--_plate-opaque);
+    }
+
+    .icon {
+      border-color: currentcolor;
+    }
+  }
+}

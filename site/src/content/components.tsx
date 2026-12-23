@@ -1017,6 +1017,58 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'toast',
+    name: 'Toast',
+    folder: 'Toast',
+    base: { name: 'Toast', slug: 'toast' },
+    description: 'Short messages on floating glass at an edge of the screen that go away by themselves, with a status icon, an optional action and a close button.',
+    hero: { id: 'toast/default', title: 'Default' },
+    usage: 'toast/usage',
+    examples: [
+      {
+        id: 'toast/tones',
+        title: 'Tones',
+        description:
+          'The toast’s `type` picks the tone: `success`, `warning` and `danger` put their icon on that status’s plate; any other type, or none, is a neutral note. Press several: they pile up, and spread out under the pointer.',
+      },
+      {
+        id: 'toast/with-action',
+        title: 'With an action',
+        description: '`actionProps` gives `Toast.Action` its label and handler. The action does not close the toast by itself: call `close(id)` when it should.',
+      },
+      {
+        id: 'toast/placement',
+        title: 'Placement',
+        description: '`placement` on the viewport: `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center` or `bottom-end` (default). A stack at the top grows downwards.',
+      },
+      {
+        id: 'toast/outside-react',
+        title: 'From outside React',
+        description: 'A manager from `Toast.createManager()`, given to the provider, adds toasts from code that is not a component.',
+      },
+    ],
+    accessibility: [
+      'The viewport is a polite live region named “Notifications” (rename it with `aria-label`): screen readers read each toast as it arrives, without moving focus. Each toast is a `dialog` named by its title and described by its description.',
+      <>
+        <Kbd>F6</Kbd> moves focus into the stack and back to where it was; <Kbd>Tab</Kbd> goes through the toasts and their buttons, and <Kbd>Esc</Kbd> closes the focused toast.
+      </>,
+      'While the pointer is over the stack or the keyboard is in it, the stack spreads out and every timer stops; they also stop while the window is in the background. Give a toast with an action a longer `timeout` (the Undo example stays 8 s), and one that needs an answer `timeout: 0`, so it waits.',
+      'A status toast’s icon is named by its status (“Success”, “Warning”, “Error”); `iconLabel` on `Toast.Root` translates it, or hides it when the title already says it. Each tone also has its own icon shape.',
+      'The close button is named “Close” (pass a translation as `aria-label`). While the stack is collapsed Base UI hides it from assistive technology, so the toast is read without it, and it leaves the tab order until focus is in the stack.',
+      'Swiping is never the only way to dismiss: the close button, Escape and the timeout do the same. Under reduced motion toasts appear, move and disappear at once.',
+    ],
+    notes: [
+      'Render one `Toast.Root` per toast of `Toast.useManager().toasts`, with the toast and its id as `key`. Without children, `Toast.Title` and `Toast.Description` show the toast’s `title` and `description`, and render nothing when there is none.',
+      'A toast leaves after `timeout` ms (5000 by default, set on the provider or per toast). The provider shows `limit` toasts at once (3); older ones hide until there is room.',
+      'A toast is swiped away towards the edge its stack sits against, or towards the side it is aligned to; `swipeDirection` on `Toast.Root` changes that.',
+      '`priority: \'high\'` makes Base UI announce a toast at once, as an alert; it has no look of its own. Base UI also hides a high-priority toast from assistive technology until focus is in the stack, which accessibility checkers report while it is focusable: use it only for what cannot wait.',
+      'Not covered: toasts anchored to an element, and styles for Base UI’s `promise()` loading state (it adds a toast with `type: \'loading\'`, which shows as a neutral note).',
+      'In a right-to-left app, wrap the viewport in Base UI’s `DirectionProvider`: the sides a toast is swiped towards follow it, not the `dir` attribute, and the portal takes the viewport out of any `dir` container (the provider’s direction is carried over to it).',
+      'A press on a toast may start a swipe, so its text cannot be selected. Put anything the reader may need to copy, such as an error’s details, somewhere that stays.',
+      'For a message that stays in the page, use `Alert`.',
+    ],
+  },
+  {
     slug: 'toggle',
     name: 'Toggle',
     folder: 'Toggle',
