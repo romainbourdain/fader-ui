@@ -1,0 +1,311 @@
+/*
+ * The hinge's thickness, registered as a length so it is computed once, from the root's font size,
+ * and inherited as is: the character uses it under its own, larger font size.
+ */
+@property --_flip-clock-hinge {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer fader.components {
+  /*
+   * The display is sized from its font size (flip-clock spec, *Visual description*): a tile is about
+   * 1.4em tall and two thirds as wide, and every other length is a ratio of the tile. Consumers
+   * resize it with `font-size`.
+   */
+  .root {
+    --_tile-w: var(--fader-flip-clock-tile-inline-size);
+    --_tile-h: var(--fader-flip-clock-tile-block-size);
+    --_radius: calc(var(--_tile-w) / 10);
+    --_flip-clock-hinge: calc(var(--_tile-h) / 30);
+    --_inset: calc(var(--_tile-w) / 6);
+    --_bezel: calc(var(--_tile-w) / 5);
+
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    font-size: var(--fader-flip-clock-font-size);
+  }
+
+  /* The value as text, for assistive technology only (and the polite live region, when there is one). */
+  .text {
+    position: absolute;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  /*
+   * The bezel: a thick, rounded ink frame (ink in both themes, like every display) with a lighter rim
+   * along its top and a short drop shadow, so the display reads as an object on any surface.
+   */
+  .bezel {
+    display: inline-flex;
+    padding: var(--_bezel);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-ink-rim);
+    border-radius: calc(var(--_radius) + var(--_inset) + var(--_bezel));
+    background-color: var(--fader-color-ink-face);
+    background-image: linear-gradient(180deg, var(--fader-color-ink-face-top), var(--fader-color-ink-face));
+    box-shadow: var(--fader-shadow-raised-low);
+  }
+
+  /*
+   * The well: a deep recess of near-black display glass holding the flaps, its corners concentric
+   * with the tiles'. Groups are about a third of a tile apart, with the separator in that gap.
+   */
+  .well {
+    position: relative;
+    display: flex;
+    padding: var(--_inset);
+    border-radius: calc(var(--_radius) + var(--_inset));
+    background-color: var(--fader-color-display-glass);
+    box-shadow: var(--fader-shadow-sunken-deep);
+
+    /* The glass front: a faint reflection band over the upper third of the window, in front of the flaps. */
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      border-radius: inherit;
+      background-image: linear-gradient(180deg, var(--fader-color-display-reflection), transparent 33%);
+      pointer-events: none;
+    }
+  }
+
+  .group {
+    display: flex;
+    gap: calc(var(--_tile-w) / 12);
+  }
+
+  /*
+   * A tile: two printed halves split by the hinge, a thin dark line (the tile's own colour showing
+   * between them). It casts a short shadow into the well. The perspective gives the flaps depth.
+   */
+  .tile {
+    position: relative;
+    flex: none;
+    inline-size: var(--_tile-w);
+    block-size: var(--_tile-h);
+    border-radius: var(--_radius);
+    background-color: var(--fader-color-display-glass);
+    box-shadow: var(--fader-shadow-raised-low);
+    perspective: calc(var(--_tile-h) * 4);
+  }
+
+  /*
+   * A half: ink, the upper one a little lighter with a faint rim along its top, the lower one fading
+   * darker towards the bottom with a hairline highlight just under the hinge.
+   */
+  .half {
+    position: absolute;
+    inset-inline: 0;
+    box-sizing: border-box;
+    block-size: calc(50% - var(--_flip-clock-hinge) / 2);
+    overflow: hidden;
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-ink-rim);
+    color: var(--fader-color-ink-text);
+
+    &[data-half='top'] {
+      inset-block-start: 0;
+      border-start-start-radius: var(--_radius);
+      border-start-end-radius: var(--_radius);
+      background-color: var(--fader-color-ink-face-top);
+      transform-origin: 50% calc(100% + var(--_flip-clock-hinge) / 2);
+    }
+
+    &[data-half='bottom'] {
+      inset-block-end: 0;
+      border-end-start-radius: var(--_radius);
+      border-end-end-radius: var(--_radius);
+      background-color: var(--fader-color-ink-face);
+      background-image: linear-gradient(180deg, var(--fader-color-ink-face), var(--fader-color-ink-wall) 160%);
+      transform-origin: 50% calc(var(--_flip-clock-hinge) / -2);
+    }
+  }
+
+  /*
+   * The character: heavy, tabular, in the palest cream, about 1em tall (0.7 of the tile), centred on
+   * the whole tile. Each half shows its own part of it, so the hinge line crosses it.
+   */
+  .glyph {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: calc(200% + var(--_flip-clock-hinge));
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-flip-clock-glyph-size);
+    font-weight: var(--fader-font-weight-display);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+
+    [data-half='top'] > & {
+      inset-block-start: 0;
+    }
+
+    [data-half='bottom'] > & {
+      inset-block-end: 0;
+    }
+  }
+
+  /*
+   * A separator: decorative lights in the pixel orange with a small halo, a tenth of a tile across,
+   * at one and two thirds of the tile's height for ":", low for ".". It never blinks.
+   */
+  .separator {
+    position: relative;
+    flex: none;
+    inline-size: calc(var(--_tile-w) / 3);
+    block-size: var(--_tile-h);
+  }
+
+  .light {
+    position: absolute;
+    inset-block-start: calc(100% / 3);
+    inset-inline-start: 50%;
+    inline-size: calc(var(--_tile-w) / 10);
+    block-size: calc(var(--_tile-w) / 10);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-light-pixel-orange);
+    box-shadow: var(--fader-shadow-glow);
+    color: var(--fader-color-light-pixel-orange);
+    translate: -50% -50%;
+
+    & + & {
+      inset-block-start: calc(100% * 2 / 3);
+    }
+
+    [data-kind='dot'] > & {
+      inset-block-start: 82%;
+    }
+  }
+
+  /*
+   * A flip (visual-language *Motion*, Split-flap digit): the old upper half falls forward around the
+   * hinge, accelerating and darkening as it turns away from the light; then the new lower half lands
+   * over the old one with a slight settle, brightening as it comes down. Each takes half the flip.
+   * Several tiles stagger leftwards from the rightmost by a fifth of a flip each (--_order).
+   */
+  .flap {
+    --_delay: calc(var(--_order) * var(--fader-duration-flap) / 5);
+
+    backface-visibility: hidden;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+    }
+
+    &[data-half='top'] {
+      animation: fall calc(var(--fader-duration-flap) / 2) var(--fader-easing-flap-fall) var(--_delay) both;
+
+      &::after {
+        animation: darken calc(var(--fader-duration-flap) / 2) var(--fader-easing-flap-fall) var(--_delay) both;
+      }
+    }
+
+    &[data-half='bottom'] {
+      animation: land calc(var(--fader-duration-flap) / 2) var(--fader-easing-flap-land) calc(var(--_delay) + var(--fader-duration-flap) / 2) both;
+
+      &::after {
+        animation: brighten calc(var(--fader-duration-flap) / 2) var(--fader-easing-out) calc(var(--_delay) + var(--fader-duration-flap) / 2) both;
+      }
+    }
+  }
+
+  @keyframes fall {
+    from {
+      transform: rotateX(0deg);
+    }
+
+    to {
+      transform: rotateX(-90deg);
+    }
+  }
+
+  @keyframes land {
+    from {
+      transform: rotateX(90deg);
+    }
+
+    to {
+      transform: rotateX(0deg);
+    }
+  }
+
+  @keyframes darken {
+    from {
+      background-color: transparent;
+    }
+
+    to {
+      background-color: var(--fader-color-flap-shade);
+    }
+  }
+
+  @keyframes brighten {
+    from {
+      background-color: var(--fader-color-flap-shade);
+    }
+
+    to {
+      background-color: transparent;
+    }
+  }
+}
+
+@layer fader.states {
+  /*
+   * Reduced motion: the new character replaces the old one at once, with no rotation and no stagger.
+   * The component already skips the flip; this removes the flaps if one is drawn anyway.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .flap {
+      display: none;
+    }
+  }
+
+  /*
+   * Forced colours (flip-clock spec, *Accessibility*): no shading, glass or glow. Each half keeps a
+   * system-colour border, so the tile's outline and the hinge stay visible; characters and the
+   * separator lights take the system text colour.
+   */
+  @media (forced-colors: active) {
+    .bezel,
+    .well,
+    .tile,
+    .half,
+    .light {
+      forced-color-adjust: none;
+      background-color: var(--fader-color-forced-canvas);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .bezel {
+      border-color: transparent;
+    }
+
+    .well {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+    }
+
+    .well::after,
+    .flap::after {
+      content: none;
+    }
+
+    .half {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+      color: var(--fader-color-forced-canvas-text);
+    }
+
+    .light {
+      background-color: var(--fader-color-forced-canvas-text);
+    }
+  }
+}
