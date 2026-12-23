@@ -27,8 +27,8 @@ const square = (code: string) => Array.from({ length: 4 }, () => code.repeat(4))
  * Advances fake time in small slices, each in its own act(), so the timer each frame schedules after
  * it renders is in place before time moves on.
  */
-function wait(ms: number) {
-  for (let left = ms; left > 0; left -= 10) act(() => vi.advanceTimersByTime(Math.min(10, left)));
+function wait(ms: number, slice = 10) {
+  for (let left = ms; left > 0; left -= slice) act(() => vi.advanceTimersByTime(Math.min(slice, left)));
 }
 
 function mockReducedMotion(matches: boolean) {
@@ -107,25 +107,26 @@ describe('DotMatrix', () => {
   it('scrolls one column per step from the inline end and stops at the start', () => {
     vi.useFakeTimers();
     const text = 'Scrolling text';
-    const { unmount } = render(<DotMatrix text={text} scroll />);
-    expect(litSpan(60)[1]).toBe(59);
-    const first = litSpan(60)[0];
+    const { unmount } = render(<DotMatrix columns={20} text={text} scroll />);
+    expect(litSpan(20)[1]).toBe(19);
+    const first = litSpan(20)[0];
     wait(70);
-    expect(litSpan(60)[0]).toBe(first - 1);
-    wait(60_000);
+    expect(litSpan(20)[0]).toBe(first - 1);
+    // 20 columns + 83 for the text: about seven seconds at 15 columns a second, one step per slice.
+    wait(8000, 70);
     expect(root().hasAttribute('data-ended')).toBe(true);
-    expect(litSpan(60)[0]).toBe(0);
+    expect(litSpan(20)[0]).toBe(0);
     unmount();
 
     render(
       <DirectionProvider direction="rtl">
-        <DotMatrix text={text} scroll />
+        <DotMatrix columns={20} text={text} scroll />
       </DirectionProvider>,
     );
-    const [start, end] = litSpan(60);
+    const [start, end] = litSpan(20);
     expect(start).toBe(0);
     wait(70);
-    expect(litSpan(60)[1]).toBe(end + 1);
+    expect(litSpan(20)[1]).toBe(end + 1);
   });
 
   // Invariant: under reduced motion the screen shows the final frame at once and stays still, with

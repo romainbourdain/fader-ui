@@ -152,7 +152,8 @@ const frameDurationOf = (frame: DotMatrixBitmap | DotMatrixFrame, fallback: numb
   'bitmap' in frame && frame.duration != null ? frame.duration : fallback;
 
 function textSequence(text: string, columns: number, rows: number, align: DotMatrixAlign, scroll: boolean, rtl: boolean, code: Code): Sequence {
-  const key = `text:${columns}x${rows}:${align}:${scroll}:${rtl}:${code}:${text}`;
+  // Playback starts again when the text or the grid changes, not on a colour or alignment change.
+  const key = `text:${columns}x${rows}:${scroll}:${text}`;
   const still = (lines: readonly (readonly string[])[], alignment: DotMatrixAlign) => ({
     picture: stillText(lines, columns, rows, alignment, rtl, code),
     invalid: [],

@@ -291,6 +291,57 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'dot-matrix',
+    name: 'DotMatrix',
+    folder: 'DotMatrix',
+    description: 'A small pixel screen behind dark glass that spells a short text in fader-ui’s own pixel font, or shows pixel art, still or animated: a status word, a counter, a face, a tiny chart.',
+    hero: { id: 'dot-matrix/default', title: 'Default' },
+    usage: 'dot-matrix/usage',
+    examples: [
+      { id: 'dot-matrix/tones', title: 'Tones', description: 'Text lights in one display colour per screen: pale yellow (default), orange or lilac.', stack: true },
+      { id: 'dot-matrix/alignment', title: 'Alignment', description: '`align` puts lines at the start (default), the centre or the end; a right-to-left container mirrors it. Text is centred vertically.', stack: true },
+      {
+        id: 'dot-matrix/lines',
+        title: 'Lines and overflow',
+        description: 'Line breaks stack lines 10 rows apart while `rows` allow. Text wider than the screen is clipped at the end, its last visible glyph replaced by a three-pixel ellipsis; extra lines are dropped the same way.',
+        stack: true,
+      },
+      {
+        id: 'dot-matrix/pixel-art',
+        title: 'Pixel art',
+        description: '`bitmap` takes one string per row: `.` unlit, `y`, `o` and `l` for yellow, orange and lilac. A smaller bitmap is centred, a larger one clipped. Any other character is drawn unlit and warned about in development.',
+      },
+      {
+        id: 'dot-matrix/animation',
+        title: 'Animation',
+        description: '`frames` play in order, each for `frameDuration` (150 ms) or its own `duration`, once (stopping on the last frame) or with `loop`. `playing` pauses and resumes; `frame` pins one frame.',
+      },
+      {
+        id: 'dot-matrix/scrolling',
+        title: 'Scrolling text',
+        description: 'With `scroll`, text wider than the screen enters from the inline end at about 15 columns a second, on one line, and stops at its start position (or loops).',
+      },
+      { id: 'dot-matrix/sizes', title: 'Sizes', description: '`medium` (default) and `large`, twice the pixel pitch. In a narrower container the screen scales down as a whole.', stack: true },
+      {
+        id: 'dot-matrix/with-real-text',
+        title: 'With real text',
+        description: 'Pixel text cannot be resized, so essential content also appears as real text; mark the screen `decorative` so it is not read twice.',
+      },
+    ],
+    accessibility: [
+      'It is presentational: not focusable, and the pointer passes through it. To make it clickable, put it inside a `Button`, which gives the name, the focus and the keyboard.',
+      'Text is present as visually hidden real text, read in place, once, even while it scrolls or is clipped; the pixels are hidden.',
+      'Pixel art is an image: the types require `aria-label` or `aria-labelledby` (describe the picture or the whole animation, not each frame), unless it is `decorative`.',
+      'Playback that runs longer than five seconds (looping, or a scrolling sentence) needs a visible control that drives `playing` (WCAG 2.2.2). Under reduced motion the screen shows the final frame and stays still.',
+      'A large screen is limited to three changes a second while the changing area could flash (WCAG 2.3.1). It is not a live region; add `aria-live="polite"` if its text is a status message.',
+      'Under forced colours, lit pixels use the system text colour on the system background.',
+    ],
+    notes: [
+      'The pixel font covers printable ASCII and a few symbols (arrows, check, cross, heart, note, bullet, degree); anything else shows a hollow box. Glyphs keep their left-to-right order in a right-to-left container.',
+      'There are no brightness levels, round dots, images or fonts to load, and no vertical or multi-line scrolling.',
+    ],
+  },
+  {
     slug: 'dropdown-menu',
     name: 'DropdownMenu',
     folder: 'DropdownMenu',
