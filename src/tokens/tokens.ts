@@ -312,6 +312,11 @@ export const base = {
   // The shade a flap takes as it turns away from the light (flip-clock spec, *Motion*). Flaps are ink
   // in both themes, so one value; decorative and only seen mid-flip, so no contrast pair.
   'color-flap-shade': 'rgb(0 0 0 / 55%)',
+  // Dot matrix (dot-matrix spec, *Data model*): the distance between pixel centres. A pixel is three
+  // quarters of it and the gap a quarter, whole CSS pixels at both sizes. Medium puts a capital (seven
+  // rows) at about one and a half to two times body text; large is twice the pitch.
+  'dot-matrix-pitch': '0.25rem',
+  'dot-matrix-pitch-large': '0.5rem',
 
   // The dish across a fader cap's face: a soft darker band (the cap is cream in both themes).
   'color-cap-dish': 'rgb(90 70 40 / 24%)',
@@ -563,6 +568,9 @@ export const light = {
   // A lit Led: the lens's recess shadow kept under its top edge, then the halo (led spec, *Socket*).
   'shadow-glow-lens':
     'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%), 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent)',
+  // A lit dot-matrix pixel (dot-matrix spec, *Visual description*): a short halo in em, so it scales
+  // with the pixel (the pixel sets its font-size to its own size). It bleeds into the gaps around it.
+  'shadow-glow-pixel': '0 0 0.5em currentcolor, 0 0 1.25em color-mix(in srgb, currentcolor 35%, transparent)',
   // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
   // is the outline). Its spread is computed from the ring's tokens where the theme is declared, so
   // they move together when overridden there; an override of focus-gap or border-width-focus
@@ -690,6 +698,7 @@ export const dark = {
   'shadow-lens': 'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%)',
   'shadow-glow-lens':
     'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
+  'shadow-glow-pixel': '0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent)',
   'shadow-focus-edge':
     '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies Record<keyof typeof light, string>;

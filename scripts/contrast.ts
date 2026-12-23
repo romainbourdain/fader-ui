@@ -205,6 +205,16 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     ratio: contrast(reflected('color-light-pixel-orange'), reflected('color-display-glass')),
     min: 3,
   });
+  // Dot matrix (dot-matrix spec, *Accessibility*). Any display colour may light text, so each reaches
+  // 4.5:1 against an unlit pixel (display cell) and the glass, also under the reflection band, which
+  // lightens the unlit cell more than it does the light. Art pixels need 3:1, which this covers.
+  for (const pixel of ['yellow', 'orange', 'lilac']) {
+    add('Dot matrix', `light-pixel-${pixel} against an unlit pixel (display cell)`, [`color-light-pixel-${pixel}`], ['color-display-cell'], 4.5);
+    for (const behind of ['color-display-cell', 'color-display-glass']) {
+      const ratio = contrast(reflected(`color-light-pixel-${pixel}`), reflected(behind));
+      pairs.push({ group: 'Dot matrix', theme, label: `light-pixel-${pixel} against ${behind.slice(6)}, both under the reflection band`, ratio, min: 4.5 });
+    }
+  }
   return pairs;
 }
 
