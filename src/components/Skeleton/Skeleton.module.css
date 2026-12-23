@@ -1,0 +1,98 @@
+@layer fader.components {
+  /*
+   * Glass register (visual-language, *Catalogue mapping*): a quiet shape set into the surface. It
+   * is the text it stands in for, ghosted: the muted text colour of the surface it sits on (which a
+   * card provides through --fader-color-text-muted-current), mostly transparent. So it reads on any
+   * surface, glass, the canvas or a module of any material, and a module looks the same in both
+   * themes, where one glass tint would turn into a pale or a black patch on some of them. No blur
+   * and no edge: it is a stand-in, not an empty field.
+   */
+  .root {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    inline-size: 100%;
+    background-color: color-mix(
+      in srgb,
+      var(--fader-color-text-muted-current) calc(var(--fader-opacity-skeleton) * 100%),
+      transparent
+    );
+
+    /* One line of text: a bar about as tall as the letters, centred in the line box it replaces. */
+    &[data-shape='text'] {
+      --_bar: 0.75em;
+
+      block-size: var(--_bar);
+      margin-block: calc((1lh - var(--_bar)) / 2);
+      border-radius: var(--fader-radius-pill);
+    }
+
+    /* An image or a panel: concentric with a card's padding, like the fields the card is sized for. */
+    &[data-shape='block'] {
+      aspect-ratio: 16 / 9;
+      border-radius: var(--fader-radius-control);
+    }
+
+    &[data-shape='circle'] {
+      flex-shrink: 0;
+      inline-size: var(--fader-control-block-size-md);
+      aspect-ratio: 1;
+      border-radius: 50%;
+    }
+
+    /*
+     * The sweep (visual-language, *Motion*): a faint light band crosses the shape along the inline
+     * axis, then pauses, about every 1.5 s. It moves its inline start, so it runs the other way in a
+     * right-to-left container. Soft light lightens the shape by a similar small step on any surface,
+     * where a plain white band would glare on a dark module and vanish on a pale one.
+     */
+    &::after {
+      --_band: 50%;
+
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(-1 * var(--_band));
+      inline-size: var(--_band);
+      background-image: linear-gradient(90deg, transparent, var(--fader-color-skeleton-sweep), transparent);
+      mix-blend-mode: soft-light;
+      animation: sweep var(--fader-duration-sweep) var(--fader-easing-out) infinite;
+    }
+  }
+
+  /* Two thirds of the loop to cross, then a rest at the far end, out of sight. */
+  @keyframes sweep {
+    0% {
+      inset-inline-start: calc(-1 * var(--_band));
+    }
+
+    67%,
+    100% {
+      inset-inline-start: 100%;
+    }
+  }
+}
+
+@layer fader.states {
+  /* Reduced motion: the shape stands still, without the band. */
+  @media (prefers-reduced-motion: reduce) {
+    .root::after {
+      display: none;
+    }
+  }
+
+  /*
+   * Forced colours drop background colours, which would hide the shape: it is filled with the
+   * system's grey text colour instead, still and without the band.
+   */
+  @media (forced-colors: active) {
+    .root {
+      forced-color-adjust: none;
+      background-color: var(--fader-color-forced-gray-text);
+    }
+
+    .root::after {
+      display: none;
+    }
+  }
+}
