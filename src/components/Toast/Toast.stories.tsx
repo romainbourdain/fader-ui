@@ -10,14 +10,15 @@ type Seed = Parameters<ReturnType<typeof Toast.useManager>['add']>[0];
 // The stories portal their viewport into the story itself rather than into <body>, so the visual
 // tests' axe run (which only checks the story root) also checks the toasts, and the screenshot (of
 // the story root) shows them. The stage has layout containment, which makes it the box the fixed
-// viewport is placed in: a small stand-in for the screen. Apps keep the default.
+// viewport is placed in: a small stand-in for the screen. It clips what crosses its edge (the toasts'
+// shadow), which otherwise rendered one row differently from run to run. Apps keep the default.
 const StageContext = createContext<RefObject<HTMLDivElement | null> | null>(null);
 
 function Stage({ children, blockSize = '18rem', style }: { children: ReactNode; blockSize?: string; style?: CSSProperties }) {
   const ref = useRef<HTMLDivElement>(null);
   return (
     <StageContext value={ref}>
-      <div style={{ position: 'relative', contain: 'layout', blockSize, ...style }}>
+      <div style={{ position: 'relative', contain: 'layout', blockSize, overflow: 'clip', ...style }}>
         {/* The page behind the toasts, so the glass has something to frost. */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', padding: '1rem' }}>
           {['Drums', 'Bass', 'Keys'].map((name) => (

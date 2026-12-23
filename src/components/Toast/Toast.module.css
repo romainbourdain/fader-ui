@@ -102,10 +102,14 @@
 
     /*
      * Fills the gap to the toast in front while the stack is spread out, so the pointer does not
-     * leave the stack (and collapse it) on its way from one toast to the next.
+     * leave the stack (and collapse it) on its way from one toast to the next. Only a toast behind
+     * another has it, and only then: the front toast leaves the page by the screen edge free.
      */
-    &::after {
+    &[data-expanded]:has(> .content[data-behind])::after {
       content: '';
+    }
+
+    &::after {
       position: absolute;
       inset-block: 100% auto;
       inset-inline: 0;

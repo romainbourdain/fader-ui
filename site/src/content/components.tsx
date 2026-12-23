@@ -1052,7 +1052,7 @@ export const components: ComponentDoc[] = [
       <>
         <Kbd>F6</Kbd> moves focus into the stack and back to where it was; <Kbd>Tab</Kbd> goes through the toasts and their buttons, and <Kbd>Esc</Kbd> closes the focused toast.
       </>,
-      'While the pointer is over the stack or the keyboard is in it, the stack spreads out and every timer stops; they also stop while the window is in the background. Give a toast that asks for an answer `timeout: 0`, so it waits.',
+      'While the pointer is over the stack or the keyboard is in it, the stack spreads out and every timer stops; they also stop while the window is in the background. Give a toast with an action a longer `timeout` (the Undo example stays 8 s), and one that needs an answer `timeout: 0`, so it waits.',
       'A status toast’s icon is named by its status (“Success”, “Warning”, “Error”); `iconLabel` on `Toast.Root` translates it, or hides it when the title already says it. Each tone also has its own icon shape.',
       'The close button is named “Close” (pass a translation as `aria-label`). While the stack is collapsed Base UI hides it from assistive technology, so the toast is read without it, and it leaves the tab order until focus is in the stack.',
       'Swiping is never the only way to dismiss: the close button, Escape and the timeout do the same. Under reduced motion toasts appear, move and disappear at once.',
@@ -1063,7 +1063,8 @@ export const components: ComponentDoc[] = [
       'A toast is swiped away towards the edge its stack sits against, or towards the side it is aligned to; `swipeDirection` on `Toast.Root` changes that.',
       '`priority: \'high\'` makes Base UI announce a toast at once, as an alert; it has no look of its own. Base UI also hides a high-priority toast from assistive technology until focus is in the stack, which accessibility checkers report while it is focusable: use it only for what cannot wait.',
       'Not covered: toasts anchored to an element, and styles for Base UI’s `promise()` loading state (it adds a toast with `type: \'loading\'`, which shows as a neutral note).',
-      'In a right-to-left app, wrap the viewport in Base UI’s `DirectionProvider` so that `start` and `end` follow the reading direction once the portal has moved it to `<body>`.',
+      'In a right-to-left app, wrap the viewport in Base UI’s `DirectionProvider`: the sides a toast is swiped towards follow it, not the `dir` attribute, and the portal takes the viewport out of any `dir` container (the provider’s direction is carried over to it).',
+      'A press on a toast may start a swipe, so its text cannot be selected. Put anything the reader may need to copy, such as an error’s details, somewhere that stays.',
       'For a message that stays in the page, use `Alert`.',
     ],
   },
