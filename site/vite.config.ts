@@ -17,7 +17,14 @@ export default defineConfig({
   root,
   base: './',
   plugins: [react(), propsPlugin(resolve(root, '../src/components'))],
-  resolve: { alias: { 'fader-ui': resolve(root, '../src/index.ts') } },
+  resolve: {
+    // `fader-ui/styles.css` is imported on its own, as consumers do: the bare `fader-ui` import's own CSS import
+    // is dropped from the production bundle, because package.json marks only CSS files as having side effects.
+    alias: [
+      { find: /^fader-ui$/, replacement: resolve(root, '../src/index.ts') },
+      { find: /^fader-ui\/styles\.css$/, replacement: resolve(root, '../src/styles/index.css') },
+    ],
+  },
   css: { modules: { generateScopedName: scopedName } },
   server: { port: 6007, fs: { allow: [resolve(root, '..')] } },
   build: { outDir: resolve(root, '../site-dist'), emptyOutDir: true },

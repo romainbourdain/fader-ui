@@ -1,6 +1,6 @@
 import { Card } from 'fader-ui';
 
-const tones = ['cream', 'ink', 'orange', 'lilac'] as const;
+const tones = ['cream', 'ink', 'teal', 'coral', 'orange', 'lilac'] as const;
 
 export default function CardModuleTones() {
   return (

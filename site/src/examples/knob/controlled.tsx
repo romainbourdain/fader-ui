@@ -1,4 +1,4 @@
-import { Knob } from 'fader-ui';
+import { Button, Knob } from 'fader-ui';
 import { useState } from 'react';
 
 const side = (value: number) => (value === 0 ? 'Centre' : `${Math.abs(value)} ${value < 0 ? 'left' : 'right'}`);
@@ -12,9 +12,9 @@ export default function KnobControlled() {
         <Knob.Label>Pan</Knob.Label>
         <Knob.Value />
       </Knob.Root>
-      <button type="button" onClick={() => setPan(0)}>
+      <Button size="sm" onClick={() => setPan(0)}>
         Centre
-      </button>
+      </Button>
     </div>
   );
 }

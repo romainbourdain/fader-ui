@@ -12,6 +12,8 @@ export interface ExampleDoc {
 export interface ComponentDoc {
   slug: string;
   name: string;
+  /** Other components the library exports that this page documents, such as `Radio` on the RadioGroup page. */
+  alsoExports?: string[];
   /** One sentence, shown under the title. */
   description: string;
   /** The folder in `src/components/`, whose props the API tables list. */

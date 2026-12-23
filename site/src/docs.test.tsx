@@ -15,7 +15,7 @@ describe('the docs cover the library', () => {
   // Breaking change: exporting a new component from src/index.ts and forgetting the docs.
   // Only this test: the build and the other tests do not look at the docs' content.
   it('has a page for every exported component, with its usage, examples and props', () => {
-    expect(components.map((c) => c.name).sort()).toEqual([...exportedComponents].sort());
+    expect(components.flatMap((c) => [c.name, ...(c.alsoExports ?? [])]).sort()).toEqual([...exportedComponents].sort());
     for (const doc of components) {
       for (const id of [doc.usage, doc.hero.id, ...doc.examples.map((e) => e.id)]) expect(exampleIds, `${doc.name}: ${id}`).toContain(id);
       expect(fader[doc.folder]?.length, `${doc.name} has an API table`).toBeGreaterThan(0);

@@ -5,6 +5,93 @@ import type { ComponentDoc } from './types.ts';
 // Examples are files in src/examples/<component>/, and each page needs a `<component>/usage` one.
 export const components: ComponentDoc[] = [
   {
+    slug: 'accordion',
+    name: 'Accordion',
+    folder: 'Accordion',
+    base: { name: 'Accordion', slug: 'accordion' },
+    description: 'A stack of rows that each show or hide a section of content, with a turning chevron and panels that open by height.',
+    hero: { id: 'accordion/default', title: 'Default' },
+    usage: 'accordion/usage',
+    examples: [
+      { id: 'accordion/multiple', title: 'Multiple', description: 'With `multiple`, several items stay open. `value` and `defaultValue` list the open items’ values.' },
+      { id: 'accordion/disabled', title: 'Disabled item', description: 'A disabled item fades and cannot be opened; the others still work. `disabled` on the root locks every item.' },
+      {
+        id: 'accordion/on-glass',
+        title: 'On glass',
+        description: 'On a glass card, the usual home of an accordion. Here the card’s title is an `h3`, so each `Accordion.Header` renders an `h4`.',
+      },
+    ],
+    accessibility: [
+      <>
+        Each trigger is a button with <code>aria-expanded</code> and <code>aria-controls</code>, inside a heading (an <code>h3</code> by default; pass <code>render</code> to change the level).{' '}
+        <Kbd>Tab</Kbd> moves from trigger to trigger, and <Kbd>Space</Kbd> or <Kbd>Enter</Kbd> opens and closes its panel.
+      </>,
+      'An open panel is a `region` named by its trigger.',
+      'The trigger’s text is its accessible name. The chevron is hidden from assistive technology; it turns when the panel opens, and the content shows, so the state is not carried by colour.',
+      'Under reduced motion, panels open and close at once.',
+    ],
+    notes: [
+      'The arrow keys do not move between triggers: Base UI follows the current APG accordion guidance, which dropped that roving focus.',
+      '`keepMounted` keeps closed panels in the DOM. `hiddenUntilFound` lets the browser’s find in page open the panel that holds a match.',
+      'There are no sizes, variants or custom icon. For a single section, use `Collapsible`.',
+    ],
+  },
+  {
+    slug: 'alert',
+    name: 'Alert',
+    folder: 'Alert',
+    description: 'A message that stays in the page: a glass surface with a status icon on a tinted plate, a title, a description and optional actions.',
+    hero: { id: 'alert/default', title: 'Default' },
+    usage: 'alert/usage',
+    examples: [
+      { id: 'alert/tones', title: 'Tones', description: 'Each tone has its own icon shape, and each title says its status in words, so colour is never the only cue.' },
+      {
+        id: 'alert/with-actions',
+        title: 'With actions',
+        description:
+          '`Alert.Actions` puts a row of buttons under the text. This alert stands for one shown in response to something, so it has `role="status"`, stays mounted and changes its text when you try again.',
+      },
+      { id: 'alert/title-only', title: 'Title only', description: 'A title alone is centred on the icon’s plate.' },
+      { id: 'alert/custom-icon', title: 'Custom icon', description: '`icon` replaces the tone’s glyph with your own inline SVG, drawn in `currentColor`. It stays on the tone’s plate.' },
+    ],
+    accessibility: [
+      'It has no live-region role by default, so a message that is already there when the page loads is not announced over everything else.',
+      'When you show or change one in response to something, pass `role="status"` (read once the screen reader is idle), keep it mounted and change its content. Use `role="alert"` only for an urgent message: it interrupts, and is read even when inserted.',
+      'The icon is an image named by `iconLabel`, read before the title. By default that is the status in English (`Success`, `Warning`, `Error`; none for `neutral`): pass a translation, or `iconLabel=""` to hide the icon when the title already says the status.',
+      'Each tone has its own icon shape. Say the status in the title too (“Recording stopped”).',
+    ],
+    notes: [
+      'It is not a dialog and does not go away by itself. There is no close button: put a `Button` in `Alert.Actions` when the person can dismiss it. Toasts are not part of the library yet.',
+      'There are no accent tones (teal, coral…): an alert reports a status, and coral must never read as danger.',
+      'Inside a glass card, the alert keeps its own glass, a step more opaque. Do not put it on a module: glass inside a module is not supported.',
+      'Pass `render={<h2 />}` to `Alert.Title` when the message starts a section.',
+    ],
+  },
+  {
+    slug: 'alert-dialog',
+    name: 'AlertDialog',
+    folder: 'AlertDialog',
+    base: { name: 'AlertDialog', slug: 'alert-dialog' },
+    description: 'A modal window that asks the user to confirm or cancel an action before going on. A click outside does not close it: the user answers.',
+    hero: { id: 'alert-dialog/default', title: 'Destructive' },
+    usage: 'alert-dialog/usage',
+    examples: [{ id: 'alert-dialog/confirmation', title: 'Confirmation', description: 'A confirmation that loses nothing: the main action is a `primary` button.' }],
+    accessibility: [
+      'The popup has `role="alertdialog"` and `aria-modal="true"`. `AlertDialog.Title` names it, and `AlertDialog.Description` describes it, read when it opens.',
+      'Focus moves into it when it opens and stays there, and returns to the trigger when it closes. Put the safe choice (Cancel) first in `AlertDialog.Actions`: as the first control, it takes focus.',
+      <>
+        <Kbd>Esc</Kbd> closes it; a click on the scrim does not. While it is open, the page behind is inert and does not scroll.
+      </>,
+      'Under reduced motion it appears and disappears at once.',
+    ],
+    notes: [
+      'It is `Dialog` with another root: its parts render Dialog’s classes (`fader-dialog-*`) and take Dialog’s props, listed above under AlertDialog’s names.',
+      'Render a `Button` through `AlertDialog.Trigger` and `AlertDialog.Close`, and run the action in the `onClick` of the button that answers.',
+      'In a right-to-left app that sets `dir` on a container rather than on `<html>`, wrap the popup in Base UI’s `DirectionProvider` (from `@base-ui/react/direction-provider`; fader-ui does not re-export it).',
+      'There are no size variants, icon slot or styles for nested alert dialogs. For a window the user may dismiss with a click outside, use `Dialog`.',
+    ],
+  },
+  {
     slug: 'badge',
     name: 'Badge',
     folder: 'Badge',
@@ -19,7 +106,10 @@ export const components: ComponentDoc[] = [
       'A badge is not interactive and has no role. Put it next to a control, or inside one, rather than making it clickable.',
       'A tone is never the only cue: the text must say what the colour means. A bare count needs nearby text that says what it counts, or say it in the badge ("12 takes").',
     ],
-    notes: ['Keep the text short: the pill stays on one line and does not truncate.'],
+    notes: [
+      'Use an accent tone (`teal`, `coral`, `orange`, `lilac`) to tag or group, and a status tone (`success`, `warning`, `danger`) to report. Coral looks close to danger: never use it for a status.',
+      'Keep the text short: the pill stays on one line and does not truncate.',
+    ],
   },
   {
     slug: 'button',
@@ -66,7 +156,12 @@ export const components: ComponentDoc[] = [
         title: 'Module',
         description: 'An opaque panel for instruments. On a module, the footer takes a name in `<strong>` at the start and a caption at the end.',
       },
-      { id: 'card/module-tones', title: 'Module tones', description: 'Without `tone`, a module takes the theme’s neutral: cream in light, ink in dark.' },
+      {
+        id: 'card/module-tones',
+        title: 'Module tones',
+        description:
+          'A neutral (`cream`, `ink`) or an accent (`teal`, `coral`, `orange`, `lilac`); an explicit tone is the same in both themes. Without `tone`, a module takes the theme’s neutral: cream in light, ink in dark. This sheet puts the accents side by side only to compare them.',
+      },
       { id: 'card/module-in-glass', title: 'Module in glass', description: 'The way to show instruments in an app. The reverse, glass inside a module, is not supported.' },
       {
         id: 'card/interactive',
@@ -87,6 +182,7 @@ export const components: ComponentDoc[] = [
     notes: [
       'An interactive card’s text cannot be selected with the pointer. When people copy from it, use a plain link in the footer instead.',
       'Modules are never interactive: inside one, `Card.Link` is a plain link.',
+      'Keep accent modules to about one in three, and avoid placing two side by side.',
       'Use `focusRing="inset"` for interactive cards packed closer than the ring’s width.',
     ],
   },
@@ -113,6 +209,92 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'collapsible',
+    name: 'Collapsible',
+    folder: 'Collapsible',
+    base: { name: 'Collapsible', slug: 'collapsible' },
+    description: 'One section of content that the user shows or hides, with the same ghost trigger and turning chevron as an Accordion row.',
+    hero: { id: 'collapsible/default', title: 'Default' },
+    usage: 'collapsible/usage',
+    examples: [
+      { id: 'collapsible/controlled', title: 'Controlled', description: 'Use `open` with `onOpenChange`, or `defaultOpen`.' },
+      { id: 'collapsible/disabled', title: 'Disabled', description: '`disabled` locks the trigger, which fades.' },
+    ],
+    accessibility: [
+      <>
+        The trigger is a button with <code>aria-expanded</code> and <code>aria-controls</code>: <Kbd>Space</Kbd> and <Kbd>Enter</Kbd> open and close the panel.
+      </>,
+      'The trigger’s text is its accessible name. The chevron is hidden from assistive technology and turns when the panel opens, so the state is not carried by colour.',
+      'Under reduced motion the panel opens and closes at once.',
+    ],
+    notes: [
+      'The trigger spans the root’s width. For an inline trigger, narrow it with `className`.',
+      '`keepMounted` on `Collapsible.Panel` keeps it in the DOM while closed. `hiddenUntilFound` lets the browser’s find in page open it.',
+      'There are no hairlines, sizes or custom icon. For several sections in a stack, use `Accordion`.',
+    ],
+  },
+  {
+    slug: 'dialog',
+    name: 'Dialog',
+    folder: 'Dialog',
+    base: { name: 'Dialog', slug: 'dialog' },
+    description: 'A modal window on floating glass over a smoked scrim, for a task or a message that needs attention before the user goes back to the page.',
+    hero: { id: 'dialog/default', title: 'Default' },
+    usage: 'dialog/usage',
+    examples: [
+      { id: 'dialog/with-form', title: 'With a form', description: 'Glass fields sit on the floating glass. The name is only saved when the user presses Rename.' },
+      { id: 'dialog/controlled', title: 'Controlled', description: 'Use `open` with `onOpenChange` to close the dialog yourself, for example once the work is done.' },
+    ],
+    accessibility: [
+      'The popup has `role="dialog"`. `Dialog.Title` names it and `Dialog.Description` describes it.',
+      <>
+        Focus moves into the dialog when it opens and stays there, and returns to the trigger when it closes. <Kbd>Esc</Kbd> and a click on the scrim close it.
+      </>,
+      'While it is open, the page behind is inert and does not scroll.',
+      'When nothing inside can take focus, the popup itself takes it and shows the focus ring.',
+      'Under reduced motion it appears and disappears at once.',
+    ],
+    notes: [
+      '`Dialog.Trigger` and `Dialog.Close` have no style of their own: render a `Button` through them with `render`.',
+      '`Dialog.Actions` is a layout part of fader-ui’s own: it puts the buttons at the end edge, the main action last, and wraps them when the dialog is narrow.',
+      'Content taller than the viewport scrolls inside the dialog.',
+      'In a right-to-left app that sets `dir` on a container rather than on `<html>`, wrap the popup in Base UI’s `DirectionProvider` (from `@base-ui/react/direction-provider`; fader-ui does not re-export it).',
+      'There are no size variants, close icon in the corner, styles for nested dialogs, or drawer placement. For a confirmation that must be answered, use `AlertDialog`.',
+    ],
+  },
+  {
+    slug: 'fader',
+    name: 'Fader',
+    folder: 'Fader',
+    base: { name: 'Slider', slug: 'slider' },
+    description: 'A vertical channel fader: a cream cap that slides along a dark groove with an accent fill, beside a printed scale.',
+    hero: { id: 'fader/default', title: 'Default' },
+    usage: 'fader/usage',
+    examples: [
+      { id: 'fader/formatted', title: 'Formatted value', description: '`formatValue` gives the readout and the screen-reader value the same text.' },
+      { id: 'fader/bank', title: 'Bank', description: 'Faders side by side make values easy to compare at a glance.' },
+      { id: 'fader/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `teal` (default), `coral`, `orange` or `lilac`. The cap stays cream.' },
+      { id: 'fader/sizes', title: 'Sizes', description: '`sm` is about two thirds of `md`. The travel does not change with the size: it is the `--fader-fader-travel` token.' },
+      { id: 'fader/scales', title: 'Scales', description: '`majorTicks` (both ends included) and `minorTicks` (between two majors) set the scale. Leave `Fader.Scale` out for a fader without one.' },
+      { id: 'fader/without-label', title: 'Without a visible label', description: 'Without `Fader.Label`, name the cap with `aria-label` on `Fader.Thumb`.' },
+      { id: 'fader/disabled', title: 'Disabled' },
+      { id: 'fader/on-module', title: 'On a module', description: 'The scale, label and readout take the text colours of the surface they sit on.' },
+    ],
+    accessibility: [
+      <>
+        The cap holds a <code>slider</code> input: <Kbd>↑</Kbd> <Kbd>↓</Kbd> <Kbd>←</Kbd> <Kbd>→</Kbd> step it, <Kbd>Page Up</Kbd> <Kbd>Page Down</Kbd> move by larger steps, and <Kbd>Home</Kbd> <Kbd>End</Kbd> jump to the ends.
+      </>,
+      '`Fader.Label` names the cap. Without one, give `Fader.Thumb` an `aria-label`.',
+      'The cap reads out the text from `formatValue` (`aria-valuetext`), so what you see is what you hear.',
+      'The scale is decoration, hidden from assistive technology. While the cap has keyboard focus, the ring goes round the whole control.',
+    ],
+    notes: [
+      'Vertical only, with one value. Set the travel with the `--fader-fader-travel` token on the root or an ancestor; it never goes under `--fader-fader-travel-min`.',
+      'In a right-to-left page the scale moves to the other side of the groove; nothing else mirrors.',
+      'There is no horizontal fader, wheel input, double-click reset, fine adjustment, read-only state, tick labels, bipolar fill or detents. For a horizontal control, use `Slider`.',
+    ],
+  },
+  {
     slug: 'field',
     name: 'Field',
     folder: 'Field',
@@ -133,12 +315,21 @@ export const components: ComponentDoc[] = [
       },
       { id: 'field/disabled', title: 'Disabled', description: 'The label fades and the control is disabled with it.' },
       { id: 'field/with-switch', title: 'With a switch', description: 'Any fader-ui or Base UI control takes the field’s label and state.' },
+      {
+        id: 'field/with-radio-group',
+        title: 'With a radio group',
+        description: 'The field’s label names the group. Each option sits in a `Field.Item` that holds its own `Field.Label`, wrapping the `Radio`.',
+      },
     ],
     accessibility: [
       'The label names the control, and the description is linked to it as its screen-reader description.',
       'An error is shown by text after a danger icon, not by colour alone. Keep it specific (“Enter a tempo from 20 to 300”).',
+      'In a radio group, `Field.Item` gives each option its own naming scope; without it, the group and its radios take each other’s names.',
     ],
-    notes: ['A field holds one control. Its parts stack in a column; for a settings row, lay `Field.Root` out as a grid.'],
+    notes: [
+      'A field holds one control. Its parts stack in a column; for a settings row, lay `Field.Root` out as a grid.',
+      'For a `Select`, use `Select.Label` instead of `Field.Label`: a native label would open the list on click.',
+    ],
   },
   {
     slug: 'input',
@@ -194,7 +385,7 @@ export const components: ComponentDoc[] = [
       'On is shown three ways: the light is lit, the key sits lower, and `aria-pressed` is set.',
       'The label is the accessible name. The icon is hidden from assistive technology.',
     ],
-    notes: ['For a flat glass on/off button in a toolbar, use `Toggle`.'],
+    notes: ['`tone` is one of two neutrals (`cream`, `ink`) or four accents (`teal`, `coral`, `orange`, `lilac`).', 'For a flat glass on/off button in a toolbar, use `Toggle`.'],
   },
   {
     slug: 'knob',
@@ -235,11 +426,7 @@ export const components: ComponentDoc[] = [
       {
         id: 'label/in-field',
         title: 'In a field',
-        description: (
-          <>
-            Render it through Base UI&rsquo;s field label, <code>&lt;Field.Label render=&#123;&lt;Label /&gt;&#125;&gt;</code>, so it is linked to the field&rsquo;s control and follows its disabled state.
-          </>
-        ),
+        description: 'Inside a `Field`, use `Field.Label`: it is drawn as this label, linked to the field’s control, and fades with the field when it is disabled.',
       },
     ],
     accessibility: ['It is a native `<label>`: clicking it focuses or toggles its control, and screen readers read it as the control’s name.', 'Link it with `htmlFor`, or wrap the control.'],
@@ -267,6 +454,184 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'native-select',
+    name: 'NativeSelect',
+    folder: 'NativeSelect',
+    base: { name: 'Field', slug: 'field' },
+    description: 'The browser’s own select, drawn as an inset glass field with a chevron at its end.',
+    hero: { id: 'native-select/default', title: 'Default' },
+    usage: 'native-select/usage',
+    examples: [
+      {
+        id: 'native-select/placeholder',
+        title: 'Placeholder',
+        description: 'An option with `value=""` stands for “nothing chosen yet” and shows in muted text while it is chosen. Make it `disabled` so it is not offered again.',
+      },
+      { id: 'native-select/sizes', title: 'Sizes', description: 'The same heights as `Input` and `Select.Trigger`; the text stays body size.', stack: true },
+      { id: 'native-select/groups', title: 'Groups', description: 'Group options with native `<optgroup>` elements.' },
+      {
+        id: 'native-select/in-field',
+        title: 'In a field',
+        description: 'Inside `Field`, `Field.Label` is a real label for the select, and the field’s description, states and validation (`required`) apply to it.',
+      },
+      { id: 'native-select/invalid', title: 'Invalid' },
+      { id: 'native-select/disabled', title: 'Disabled' },
+    ],
+    accessibility: [
+      'It is a native `<select>`: its keyboard, typeahead and touch behaviour are the browser’s, and the list that opens is the browser’s or the system’s own menu.',
+      'Name it with a `Field.Label`, a `Label` linked with `htmlFor`, or an `aria-label`.',
+      'The chevron is decoration, hidden from assistive technology. An error is shown by the field’s text and the danger edge.',
+    ],
+    notes: [
+      'The list that opens cannot be glass. The select sets `color-scheme`, so browsers draw it light or dark with the theme. Option colours apply in Chromium and Firefox on Windows and Linux; macOS, iOS and Android menus follow only the scheme.',
+      '`className` and `style` go on the outer box: set the width there. Every other prop goes to the `<select>`, which carries the state attributes.',
+      'One choice only: `multiple` and the native `size` attribute are not supported, and a native select has no read-only state.',
+      'For a list drawn on floating glass, use `Select`.',
+    ],
+  },
+  {
+    slug: 'popover',
+    name: 'Popover',
+    folder: 'Popover',
+    base: { name: 'Popover', slug: 'popover' },
+    description: 'A panel of floating glass that opens next to its trigger on press, for a few controls or a short explanation that should not leave the page.',
+    hero: { id: 'popover/default', title: 'Default' },
+    usage: 'popover/usage',
+    examples: [
+      {
+        id: 'popover/with-arrow',
+        title: 'With an arrow',
+        description: '`Popover.Arrow` adds a glass point aimed at the trigger. `side` on the positioner chooses where the popup opens (`bottom` by default); it flips when there is no room.',
+      },
+      { id: 'popover/with-form', title: 'With a form', description: 'A few controls, and a `Popover.Close` rendered as a button.' },
+    ],
+    accessibility: [
+      'The popup is a `dialog`, named by `Popover.Title` and described by `Popover.Description`. Without a title, give `Popover.Popup` an `aria-label`.',
+      <>
+        Opening moves focus into the popup. <Kbd>Esc</Kbd> or a press outside closes it, and focus returns to the trigger.
+      </>,
+      'When nothing inside can take focus, the popup takes it, shows the focus ring, and the arrow keys scroll its content.',
+      'A `modal` popover traps focus only when it contains a `Popover.Close`.',
+      'Under reduced motion it appears and disappears at once.',
+    ],
+    notes: [
+      '`Popover.Trigger` and `Popover.Close` have no style of their own: render a `Button` through them.',
+      'The popup grows up to `--fader-popover-max-inline-size` and never past the room beside the trigger; taller content scrolls. Its children sit in an inner box, `fader-popover-content`: `className` styles the panel, not that box.',
+      '`openOnHover` is passed to Base UI, but has no styles or examples of its own.',
+      'In a right-to-left app, wrap the positioner in Base UI’s `DirectionProvider` so that `inline-start`, `inline-end`, `start` and `end` follow the reading direction.',
+      'For a hint shown on hover or focus, use `Tooltip`.',
+    ],
+  },
+  {
+    slug: 'progress',
+    name: 'Progress',
+    folder: 'Progress',
+    base: { name: 'Progress', slug: 'progress' },
+    description: 'An instrument progress bar: an accent fill along a dark groove that shows how far a task has gone, or a travelling segment while it cannot tell.',
+    hero: { id: 'progress/default', title: 'Default' },
+    usage: 'progress/usage',
+    examples: [
+      {
+        id: 'progress/formatted',
+        title: 'Formatted value',
+        description: '`formatValue` gives the readout and the screen-reader value the same text. It gets the value clamped to `min`–`max`, as the fill does.',
+      },
+      { id: 'progress/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `teal` (default), `coral`, `orange` or `lilac`.' },
+      {
+        id: 'progress/indeterminate',
+        title: 'Indeterminate',
+        description: 'With a `null` value, a short segment travels along the groove and the readout is empty. Under reduced motion it is a still, dashed fill instead.',
+      },
+      { id: 'progress/live', title: 'Changing value', description: 'A change of value slides the fill’s end (at once under reduced motion). The label says when the work is done.' },
+    ],
+    accessibility: [
+      'It is a `progressbar` with `aria-valuenow`, and the text from `formatValue` as `aria-valuetext` (a percentage without it).',
+      '`Progress.Label` names it. Say what is being done (“Uploading files”): for an indeterminate bar, that is the only state there is.',
+      'A progress bar is not a live region, so screen readers do not reliably announce its changes. When the end matters, say it in a status region too, such as an `Alert` with `role="status"`.',
+    ],
+    notes: ['Horizontal only. There are no sizes, buffer value, vertical bar or label below the bar.', 'The groove and fill are the slider’s, with the same tones.'],
+  },
+  {
+    slug: 'radio-group',
+    name: 'RadioGroup',
+    alsoExports: ['Radio'],
+    folder: 'RadioGroup',
+    base: { name: 'Radio', slug: 'radio' },
+    description: 'A set of inset glass circles of which one can be chosen, stacked or in a row. `RadioGroup` holds the choice; each `Radio` is one option.',
+    hero: { id: 'radio-group/default', title: 'Default' },
+    usage: 'radio-group/usage',
+    examples: [
+      { id: 'radio-group/horizontal', title: 'Horizontal', description: '`orientation="horizontal"` lays the radios out in a row that wraps. The arrow keys move in both directions either way.' },
+      {
+        id: 'radio-group/controlled',
+        title: 'Controlled',
+        description: 'Use `value` with `onValueChange`, or `defaultValue`. Pass the value’s type (`RadioGroup<string>`) to type `onValueChange`.',
+      },
+      { id: 'radio-group/in-field', title: 'In a field', description: 'The field’s label names the group, and each option sits in a `Field.Item` with its own `Field.Label`.' },
+      { id: 'radio-group/invalid', title: 'Invalid' },
+      {
+        id: 'radio-group/disabled',
+        title: 'Disabled',
+        description: '`disabled` on the group disables every radio; on a `Radio`, only that one. A label that wraps a disabled radio fades with it.',
+      },
+    ],
+    accessibility: [
+      <>
+        It is a <code>radiogroup</code>: <Kbd>Tab</Kbd> enters and leaves it, the arrow keys move the choice, and <Kbd>Space</Kbd> chooses the focused radio.
+      </>,
+      'Name the group with `aria-label`, or with `Field.Label` in a field. Name each radio by wrapping it in a `Label` with its text; that label lays out as a row.',
+      'In a field, put each option in a `Field.Item`. Without it, the group and its radios share one naming scope and take each other’s names.',
+      'A chosen radio is filled and shows a dot, so the choice is not carried by colour.',
+    ],
+    notes: [
+      'In a field, the group’s `Field.Label` is a native label that points at no input, so clicking it does nothing.',
+      'In a right-to-left page, Left and Right follow Base UI’s `DirectionProvider`, not the `dir` attribute.',
+      '`Radio` lives in RadioGroup’s folder, so its class is `fader-radiogroup-radio`. There are no sizes, and no description line under each option.',
+    ],
+  },
+  {
+    slug: 'select',
+    name: 'Select',
+    folder: 'Select',
+    base: { name: 'Select', slug: 'select' },
+    description: 'A field that opens a list of options on floating glass, to choose one.',
+    hero: { id: 'select/default', title: 'Default' },
+    usage: 'select/usage',
+    examples: [
+      { id: 'select/sizes', title: 'Sizes', description: '`size` on `Select.Trigger` sets the height and padding, as on `Input`; the text stays body size.', stack: true },
+      {
+        id: 'select/groups',
+        title: 'Groups',
+        description: '`Select.Group` with a `Select.GroupLabel` names a set of options, and `Select.Separator` draws a hairline. A `disabled` item fades and cannot be chosen.',
+      },
+      {
+        id: 'select/in-field',
+        title: 'In a field',
+        description: 'Inside `Field.Root`, name the select with `Select.Label` rather than `Field.Label`. `Field.Description` and `Field.Error` link to the trigger.',
+      },
+      { id: 'select/invalid', title: 'Invalid' },
+      {
+        id: 'select/disabled',
+        title: 'Disabled and read-only',
+        description: 'A disabled field fades the label and trigger. A read-only select keeps its edge on the surface tint: the list opens, but nothing can be chosen.',
+      },
+    ],
+    accessibility: [
+      <>
+        Base UI gives the trigger, the list and its options their roles and keyboard: the arrow keys move through the options, typing jumps to a match, <Kbd>Enter</Kbd> chooses, and <Kbd>Esc</Kbd> closes the list and
+        returns focus to the trigger.
+      </>,
+      '`Select.Label` names the trigger. It is not a native label: a click on it focuses the trigger without opening the list.',
+      'The chosen option shows a check. The highlighted option sits on a raised plate with a marker at its leading edge. Neither relies on colour alone.',
+    ],
+    notes: [
+      'Pass `items` to `Select.Root` (a list of `{ value, label }` or a value-to-label map) so that `Select.Value` shows the chosen label rather than the raw value.',
+      'The list opens below the trigger, at least as wide as it, lined up with its start. These are fader-ui’s defaults, not Base UI’s: `alignItemWithTrigger` turns on the mode where the chosen item sits over the trigger.',
+      '`Select.Popup` holds Base UI’s portal, positioner, popup and list, and takes the positioner’s placement props (`side`, `align`, `sideOffset`…) and the portal’s `container`.',
+      '`multiple` is passed to Base UI but has no styles of its own. There is no filtering, scroll arrows or arrow. For the browser’s own menu, use `NativeSelect`.',
+    ],
+  },
+  {
     slug: 'separator',
     name: 'Separator',
     folder: 'Separator',
@@ -282,12 +647,13 @@ export const components: ComponentDoc[] = [
     name: 'Slider',
     folder: 'Slider',
     base: { name: 'Slider', slug: 'slider' },
-    description: 'A horizontal instrument slider: a dark groove, an orange fill and a small cream thumb. One value, or a range with two thumbs.',
+    description: 'A horizontal instrument slider: a dark groove, a fill in an accent material (teal by default) and a small cream thumb. One value, or a range with two thumbs.',
     hero: { id: 'slider/default', title: 'Default' },
     usage: 'slider/usage',
     examples: [
       { id: 'slider/formatted', title: 'Formatted value', description: '`formatValue` gives the readout and the screen-reader value the same text.' },
       { id: 'slider/range', title: 'Range', description: 'Two thumbs. Give each its own name with `getAriaLabel`, since the formatted value no longer says which end it is.' },
+      { id: 'slider/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `teal` (default), `coral`, `orange` or `lilac`. The thumb stays cream.' },
       { id: 'slider/controlled', title: 'Controlled', description: 'Use `value` with `onValueChange`, or `defaultValue`.' },
       { id: 'slider/disabled', title: 'Disabled' },
     ],
@@ -298,7 +664,7 @@ export const components: ComponentDoc[] = [
       '`Slider.Label` names every thumb unless a thumb has its own name.',
       'The thumb reads out the text from `formatValue` (`aria-valuetext`), so what you see is what you hear.',
     ],
-    notes: ['The slider is horizontal only. The thumb stays inside the groove at both ends.'],
+    notes: ['The slider is horizontal only. The thumb stays inside the groove at both ends.', 'For a vertical channel fader with a printed scale, use `Fader`.'],
   },
   {
     slug: 'spinner',
@@ -326,10 +692,11 @@ export const components: ComponentDoc[] = [
     name: 'Switch',
     folder: 'Switch',
     base: { name: 'Switch', slug: 'switch' },
-    description: 'An on/off switch for a setting that applies at once: a cream cap that slides along a sunken pill track.',
+    description: 'An on/off switch for a setting that applies at once: a cream cap that slides along a sunken pill track, which fills with an accent material when on.',
     hero: { id: 'switch/states', title: 'States' },
     usage: 'switch/usage',
     examples: [
+      { id: 'switch/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `teal` (default), `coral`, `orange` or `lilac`.' },
       { id: 'switch/with-light', title: 'With a light', description: '`light` adds a round light beside the track, lit while the switch is on.' },
       { id: 'switch/controlled', title: 'Controlled', description: 'Use `checked` with `onCheckedChange`, or `defaultChecked`.' },
       { id: 'switch/disabled', title: 'Disabled and read-only' },
@@ -343,6 +710,64 @@ export const components: ComponentDoc[] = [
       'On is shown by the cap’s position as well as the fill, so the state is not carried by colour. The light is decoration.',
     ],
     notes: ['For a setting that only applies when a form is submitted, use `Checkbox`.'],
+  },
+  {
+    slug: 'tabs',
+    name: 'Tabs',
+    folder: 'Tabs',
+    base: { name: 'Tabs', slug: 'tabs' },
+    description: 'A row (or column) of tabs on an inset glass bed, each showing its own panel; a raised plate and underline slide to the active tab.',
+    hero: { id: 'tabs/default', title: 'Default' },
+    usage: 'tabs/usage',
+    examples: [
+      { id: 'tabs/with-icons', title: 'With icons', description: 'Icons are decoration: keep the text label.' },
+      { id: 'tabs/vertical', title: 'Vertical', description: '`orientation="vertical"` puts the list beside the panels; the up and down arrows move between the tabs.' },
+      { id: 'tabs/disabled', title: 'Disabled tab', description: 'A disabled tab fades and cannot be activated. It stays focusable, so the arrow keys still stop on it.' },
+      { id: 'tabs/in-card', title: 'In a card', description: 'The usual setting. A panel has no surface of its own: put the content, or the tabs, in one.' },
+    ],
+    accessibility: [
+      'Base UI gives the parts their roles (`tablist`, `tab`, `tabpanel`) and links each tab to its panel.',
+      <>
+        The arrow keys move focus between the tabs, <Kbd>Home</Kbd> and <Kbd>End</Kbd> go to the ends, and <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> activates the focused tab. With <code>activateOnFocus</code>, focus alone
+        activates it.
+      </>,
+      'Name the list with `aria-label` or `aria-labelledby` when the page has more than one.',
+      'The active tab has a raised plate, an underline and a heavier label, so it is not carried by colour. Under reduced motion the plate jumps instead of sliding.',
+      'A panel can take focus, and shows the focus ring then.',
+    ],
+    notes: [
+      'The list draws the plate and underline itself: there is no indicator part to add.',
+      'The heavier label is a little wider, so activating a tab can nudge the tabs after it.',
+      'In a right-to-left page, the arrow keys follow Base UI’s `DirectionProvider`, not the `dir` attribute.',
+      'There are no sizes, panel animation or scrolling for a list that overflows.',
+    ],
+  },
+  {
+    slug: 'textarea',
+    name: 'Textarea',
+    folder: 'Textarea',
+    base: { name: 'Input', slug: 'input' },
+    description: 'A multi-line text field in inset glass, the sibling of Input.',
+    hero: { id: 'textarea/default', title: 'Default' },
+    usage: 'textarea/usage',
+    examples: [
+      { id: 'textarea/sizes', title: 'Sizes', description: 'The same padding as `Input` of each size: with `rows={1}`, a textarea is as tall as the matching input.' },
+      { id: 'textarea/in-field', title: 'In a field', description: 'Inside `Field`, it takes the field’s label, description, states and validation.' },
+      { id: 'textarea/invalid', title: 'Invalid' },
+      { id: 'textarea/disabled', title: 'Disabled and read-only', description: 'Disabled, it fades and cannot be resized. Read-only, it sits on the surface tint and keeps its edge.', stack: true },
+    ],
+    accessibility: [
+      <>
+        It is a native <code>&lt;textarea&gt;</code>: <Kbd>Enter</Kbd> inserts a new line.
+      </>,
+      'Every textarea needs a name: a `Field.Label`, a `Label` linked with `htmlFor`, or an `aria-label`.',
+      'An error is shown by the field’s text and the danger edge, not by colour alone.',
+    ],
+    notes: [
+      '`rows` (3 by default) sets the lines shown before it scrolls; the user can still drag it taller.',
+      'It does not grow with its content. Where browsers support it, add `field-sizing: content` in your CSS.',
+      'There is no character counter.',
+    ],
   },
   {
     slug: 'toggle',
@@ -365,5 +790,67 @@ export const components: ComponentDoc[] = [
       'Off is an inset pill; on is a raised plate with a visible edge and a heavier label, so the state is not carried by colour.',
     ],
     notes: ['The heavier label is a little wider, so turning the toggle on can nudge what follows it in a row.', 'For a hardware key with a light, use `Keycap`.'],
+  },
+  {
+    slug: 'toggle-group',
+    name: 'ToggleGroup',
+    folder: 'ToggleGroup',
+    base: { name: 'Toggle Group', slug: 'toggle-group' },
+    description: 'Toggles on one inset glass bed, sharing one value: one on at a time, or several.',
+    hero: { id: 'toggle-group/default', title: 'Default' },
+    usage: 'toggle-group/usage',
+    examples: [
+      { id: 'toggle-group/multiple', title: 'Multiple', description: 'With `multiple`, several toggles can be on.' },
+      { id: 'toggle-group/controlled', title: 'Controlled', description: 'Use `value` with `onValueChange`, or `defaultValue`. The value is the list of the values that are on.' },
+      { id: 'toggle-group/sizes', title: 'Sizes', description: 'Set the size on each `Toggle`; the bed adds the same padding around every size.' },
+      { id: 'toggle-group/vertical', title: 'Vertical', description: 'In a column, the toggles take the width of the widest one; the up and down arrows move between them.' },
+      { id: 'toggle-group/disabled', title: 'Disabled', description: '`disabled` on the group, or on one `Toggle`.' },
+    ],
+    accessibility: [
+      'It is a `group`: name it with `aria-label` or `aria-labelledby`.',
+      <>
+        <Kbd>Tab</Kbd> enters the group, the arrow keys move between the toggles, <Kbd>Home</Kbd> and <Kbd>End</Kbd> go to the ends, and <Kbd>Space</Kbd> or <Kbd>Enter</Kbd> switches the focused one.
+      </>,
+      'Each toggle exposes its state as `aria-pressed`. An on toggle has a raised plate, an edge and a heavier label, so the state is not carried by colour.',
+    ],
+    notes: [
+      'The items are fader-ui `Toggle`s, each with a `value`.',
+      'A group is taller than a lone button of the same size: the bed adds its padding.',
+      'In a right-to-left page, the arrow keys follow Base UI’s `DirectionProvider`, not the `dir` attribute.',
+    ],
+  },
+  {
+    slug: 'tooltip',
+    name: 'Tooltip',
+    folder: 'Tooltip',
+    base: { name: 'Tooltip', slug: 'tooltip' },
+    description: 'A short visual hint that floats next to a control on hover or keyboard focus, in caption text on floating glass.',
+    hero: { id: 'tooltip/default', title: 'Default' },
+    usage: 'tooltip/usage',
+    examples: [
+      {
+        id: 'tooltip/with-arrow',
+        title: 'With an arrow',
+        description: '`Tooltip.Arrow` adds a glass point aimed at the trigger, and `side` on the positioner chooses where the tooltip opens (`top` by default). Long text wraps at `--fader-tooltip-max-inline-size`.',
+      },
+      { id: 'tooltip/with-shortcut', title: 'With a shortcut', description: 'A keyboard shortcut drawn with `Kbd`. Give it to assistive technology as well, here with `aria-keyshortcuts`.' },
+      {
+        id: 'tooltip/provider',
+        title: 'Provider',
+        description: '`Tooltip.Provider` shares the open delay: once one tooltip has shown, its neighbours open at once. Wrap a toolbar, or the whole app, in one.',
+      },
+    ],
+    accessibility: [
+      'A tooltip is a visual hint: screen readers and touch screens do not get it. Give the control its own accessible name (an icon button needs an `aria-label`), and keep anything essential out of the tooltip.',
+      <>
+        It opens on hover and on keyboard focus, and <Kbd>Esc</Kbd> closes it.
+      </>,
+      'Under reduced motion it appears and disappears at once.',
+    ],
+    notes: [
+      '`Tooltip.Trigger` has no style of its own: render a `Button` or another control through it.',
+      'In a right-to-left app, wrap the positioner in Base UI’s `DirectionProvider` so that `inline-start`, `inline-end`, `start` and `end` follow the reading direction.',
+      'There are no detached triggers (`createHandle`), popup moving between triggers or cursor-tracking styles.',
+    ],
   },
 ];

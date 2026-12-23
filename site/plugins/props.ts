@@ -26,7 +26,20 @@ export interface PropsGroup {
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 
-function parseComponent(folder: string, file: string): PropsGroup[] {
+/** A part whose props type is an alias of another component's props interface (`AlertDialogPopupProps = DialogPopupProps`). */
+interface AliasedPart {
+  label: string;
+  target: string;
+}
+
+interface Parsed {
+  groups: PropsGroup[];
+  /** Each `*Props` interface of the file, by name, as a group without its label, so other components can reuse it. */
+  byInterface: Map<string, Omit<PropsGroup, 'name'>>;
+  aliased: AliasedPart[];
+}
+
+function parseComponent(folder: string, file: string): Parsed {
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const aliases = new Map<string, string>();
   const interfaces = new Map<string, ts.InterfaceDeclaration>();
@@ -69,13 +82,18 @@ function parseComponent(folder: string, file: string): PropsGroup[] {
     }
   }
 
+  // A compound part is named as it is used (`Field.Error`), not after its function (`ErrorMessage`).
+  const labelOf = (name: string) => {
+    const fns = functionsOf.get(name) ?? [];
+    const parts = fns.filter((fn) => !exportedFunctions.has(fn)).flatMap((fn) => (partOf.has(fn) ? [`${folder}.${partOf.get(fn)}`] : []));
+    return parts.length > 0 ? parts.join(', ') : (fns[0] ?? name.replace(/Props$/, ''));
+  };
+
   const groups: PropsGroup[] = [];
+  const byInterface = new Map<string, Omit<PropsGroup, 'name'>>();
   for (const [name, node] of interfaces) {
     if (!name.endsWith('Props')) continue;
-    const fns = functionsOf.get(name) ?? [];
-    // A compound part is named as it is used (`Field.Error`), not after its function (`ErrorMessage`).
-    const parts = fns.filter((fn) => !exportedFunctions.has(fn)).flatMap((fn) => (partOf.has(fn) ? [`${folder}.${partOf.get(fn)}`] : []));
-    const label = parts.length > 0 ? parts.join(', ') : (fns[0] ?? name.replace(/Props$/, ''));
+    const label = labelOf(name);
     const props: PropDoc[] = node.members.filter(ts.isPropertySignature).map((member) => {
       const propName = member.name.getText(source);
       let type = clean(member.type?.getText(source) ?? 'unknown');
@@ -86,9 +104,17 @@ function parseComponent(folder: string, file: string): PropsGroup[] {
       return { name: propName, type, required: !member.questionToken, ...(def ? { default: def } : {}), description };
     });
     const heritage = node.heritageClauses?.[0]?.types[0];
-    groups.push({ name: label, ...(heritage ? { extendsText: clean(heritage.getText(source)) } : {}), props });
+    const group = { ...(heritage ? { extendsText: clean(heritage.getText(source)) } : {}), props };
+    byInterface.set(name, group);
+    groups.push({ name: label, ...group });
   }
-  return groups;
+
+  // `type AlertDialogPopupProps = DialogPopupProps`: the part takes another component's props as they are.
+  const aliased: AliasedPart[] = [];
+  for (const [name, target] of aliases) {
+    if (name.endsWith('Props') && /^\w+Props$/.test(target) && !interfaces.has(target) && functionsOf.has(name)) aliased.push({ label: labelOf(name), target });
+  }
+  return { groups, byInterface, aliased };
 }
 
 export function propsPlugin(componentsDir: string): Plugin {
@@ -99,12 +125,21 @@ export function propsPlugin(componentsDir: string): Plugin {
     resolveId: (requested) => (requested === id ? resolved : undefined),
     load(requested) {
       if (requested !== resolved) return undefined;
-      const all: Record<string, PropsGroup[]> = {};
+      const parsed = new Map<string, Parsed>();
       for (const folder of readdirSync(componentsDir)) {
         const file = join(componentsDir, folder, `${folder}.tsx`);
         if (!existsSync(file)) continue;
         this.addWatchFile(file);
-        all[folder] = parseComponent(folder, file);
+        parsed.set(folder, parseComponent(folder, file));
+      }
+      const interfaces = new Map([...parsed.values()].flatMap((p) => [...p.byInterface]));
+      const all: Record<string, PropsGroup[]> = {};
+      for (const [folder, { groups, aliased }] of parsed) {
+        const borrowed = aliased.flatMap(({ label, target }) => {
+          const group = interfaces.get(target);
+          return group ? [{ name: label, ...group }] : [];
+        });
+        all[folder] = [...groups, ...borrowed];
       }
       return `export default ${JSON.stringify(all)};`;
     },

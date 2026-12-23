@@ -1,6 +1,7 @@
+// The library's stylesheet first, as a consumer imports it: tokens and layer order, then the components' rules.
+import 'fader-ui/styles.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import 'fader-ui';
 import { App } from './App.tsx';
 import './styles/site.css';
 
