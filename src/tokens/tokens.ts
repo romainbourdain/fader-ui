@@ -278,6 +278,22 @@ export const base = {
   'led-round-size': '0.6875em',
   'led-pill-inline-size': '1.5em',
   'led-pill-block-size': '0.375em',
+  // Level meter (level-meter spec, *Visual description*). Bar: a segment is about three times as long
+  // across the meter as it is thick; segments are separated by about half their thickness, and by about
+  // one and a half thicknesses where the zone changes. The window's margin is one gap and the bezel
+  // one thickness (derived in the component). Grille: the distance between hole centres; a hole is half
+  // of it across, so holes are as wide as the gaps between them. Compact fits beside a line of body
+  // text; the default (instrument) stands beside a fader or knob.
+  'level-meter-segment-thickness': '0.375rem',
+  'level-meter-segment-length': '1.125rem',
+  'level-meter-gap': '0.1875rem',
+  'level-meter-zone-gap': '0.5625rem',
+  'level-meter-segment-thickness-compact': '0.1875rem',
+  'level-meter-segment-length-compact': '0.5625rem',
+  'level-meter-gap-compact': '0.125rem',
+  'level-meter-zone-gap-compact': '0.3125rem',
+  'level-meter-hole-pitch': '0.75rem',
+  'level-meter-hole-pitch-compact': '0.5rem',
 
   // The dish across a fader cap's face: a soft darker band (the cap is cream in both themes).
   'color-cap-dish': 'rgb(90 70 40 / 24%)',
@@ -414,6 +430,8 @@ export const light = {
   'color-cap-outline': palette.ink800,
   'color-display-glass': palette.ink950,
   'color-display-cell': '#1e1c1a',
+  // The soft reflection band across the upper part of a display's glass (visual-language *Materials*).
+  'color-display-reflection': 'rgb(255 255 255 / 6%)',
   'color-scrim': 'rgb(38 32 26 / 40%)',
 
   // Chrome text: on the canvas and on glass. `-current` is the inherited muted role that a
@@ -478,6 +496,9 @@ export const light = {
   'color-light-pixel-yellow': palette.amber300,
   'color-light-pixel-orange': '#ff9d5c',
   'color-light-pixel-lilac': '#dcc4f8',
+  // A grille hole on the edge of the lit disc (level-meter spec): the yellow pixel at half brightness,
+  // half way to the unlit lens, still 3:1 against an unlit hole.
+  'color-light-pixel-yellow-half': '#998953',
   'color-light-success': palette.green400,
   'color-light-warning': palette.amber500,
   'color-light-danger': palette.red400,
@@ -554,6 +575,8 @@ export const dark = {
   'color-cap-outline': palette.ink800,
   'color-display-glass': palette.ink950,
   'color-display-cell': '#1e1c1a',
+  // The soft reflection band across the upper part of a display's glass (visual-language *Materials*).
+  'color-display-reflection': 'rgb(255 255 255 / 6%)',
   'color-scrim': 'rgb(0 0 0 / 55%)',
 
   'color-text': palette.cream100,
@@ -608,6 +631,7 @@ export const dark = {
   'color-light-pixel-yellow': palette.amber300,
   'color-light-pixel-orange': '#ff9d5c',
   'color-light-pixel-lilac': '#dcc4f8',
+  'color-light-pixel-yellow-half': '#8f7f4b',
   'color-light-success': palette.green400,
   'color-light-warning': palette.amber500,
   'color-light-danger': palette.red400,

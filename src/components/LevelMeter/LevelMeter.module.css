@@ -1,0 +1,265 @@
+@layer fader.components {
+  /*
+   * The meter and, outside it, its optional label and readout in the caption size, in the colour of
+   * the text around it. A vertical bar or a grille stacks them under the display; a horizontal bar
+   * puts them on one row above it (label at the start, readout at the end), as Progress does.
+   */
+  .root {
+    /* The bar's geometry (level-meter spec, *Visual description*); compact swaps the size tokens. */
+    --_thick: var(--fader-level-meter-segment-thickness);
+    --_length: var(--fader-level-meter-segment-length);
+    --_gap: var(--fader-level-meter-gap);
+    --_zone-gap: var(--fader-level-meter-zone-gap);
+    --_pitch: var(--fader-level-meter-hole-pitch);
+
+    display: inline-grid;
+    grid-template-areas:
+      'display'
+      'label'
+      'value';
+    gap: var(--fader-space-1);
+    justify-items: center;
+    vertical-align: middle;
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-caption);
+
+    &[data-size='compact'] {
+      --_thick: var(--fader-level-meter-segment-thickness-compact);
+      --_length: var(--fader-level-meter-segment-length-compact);
+      --_gap: var(--fader-level-meter-gap-compact);
+      --_zone-gap: var(--fader-level-meter-zone-gap-compact);
+      --_pitch: var(--fader-level-meter-hole-pitch-compact);
+    }
+
+    &[data-orientation='horizontal'] {
+      grid-template-areas:
+        'label value'
+        'display display';
+      grid-template-columns: 1fr auto;
+      column-gap: var(--fader-space-3);
+      justify-items: start;
+    }
+  }
+
+  .label {
+    grid-area: label;
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  .value {
+    grid-area: value;
+    font-variant-numeric: tabular-nums;
+
+    .root[data-orientation='horizontal'] & {
+      justify-self: end;
+    }
+  }
+
+  /*
+   * Bar, from back to front. The bezel: a thick, rounded ink frame (ink in both themes, like every
+   * display) with a lighter rim along its top and a short drop shadow. It is one segment thick, and its
+   * corners stay concentric with the window's and the segments'.
+   */
+  .bezel {
+    grid-area: display;
+    display: flex;
+    box-sizing: border-box;
+    padding: var(--_thick);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-ink-rim);
+    border-radius: calc(var(--_thick) * 1.5 + var(--_gap));
+    background-color: var(--fader-color-ink-face);
+    background-image: linear-gradient(180deg, var(--fader-color-ink-face-top), var(--fader-color-ink-face));
+    box-shadow: var(--fader-shadow-raised-low);
+  }
+
+  /*
+   * The window: deep dark glass, sunken, with a pale edge line that shows its whole extent (3:1
+   * against the glass and the bezel), so the lit length reads as a share of the whole. Segments fill
+   * it from the bottom, or from the inline start when horizontal (mirrored right to left). It clips
+   * the halos, which stay behind the glass.
+   */
+  .window {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--_gap);
+    padding: var(--_gap);
+    overflow: hidden;
+    border: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
+    border-radius: calc(var(--_thick) / 2 + var(--_gap));
+    background-color: var(--fader-color-display-glass);
+    box-shadow: var(--fader-shadow-sunken-deep);
+
+    .root[data-orientation='horizontal'] & {
+      flex-direction: row;
+    }
+
+    /* The soft reflection band across the glass's upper part, in front of the segments. */
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background-image: linear-gradient(180deg, var(--fader-color-display-reflection), transparent 50%);
+      pointer-events: none;
+    }
+  }
+
+  /*
+   * A segment: a rounded light, three times as long across the meter as it is thick. Unlit, a dim
+   * cell of the glass that stays visible. Its light is pale yellow, or its zone's status colour. The
+   * zone boundary gets the wider gap, at the lower edge of the first segment of the higher zone.
+   */
+  .segment {
+    --_light: var(--fader-color-light-pixel-yellow);
+
+    flex: none;
+    inline-size: var(--_length);
+    block-size: var(--_thick);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-display-cell);
+    color: var(--_light);
+
+    /* Fall: the light fades with the afterglow. Rise is instant (states layer). */
+    transition:
+      background-color var(--fader-duration-light-off) var(--fader-easing-out),
+      box-shadow var(--fader-duration-light-off) var(--fader-easing-out);
+
+    .root[data-orientation='horizontal'] & {
+      inline-size: var(--_thick);
+      block-size: var(--_length);
+    }
+
+    &[data-zone='safe'] {
+      --_light: var(--fader-color-light-success);
+    }
+
+    &[data-zone='warning'] {
+      --_light: var(--fader-color-light-warning);
+    }
+
+    &[data-zone='danger'] {
+      --_light: var(--fader-color-light-danger);
+    }
+
+    &[data-boundary] {
+      margin-block-end: calc(var(--_zone-gap) - var(--_gap));
+
+      .root[data-orientation='horizontal'] & {
+        margin-block-end: 0;
+        margin-inline-start: calc(var(--_zone-gap) - var(--_gap));
+      }
+    }
+  }
+
+  /*
+   * Grille: a round plaque of the theme's neutral material (cream in the light theme, ink in the
+   * dark theme) with a panel rim and a short shadow, perforated on a square grid clipped to a circle.
+   * The component sets the grid's size (--_holes) and each hole's cell (--_row, --_col).
+   */
+  .plaque {
+    grid-area: display;
+    display: grid;
+    grid-template-rows: repeat(var(--_holes), var(--_pitch));
+    grid-template-columns: repeat(var(--_holes), var(--_pitch));
+    padding: calc(var(--_pitch) / 2);
+    overflow: hidden;
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-neutral-rim);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-neutral-face);
+    background-image: linear-gradient(180deg, var(--fader-color-neutral-face-top), var(--fader-color-neutral-face));
+    box-shadow: var(--fader-shadow-panel);
+  }
+
+  /*
+   * A hole: half the pitch across, so holes are as wide as the gaps between them. Unlit, a dark recess
+   * with a shadow under its top inner edge. Its dark wall keeps a lit hole at 3:1 on any plaque.
+   */
+  .hole {
+    --_light: var(--fader-color-light-pixel-yellow);
+
+    grid-area: var(--_row) / var(--_col);
+    place-self: center;
+    box-sizing: border-box;
+    inline-size: calc(var(--_pitch) / 2);
+    block-size: calc(var(--_pitch) / 2);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-lens-rim);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-lens);
+    box-shadow: var(--fader-shadow-lens);
+    color: var(--_light);
+    transition:
+      background-color var(--fader-duration-light-off) var(--fader-easing-out),
+      box-shadow var(--fader-duration-light-off) var(--fader-easing-out);
+
+    /* On the lit disc's edge: half brightness, with a halo to match. */
+    &[data-lit='half'] {
+      --_light: var(--fader-color-light-pixel-yellow-half);
+    }
+  }
+}
+
+@layer fader.states {
+  /*
+   * Lit: the cell fills with its light and a short halo spreads around it (on the glass, or on the
+   * plaque, which it tints a little). Rise is instant, so the meter keeps up with a fast value; only
+   * the fall fades (the transition above).
+   */
+  .segment[data-lit],
+  .hole[data-lit] {
+    background-color: var(--_light);
+    box-shadow: var(--fader-shadow-glow);
+    transition: none;
+  }
+
+  /* Reduced motion: no afterglow, lights switch at once. The meter still follows its value. */
+  @media (prefers-reduced-motion: reduce) {
+    .segment,
+    .hole {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (level-meter spec, *Accessibility*): glass, glows and halos go. The window and the
+   * grille get a system-colour border; lit cells, half lit holes included, fill with the highlight
+   * colour and unlit ones are outlined only. Zone boundaries stay visible through the wider gaps.
+   */
+  @media (forced-colors: active) {
+    .bezel,
+    .plaque,
+    .window,
+    .segment,
+    .hole {
+      forced-color-adjust: none;
+      background-color: var(--fader-color-forced-canvas);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .bezel {
+      border-color: transparent;
+    }
+
+    .window,
+    .plaque {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+    }
+
+    .window::after {
+      content: none;
+    }
+
+    .segment,
+    .hole {
+      outline: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+      outline-offset: calc(var(--fader-border-width-hairline) * -1);
+      border-color: transparent;
+    }
+
+    .segment[data-lit],
+    .hole[data-lit] {
+      background-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
+    }
+  }
+}
