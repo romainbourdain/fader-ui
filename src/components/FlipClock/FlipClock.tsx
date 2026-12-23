@@ -303,11 +303,12 @@ export function FlipClock({ value, valueText, announce = 'off', flip = true, rol
   const spoken = valueText ?? text;
   const said = useAnnouncement(spoken, announce === 'polite');
 
+  // Once per new set of unsupported characters, not on every tick of a clock that keeps them.
   useEffect(() => {
     if (invalid && process.env.NODE_ENV !== 'production') {
-      console.warn(`fader-ui FlipClock: "${invalid}" in "${value}" cannot be shown; use digits, "-", space, ":" and ".". Shown as blank flaps.`);
+      console.warn(`fader-ui FlipClock: "${invalid}" cannot be shown; use digits, "-", space, ":" and ".". Shown as blank flaps.`);
     }
-  }, [invalid, value]);
+  }, [invalid]);
 
   return (
     <div {...props} role={role} aria-label={label} className={className ? `${styles.root} ${className}` : styles.root}>
