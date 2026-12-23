@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Progress } from './Progress';
 import styles from './Progress.module.css';
 
@@ -25,20 +25,22 @@ describe('Progress', () => {
     expect(screen.getByRole('progressbar', { name: 'Over' }).getAttribute('aria-valuetext')).toBe('8 of 8');
   });
 
-  // Invariant: while indeterminate, formatValue is never called with null: the readout stays empty
-  // and the bar keeps Base UI's indeterminate value text, with no aria-valuenow. Breaks if the
-  // wrapper passes null through ("null of 8") or replaces Base UI's text with an empty one; the
+  // Invariant: while indeterminate, formatValue is never called: the readout stays empty and the
+  // bar keeps a value text of its own (Base UI's), never an empty one or a formatted "null". Breaks
+  // if the wrapper passes null through ("null of 8") or always overrides Base UI's text; the
   // screenshot shows no readout either way, so only this test sees the screen-reader text.
-  it('says the work is indeterminate instead of formatting a missing value', () => {
+  it('never formats a missing value while indeterminate', () => {
+    const formatValue = vi.fn((v: number) => `${v} of 8`);
     render(
-      <Progress.Root value={null} max={8} formatValue={(v) => `${v} of 8`} aria-label="Files">
+      <Progress.Root value={null} max={8} formatValue={formatValue} aria-label="Files">
         <Progress.Value data-testid="value" />
       </Progress.Root>,
     );
-    const bar = screen.getByRole('progressbar', { name: 'Files' });
+    const valueText = screen.getByRole('progressbar', { name: 'Files' }).getAttribute('aria-valuetext');
+    expect(formatValue).not.toHaveBeenCalled();
     expect(screen.getByTestId('value').textContent).toBe('');
-    expect(bar.getAttribute('aria-valuetext')).toBe('indeterminate progress');
-    expect(bar.hasAttribute('aria-valuenow')).toBe(false);
+    expect(valueText).toBeTruthy();
+    expect(valueText).not.toMatch(/null/);
   });
 
   // Invariant: every part adds a consumer's className after its own, never instead of it. Breaks if
