@@ -156,6 +156,8 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   }
   // The menu's highlight marker is drawn in the focus ring's main tone alone.
   add('Focus', 'focus ring alone on floating and raised glass (menu highlight marker)', ['color-focus'], ['color-glass-floating', 'color-glass-raised'], 3);
+  // A highlighted destructive menu item keeps the marker on the danger plate.
+  add('Focus', 'focus ring alone on the danger plate (destructive menu item marker)', ['color-focus'], ['color-plate-danger'], 3);
   for (const light of ['on', 'success', 'warning', 'danger']) {
     add('Lights', `light-${light} against the lens rim`, [`color-light-${light}`], ['color-lens-rim'], 3);
     // Lit and unlit must differ by 3:1 without the halo (led spec): the lens is measured over any face.

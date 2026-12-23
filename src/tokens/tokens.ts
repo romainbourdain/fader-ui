@@ -189,6 +189,9 @@ export const base = {
   // leading edge, in the focus ring's main tone, about three quarters of the body text tall.
   'menu-marker-inline-size': '0.1875rem',
   'menu-marker-block-size': '0.75rem',
+  // Dropdown menu: the narrowest a menu gets, so a short menu under a small button still reads as a
+  // list, about 16 characters of body text.
+  'menu-min-inline-size': '10rem',
 
   'blur-glass-surface': '1.5rem',
   'blur-glass-floating': '2rem',

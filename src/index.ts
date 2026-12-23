@@ -10,6 +10,7 @@ export * from './components/Card';
 export * from './components/Checkbox';
 export * from './components/Collapsible';
 export * from './components/Dialog';
+export * from './components/DropdownMenu';
 export * from './components/Fader';
 export * from './components/Field';
 export * from './components/Input';
