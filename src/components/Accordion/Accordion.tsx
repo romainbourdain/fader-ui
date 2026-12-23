@@ -1,6 +1,7 @@
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
 import type { ComponentProps, RefAttributes } from 'react';
 import styles from './Accordion.module.css';
+import { Chevron } from './Chevron';
 
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
 
@@ -51,10 +52,7 @@ function Trigger({ className, children, ...props }: AccordionTriggerProps) {
   return (
     <BaseAccordion.Trigger {...props} className={merge(styles.trigger, className)}>
       <span className={styles.label}>{children}</span>
-      {/* Chevron drawn for fader-ui (clean-room rule 17, ATTRIBUTION.md); CSS turns it when open. */}
-      <svg className={styles.chevron} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <Chevron className={styles.chevron} />
     </BaseAccordion.Trigger>
   );
 }
