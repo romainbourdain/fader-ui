@@ -41,7 +41,8 @@ export interface AvatarImageProps extends Omit<ComponentProps<typeof BaseAvatar.
 /**
  * The picture, cropped to the circle. Base UI loads it first and mounts it only once it has loaded; until
  * then, and if it fails, the fallback shows. With `keepMounted` (for `loading="lazy"` or an image component)
- * the element stays in the page and loads in place, hidden until it has loaded.
+ * the element stays in the page and loads in place, hidden until it has loaded. With server rendering it is
+ * hidden only once the page has hydrated, so until then a broken image can show over the fallback.
  */
 function Image({ className, ...props }: AvatarImageProps) {
   return <BaseAvatar.Image {...props} className={merge(styles.image, className)} />;
