@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import * as library from 'fader-ui';
 import fader from 'virtual:fader-props';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import type { PropsGroup } from '../plugins/props.ts';
 import { App } from './App.tsx';
 import { components } from './content/components.tsx';
 import { flatNav } from './content/nav.ts';
@@ -35,6 +36,24 @@ describe('the docs cover the library', () => {
         }
       }
     }
+  });
+
+  // Invariant: a props type composed of several types reads as one honest table: a prop found in only some
+  // branches of a union is optional, the branches' types are joined, `never` props are left out, and defaults
+  // destructured in the body or named by a constant are shown.
+  // Breaking change: a change to the merge in site/plugins/props.ts (`variant` shown as required, or as `never`).
+  // Only this test: the other tests only check that a table exists and is named after an export.
+  it('reads a props type composed of a union as one table', () => {
+    const groups: PropsGroup[] = fader['LevelMeter'] ?? [];
+    const table = groups.find((group) => group.name === 'LevelMeter');
+    const prop = (name: string) => table?.props.find((p) => p.name === name);
+    expect(prop('variant')).toMatchObject({ type: "'bar' | 'grille'", required: false, default: "'bar'" });
+    expect(prop('decorative')).toMatchObject({ type: 'boolean', required: false });
+    expect(prop('label')?.required).toBe(false);
+    expect(prop('segments')).toMatchObject({ type: 'number', default: '12' });
+    expect(prop('formatValue')?.type).toBe('(value: number) => string');
+    expect(table?.props.filter((p) => p.type === 'never')).toEqual([]);
+    expect(table?.extendsText).toContain('typeof Meter.Root');
   });
 
   // Invariant: no example file is left unused, so the examples folder matches what the pages show.

@@ -116,6 +116,8 @@ function parseComponent(folder: string, file: string): Parsed {
     members.filter(ts.isPropertySignature).map((member) => {
       const propName = member.name.getText(source);
       let type = clean(member.type?.getText(source) ?? 'unknown');
+      // An optional prop takes `undefined` anyway: `formatValue?: LevelMeterFormatValue | undefined` reads as the function type.
+      if (member.questionToken) type = type.replace(/\s*\|\s*undefined$/, '');
       type = aliases.get(type) ?? type;
       const jsDoc = (member as ts.Node & { jsDoc?: ts.JSDoc[] }).jsDoc?.[0];
       const description = clean(jsDoc ? (ts.getTextOfJSDocComment(jsDoc.comment) ?? '') : '');
@@ -143,22 +145,23 @@ function parseComponent(folder: string, file: string): Parsed {
     props: Map<string, PropDoc>;
     extendsText?: string;
   }
-  const compose = (node: ts.TypeNode, defaultsKey: string): Composed | undefined => {
-    if (ts.isParenthesizedTypeNode(node)) return compose(node.type, defaultsKey);
+  // `used` collects the interfaces read; they lose their own table only if the whole type could be read.
+  const compose = (node: ts.TypeNode, defaultsKey: string, used: Set<string>): Composed | undefined => {
+    if (ts.isParenthesizedTypeNode(node)) return compose(node.type, defaultsKey, used);
     if (ts.isTypeLiteralNode(node)) return { props: new Map(propsOf(node.members, defaultsKey).map((p) => [p.name, p])) };
     if (ts.isTypeReferenceNode(node) && !node.typeArguments) {
       const name = node.typeName.getText(source);
       const declaration = interfaces.get(name);
       if (declaration) {
-        consumed.add(name);
+        used.add(name);
         const extendsText = extendsOf(declaration);
         return { props: new Map(propsOf(declaration.members, defaultsKey).map((p) => [p.name, p])), ...(extendsText ? { extendsText } : {}) };
       }
       const alias = aliasNodes.get(name);
-      return alias ? compose(alias, defaultsKey) : undefined;
+      return alias ? compose(alias, defaultsKey, used) : undefined;
     }
     if (ts.isIntersectionTypeNode(node) || ts.isUnionTypeNode(node)) {
-      const branches = node.types.map((type) => compose(type, defaultsKey));
+      const branches = node.types.map((type) => compose(type, defaultsKey, used));
       if (branches.some((b) => !b)) return undefined;
       const all = branches as Composed[];
       const props = new Map<string, PropDoc>();
@@ -194,8 +197,10 @@ function parseComponent(folder: string, file: string): Parsed {
   const composed: PropsGroup[] = [];
   for (const [name, node] of aliasNodes) {
     if (!name.endsWith('Props') || !functionsOf.has(name) || !(ts.isIntersectionTypeNode(node) || ts.isUnionTypeNode(node))) continue;
-    const result = compose(node, name);
+    const used = new Set<string>();
+    const result = compose(node, name, used);
     if (!result) continue;
+    for (const interfaceName of used) consumed.add(interfaceName);
     const props = [...result.props.values()].filter((p) => p.type !== 'never');
     composed.push({ name: labelOf(name), ...(result.extendsText ? { extendsText: result.extendsText } : {}), props });
   }
