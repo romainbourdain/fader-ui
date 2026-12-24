@@ -25,6 +25,7 @@ export * from './components/Label';
 export * from './components/Led';
 export * from './components/LevelMeter';
 export * from './components/LeverSwitch';
+export * from './components/Menubar';
 export * from './components/NativeSelect';
 export * from './components/Popover';
 export * from './components/Progress';

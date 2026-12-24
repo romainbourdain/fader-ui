@@ -1,0 +1,173 @@
+@layer fader.components {
+  /*
+   * The bar: a glass surface pill, like a header bar (visual language, *Catalogue mapping*), with the
+   * glass rim and outline. The triggers sit inside its padding; their corners are the bar's minus its
+   * rim and padding, so they stay concentric (a pill in a pill when horizontal). A vertical bar would be
+   * a stadium as tall as its triggers, which no pill inside could follow, so it takes the panel corner.
+   */
+  .root {
+    --_bg: var(--fader-color-glass-surface);
+    --_bar-pad: var(--fader-space-1);
+    --_bar-radius: var(--fader-radius-pill);
+    --_trigger-radius: calc(var(--_bar-radius) - var(--fader-border-width-hairline) - var(--_bar-pad));
+
+    display: inline-flex;
+    gap: var(--fader-space-1);
+    align-items: center;
+    box-sizing: border-box;
+    padding: var(--_bar-pad);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--_bar-radius);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+
+    &[data-orientation='vertical'] {
+      --_bar-radius: var(--fader-radius-panel);
+
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  /*
+   * A trigger: a label on the bar, in a ghost pill of the small control height. Its hairline border is
+   * always there (transparent at rest), so the open state's edge does not move the label. The bar
+   * carries the blur, so the plates do not frost again.
+   */
+  .trigger {
+    --_plate: transparent;
+    --_edge: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fader-space-2);
+    box-sizing: border-box;
+    block-size: var(--fader-control-block-size-sm);
+    margin: 0;
+    padding: 0 var(--fader-space-3);
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: var(--_trigger-radius);
+    background-color: var(--_plate);
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-control);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: default;
+    user-select: none;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    & svg {
+      flex: none;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+
+    /* In a column, the labels line up at the start and every trigger takes the widest one's width. */
+    .root[data-orientation='vertical'] > & {
+      justify-content: flex-start;
+    }
+  }
+}
+
+@layer fader.states {
+  /* Hover lifts a closed trigger one step, to the floating tint, as it does an inactive tab. */
+  @media (hover: hover) {
+    .trigger:hover:not([data-popup-open], [data-disabled]) {
+      --_plate: var(--fader-color-glass-floating);
+    }
+  }
+
+  /*
+   * Open: the glass selected state, a raised plate with a 3:1 edge, so the trigger whose menu is showing
+   * is marked by more than its tint. The label keeps its weight: a heavier one would widen the trigger
+   * and shift the bar each time the open menu moves along it.
+   */
+  .trigger[data-popup-open] {
+    --_plate: var(--fader-color-glass-raised);
+    --_edge: var(--fader-color-glass-field-edge);
+  }
+
+  /*
+   * Two-tone ring; the trigger's own box-shadow is free for its edge. The ring reaches past the gap onto
+   * the next trigger, whose plate would paint over it: a positioned trigger paints after the others.
+   */
+  .trigger:focus-visible {
+    position: relative;
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  .trigger[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trigger {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --_bg: var(--fader-color-glass-surface-opaque);
+
+      backdrop-filter: none;
+    }
+
+    @media (hover: hover) {
+      .trigger:hover:not([data-popup-open], [data-disabled]) {
+        --_plate: var(--fader-color-glass-floating-opaque);
+      }
+    }
+
+    .trigger[data-popup-open] {
+      --_plate: var(--fader-color-glass-raised-opaque);
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root {
+      --_bg: var(--fader-color-glass-surface-opaque);
+    }
+
+    @media (hover: hover) {
+      .trigger:hover:not([data-popup-open], [data-disabled]) {
+        --_plate: var(--fader-color-glass-floating-opaque);
+      }
+    }
+
+    .trigger[data-popup-open] {
+      --_plate: var(--fader-color-glass-raised-opaque);
+    }
+  }
+
+  /*
+   * Forced colours keep a fill's transparency, so the bar is made opaque. They also force every border,
+   * the transparent ones included, to a system colour: the open trigger draws a thicker border, and its
+   * padding gives back the difference so it keeps its width.
+   */
+  @media (forced-colors: active) {
+    .root {
+      --_bg: var(--fader-color-glass-surface-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .trigger[data-popup-open] {
+      --_plate: var(--fader-color-glass-raised-opaque);
+
+      padding-inline: calc(var(--fader-space-3) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      border-width: var(--fader-border-width-focus);
+      border-color: currentcolor;
+    }
+  }
+}
