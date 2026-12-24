@@ -1,13 +1,23 @@
 import { useDirection } from '@base-ui/react/direction-provider';
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area';
-import { createContext, useCallback, useContext, useRef, type ComponentProps, type Ref, type RefObject } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentProps, type Ref, type RefObject } from 'react';
 import styles from './ScrollArea.module.css';
 
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
 
-function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
-  if (typeof ref === 'function') ref(value);
-  else if (ref) ref.current = value;
+/** Hands `node` to the consumer's ref and returns what detaches it, keeping a callback ref's own cleanup (React 19). */
+function attachRef<T>(ref: Ref<T> | undefined, node: T): () => void {
+  if (typeof ref === 'function') {
+    const cleanup = ref(node);
+    return typeof cleanup === 'function' ? cleanup : () => ref(null);
+  }
+  if (ref) {
+    ref.current = node;
+    return () => {
+      ref.current = null;
+    };
+  }
+  return () => {};
 }
 
 /*
@@ -67,13 +77,21 @@ export interface ScrollAreaViewportProps extends Omit<ComponentProps<typeof Base
  * The box that scrolls. Base UI puts it in the tab order while its content overflows, so the
  * keyboard can scroll it (arrows, Page Up/Down, Home/End, Space). Name it with `aria-label` or
  * `aria-labelledby`: a named viewport is a `region`, announced by that name when it takes focus.
+ * When a scrollbar changes length, the viewport gets a `scroll` event that leaves its position as
+ * it was (it makes Base UI place the thumbs again); `onScroll` does not see it, capture and native
+ * listeners do.
  */
 function Viewport({ fade = true, className, ref, onScroll, ...props }: ScrollAreaViewportProps) {
   const viewportRef = useContext(ViewportContext);
   const setRef = useCallback(
     (node: HTMLDivElement | null) => {
+      if (!node) return undefined;
       if (viewportRef) viewportRef.current = node;
-      assignRef(ref, node);
+      const detach = attachRef(ref, node);
+      return () => {
+        if (viewportRef) viewportRef.current = null;
+        detach();
+      };
     },
     [viewportRef, ref],
   );
@@ -86,7 +104,8 @@ function Viewport({ fade = true, className, ref, onScroll, ...props }: ScrollAre
       role={named ? 'region' : undefined}
       {...props}
       ref={setRef}
-      // The scroll events the scrollbars send when their length changes are for Base UI only.
+      // The scroll events the scrollbars send when their length changes are for Base UI: `onScroll`
+      // does not see them (a capture or native listener does, with the position unchanged).
       onScroll={(event) => {
         if (!(event.nativeEvent instanceof TrackResizeEvent)) onScroll?.(event);
       }}
@@ -123,18 +142,25 @@ export interface ScrollAreaScrollbarProps extends Omit<ComponentProps<typeof Bas
  */
 function Scrollbar({ className, ref, ...props }: ScrollAreaScrollbarProps) {
   const viewportRef = useContext(ViewportContext);
+  // The observer follows the element, not the ref callback, so a new consumer ref does not restart it.
+  const [track, setTrack] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!track || !viewportRef || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => viewportRef.current?.dispatchEvent(new TrackResizeEvent()));
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [track, viewportRef]);
   const setRef = useCallback(
     (node: HTMLDivElement | null) => {
-      assignRef(ref, node);
-      if (!node || !viewportRef || typeof ResizeObserver === 'undefined') return undefined;
-      const observer = new ResizeObserver(() => viewportRef.current?.dispatchEvent(new TrackResizeEvent()));
-      observer.observe(node);
+      if (!node) return undefined;
+      setTrack(node);
+      const detach = attachRef(ref, node);
       return () => {
-        observer.disconnect();
-        assignRef(ref, null);
+        setTrack(null);
+        detach();
       };
     },
-    [viewportRef, ref],
+    [ref],
   );
   return <BaseScrollArea.Scrollbar {...props} ref={setRef} className={merge(styles.scrollbar, className)} />;
 }

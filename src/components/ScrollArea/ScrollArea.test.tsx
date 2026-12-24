@@ -65,6 +65,34 @@ describe('ScrollArea', () => {
     }
   });
 
+  // Invariant: a consumer's callback ref on the viewport or a scrollbar (both merged with our own)
+  // keeps React 19's contract: the cleanup it returns runs on unmount, and it is never called with
+  // `null` instead. Breaks if the merge calls the consumer's ref with `null` and drops its cleanup,
+  // which leaks what the ref attached. Only this test: no story passes a ref.
+  it("runs the cleanup a consumer's callback ref returns", () => {
+    const calls: string[] = [];
+    const track = (part: string) => (node: HTMLDivElement | null) => {
+      calls.push(`${part} ${node ? 'attached' : 'null'}`);
+      return () => {
+        calls.push(`${part} cleaned up`);
+      };
+    };
+    const viewportRef = track('viewport');
+    const scrollbarRef = track('scrollbar');
+    const { unmount } = render(
+      <ScrollArea.Root>
+        <ScrollArea.Viewport ref={viewportRef}>
+          <ScrollArea.Content>Notes</ScrollArea.Content>
+        </ScrollArea.Viewport>
+        <ScrollArea.Scrollbar keepMounted ref={scrollbarRef}>
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+      </ScrollArea.Root>,
+    );
+    unmount();
+    expect(calls.toSorted()).toEqual(['scrollbar attached', 'scrollbar cleaned up', 'viewport attached', 'viewport cleaned up']);
+  });
+
   describe('when a scrollbar changes length', () => {
     // jsdom has no layout and no ResizeObserver: a stand-in records what each observer watches.
     const observers: { callback: ResizeObserverCallback; targets: Element[] }[] = [];
