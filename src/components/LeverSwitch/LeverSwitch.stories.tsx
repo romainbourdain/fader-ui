@@ -1,7 +1,7 @@
 import { Field } from '@base-ui/react/field';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
-import { Card } from '../Card';
+import { Card, type CardTone } from '../Card';
 import { Label } from '../Label';
 import { LeverSwitch } from './LeverSwitch';
 
@@ -15,6 +15,15 @@ const item = {
   fontSize: 'var(--fader-font-size-caption)',
 } as const;
 const caption = { margin: 0, color: 'var(--fader-color-text-muted)', fontSize: 'var(--fader-font-size-caption)' } as const;
+// One module per Card tone: a Record, so a new tone fails the typecheck until it is shown here.
+const moduleTitles: Record<CardTone, string> = {
+  cream: 'Cream',
+  ink: 'Ink',
+  teal: 'Teal',
+  coral: 'Coral',
+  orange: 'Orange',
+  lilac: 'Lilac',
+};
 const glass = {
   display: 'flex',
   gap: '1.625rem',
@@ -128,16 +137,17 @@ export const InField: Story = {
 };
 
 /**
- * On every module material. The dark collar and the lever's dark outline stand out on cream, orange
- * and lilac; the pale nut and lever stand out on ink. The legends and labels take the panel's text roles.
+ * On every module material: the neutrals (cream, ink) and the four accents (teal, coral, orange,
+ * lilac). The dark collar and the lever's dark outline stand out on cream and on every accent; the
+ * pale nut and lever stand out on ink. The legends and labels take the panel's text roles.
  */
 export const OnModules: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-      {(['cream', 'orange', 'lilac', 'ink'] as const).map((tone) => (
+      {(Object.keys(moduleTitles) as CardTone[]).map((tone) => (
         <Card.Root key={tone} variant="module" tone={tone}>
           <Card.Header>
-            <Card.Title>{tone[0]?.toUpperCase() + tone.slice(1)}</Card.Title>
+            <Card.Title>{moduleTitles[tone]}</Card.Title>
           </Card.Header>
           <Card.Body style={row}>
             <PanelLever label="Power" checkedLegend="On" uncheckedLegend="Off" defaultChecked light />
