@@ -10,7 +10,7 @@ const notes = [
   'Bass amp: re-amped through the small cabinet',
   'Guitar left: double tracked, tape delay on the bridge',
   'Guitar right: capo 2, chorus muted',
-  'Keys: Rhodes through the spring reverb',
+  'Keys: electric piano through the spring reverb',
   'Lead vocal: take 7, breaths left in',
   'Print: master bus at −14 LUFS',
 ];

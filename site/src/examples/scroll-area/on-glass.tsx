@@ -8,7 +8,7 @@ const notes = [
   'Toms: comped from takes 3 and 5',
   'Overheads: side up 1.5 dB',
   'Bass DI: slow compressor, 3:1',
-  'Keys: Rhodes through the spring reverb',
+  'Keys: electric piano through the spring reverb',
   'Lead vocal: take 7, breaths left in',
 ];
 

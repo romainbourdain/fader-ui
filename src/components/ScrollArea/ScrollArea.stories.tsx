@@ -14,7 +14,7 @@ const takes = [
   'Bass amp: re-amped through the small cabinet',
   'Guitar left: double tracked, tape delay on the bridge',
   'Guitar right: capo 2, chorus muted',
-  'Keys: Rhodes through the spring reverb',
+  'Keys: electric piano through the spring reverb',
   'Pad: filter opens over the last chorus',
   'Lead vocal: take 7, breaths left in',
   'Harmony: three voices, tucked 6 dB under',

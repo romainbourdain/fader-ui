@@ -59,7 +59,7 @@ function Viewport({ fade = true, className, ...props }: ScrollAreaViewportProps)
 }
 
 export interface ScrollAreaContentProps extends Omit<ComponentProps<typeof BaseScrollArea.Content>, 'className'> {
-  /** Extra class names, appended after the component's own class. A string only (Base UI's state function is not supported). */
+  /** Class names for the content box, which has no style of its own. A string only (Base UI's state function is not supported). */
   className?: string;
 }
 
@@ -68,8 +68,8 @@ export interface ScrollAreaContentProps extends Omit<ComponentProps<typeof BaseS
  * content scrolls sideways instead of being squeezed. It adds no padding: the scrollbars float over
  * the content's inline end and bottom edges, so leave room there when text runs to the edge.
  */
-function Content({ className, ...props }: ScrollAreaContentProps) {
-  return <BaseScrollArea.Content {...props} className={merge(styles.content, className)} />;
+function Content(props: ScrollAreaContentProps) {
+  return <BaseScrollArea.Content {...props} />;
 }
 
 export interface ScrollAreaScrollbarProps extends Omit<ComponentProps<typeof BaseScrollArea.Scrollbar>, 'className'> {

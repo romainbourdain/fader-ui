@@ -54,13 +54,15 @@
       );
     mask-composite: intersect;
 
+    /*
+     * Keep what the keyboard scrolls into view (a focused item and its ring) clear of the fade: the
+     * browser stops a fade's length short of each edge.
+     */
+    scroll-padding: var(--_fade);
+
     &[data-direction='rtl'] {
       --_inline: to left;
     }
-  }
-
-  .content {
-    color: inherit;
   }
 
   /*
@@ -112,6 +114,9 @@
    */
   .root[data-scrollbars='auto']:not(:has(> .viewport:focus-visible)) > .scrollbar:not([data-hovering], [data-scrolling]) {
     opacity: 0;
+
+    /* A hidden strip must not catch presses meant for the content under it (touch never hovers). */
+    pointer-events: none;
   }
 
   /* The thumb takes the stronger tone while the pointer is on its scrollbar, or drags it. */
@@ -139,9 +144,14 @@
       background-color: var(--fader-color-forced-canvas-text);
     }
 
-    .thumb:active,
-    .scrollbar:hover > .thumb {
+    .thumb:active {
       background-color: var(--fader-color-forced-highlight);
+    }
+
+    @media (hover: hover) {
+      .scrollbar:hover > .thumb {
+        background-color: var(--fader-color-forced-highlight);
+      }
     }
   }
 }
