@@ -81,7 +81,7 @@ export interface DropdownMenuPopupProps
  * for the submenu's own items.
  * It takes Base UI's positioner props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…;
  * `sideOffset` adds to the gap) and the portal's `container`; the rest go to the popup.
- * In a right-to-left app, wrap it in Base UI's `DirectionProvider` so that sides, alignment and
+ * In a right-to-left app, wrap it in `DirectionProvider` so that sides, alignment and
  * submenus follow the reading direction.
  */
 function Popup({

@@ -71,7 +71,7 @@ export type MenubarPopupProps = DropdownMenuPopupProps;
  * A menu, on DropdownMenu's floating glass. It opens below its trigger, lined up with its start edge
  * (beside it in a vertical bar); a submenu opens beside the item that opened it. It takes Base UI's
  * positioner props (`side`, `align`, `sideOffset`, `collisionPadding`…) and the portal's `container`.
- * In a right-to-left app, wrap the bar in Base UI's `DirectionProvider`.
+ * In a right-to-left app, wrap the bar in `DirectionProvider`.
  */
 function Popup(props: MenubarPopupProps) {
   return <DropdownMenu.Popup {...props} />;

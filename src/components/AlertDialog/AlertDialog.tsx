@@ -62,7 +62,7 @@ export type AlertDialogPopupProps = DialogPopupProps;
 /**
  * The alert dialog itself (`role="alertdialog"`, `aria-modal="true"`): Dialog's floating glass
  * panel, centred in the viewport, with the same motion and the same `fader-dialog-*` class names.
- * In a right-to-left app that sets `dir` on a container rather than on `<html>`, wrap it in Base UI's
+ * In a right-to-left app whose direction is set on a container rather than on `<html>`, set it with
  * `DirectionProvider`: the portal leaves that container, and the popup takes its direction from the provider.
  */
 function Popup(props: AlertDialogPopupProps) {

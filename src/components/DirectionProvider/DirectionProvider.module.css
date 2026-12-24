@@ -1,0 +1,6 @@
+@layer fader.components {
+  /* No box: the wrapper only carries `dir`, which its children inherit, so it changes no layout. */
+  .root {
+    display: contents;
+  }
+}

@@ -62,7 +62,7 @@ export interface DialogPopupProps extends Omit<ComponentProps<typeof BaseDialog.
  * (`--fader-z-floating`), `--fader-dialog-inline-size` wide at most. Its parts stack from top to
  * bottom; content taller than the viewport scrolls inside it. It fades and grows in, and fades out
  * faster; under reduced motion it appears and disappears at once.
- * In a right-to-left app that sets `dir` on a container rather than on `<html>`, wrap it in Base UI's
+ * In a right-to-left app whose direction is set on a container rather than on `<html>`, set it with
  * `DirectionProvider`: the portal leaves that container, and the popup takes its direction from the provider.
  */
 function Popup({ className, ...props }: DialogPopupProps) {

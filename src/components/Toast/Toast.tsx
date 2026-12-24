@@ -46,7 +46,7 @@ const PlacementContext = createContext<ToastPlacement | undefined>(undefined);
 /**
  * The directions a toast can be swiped away in: towards the screen edge its stack sits against,
  * and towards the side it is aligned to (none for a centred stack). `start` and `end` are read
- * with Base UI's `DirectionProvider`.
+ * from the direction `DirectionProvider` gives.
  */
 function swipeDirectionsFor(placement: ToastPlacement, direction: 'ltr' | 'rtl'): SwipeDirection[] {
   const [block, inline] = placement.split('-');
@@ -83,8 +83,8 @@ export interface ToastViewportProps extends Omit<ComponentProps<typeof BaseToast
   /**
    * The corner or edge of the screen the stack sits in (default `bottom-end`). Toasts pile up away
    * from that edge, and can be swiped back towards it or to the side they are aligned to. `start`
-   * and `end` follow the reading direction; the swipe sides read it from Base UI's
-   * `DirectionProvider`, not from `dir`.
+   * and `end` follow the reading direction; the swipe sides read it from
+   * `DirectionProvider`, not from a bare `dir`.
    */
   placement?: ToastPlacement;
   /** Extra class names, appended after the component's own class. A string only (Base UI's state function is not supported). */
@@ -96,7 +96,7 @@ export interface ToastViewportProps extends Omit<ComponentProps<typeof BaseToast
  * screen's edges. It is a polite live region named "Notifications" (rename it with `aria-label`):
  * screen readers read each toast as it arrives. F6 moves focus into it and back. While the pointer
  * is over it or the keyboard is in it, the stack spreads out and every toast's timer stops.
- * In a right-to-left app, wrap it in Base UI's `DirectionProvider`: the sides a toast is swiped
+ * In a right-to-left app, wrap it in `DirectionProvider`: the sides a toast is swiped
  * towards follow that provider, not the `dir` attribute, and the portal takes the viewport out of
  * any `dir` container (the provider's direction is carried over to it).
  */
