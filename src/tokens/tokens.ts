@@ -128,7 +128,8 @@ export const base = {
 
   'border-width-hairline': '0.0625rem',
   'border-width-focus': '0.125rem',
-  // The underline under the active tab (visual-language *Shared states*), in the text colour.
+  // The underline under the active tab (visual-language *Shared states*), in the text colour, and a
+  // hover card's link underline under the pointer and while its card is open.
   'border-width-underline': '0.125rem',
   'focus-gap': '0.25rem',
 

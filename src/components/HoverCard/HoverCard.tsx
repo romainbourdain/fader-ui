@@ -33,7 +33,8 @@ export interface HoverCardTriggerProps extends Omit<ComponentProps<typeof BasePr
  * `href` to the page the card previews. The card opens after the pointer rests on the link for
  * `delay` milliseconds (600 by default) or after the link has had keyboard focus as long, and closes
  * `closeDelay` milliseconds (300) after the pointer leaves both. The underline thickens under the
- * pointer and while its card is open (Base UI marks it `data-popup-open`).
+ * pointer and while its card is open (Base UI marks it `data-popup-open`). Use it in text on the
+ * canvas or on glass: the lilac text shade does not reach 4.5:1 on instrument faces (a module card).
  */
 function Trigger({ className, ...props }: HoverCardTriggerProps) {
   return <BasePreviewCard.Trigger {...props} className={merge(styles.trigger, className)} />;

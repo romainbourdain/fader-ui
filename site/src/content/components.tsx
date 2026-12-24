@@ -569,7 +569,7 @@ export const components: ComponentDoc[] = [
     ],
     notes: [
       'The card grows up to `--fader-hover-card-max-inline-size` and never past the room beside the link. Its children sit in an inner box, `fader-hovercard-content`, that stacks them with a small gap: `className` styles the card, not that box. Content taller than the room scrolls under the pointer’s wheel only, so keep previews short.',
-      'To preview from a picture, put an `Avatar` inside `HoverCard.Trigger`: it is not underlined.',
+      'Use the link in text on the canvas or on glass: its lilac text shade reaches 4.5:1 there, not on instrument faces such as a module card.',
       'In a right-to-left app, wrap the positioner in Base UI’s `DirectionProvider` so that `inline-start`, `inline-end`, `start` and `end` follow the reading direction.',
       'There are no styles for detached triggers (`createHandle`), for the content moving between triggers (Base UI’s `Viewport`), or for a backdrop. For a panel that opens on press and can hold controls, use `Popover`.',
     ],

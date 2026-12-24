@@ -2,7 +2,7 @@
   /*
    * The link that opens the card (visual-language *Colour roles*): the lilac text shade and an
    * underline, so it is never told apart by colour alone. It keeps the surrounding text's size and
-   * weight. An avatar or another atomic box inside it is not underlined.
+   * weight. Its colour reaches 4.5:1 on the canvas and on glass, not on instrument faces.
    */
   .trigger {
     border-radius: var(--fader-radius-control);

@@ -1,6 +1,6 @@
 /*
- * Floating glass, shared by the floating parts (Tooltip, Popover, Select): the positioner's layer and
- * gap, the popup's glass, motion and fallbacks, and the arrow. A component imports this module and
+ * Floating glass, shared by the floating parts (Tooltip, Popover, Select, DropdownMenu, HoverCard):
+ * the positioner's layer and gap, the popup's glass, motion and fallbacks, and the arrow. A component imports this module and
  * gives each part both classes, this one first (`fader-floating-popup fader-<component>-popup`), as
  * Select.Label does with Label's. Its own module adds what differs: size, padding, typography, the
  * grow origin, and the floating shadow (on the popup, or on a pseudo-element when the popup's

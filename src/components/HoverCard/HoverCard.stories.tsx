@@ -124,6 +124,7 @@ export const Default: Story = {
   ),
 };
 
+/** The same card with an arrow that points at the link it previews. */
 export const WithArrow: Story = {
   render: () => (
     <Stage>
