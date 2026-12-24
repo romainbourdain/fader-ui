@@ -1,0 +1,151 @@
+@layer fader.components {
+  .root {
+    /* Private roles shared by the boxes: their side, character size and the gap between them. */
+    --_side: var(--fader-control-block-size-md);
+    --_font-size: var(--fader-font-size-title);
+    --_gap: var(--fader-space-3);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--_gap);
+
+    &[data-size='sm'] {
+      --_side: var(--fader-control-block-size-sm);
+      --_font-size: var(--fader-font-size-body);
+      --_gap: var(--fader-space-2);
+    }
+
+    &[data-size='lg'] {
+      --_side: var(--fader-control-block-size-lg);
+      --_font-size: var(--fader-font-size-legend);
+    }
+  }
+
+  .input {
+    /* Inset glass at rest, one tint step up on hover (see fader.states), as on Input. */
+    --_bg: var(--fader-color-glass-inset);
+    --_bg-hover: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-inset-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    --_edge: var(--fader-color-glass-field-edge);
+
+    box-sizing: border-box;
+    appearance: none;
+    flex: none;
+    inline-size: var(--_side);
+    block-size: var(--_side);
+    margin: 0;
+    padding: 0;
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: var(--fader-radius-control);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    color: var(--fader-color-text);
+    color-scheme: var(--fader-scheme);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--_font-size);
+    font-weight: var(--fader-font-weight-control);
+    line-height: 1;
+    text-align: center;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    /* Muted text at full strength (4.5:1 on every glass tint); some browsers fade placeholders. */
+    &::placeholder {
+      color: var(--fader-color-text-muted);
+      opacity: initial;
+    }
+  }
+
+  /* A border, not a fill: forced colours keep borders visible in a system colour. */
+  .separator {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--fader-space-3);
+    block-size: 0;
+    border: 0 solid var(--fader-color-text-muted);
+    border-block-start-width: var(--fader-border-width-focus);
+    border-radius: var(--fader-radius-pill);
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring; the box's own box-shadow is free for its edge. */
+  .input:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  @media (hover: hover) {
+    .input:hover:not([data-disabled], :disabled, [readonly]) {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  /* Read-only: off the inset, on the surface tint, with the edge kept. */
+  .input[readonly] {
+    --_bg: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-surface-opaque);
+  }
+
+  /* Invalid (a Base UI field, or aria-invalid): every edge takes the danger text shade, at 3:1 or more. */
+  .input:is([data-invalid], [aria-invalid='true']) {
+    --_edge: var(--fader-color-text-danger);
+  }
+
+  /* The whole row fades once, separators included; the boxes do not fade again. */
+  .root[data-disabled] {
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  .input[data-disabled],
+  .input:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .input {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .input,
+    .input[readonly] {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .input,
+    .input[readonly] {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+    }
+  }
+
+  /*
+   * Forced colours keep a fill's transparency, so the glass is made opaque. Every border becomes a
+   * system colour, so an invalid box draws a thicker edge instead of a danger one (the focus width,
+   * as on Input).
+   */
+  @media (forced-colors: active) {
+    .input,
+    .input[readonly] {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .input:is([data-invalid], [aria-invalid='true']) {
+      border-width: var(--fader-border-width-focus);
+    }
+  }
+}
