@@ -1,0 +1,205 @@
+@layer fader.components {
+  /*
+   * The table container: a glass surface (visual-language *Glass register*, Surface level). Its
+   * padding makes a row's plate, at the control radius, concentric with the panel radius.
+   */
+  .root {
+    --_pad: calc(var(--fader-radius-panel) - var(--fader-radius-control));
+    --_bg: var(--fader-color-glass-surface);
+    --_row-hover: var(--fader-color-glass-raised);
+
+    /* Muted text inside (a progress label, a skeleton) reads on glass. */
+    --fader-color-text-muted-current: var(--fader-color-text-muted);
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 0;
+    padding: var(--_pad);
+
+    /* Glass edges, not walls: a hairline rim inside, a faint outline outside (light theme). */
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--fader-radius-panel);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+  }
+
+  /* The scroll area fills the container; a maximum block size on the root makes the rows scroll. */
+  .scroll {
+    flex: 1 1 auto;
+  }
+
+  /*
+   * How far the table is scrolled from its inline start. Base UI registers its distance as a
+   * property that does not inherit; this private copy carries it down to the caption.
+   */
+  .viewport {
+    --_scrolled-x: var(--scroll-area-overflow-x-start, 0rem);
+  }
+
+  /*
+   * The scrollbars float over the content's bottom and inline-end edges: while an axis overflows,
+   * the content leaves room for its bar so the last row and column stay clear of it.
+   */
+  .scroll[data-has-overflow-x] .content {
+    padding-block-end: var(--fader-scroll-area-scrollbar-size);
+  }
+
+  .scroll[data-has-overflow-y] .content {
+    padding-inline-end: var(--fader-scroll-area-scrollbar-size);
+  }
+
+  /* At least as wide as the container; wider when its columns need it, and then it scrolls sideways. */
+  .table {
+    inline-size: 100%;
+
+    /* Separate borders, so a row's plate can have rounded ends. */
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    text-align: start;
+  }
+
+  /* The table's name, above it at the start, in the title role. */
+  .caption {
+    caption-side: top;
+    padding: 0 0 var(--fader-space-3);
+    font-size: var(--fader-font-size-title);
+    font-weight: var(--fader-font-weight-title);
+    line-height: 1.3;
+    text-align: start;
+  }
+
+  /*
+   * The caption box is as wide as the table; its text sticks to the inline start while the table
+   * scrolls sideways, at the cells' inset, and moves in as the edge fade grows so it is never faded.
+   */
+  .captionText {
+    position: sticky;
+    inset-inline-start: max(var(--fader-space-3), min(var(--fader-scroll-area-fade-size), var(--_scrolled-x, 0rem)));
+    display: inline-block;
+  }
+
+  /*
+   * Every cell has a top border, transparent unless a separator is drawn there: a hairline between
+   * two rows, and between row groups (header, body, footer). The table's first row has none.
+   */
+  .head,
+  .cell {
+    padding: var(--fader-space-2) var(--fader-space-3);
+    border-block-start: var(--fader-border-width-hairline) solid transparent;
+    vertical-align: middle;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    &[data-align='start'] {
+      text-align: start;
+    }
+
+    &[data-align='center'] {
+      text-align: center;
+    }
+
+    &[data-align='end'] {
+      text-align: end;
+    }
+  }
+
+  .row + .row > :is(.head, .cell),
+  :is(.header, .body) ~ :is(.body, .footer) > .row:first-child > :is(.head, .cell) {
+    border-block-start-color: var(--fader-color-glass-separator);
+  }
+
+  /* A header cell names a column or a row: body weight on a row, heavier than the data beside it. */
+  .head {
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  /* The header row in caption style: smaller, muted. */
+  .header .head,
+  .header .cell {
+    color: var(--fader-color-text-muted);
+    font-size: var(--fader-font-size-caption);
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  /* Totals and summaries read a step heavier. */
+  .footer .head,
+  .footer .cell {
+    font-weight: var(--fader-font-weight-control);
+  }
+}
+
+@layer fader.states {
+  /*
+   * A body row takes the raised glass tint while the pointer is over it, pointer only. The plate
+   * floats clear: the separators above and below it fade out.
+   */
+  @media (hover: hover) {
+    .body > .row:hover > :is(.head, .cell) {
+      border-block-start-color: transparent;
+      background-color: var(--_row-hover);
+    }
+
+    .body > .row:hover + .row > :is(.head, .cell) {
+      border-block-start-color: transparent;
+    }
+
+    /*
+     * Its ends are rounded at the control radius, concentric with the panel. Only on hover: a radius
+     * at rest would bend the ends of the separator drawn on the same cells.
+     */
+    .body > .row:hover > :first-child {
+      border-start-start-radius: var(--fader-radius-control);
+      border-end-start-radius: var(--fader-radius-control);
+    }
+
+    .body > .row:hover > :last-child {
+      border-start-end-radius: var(--fader-radius-control);
+      border-end-end-radius: var(--fader-radius-control);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .head,
+    .cell {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .root {
+      --_bg: var(--fader-color-glass-surface-opaque);
+      --_row-hover: var(--fader-color-glass-raised-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root {
+      --_bg: var(--fader-color-glass-surface-opaque);
+      --_row-hover: var(--fader-color-glass-raised-opaque);
+    }
+  }
+
+  /* Forced colours keep a fill's transparency: make the glass opaque and give it a visible border. */
+  @media (forced-colors: active) {
+    .root {
+      --_bg: var(--fader-color-glass-surface-opaque);
+      --_row-hover: var(--fader-color-glass-raised-opaque);
+
+      border-color: currentcolor;
+      backdrop-filter: none;
+    }
+  }
+}
