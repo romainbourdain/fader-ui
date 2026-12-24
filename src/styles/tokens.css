@@ -75,6 +75,7 @@
     --fader-menu-marker-inline-size: 0.1875rem;
     --fader-menu-marker-block-size: 0.75rem;
     --fader-menu-min-inline-size: 10rem;
+    --fader-navigation-menu-column-inline-size: 15rem;
     --fader-toast-inline-size: 22rem;
     --fader-toast-viewport-margin: 1rem;
     --fader-toast-gap: 0.75rem;

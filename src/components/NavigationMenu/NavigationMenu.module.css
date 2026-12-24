@@ -1,0 +1,493 @@
+@layer fader.components {
+  /* The `<nav>`: holds the bar (and Base UI's focus guards); it draws nothing itself. */
+  .root {
+    display: inline-block;
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+  }
+
+  /*
+   * The bar: a glass surface pill like a header bar or Menubar's bar (visual language, *Catalogue
+   * mapping*), with the glass rim and outline. The items sit inside its padding; their corners are the
+   * bar's minus its rim and padding, so they stay concentric (a pill in a pill when horizontal). A
+   * vertical bar would be a stadium as tall as its items, which no pill inside could follow, so it
+   * takes the panel corner.
+   */
+  .list {
+    --_bg: var(--fader-color-glass-surface);
+    --_bar-pad: var(--fader-space-1);
+    --_bar-radius: var(--fader-radius-pill);
+    --_item-radius: calc(var(--_bar-radius) - var(--fader-border-width-hairline) - var(--_bar-pad));
+
+    display: inline-flex;
+    gap: var(--fader-space-1);
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--_bar-pad);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    border-radius: var(--_bar-radius);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    list-style: none;
+
+    .root[data-orientation='vertical'] & {
+      --_bar-radius: var(--fader-radius-panel);
+
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /*
+   * A trigger, or a link on the bar: a label in a ghost pill of the small control height, as Menubar's
+   * trigger. Its hairline border is always there (transparent at rest), so the current link's edge does
+   * not move the label. The bar carries the blur, so the plates do not frost again.
+   */
+  .trigger,
+  .barLink {
+    --_plate: transparent;
+    --_edge: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fader-space-1);
+    box-sizing: border-box;
+    block-size: var(--fader-control-block-size-sm);
+    margin: 0;
+    padding: 0 var(--fader-space-3);
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: var(--_item-radius);
+    background-color: var(--_plate);
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-control);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: default;
+    user-select: none;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    /* In a column, the labels line up at the start and every item takes the widest one's width. */
+    .root[data-orientation='vertical'] & {
+      justify-content: flex-start;
+    }
+  }
+
+  /* A trigger's chevron sits a little closer to the label than the pill's end, and leaves the label room. */
+  .trigger {
+    padding-inline-end: var(--fader-space-2);
+  }
+
+  .barLink {
+    cursor: pointer;
+  }
+
+  .icon {
+    display: flex;
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--fader-color-text-muted);
+    transition: transform var(--fader-duration-disclosure) var(--fader-easing-out);
+  }
+
+  .chevron {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  /*
+   * In a vertical menu the panel opens beside the bar, at its inline end: the chevron points there.
+   * Base UI opens it on the side its direction context resolves; the root copies that to `data-direction`.
+   */
+  .root[data-orientation='vertical'] .icon {
+    transform: rotate(-90deg);
+  }
+
+  .root[data-orientation='vertical'][data-direction='rtl'] .icon {
+    transform: rotate(90deg);
+  }
+
+  /*
+   * The positioner's layer and gap, the popup's glass, its fade and fallbacks come from
+   * `_shared/floating.module.css`. Here: the sizes Base UI measures, which let the glass slide from one
+   * trigger to the next and resize to the new panel, and the floating shadow.
+   */
+  .positioner {
+    /*
+     * The room Base UI measured for the positioner on the side it chose, less the gap, which is part
+     * of the positioner: across a panel below or above the trigger, and along one beside it (below).
+     */
+    --_room-inline: var(--available-width);
+    --_room-block: calc(var(--available-height) - var(--fader-floating-gap));
+
+    inline-size: var(--positioner-width);
+    block-size: var(--positioner-height);
+    max-inline-size: var(--_room-inline);
+    transition-property: top, right, bottom, left;
+    transition-duration: var(--fader-duration-slide);
+    transition-timing-function: var(--fader-easing-out);
+  }
+
+  /* Beside the trigger (a vertical menu's default), the gap takes up width, not height. */
+  .positioner:is([data-side='left'], [data-side='right'], [data-side='inline-start'], [data-side='inline-end']) {
+    --_room-inline: calc(var(--available-width) - var(--fader-floating-gap));
+    --_room-block: var(--available-height);
+  }
+
+  /*
+   * The more specific selector overrides the shared popup's `transition`, adding the resize to its fade
+   * and grow. Base UI's origin is the edge facing the trigger.
+   */
+  .positioner > .popup {
+    position: relative;
+    inline-size: var(--popup-width);
+    block-size: var(--popup-height);
+    box-shadow: var(--fader-shadow-floating);
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity var(--fader-duration-enter) var(--fader-easing-out),
+      transform var(--fader-duration-enter) var(--fader-easing-out),
+      width var(--fader-duration-slide) var(--fader-easing-out),
+      height var(--fader-duration-slide) var(--fader-easing-out);
+  }
+
+  /*
+   * The viewport clips the panel being replaced while the popup resizes; its corner follows the popup's
+   * inner edge. Base UI places the outgoing panel at its top left while it fades.
+   */
+  .viewport {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: calc(var(--fader-radius-panel) - var(--fader-border-width-hairline));
+    overflow: hidden;
+  }
+
+  /*
+   * A panel: its links in a grid of one or two columns of the column width. It never grows past the
+   * room Base UI measured next to the trigger (less the popup's rim): the columns narrow instead, and
+   * a panel taller than the room scrolls. Base UI sizes the popup from the panel, so the popup follows.
+   */
+  .content {
+    --_pad: var(--fader-space-1);
+    --_columns: 1;
+    --_gap: var(--fader-space-1);
+
+    display: grid;
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+    gap: var(--_gap);
+    box-sizing: border-box;
+    inline-size: calc(var(--_columns) * var(--fader-navigation-menu-column-inline-size) + (var(--_columns) - 1) * var(--_gap) + 2 * var(--_pad));
+    max-inline-size: calc(var(--_room-inline) - 2 * var(--fader-border-width-hairline));
+    max-block-size: calc(var(--_room-block) - 2 * var(--fader-border-width-hairline));
+    padding: var(--_pad);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    /* The scrollbar follows the theme. */
+    color-scheme: var(--fader-scheme);
+    font-size: var(--fader-font-size-body);
+    line-height: 1.25;
+    transition:
+      opacity var(--fader-duration-enter) var(--fader-easing-out),
+      transform var(--fader-duration-slide) var(--fader-easing-out);
+
+    &[data-columns='2'] {
+      --_columns: 2;
+    }
+  }
+
+  /*
+   * A link in a panel: a row with its label and, under it, a muted description. Its corner is the
+   * panel's minus the popup's rim and the panel's padding, so its plate is concentric with the glass;
+   * the start padding leaves room for the highlight marker. Its hairline border is always there
+   * (transparent unless it is the current page), so the edge does not move the text.
+   */
+  .link {
+    --_plate: transparent;
+    --_edge: transparent;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-space-1);
+    justify-content: center;
+    box-sizing: border-box;
+    min-block-size: var(--fader-control-block-size-sm);
+    padding: var(--fader-space-2) var(--fader-space-3);
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: calc(var(--fader-radius-panel) - var(--fader-border-width-hairline) - var(--fader-space-1));
+    outline: none;
+    background-color: var(--_plate);
+    color: var(--fader-color-text);
+    text-decoration: none;
+    overflow-wrap: break-word;
+    transition: background-color var(--fader-duration-hover) var(--fader-easing-out);
+  }
+
+  /*
+   * The highlight marker: a short pill at the leading edge in the focus ring's main tone. It has no
+   * `content` here, so it is drawn only when a state rule below gives it some.
+   */
+  .link::before {
+    position: absolute;
+    inset-block-start: calc(50% - var(--fader-menu-marker-block-size) / 2);
+    inset-inline-start: var(--fader-space-1);
+    inline-size: var(--fader-menu-marker-inline-size);
+    block-size: var(--fader-menu-marker-block-size);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-focus);
+  }
+
+  .linkLabel {
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  .linkDescription {
+    color: var(--fader-color-text-muted);
+    font-size: var(--fader-font-size-caption);
+    font-weight: var(--fader-font-weight-caption);
+    line-height: 1.4;
+  }
+}
+
+@layer fader.states {
+  /* Hover lifts a closed trigger or a link on the bar one step, to the floating tint, as Menubar's trigger. */
+  @media (hover: hover) {
+    .trigger:hover:not([data-popup-open], [data-disabled]),
+    .barLink:hover:not([data-active]) {
+      --_plate: var(--fader-color-glass-floating);
+    }
+  }
+
+  /*
+   * Open: a raised plate, and the chevron turns (to point up; in a vertical menu, back towards the bar). The edge is kept for the current page, so
+   * an open trigger and the current link stay apart when both are on the bar; the turned chevron and
+   * the panel under it are the open trigger's cues beyond its tint.
+   */
+  .trigger[data-popup-open] {
+    --_plate: var(--fader-color-glass-raised);
+  }
+
+  .trigger[data-popup-open] .icon {
+    transform: rotate(180deg);
+  }
+
+  /* In a vertical menu the chevron points to the side the panel opens on, and turns back towards the bar while it is open. */
+  .root[data-orientation='vertical'] .trigger[data-popup-open] .icon {
+    transform: rotate(90deg);
+  }
+
+  .root[data-orientation='vertical'][data-direction='rtl'] .trigger[data-popup-open] .icon {
+    transform: rotate(-90deg);
+  }
+
+  /*
+   * The current page (`active`, `aria-current="page"`): the glass selected state, a raised plate with a
+   * 3:1 edge (visual language, *Shared states*). The label keeps its weight, so the bar does not shift.
+   */
+  .barLink[data-active],
+  .link[data-active] {
+    --_plate: var(--fader-color-glass-raised);
+    --_edge: var(--fader-color-glass-field-edge);
+  }
+
+  /*
+   * Two-tone ring on the bar; an item's own box-shadow is free for its edge. The ring reaches past the
+   * gap onto the next item, whose plate would paint over it: a positioned item paints after the others.
+   */
+  .trigger:focus-visible,
+  .barLink:focus-visible {
+    position: relative;
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  .trigger[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  /*
+   * The highlighted link in a panel (visual language, *Shared states*): a raised plate and a short pill
+   * at its leading edge in the focus ring's main tone, the cue keyboard users rely on (3:1 against the
+   * floating and raised tints). Keyboard focus and the pointer look the same; while a link has keyboard
+   * focus, the pointer does not highlight another, so only one row is highlighted at a time. The
+   * current page keeps its edge under the highlight.
+   */
+  .link:focus-visible {
+    --_plate: var(--fader-color-glass-raised);
+  }
+
+  @media (hover: hover) {
+    .content:not(:has(:focus-visible)) .link:hover {
+      --_plate: var(--fader-color-glass-raised);
+    }
+
+    .content:not(:has(:focus-visible)) .link:hover::before {
+      content: '';
+    }
+  }
+
+  .link:focus-visible::before {
+    content: '';
+  }
+
+  /*
+   * A panel fades in and out while the popup slides and resizes; moving from one trigger to the next,
+   * it also slides a little in from the side it was reached from (Base UI's activation direction).
+   */
+  .content:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  .content[data-starting-style][data-activation-direction='left'],
+  .content[data-ending-style][data-activation-direction='right'] {
+    transform: translateX(calc(-1 * var(--fader-space-6)));
+  }
+
+  .content[data-starting-style][data-activation-direction='right'],
+  .content[data-ending-style][data-activation-direction='left'] {
+    transform: translateX(var(--fader-space-6));
+  }
+
+  .content[data-starting-style][data-activation-direction='up'],
+  .content[data-ending-style][data-activation-direction='down'] {
+    transform: translateY(calc(-1 * var(--fader-space-6)));
+  }
+
+  .content[data-starting-style][data-activation-direction='down'],
+  .content[data-ending-style][data-activation-direction='up'] {
+    transform: translateY(var(--fader-space-6));
+  }
+
+  /* The first open places the glass at once (Base UI marks it instant for a frame, and on window resize). */
+  .positioner[data-instant] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trigger,
+    .barLink,
+    .icon,
+    .positioner,
+    .content,
+    .link {
+      transition: none;
+    }
+
+    .positioner > .popup {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .list {
+      --_bg: var(--fader-color-glass-surface-opaque);
+
+      backdrop-filter: none;
+    }
+
+    @media (hover: hover) {
+      .trigger:hover:not([data-popup-open], [data-disabled]),
+      .barLink:hover:not([data-active]) {
+        --_plate: var(--fader-color-glass-floating-opaque);
+      }
+
+      .content:not(:has(:focus-visible)) .link:hover {
+        --_plate: var(--fader-color-glass-raised-opaque);
+      }
+    }
+
+    .trigger[data-popup-open],
+    .barLink[data-active],
+    .link:is([data-active], :focus-visible) {
+      --_plate: var(--fader-color-glass-raised-opaque);
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .list {
+      --_bg: var(--fader-color-glass-surface-opaque);
+    }
+
+    @media (hover: hover) {
+      .trigger:hover:not([data-popup-open], [data-disabled]),
+      .barLink:hover:not([data-active]) {
+        --_plate: var(--fader-color-glass-floating-opaque);
+      }
+
+      .content:not(:has(:focus-visible)) .link:hover {
+        --_plate: var(--fader-color-glass-raised-opaque);
+      }
+    }
+
+    .trigger[data-popup-open],
+    .barLink[data-active],
+    .link:is([data-active], :focus-visible) {
+      --_plate: var(--fader-color-glass-raised-opaque);
+    }
+  }
+
+  /*
+   * Forced colours keep a fill's transparency, so the bar is made opaque (the popup's glass is shared).
+   * They also force every border, the transparent ones included, to a system colour: the open trigger
+   * and the current page draw a thicker border, and their padding gives back the difference so they
+   * keep their size. A highlighted link is drawn in the system highlight colours, its marker included.
+   */
+  @media (forced-colors: active) {
+    .list {
+      --_bg: var(--fader-color-glass-surface-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .trigger[data-popup-open] {
+      padding-inline: calc(var(--fader-space-3) - var(--fader-border-width-focus) + var(--fader-border-width-hairline))
+        calc(var(--fader-space-2) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      border-width: var(--fader-border-width-focus);
+      border-color: currentcolor;
+    }
+
+    .barLink[data-active] {
+      padding-inline: calc(var(--fader-space-3) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      border-width: var(--fader-border-width-focus);
+      border-color: currentcolor;
+    }
+
+    .link[data-active] {
+      padding: calc(var(--fader-space-2) - var(--fader-border-width-focus) + var(--fader-border-width-hairline))
+        calc(var(--fader-space-3) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      border-width: var(--fader-border-width-focus);
+      border-color: currentcolor;
+    }
+
+    .link:focus-visible,
+    .content:not(:has(:focus-visible)) .link:hover {
+      background-color: var(--fader-color-forced-highlight);
+      color: var(--fader-color-forced-highlight-text);
+
+      & .linkDescription {
+        color: var(--fader-color-forced-highlight-text);
+      }
+
+      &::before {
+        background-color: var(--fader-color-forced-highlight-text);
+      }
+    }
+  }
+}
