@@ -125,12 +125,25 @@
    * trigger to the next and resize to the new panel, and the floating shadow.
    */
   .positioner {
+    /*
+     * The room Base UI measured for the positioner on the side it chose, less the gap, which is part
+     * of the positioner: across a panel below or above the trigger, and along one beside it (below).
+     */
+    --_room-inline: var(--available-width);
+    --_room-block: calc(var(--available-height) - var(--fader-floating-gap));
+
     inline-size: var(--positioner-width);
     block-size: var(--positioner-height);
-    max-inline-size: var(--available-width);
+    max-inline-size: var(--_room-inline);
     transition-property: top, right, bottom, left;
     transition-duration: var(--fader-duration-slide);
     transition-timing-function: var(--fader-easing-out);
+  }
+
+  /* Beside the trigger (a vertical menu's default), the gap takes up width, not height. */
+  .positioner:is([data-side='left'], [data-side='right'], [data-side='inline-start'], [data-side='inline-end']) {
+    --_room-inline: calc(var(--available-width) - var(--fader-floating-gap));
+    --_room-block: var(--available-height);
   }
 
   /*
@@ -164,7 +177,8 @@
 
   /*
    * A panel: its links in a grid of one or two columns of the column width. It never grows past the
-   * room Base UI measured beside the trigger (less the popup's rim); the columns narrow instead.
+   * room Base UI measured next to the trigger (less the popup's rim): the columns narrow instead, and
+   * a panel taller than the room scrolls. Base UI sizes the popup from the panel, so the popup follows.
    */
   .content {
     --_pad: var(--fader-space-1);
@@ -176,8 +190,14 @@
     gap: var(--_gap);
     box-sizing: border-box;
     inline-size: calc(var(--_columns) * var(--fader-navigation-menu-column-inline-size) + (var(--_columns) - 1) * var(--_gap) + 2 * var(--_pad));
-    max-inline-size: calc(var(--available-width) - 2 * var(--fader-border-width-hairline));
+    max-inline-size: calc(var(--_room-inline) - 2 * var(--fader-border-width-hairline));
+    max-block-size: calc(var(--_room-block) - 2 * var(--fader-border-width-hairline));
     padding: var(--_pad);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    /* The scrollbar follows the theme. */
+    color-scheme: var(--fader-scheme);
     font-size: var(--fader-font-size-body);
     line-height: 1.25;
     transition:
@@ -217,6 +237,20 @@
     transition: background-color var(--fader-duration-hover) var(--fader-easing-out);
   }
 
+  /*
+   * The highlight marker: a short pill at the leading edge in the focus ring's main tone. It has no
+   * `content` here, so it is drawn only when a state rule below gives it some.
+   */
+  .link::before {
+    position: absolute;
+    inset-block-start: calc(50% - var(--fader-menu-marker-block-size) / 2);
+    inset-inline-start: var(--fader-space-1);
+    inline-size: var(--fader-menu-marker-inline-size);
+    block-size: var(--fader-menu-marker-block-size);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-focus);
+  }
+
   .linkLabel {
     font-weight: var(--fader-font-weight-control);
   }
@@ -239,7 +273,7 @@
   }
 
   /*
-   * Open: a raised plate, and the chevron turns to point up. The edge is kept for the current page, so
+   * Open: a raised plate, and the chevron turns (to point up; in a vertical menu, back towards the bar). The edge is kept for the current page, so
    * an open trigger and the current link stay apart when both are on the bar; the turned chevron and
    * the panel under it are the open trigger's cues beyond its tint.
    */
@@ -247,8 +281,17 @@
     --_plate: var(--fader-color-glass-raised);
   }
 
-  .root:not([data-orientation='vertical']) .trigger[data-popup-open] .icon {
+  .trigger[data-popup-open] .icon {
     transform: rotate(180deg);
+  }
+
+  /* In a vertical menu the chevron points to the side the panel opens on, and turns back towards the bar while it is open. */
+  .root[data-orientation='vertical'] .trigger[data-popup-open] .icon {
+    transform: rotate(90deg);
+  }
+
+  .root[data-orientation='vertical'][data-direction='rtl'] .trigger[data-popup-open] .icon {
+    transform: rotate(-90deg);
   }
 
   /*
@@ -296,25 +339,11 @@
 
     .content:not(:has(:focus-visible)) .link:hover::before {
       content: '';
-      position: absolute;
-      inset-block-start: calc(50% - var(--fader-menu-marker-block-size) / 2);
-      inset-inline-start: var(--fader-space-1);
-      inline-size: var(--fader-menu-marker-inline-size);
-      block-size: var(--fader-menu-marker-block-size);
-      border-radius: var(--fader-radius-pill);
-      background-color: var(--fader-color-focus);
     }
   }
 
   .link:focus-visible::before {
     content: '';
-    position: absolute;
-    inset-block-start: calc(50% - var(--fader-menu-marker-block-size) / 2);
-    inset-inline-start: var(--fader-space-1);
-    inline-size: var(--fader-menu-marker-inline-size);
-    block-size: var(--fader-menu-marker-block-size);
-    border-radius: var(--fader-radius-pill);
-    background-color: var(--fader-color-focus);
   }
 
   /*
