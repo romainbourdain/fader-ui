@@ -23,7 +23,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
 | 41 | `combobox` | Combobox | 3 | L | combobox | - |  |
-| 43 | `context-menu` | ContextMenu | 3 | M | context-menu | - |  |
 | 44 | `menubar` | Menubar | 3 | M | menubar | - |  |
 | 45 | `navigation-menu` | NavigationMenu | 3 | L | navigation-menu | - |  |
 | 46 | `hover-card` | HoverCard | 3 | S | preview-card | - |  |
