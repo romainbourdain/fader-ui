@@ -1,5 +1,6 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import '../src/styles/index.css';
+import { focusGuardAxeRule } from './axe-focus-guards.ts';
 import './preview.css';
 
 const withTheme: Decorator = (Story, context) => {
@@ -32,6 +33,9 @@ const preview: Preview = {
     a11y: {
       test: 'error',
       options: { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } },
+      // `aria-hidden-focus` skips Base UI's focus guards: a false positive, excluded with the
+      // operator's agreement on 2026-12-24. Remove when Base UI or axe fixes it (axe-focus-guards.ts).
+      config: { rules: [focusGuardAxeRule] },
     },
   },
 };
