@@ -10,8 +10,9 @@
 // only the guards. Every other rule still checks the guards, and every other aria-hidden element
 // is still checked by this rule.
 //
-// Remove it when Base UI or axe fixes the false positive. When upgrading axe-core, check that the
-// rule's selector is still `[aria-hidden="true"]`.
+// Remove it when Base UI or axe fixes the false positive. Whenever axe-core changes version (the
+// Storybook copy is a transitive dependency held by bun.lock; tests/visual pins its own), check
+// that the rule's selector is still `[aria-hidden="true"]`.
 export const focusGuardAxeRule = {
   id: 'aria-hidden-focus',
   selector: '[aria-hidden="true"]:not([data-base-ui-focus-guard])',
