@@ -1,0 +1,358 @@
+@layer fader.components {
+  /*
+   * The field: an inset glass box like Input, holding the text box and, at its end, the clear and
+   * trigger buttons in a row. The text box carries the start padding; the end padding centres the
+   * buttons in the field's height, so they keep the same room above, below and after them.
+   */
+  .inputGroup {
+    /* Private roles: inset glass at rest, one tint step up on hover or while open (see fader.states). */
+    --_bg: var(--fader-color-glass-inset);
+    --_bg-hover: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-inset-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    --_edge: var(--fader-color-glass-field-edge);
+    --_height: var(--fader-control-block-size-md);
+    --_pad: var(--fader-space-3);
+
+    /* The buttons' side: 24 CSS px, the smallest target WCAG 2.5.8 allows. */
+    --_button: 1.5rem;
+
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--_height);
+    padding-block: 0;
+    padding-inline: 0 calc((var(--_height) - var(--_button)) / 2 - var(--fader-border-width-hairline));
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: var(--fader-radius-control);
+    background-color: var(--_bg);
+    backdrop-filter: blur(var(--fader-blur-glass-surface));
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+    line-height: 1.25;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    &[data-size='sm'] {
+      --_height: var(--fader-control-block-size-sm);
+      --_pad: var(--fader-space-2);
+    }
+
+    &[data-size='lg'] {
+      --_height: var(--fader-control-block-size-lg);
+      --_pad: var(--fader-space-4);
+    }
+  }
+
+  /* The text box fills the field and draws nothing of its own: the field is its box and its ring. */
+  .input {
+    flex: 1;
+    box-sizing: border-box;
+    appearance: none;
+    min-inline-size: 0;
+    block-size: 100%;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--_pad) var(--fader-space-1);
+    border: 0;
+    border-radius: inherit;
+    outline: none;
+    background: none;
+    color: inherit;
+    color-scheme: var(--fader-scheme);
+    font: inherit;
+    text-overflow: ellipsis;
+
+    /* Muted text at full strength (4.5:1 on every glass tint); some browsers fade placeholders. */
+    &::placeholder {
+      color: var(--fader-color-text-muted);
+      opacity: initial;
+    }
+  }
+
+  /* The clear and trigger buttons: a muted glyph on a round target, which takes the raised tint on hover. */
+  .clear,
+  .trigger {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    appearance: none;
+    inline-size: var(--_button);
+    block-size: var(--_button);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fader-radius-pill);
+    background-color: transparent;
+    color: var(--fader-color-text-muted);
+    cursor: default;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      color var(--fader-duration-hover) var(--fader-easing-out);
+
+    & > svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+  }
+
+  /*
+   * The positioner's layer and gap, the popup's glass, motion and fallbacks come from
+   * `_shared/floating.module.css`. Here: one ambient shadow, body size, and the list's room.
+   */
+  .popup {
+    --_pad: var(--fader-space-1);
+
+    display: flex;
+    flex-direction: column;
+    min-inline-size: var(--anchor-width);
+    max-inline-size: var(--available-width);
+
+    /* The room Base UI measured between the field and the viewport's edge, less the gap. */
+    max-block-size: calc(var(--available-height) - var(--fader-floating-gap));
+    padding: var(--_pad);
+    box-shadow: var(--fader-shadow-floating);
+
+    /* The list's scrollbar follows the theme. */
+    color-scheme: var(--fader-scheme);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+    line-height: 1.25;
+    transform-origin: var(--transform-origin);
+  }
+
+  /* The message for no match, in muted text. Without a message it takes no room (it stays in the page as a live region). */
+  .empty {
+    padding: var(--fader-space-2) var(--fader-space-3);
+    color: var(--fader-color-text-muted);
+
+    &:empty {
+      padding: 0;
+    }
+  }
+
+  /* The list scrolls inside the glass when it is taller than the room left. */
+  .list {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    outline: none;
+    scroll-padding-block: var(--fader-space-1);
+  }
+
+  /*
+   * An item. Its corner is the panel's minus the popup's rim and padding, so the highlight plate is
+   * concentric with the glass. The start padding leaves room for the highlight marker.
+   */
+  .item {
+    position: relative;
+    display: flex;
+    gap: var(--fader-space-3);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--fader-control-block-size-sm);
+    padding: var(--fader-space-1) var(--fader-space-3);
+    border-radius: calc(var(--fader-radius-panel) - var(--fader-border-width-hairline) - var(--_pad));
+    outline: none;
+    cursor: default;
+    user-select: none;
+  }
+
+  .itemText {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* The check is always laid out, and only shown on the chosen item, so every row keeps its width. */
+  .itemIndicator {
+    display: flex;
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+
+    & > svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    &:not([data-selected]) {
+      visibility: hidden;
+    }
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .groupLabel {
+    padding: var(--fader-space-2) var(--fader-space-3) var(--fader-space-1);
+    color: var(--fader-color-text-muted);
+    font-size: var(--fader-font-size-caption);
+    font-weight: var(--fader-font-weight-caption);
+    cursor: default;
+    user-select: none;
+  }
+
+  .separator {
+    flex: none;
+    block-size: var(--fader-border-width-hairline);
+    margin: var(--fader-space-1) var(--fader-space-3);
+    background-color: var(--fader-color-glass-separator);
+  }
+}
+
+@layer fader.states {
+  /*
+   * Two-tone ring round the whole field while the text box is focused (a text box always matches
+   * :focus-visible). The buttons stay out of the tab order, so the ring is the field's only one.
+   */
+  .inputGroup:has(.input:focus-visible) {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  @media (hover: hover) {
+    .inputGroup:hover:not([data-disabled], [data-readonly]) {
+      background-color: var(--_bg-hover);
+    }
+
+    .clear:hover:not([data-disabled]),
+    .trigger:hover:not([data-disabled], [data-readonly]) {
+      background-color: var(--fader-color-glass-raised);
+      color: var(--fader-color-text);
+    }
+  }
+
+  .inputGroup[data-popup-open] {
+    background-color: var(--_bg-hover);
+  }
+
+  /* Read-only: off the inset, on the surface tint, with the edge kept (as Input). */
+  .inputGroup[data-readonly] {
+    --_bg: var(--fader-color-glass-surface);
+    --_bg-opaque: var(--fader-color-glass-surface-opaque);
+
+    /* Base UI ignores a press on the clear button of a read-only combobox: do not offer it. */
+    & .clear {
+      display: none;
+    }
+  }
+
+  /* Invalid (a Base UI field, or aria-invalid on the text box): the edge takes the danger text shade, at 3:1 or more. */
+  .inputGroup:is([data-invalid], :has(.input[aria-invalid='true'])) {
+    --_edge: var(--fader-color-text-danger);
+  }
+
+  .inputGroup[data-disabled] {
+    opacity: var(--fader-opacity-disabled);
+
+    & .input,
+    & .clear,
+    & .trigger {
+      cursor: not-allowed;
+    }
+  }
+
+  /*
+   * The highlighted item (keyboard or pointer, which look the same): a raised glass plate and a
+   * short pill at its leading edge in the focus ring's main tone. The marker reaches 3:1 against the
+   * floating and raised tints; it is the cue, the plate's low contrast does not matter.
+   */
+  .item[data-highlighted] {
+    background-color: var(--fader-color-glass-raised);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: calc(50% - var(--fader-menu-marker-block-size) / 2);
+      inset-inline-start: var(--fader-space-1);
+      inline-size: var(--fader-menu-marker-inline-size);
+      block-size: var(--fader-menu-marker-block-size);
+      border-radius: var(--fader-radius-pill);
+      background-color: var(--fader-color-focus);
+    }
+  }
+
+  .item[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inputGroup,
+    .clear,
+    .trigger {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported. */
+  @media (prefers-reduced-transparency: reduce) {
+    .inputGroup,
+    .inputGroup[data-readonly] {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .item[data-highlighted] {
+      background-color: var(--fader-color-glass-raised-opaque);
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .inputGroup,
+    .inputGroup[data-readonly] {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+    }
+
+    .item[data-highlighted] {
+      background-color: var(--fader-color-glass-raised-opaque);
+    }
+  }
+
+  /*
+   * Forced colours keep a fill's transparency, so the glass is made opaque. An invalid field draws a
+   * thicker edge (as Input); the popup's edge is the text colour (shared); the highlighted item is
+   * drawn in the system highlight colours, its marker included.
+   */
+  @media (forced-colors: active) {
+    .inputGroup,
+    .inputGroup[data-readonly] {
+      --_bg: var(--_bg-opaque);
+      --_bg-hover: var(--_bg-hover-opaque);
+
+      backdrop-filter: none;
+    }
+
+    .inputGroup:is([data-invalid], :has(.input[aria-invalid='true'])) {
+      border-width: var(--fader-border-width-focus);
+
+      & .input {
+        padding-inline-start: calc(var(--_pad) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      }
+    }
+
+    .item[data-highlighted] {
+      background-color: var(--fader-color-forced-highlight);
+      color: var(--fader-color-forced-highlight-text);
+
+      &::before {
+        background-color: var(--fader-color-forced-highlight-text);
+      }
+    }
+  }
+}

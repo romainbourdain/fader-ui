@@ -262,6 +262,51 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'combobox',
+    name: 'Combobox',
+    folder: 'Combobox',
+    base: { name: 'Combobox', slug: 'combobox' },
+    description: 'A text field with a list on floating glass that narrows as you type, to choose one item.',
+    hero: { id: 'combobox/default', title: 'Default' },
+    usage: 'combobox/usage',
+    examples: [
+      {
+        id: 'combobox/sizes',
+        title: 'Sizes',
+        description: '`size` on `Combobox.InputGroup` sets the height and padding, as on `Input`; the text stays body size. The clear button shows only while there is a choice to clear.',
+        stack: true,
+      },
+      {
+        id: 'combobox/groups',
+        title: 'Groups',
+        description: 'With grouped `items` (`{ value, items }`), the list’s function renders a `Combobox.Group` with a `Combobox.GroupLabel`, and a `Combobox.Collection` renders the group’s matches.',
+      },
+      { id: 'combobox/invalid', title: 'Invalid', description: 'The field’s `invalid` state colours the edge and shows the error text.' },
+      {
+        id: 'combobox/disabled',
+        title: 'Disabled and read-only',
+        description: 'A disabled field fades and cannot be typed in or opened. A read-only one sits on the surface tint with its edge kept, without its clear button: the list opens, but nothing can be chosen.',
+        stack: true,
+      },
+    ],
+    accessibility: [
+      <>
+        Base UI gives the text box the <code>combobox</code> role and the list its <code>listbox</code> and options. Typing opens and filters the list, the arrow keys move the highlight, <Kbd>Enter</Kbd> chooses, and{' '}
+        <Kbd>Esc</Kbd> closes the list. Focus stays in the text box.
+      </>,
+      'Name the text box with a `Field.Label` in a `Field.Root`, a `Label` linked with `htmlFor`, or an `aria-label`. Base UI’s own label part only labels a trigger, so it is not part of this component.',
+      'The clear and trigger buttons stay out of the tab order. In a field, the trigger is named by the field’s label; otherwise it is named “Show options”, and the clear button “Clear”. Pass `aria-label` to translate them.',
+      '`Combobox.Empty` is a polite live region: its message is announced when nothing matches.',
+      'The chosen item shows a check. The highlighted item sits on a raised plate with a marker at its leading edge. Neither relies on colour alone.',
+    ],
+    notes: [
+      'Pass `items` to `Combobox.Root` so the list filters as you type and `Combobox.Empty` knows when nothing matches. Items shaped `{ value, label }` show their label in the field; for other objects, pass `itemToStringLabel`.',
+      '`Combobox.Popup` holds Base UI’s portal, positioner and popup, and takes the positioner’s placement props (`side`, `align`, `sideOffset`…) and the portal’s `container`. The list opens below the field, at least as wide as it.',
+      '`multiple` is passed to Base UI, but there are no chips: the chosen items show only as checks in the list. Async loading, a status line, virtualised lists, inline autocomplete styling and an input inside the popup are not covered.',
+      'For a short fixed list without typing, use `Select`.',
+    ],
+  },
+  {
     slug: 'context-menu',
     name: 'ContextMenu',
     folder: 'ContextMenu',
