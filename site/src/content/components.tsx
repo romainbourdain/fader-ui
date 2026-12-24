@@ -399,7 +399,7 @@ export const components: ComponentDoc[] = [
     ],
     notes: [
       'It does two things: it puts its children in a `div` with that `dir`, which the CSS follows (fader-ui lays out with logical properties), and it gives the direction to Base UI, which decides with it what the arrow keys, logical sides (`inline-start`) and swipes mean. A bare `dir` attribute does only the first.',
-      'The wrapper has no box of its own (`display: contents`), so it changes no layout; style a child instead.',
+      'The wrapper has no box of its own (`display: contents`), so it changes no layout; style a child instead. Without a box it starts no paragraph: put text in an element such as a `p`, not directly in the provider, or it keeps the direction of the paragraph around it. It renders a `div`, so it cannot go inside a `p`, a `button` or a list.',
       'Popups (Dialog, Popover, Select…) carry a right-to-left direction over when their portal leaves the wrapper. A left-to-right part nested in a page whose `<html>` is `dir="rtl"` does not carry its direction over: its popups read right to left.',
       '`useDirection()` returns the direction of the closest provider, or `ltr` outside any; it does not read `dir` attributes. Built on Base UI’s DirectionProvider.',
     ],
