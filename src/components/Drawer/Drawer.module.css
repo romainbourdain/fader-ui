@@ -1,0 +1,269 @@
+/*
+ * Drawer: floating glass over the smoked scrim, like Dialog (visual-language *Catalogue mapping*),
+ * against one edge of the viewport. Base UI names the edge by the swipe that dismisses it
+ * (`data-swipe-direction`), a physical direction, so the placement below uses physical sides: a
+ * `left` drawer is on the left in either reading direction, as the swipe that closes it is.
+ */
+@layer fader.components {
+  /* The scrim: covers the viewport just below the drawer, dims the page and softens it a little. */
+  .backdrop {
+    position: fixed;
+    z-index: var(--fader-z-scrim);
+    inset: 0;
+    background-color: var(--fader-color-scrim);
+    backdrop-filter: blur(var(--fader-blur-scrim));
+
+    /* Lightens as the drawer is swiped away (Base UI's progress runs from 0 to 1). */
+    opacity: calc(1 - var(--drawer-swipe-progress));
+    transition: opacity var(--fader-duration-sheet) var(--fader-easing-out);
+  }
+
+  /* Base UI's viewport listens for the swipe. It covers the viewport and lets clicks through to the scrim. */
+  .viewport {
+    position: fixed;
+    z-index: var(--fader-z-floating);
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .popup {
+    /* The tint and its opaque fallback. */
+    --_bg: var(--fader-color-glass-floating);
+
+    /* The strip of scrim the drawer always leaves open on its far side. */
+    --_margin: var(--fader-drawer-viewport-margin);
+    --_radius: var(--fader-radius-panel);
+    --_padding: var(--fader-space-5);
+
+    /* Where the swipe (and a snap point, on a top or bottom drawer) has moved the drawer. */
+    --_x: var(--drawer-swipe-movement-x);
+    --_y: calc(var(--drawer-snap-point-offset) + var(--drawer-swipe-movement-y));
+
+    /* Text roles for what sits inside (a drawer portalled from a module card does not inherit its tone). */
+    --fader-color-text-muted-current: var(--fader-color-text-muted);
+
+    position: absolute;
+    box-sizing: border-box;
+    padding: var(--_padding);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+    background-color: var(--_bg);
+
+    /* The blur never animates: it is at full strength from the first frame, and slides with the drawer. */
+    backdrop-filter: blur(var(--fader-blur-glass-floating));
+    box-shadow: var(--fader-shadow-floating);
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-body);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    pointer-events: auto;
+    transform: translate(var(--_x), var(--_y));
+    transition: transform var(--fader-duration-sheet) var(--fader-easing-out);
+  }
+
+  /*
+   * Top and bottom: as wide as the viewport up to the sheet width, centred, sized to the content and
+   * never taller than the viewport less the margin. The corners on the inner edge are rounded; the
+   * edge against the viewport has no rim.
+   */
+  .popup:is([data-swipe-direction='down'], [data-swipe-direction='up']) {
+    right: 0;
+    left: 0;
+    inline-size: min(var(--fader-drawer-sheet-inline-size), 100%);
+    max-block-size: calc(100% - var(--_margin));
+    margin-inline: auto;
+  }
+
+  .popup[data-swipe-direction='down'] {
+    bottom: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: var(--_radius);
+    border-top-right-radius: var(--_radius);
+  }
+
+  .popup[data-swipe-direction='up'] {
+    top: 0;
+    border-top-width: 0;
+    border-bottom-left-radius: var(--_radius);
+    border-bottom-right-radius: var(--_radius);
+  }
+
+  /* Left and right: the drawer width, never wider than the viewport less the margin, and as tall as the viewport. */
+  .popup:is([data-swipe-direction='left'], [data-swipe-direction='right']) {
+    top: 0;
+    bottom: 0;
+    inline-size: min(var(--fader-drawer-inline-size), 100% - var(--_margin));
+  }
+
+  .popup[data-swipe-direction='left'] {
+    left: 0;
+    border-left-width: 0;
+    border-top-right-radius: var(--_radius);
+    border-bottom-right-radius: var(--_radius);
+  }
+
+  .popup[data-swipe-direction='right'] {
+    right: 0;
+    border-right-width: 0;
+    border-top-left-radius: var(--_radius);
+    border-bottom-left-radius: var(--_radius);
+  }
+
+  /*
+   * The grip: a short pill on the inner edge of a top or bottom drawer, in the drawer's padding, that
+   * shows it can be swiped. Decorative (a pseudo-element, so assistive technology does not see it).
+   */
+  .popup[data-swipe-direction='down']::before,
+  .popup[data-swipe-direction='up']::after {
+    display: block;
+    inline-size: var(--fader-drawer-grip-inline-size);
+    block-size: var(--fader-drawer-grip-block-size);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-text-muted);
+    content: '';
+  }
+
+  .popup[data-swipe-direction='down']::before {
+    margin: calc(var(--fader-space-3) - var(--_padding)) auto var(--fader-space-3);
+  }
+
+  .popup[data-swipe-direction='up']::after {
+    margin: var(--fader-space-3) auto calc(var(--fader-space-3) - var(--_padding));
+  }
+
+  /* Base UI's content part: the drawer's parts stack from top to bottom. */
+  .content {
+    --_gap: var(--fader-space-4);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--fader-font-size-title);
+    font-weight: var(--fader-font-weight-title);
+    line-height: 1.3;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--fader-color-text-muted-current);
+  }
+
+  /* The description belongs to the title: it sits closer to it than the parts below. */
+  .title + .description {
+    margin-block-start: calc(var(--fader-space-1) - var(--_gap));
+  }
+
+  /*
+   * Buttons at the end edge, the main action last; they wrap on a narrow drawer. The column gap is
+   * wider than a focus ring's reach, so a focused button's ring never touches its neighbour.
+   */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fader-space-2) var(--fader-space-3);
+  }
+}
+
+@layer fader.states {
+  /*
+   * Base UI focuses the popup itself when the drawer opens: the two-tone ring then goes round it (on
+   * its inner edges; the others are off screen), and its edge takes the shadow's place while focused.
+   */
+  .popup:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* A press may start a swipe; it does not select the text. Base UI moves the drawer with no transition. */
+  .popup[data-swiping] {
+    user-select: none;
+  }
+
+  /* In and out: the scrim fades; the drawer slides from and back to its edge. */
+  .backdrop:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+  }
+
+  .popup[data-swipe-direction='down']:is([data-starting-style], [data-ending-style]) {
+    --_y: 100%;
+  }
+
+  .popup[data-swipe-direction='up']:is([data-starting-style], [data-ending-style]) {
+    --_y: -100%;
+  }
+
+  .popup[data-swipe-direction='right']:is([data-starting-style], [data-ending-style]) {
+    --_x: 100%;
+  }
+
+  .popup[data-swipe-direction='left']:is([data-starting-style], [data-ending-style]) {
+    --_x: -100%;
+  }
+
+  /* The scrim follows the finger while the drawer is swiped. */
+  .backdrop[data-swiping] {
+    transition: none;
+  }
+
+  /* A fast flick puts the drawer away faster (Base UI's strength runs from 0.1 to 1). */
+  .backdrop[data-ending-style],
+  .popup[data-ending-style] {
+    transition-duration: calc(var(--drawer-swipe-strength) * var(--fader-duration-sheet));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .backdrop,
+    .popup {
+      transition: none;
+    }
+  }
+
+  /* Opaque glass when transparency is unwanted or the blur is not supported; the scrim keeps its colour and loses its blur. */
+  @media (prefers-reduced-transparency: reduce) {
+    .backdrop {
+      backdrop-filter: none;
+    }
+
+    .popup {
+      --_bg: var(--fader-color-glass-floating-opaque);
+
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .popup {
+      --_bg: var(--fader-color-glass-floating-opaque);
+    }
+  }
+
+  /* Forced colours keep a fill's transparency: make the glass opaque, and draw its edge and grip in the text colour. */
+  @media (forced-colors: active) {
+    .backdrop {
+      backdrop-filter: none;
+    }
+
+    .popup {
+      --_bg: var(--fader-color-glass-floating-opaque);
+
+      border-color: var(--fader-color-forced-canvas-text);
+      backdrop-filter: none;
+    }
+
+    .popup[data-swipe-direction='down']::before,
+    .popup[data-swipe-direction='up']::after {
+      background-color: var(--fader-color-forced-canvas-text);
+    }
+  }
+}

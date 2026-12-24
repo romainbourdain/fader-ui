@@ -57,6 +57,11 @@
     --fader-tooltip-max-inline-size: 16rem;
     --fader-dialog-inline-size: 32rem;
     --fader-dialog-viewport-margin: 1rem;
+    --fader-drawer-inline-size: 24rem;
+    --fader-drawer-sheet-inline-size: 40rem;
+    --fader-drawer-viewport-margin: 3rem;
+    --fader-drawer-grip-inline-size: 2.5rem;
+    --fader-drawer-grip-block-size: 0.25rem;
     --fader-fader-cap-breadth-md: 2.5rem;
     --fader-fader-cap-length-md: 1.5rem;
     --fader-fader-cap-breadth-sm: 1.625rem;
