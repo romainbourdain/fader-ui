@@ -948,6 +948,45 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'otp-input',
+    name: 'OtpInput',
+    folder: 'OtpInput',
+    base: { name: 'OTP Field', slug: 'otp-field' },
+    description: 'A row of single-character boxes in inset glass, for a one-time code or a PIN.',
+    hero: { id: 'otp-input/default', title: 'Default' },
+    usage: 'otp-input/usage',
+    examples: [
+      {
+        id: 'otp-input/separator',
+        title: 'With a separator',
+        description: '`OtpInput.Separator` draws a short dash between two groups of boxes. `validationType="alphanumeric"` takes letters as well as digits.',
+      },
+      { id: 'otp-input/sizes', title: 'Sizes', description: 'The size sets the side of each box and the size of its character.', stack: true },
+      { id: 'otp-input/masked', title: 'Masked', description: '`mask` hides the characters, as in a password field.' },
+      { id: 'otp-input/invalid', title: 'Invalid', description: 'The field’s `invalid` state colours the edge of every box and shows the error text.' },
+      {
+        id: 'otp-input/disabled',
+        title: 'Disabled and read-only',
+        description: 'A disabled row fades as a whole. Read-only boxes sit on the surface tint and keep their edge.',
+        stack: true,
+      },
+    ],
+    accessibility: [
+      <>
+        Base UI makes the row a <code>group</code> of text boxes with one tab stop. Typing fills a box and moves to the next, pasting fills them all, <Kbd>Backspace</Kbd> clears and moves back, and the arrow keys,{' '}
+        <Kbd>Home</Kbd> and <Kbd>End</Kbd> move between boxes.
+      </>,
+      'Name it with a `Field.Label` in a `Field.Root`, or a `<label>` whose `htmlFor` matches the root’s `id`: the label names the group and the first box. The other boxes are named “Character 2 of 6” and so on; pass `aria-label` to each of them to translate it.',
+      'The first box asks the browser for a one-time code (`autoComplete="one-time-code"`), so phones can offer the code from a message.',
+      'An error is shown by the error text and the danger edge of every box, not by colour alone.',
+    ],
+    notes: [
+      '`length` is required: render exactly that many `OtpInput.Input`.',
+      'Digits only by default; `validationType` also takes `alpha`, `alphanumeric` and `none`, and `normalizeValue` can change what is typed (to upper case, for example).',
+      '`onValueComplete` fires once every box is filled; `autoSubmit` submits the form at that moment.',
+    ],
+  },
+  {
     slug: 'popover',
     name: 'Popover',
     folder: 'Popover',
