@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentProps } from 'react';
 import { ScrollArea } from '../ScrollArea';
 import styles from './Table.module.css';
@@ -50,15 +50,28 @@ function Root({ className, ...props }: TableRootProps) {
     if (!registered.current) setCaptionIdState(undefined);
   }, []);
 
-  // The scroll region (focusable while the table overflows) takes the table's own name, so a screen
-  // reader announces what it scrolls when it takes focus: the consumer's name, else the caption.
-  const labelledBy = props['aria-labelledby'] ?? (props['aria-label'] === undefined ? captionId : undefined);
+  // Base UI puts the viewport in the tab order (tabindex 0) only while the table overflows. Only then
+  // is it named, which makes it a region, so a screen reader announces what it scrolls when it takes
+  // focus; a table that fits adds no landmark. It takes the table's own name: the consumer's, else
+  // the caption. The first render (on the server too) leaves it unnamed.
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
+  const [scrollable, setScrollable] = useState(false);
+  useEffect(() => {
+    if (!viewport) return undefined;
+    const update = () => setScrollable(viewport.getAttribute('tabindex') === '0');
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(viewport, { attributes: true, attributeFilter: ['tabindex'] });
+    return () => observer.disconnect();
+  }, [viewport]);
+  const labelledBy = scrollable ? (props['aria-labelledby'] ?? (props['aria-label'] === undefined ? captionId : undefined)) : undefined;
+  const label = scrollable && !labelledBy ? props['aria-label'] : undefined;
 
   return (
     <TableContext value={{ defaultCaptionId, setCaptionId }}>
       <div className={merge(styles.root, className)}>
         <ScrollArea.Root className={styles.scroll ?? ''}>
-          <ScrollArea.Viewport aria-labelledby={labelledBy} aria-label={labelledBy ? undefined : props['aria-label']} className={styles.viewport ?? ''}>
+          <ScrollArea.Viewport ref={setViewport} aria-labelledby={labelledBy} aria-label={label} className={styles.viewport ?? ''}>
             <ScrollArea.Content className={styles.content ?? ''}>
               <table {...props} className={styles.table} />
             </ScrollArea.Content>

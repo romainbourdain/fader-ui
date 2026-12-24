@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import { Table, type TableRootProps } from './Table';
@@ -43,16 +43,29 @@ describe('Table', () => {
     expect(screen.getByRole('rowheader', { name: 'Total' }).getAttribute('scope')).toBe('row');
   });
 
-  // Invariant: the box that scrolls the table (focusable while it overflows) is a region named like
-  // the table: by its caption (whatever its id), else by the consumer's `aria-labelledby` or
-  // `aria-label`, and it has no name (so no role) when the table has none. Breaks if the caption's
-  // id is not handed to the root, if a missing caption leaves a dangling reference, or if the
-  // consumer's name is not forwarded. Only this test: jsdom has no overflow, and axe in the stories
-  // does not compare the region's name with the table's.
-  it('names the scroll region like the table', () => {
+  // Invariant: the box that scrolls the table is a region only while Base UI has it in the tab order
+  // (the table overflows), and it is then named like the table: by its caption (whatever its id),
+  // else by the consumer's `aria-labelledby` or `aria-label`; with no name it gets no role. Breaks
+  // if the region is named whether or not it scrolls (a landmark per table), if the caption's id is
+  // not handed to the root, if a missing caption leaves a dangling reference, or if the consumer's
+  // name is not forwarded. Only this test: jsdom has no overflow, the stories do not tell a region
+  // from none, and axe does not compare the region's name with the table's.
+  it('names the scroll region like the table while it scrolls', async () => {
+    // jsdom has no layout, so Base UI never finds an overflow: stand in for it by putting the
+    // viewport in the tab order as Base UI does.
+    const scrolls = async (on: boolean) => {
+      const viewport = screen.getByRole('table').closest('[tabindex]');
+      await act(async () => viewport?.setAttribute('tabindex', on ? '0' : '-1'));
+    };
+
     const { rerender } = render(<Takes caption={<Table.Caption>Album takes</Table.Caption>} />);
     expect(screen.getByRole('table', { name: 'Album takes' })).toBeDefined();
+    expect(screen.queryByRole('region')).toBeNull();
+    await scrolls(true);
     expect(screen.getByRole('region', { name: 'Album takes' })).toBeDefined();
+    await scrolls(false);
+    expect(screen.queryByRole('region')).toBeNull();
+    await scrolls(true);
 
     rerender(<Takes caption={<Table.Caption id="own">Album takes</Table.Caption>} />);
     expect(screen.getByRole('region', { name: 'Album takes' })).toBeDefined();
@@ -67,6 +80,7 @@ describe('Table', () => {
         <Takes aria-labelledby="heading" />
       </>,
     );
+    await scrolls(true); // a new tree: the table mounted again
     expect(screen.getByRole('region', { name: 'Session takes' })).toBeDefined();
 
     rerender(<Takes />);

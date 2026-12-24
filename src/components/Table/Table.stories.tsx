@@ -78,7 +78,7 @@ function Mixer({ count = channels.length }: { count?: number }) {
 function Positioned({ left = 0, top = 0, focus = false, children }: { left?: number; top?: number; focus?: boolean; children: ReactNode }) {
   const wrapper = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const viewport = wrapper.current?.querySelector<HTMLElement>('[role="region"]');
+    const viewport = wrapper.current?.querySelector('table')?.closest<HTMLElement>('[tabindex]');
     if (!viewport) return;
     if (left || top) viewport.scrollTo({ left, top, behavior: 'instant' });
     if (focus) viewport.focus({ preventScroll: true });
