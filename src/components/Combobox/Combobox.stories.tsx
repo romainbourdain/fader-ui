@@ -2,7 +2,7 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createContext, Fragment, use, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Field } from '../Field';
-import { Combobox, type ComboboxInputGroupSize, type ComboboxPopupProps } from './Combobox';
+import { Combobox, type ComboboxInputGroupSize, type ComboboxPopupProps, type ComboboxRootProps } from './Combobox';
 
 interface Preset {
   value: string;
@@ -70,35 +70,39 @@ function Popup(props: ComboboxPopupProps) {
   return <Combobox.Popup container={stage ?? undefined} {...props} />;
 }
 
-interface ExampleProps {
+interface ExampleProps extends ComboboxRootProps<unknown> {
   label?: string;
   placeholder?: string;
   size?: ComboboxInputGroupSize;
-  children?: ReactNode;
 }
 
-/** A field with its label, the field and, as children, the list (the presets by default). */
-function Example({ label = 'Preset', placeholder = 'Search presets', size = 'md', children }: ExampleProps) {
+/**
+ * A field with its label and the combobox in it (so the root takes the field's states), and, as the
+ * combobox's children, the list (the presets by default).
+ */
+function Example({ label = 'Preset', placeholder = 'Search presets', size = 'md', children, ...root }: ExampleProps) {
   return (
     <Field.Root>
       <Field.Label>{label}</Field.Label>
-      <Combobox.InputGroup size={size}>
-        <Combobox.Input placeholder={placeholder} />
-        <Combobox.Clear />
-        <Combobox.Trigger />
-      </Combobox.InputGroup>
-      {children ?? (
-        <Popup>
-          <Combobox.Empty>No preset matches.</Combobox.Empty>
-          <Combobox.List>
-            {(preset: Preset) => (
-              <Combobox.Item key={preset.value} value={preset}>
-                {preset.label}
-              </Combobox.Item>
-            )}
-          </Combobox.List>
-        </Popup>
-      )}
+      <Combobox.Root {...root}>
+        <Combobox.InputGroup size={size}>
+          <Combobox.Input placeholder={placeholder} />
+          <Combobox.Clear />
+          <Combobox.Trigger />
+        </Combobox.InputGroup>
+        {children ?? (
+          <Popup>
+            <Combobox.Empty>No preset matches.</Combobox.Empty>
+            <Combobox.List>
+              {(preset: Preset) => (
+                <Combobox.Item key={preset.value} value={preset}>
+                  {preset.label}
+                </Combobox.Item>
+              )}
+            </Combobox.List>
+          </Popup>
+        )}
+      </Combobox.Root>
     </Field.Root>
   );
 }
@@ -115,18 +119,14 @@ type Story = StoryObj<typeof meta>;
 /** Nothing typed or chosen yet: the placeholder in muted text, and only the trigger at the end. */
 export const Default: Story = {
   render: () => (
-    <Combobox.Root items={presets}>
-      <Example />
-    </Combobox.Root>
+    <Example items={presets} />
   ),
 };
 
 /** A chosen item: its label fills the field, and the clear button appears before the trigger. */
 export const Filled: Story = {
   render: () => (
-    <Combobox.Root items={presets} defaultValue={byValue('epiano')}>
-      <Example />
-    </Combobox.Root>
+    <Example items={presets} defaultValue={byValue('epiano')} />
   ),
 };
 
@@ -135,9 +135,7 @@ export const Sizes: Story = {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <div key={size} style={column}>
-          <Combobox.Root items={presets} defaultValue={byValue('epiano')}>
-            <Example label={`Size ${size}`} size={size} />
-          </Combobox.Root>
+          <Example items={presets} defaultValue={byValue('epiano')} label={`Size ${size}`} size={size} />
         </div>
       ))}
     </div>
@@ -148,9 +146,7 @@ export const Sizes: Story = {
 export const Open: Story = {
   render: () => (
     <Stage>
-      <Combobox.Root items={presets} defaultValue={byValue('choir')} defaultOpen>
-        <Example />
-      </Combobox.Root>
+      <Example items={presets} defaultValue={byValue('choir')} defaultOpen />
     </Stage>
   ),
 };
@@ -167,9 +163,7 @@ async function pressArrowDown({ canvasElement }: { canvasElement: HTMLElement })
 export const Filtered: Story = {
   render: () => (
     <Stage>
-      <Combobox.Root items={presets} defaultInputValue="an" defaultOpen>
-        <Example />
-      </Combobox.Root>
+      <Example items={presets} defaultInputValue="an" defaultOpen />
     </Stage>
   ),
   play: pressArrowDown,
@@ -179,9 +173,7 @@ export const Filtered: Story = {
 export const NoMatch: Story = {
   render: () => (
     <Stage style={{ minBlockSize: '10rem' }}>
-      <Combobox.Root items={presets} defaultInputValue="flute" defaultOpen>
-        <Example />
-      </Combobox.Root>
+      <Example items={presets} defaultInputValue="flute" defaultOpen />
     </Stage>
   ),
 };
@@ -190,30 +182,28 @@ export const NoMatch: Story = {
 export const Groups: Story = {
   render: () => (
     <Stage style={{ minBlockSize: '23rem' }}>
-      <Combobox.Root items={grouped} defaultOpen>
-        <Example>
-          <Popup>
-            <Combobox.Empty>No preset matches.</Combobox.Empty>
-            <Combobox.List>
-              {(group: PresetGroup, index: number) => (
-                <Fragment key={group.value}>
-                  {index > 0 && <Combobox.Separator />}
-                  <Combobox.Group items={group.items}>
-                    <Combobox.GroupLabel>{group.value}</Combobox.GroupLabel>
-                    <Combobox.Collection>
-                      {(preset: Preset) => (
-                        <Combobox.Item key={preset.value} value={preset}>
-                          {preset.label}
-                        </Combobox.Item>
-                      )}
-                    </Combobox.Collection>
-                  </Combobox.Group>
-                </Fragment>
-              )}
-            </Combobox.List>
-          </Popup>
-        </Example>
-      </Combobox.Root>
+      <Example items={grouped} defaultOpen>
+        <Popup>
+          <Combobox.Empty>No preset matches.</Combobox.Empty>
+          <Combobox.List>
+            {(group: PresetGroup, index: number) => (
+              <Fragment key={group.value}>
+                {index > 0 && <Combobox.Separator />}
+                <Combobox.Group items={group.items}>
+                  <Combobox.GroupLabel>{group.value}</Combobox.GroupLabel>
+                  <Combobox.Collection>
+                    {(preset: Preset) => (
+                      <Combobox.Item key={preset.value} value={preset}>
+                        {preset.label}
+                      </Combobox.Item>
+                    )}
+                  </Combobox.Collection>
+                </Combobox.Group>
+              </Fragment>
+            )}
+          </Combobox.List>
+        </Popup>
+      </Example>
     </Stage>
   ),
 };
@@ -222,19 +212,17 @@ export const Groups: Story = {
 export const DisabledItems: Story = {
   render: () => (
     <Stage>
-      <Combobox.Root items={presets} defaultValue={byValue('bass')} defaultOpen>
-        <Example>
-          <Popup>
-            <Combobox.List>
-              {(preset: Preset) => (
-                <Combobox.Item key={preset.value} value={preset} disabled={preset.value === 'brass' || preset.value === 'organ'}>
-                  {preset.label}
-                </Combobox.Item>
-              )}
-            </Combobox.List>
-          </Popup>
-        </Example>
-      </Combobox.Root>
+      <Example items={presets} defaultValue={byValue('bass')} defaultOpen>
+        <Popup>
+          <Combobox.List>
+            {(preset: Preset) => (
+              <Combobox.Item key={preset.value} value={preset} disabled={preset.value === 'brass' || preset.value === 'organ'}>
+                {preset.label}
+              </Combobox.Item>
+            )}
+          </Combobox.List>
+        </Popup>
+      </Example>
     </Stage>
   ),
 };
@@ -245,20 +233,18 @@ const tracks = Array.from({ length: 24 }, (_, i) => `Track ${i + 1}`);
 export const LongList: Story = {
   render: () => (
     <Stage style={{ minBlockSize: '29rem' }}>
-      <Combobox.Root items={tracks} defaultValue="Track 3" defaultOpen>
-        <Example label="Track" placeholder="Search tracks">
-          {/* Keeps the list's foot inside the screenshot: the room it may take ends 8rem above the viewport's foot. */}
-          <Popup collisionPadding={{ bottom: 128 }}>
-            <Combobox.List>
-              {(track: string) => (
-                <Combobox.Item key={track} value={track}>
-                  {track}
-                </Combobox.Item>
-              )}
-            </Combobox.List>
-          </Popup>
-        </Example>
-      </Combobox.Root>
+      <Example items={tracks} defaultValue="Track 3" defaultOpen label="Track" placeholder="Search tracks">
+        {/* Keeps the list's foot inside the screenshot: the room it may take ends 8rem above the viewport's foot. */}
+        <Popup collisionPadding={{ bottom: 128 }}>
+          <Combobox.List>
+            {(track: string) => (
+              <Combobox.Item key={track} value={track}>
+                {track}
+              </Combobox.Item>
+            )}
+          </Combobox.List>
+        </Popup>
+      </Example>
     </Stage>
   ),
 };
@@ -324,18 +310,14 @@ export const Disabled: Story = {
 /** Read-only: on the surface tint with its edge kept; the text cannot be changed and nothing can be chosen. */
 export const ReadOnly: Story = {
   render: () => (
-    <Combobox.Root items={presets} defaultValue={byValue('organ')} readOnly>
-      <Example />
-    </Combobox.Root>
+    <Example items={presets} defaultValue={byValue('organ')} readOnly />
   ),
 };
 
 /** The ring goes round the whole field, buttons included, while the text box has focus. */
 export const Focused: Story = {
   render: () => (
-    <Combobox.Root items={presets} defaultValue={byValue('epiano')} openOnInputClick={false}>
-      <Example />
-    </Combobox.Root>
+    <Example items={presets} defaultValue={byValue('epiano')} openOnInputClick={false} />
   ),
   play: ({ canvasElement }) => {
     canvasElement.querySelector('input')?.focus();
@@ -351,9 +333,7 @@ export const RightToLeft: Story = {
     <DirectionProvider direction="rtl">
       <div dir="rtl" style={column}>
         <Stage>
-          <Combobox.Root items={presets} defaultValue={byValue('choir')} defaultOpen>
-            <Example />
-          </Combobox.Root>
+          <Example items={presets} defaultValue={byValue('choir')} defaultOpen />
         </Stage>
       </div>
     </DirectionProvider>

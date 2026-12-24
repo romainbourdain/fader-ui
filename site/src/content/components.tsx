@@ -300,7 +300,7 @@ export const components: ComponentDoc[] = [
       'The chosen item shows a check. The highlighted item sits on a raised plate with a marker at its leading edge. Neither relies on colour alone.',
     ],
     notes: [
-      'Pass `items` to `Combobox.Root` so the list filters as you type and `Combobox.Empty` knows when nothing matches. Items shaped `{ value, label }` show their label in the field; for other objects, pass `itemToStringLabel`.',
+      'Pass `items` to `Combobox.Root` so the list filters as you type and `Combobox.Empty` knows when nothing matches. Always include a `Combobox.Empty`: without it, a search with no match leaves an empty strip of glass open. Items shaped `{ value, label }` show their label in the field; for other objects, pass `itemToStringLabel`.',
       '`Combobox.Popup` holds Base UI’s portal, positioner and popup, and takes the positioner’s placement props (`side`, `align`, `sideOffset`…) and the portal’s `container`. The list opens below the field, at least as wide as it.',
       '`multiple` is passed to Base UI, but there are no chips: the chosen items show only as checks in the list. Async loading, a status line, virtualised lists, inline autocomplete styling and an input inside the popup are not covered.',
       'For a short fixed list without typing, use `Select`.',

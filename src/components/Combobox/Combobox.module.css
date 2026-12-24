@@ -14,8 +14,8 @@
     --_height: var(--fader-control-block-size-md);
     --_pad: var(--fader-space-3);
 
-    /* The buttons' side: 24 CSS px, the smallest target WCAG 2.5.8 allows. */
-    --_button: 1.5rem;
+    /* The buttons' side: the smallest target WCAG 2.5.8 allows. */
+    --_button: var(--fader-target-size-min);
 
     display: flex;
     align-items: center;

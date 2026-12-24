@@ -132,7 +132,8 @@ export interface ComboboxPopupProps
  * opens below the field at least as wide as it, on the floating layer (`--fader-z-floating`) with
  * `--fader-floating-gap` between them, and never grows past the room left in the viewport. It fades
  * and grows in, and fades out faster; under reduced motion it appears at once.
- * Put a `Combobox.Empty` and a `Combobox.List` in it.
+ * Put a `Combobox.Empty` and a `Combobox.List` in it: without `Combobox.Empty`, a search with no
+ * match leaves an empty strip of glass open.
  * It takes Base UI's positioner props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…;
  * `sideOffset` adds to the gap) and the portal's `container`; the rest go to the popup.
  * In a right-to-left app, wrap it in Base UI's `DirectionProvider` so that `inline-start` and
