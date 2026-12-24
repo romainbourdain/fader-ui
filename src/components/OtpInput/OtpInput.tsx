@@ -37,7 +37,8 @@ export interface OtpInputInputProps extends Omit<ComponentProps<typeof OTPField.
  * `aria-labelledby`) to translate them. Base UI ignores `aria-label` on the first box.
  */
 function Input({ className, ...props }: OtpInputInputProps) {
-  const named = props['aria-label'] != null || props['aria-labelledby'] != null;
+  // An empty name counts as none, so the box still gets its position.
+  const named = Boolean(props['aria-label'] || props['aria-labelledby']);
   return (
     <OTPField.Input
       {...props}

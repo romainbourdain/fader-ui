@@ -45,12 +45,17 @@
     font-family: var(--fader-font-family-sans);
     font-size: var(--_font-size);
     font-weight: var(--fader-font-weight-control);
-    font-variant-numeric: tabular-nums;
     line-height: 1;
     text-align: center;
     transition:
       background-color var(--fader-duration-hover) var(--fader-easing-out),
       border-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    /* Muted text at full strength (4.5:1 on every glass tint); some browsers fade placeholders. */
+    &::placeholder {
+      color: var(--fader-color-text-muted);
+      opacity: initial;
+    }
   }
 
   /* A border, not a fill: forced colours keep borders visible in a system colour. */
