@@ -787,6 +787,51 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'menubar',
+    name: 'Menubar',
+    folder: 'Menubar',
+    base: { name: 'Menubar', slug: 'menubar' },
+    description: 'A row of menus that stays on screen, as at the top of a desktop application: a glass surface pill of triggers, each opening a list of actions on floating glass.',
+    hero: { id: 'menubar/default', title: 'Default' },
+    usage: 'menubar/usage',
+    examples: [
+      {
+        id: 'menubar/checkbox-and-radio',
+        title: 'Checkbox and radio items',
+        description: 'The menus take the same items as `DropdownMenu`: a `CheckboxItem` shows a check when on, the `RadioItem`s of a `RadioGroup` show a dot on the chosen one, and a `GroupLabel` names each set.',
+      },
+      {
+        id: 'menubar/submenu',
+        title: 'Submenu',
+        description: 'A `SubmenuRoot` holds a `SubmenuTrigger` and its own `Popup`, which opens beside the item.',
+      },
+      {
+        id: 'menubar/vertical',
+        title: 'Vertical',
+        description: 'With `orientation="vertical"`, the triggers stack in a column on the panel corner, the up and down arrows move between them, and each menu opens beside its trigger.',
+      },
+      {
+        id: 'menubar/disabled',
+        title: 'Disabled',
+        description: '`disabled` on a `Menubar.Menu` fades its trigger and keeps it from opening; on an item, it fades the item. `disabled` on `Root` turns off every menu.',
+      },
+    ],
+    accessibility: [
+      'Base UI gives the bar the `menubar` role, each trigger the `menuitem` role, and the menus and their items their roles and states.',
+      <>
+        <Kbd>Tab</Kbd> reaches the bar once; <Kbd>←</Kbd> <Kbd>→</Kbd> (<Kbd>↑</Kbd> <Kbd>↓</Kbd> when vertical), <Kbd>Home</Kbd> and <Kbd>End</Kbd> move between the triggers. <Kbd>Enter</Kbd>, <Kbd>Space</Kbd> or <Kbd>↓</Kbd> opens a menu; while one is open, moving along the bar opens the next one, and <Kbd>Esc</Kbd> closes it and returns focus to its trigger.
+      </>,
+      'Name the bar with `aria-label` when the page has more than one.',
+      'The trigger of the open menu sits on a raised plate with an edge, checked items show a check or a dot, and the highlighted item a marker at its leading edge, so none of these relies on colour.',
+      'The bar is modal by default: while a menu is open, the rest of the page does not take the pointer. Under reduced motion, menus appear and disappear at once.',
+    ],
+    notes: [
+      'The menu parts (`Popup`, `Item`, `CheckboxItem`, `SubmenuRoot`…) are `DropdownMenu`’s own, with the same props and `fader-dropdown-menu-*` class names.',
+      'In a right-to-left app, wrap the bar in Base UI’s `DirectionProvider` so that the menus and submenus follow the reading direction.',
+      'There are no sizes, no icon-only style for the triggers and no keyboard-shortcut slot in the items.',
+    ],
+  },
+  {
     slug: 'native-select',
     name: 'NativeSelect',
     folder: 'NativeSelect',
