@@ -1050,6 +1050,7 @@ export const components: ComponentDoc[] = [
       'Put one `NavigationMenu.Popup` inside `Root`, after the `List`: it holds whichever panel is open, and slides from one trigger to the next, resizing to the new panel.',
       'In a right-to-left app, wrap the menu in Base UI’s `DirectionProvider` so that the panel and the vertical chevrons follow the reading direction.',
       'With a client-side router, render your router’s link through `Link` (`render`) and pass `closeOnClick` so the panel closes when the page changes.',
+      'In a vertical menu the chevrons point to the inline end, the popup’s default side; they do not follow another `side` on `Popup`, nor a flip near the screen’s edge.',
       'There is no arrow, no backdrop, no menu nested inside a panel, no sizes and no custom chevron.',
     ],
   },

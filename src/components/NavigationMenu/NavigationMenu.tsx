@@ -75,7 +75,9 @@ export interface NavigationMenuTriggerProps extends Omit<ComponentProps<typeof B
 /**
  * The button that opens its item's panel, on hover or on press: a label on the bar in a ghost pill,
  * with a chevron at its end. While its panel is open it sits on a raised plate and the chevron turns.
- * Its text is its accessible name; the chevron is hidden from assistive technology.
+ * Its text is its accessible name; the chevron is hidden from assistive technology. In a vertical
+ * menu the chevron points to the inline end, the popup's default side: it does not follow another
+ * `side` passed to `NavigationMenu.Popup`, nor a flip near the screen's edge.
  */
 function Trigger({ className, children, ...props }: NavigationMenuTriggerProps) {
   return (
