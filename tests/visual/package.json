@@ -5,6 +5,7 @@
   "description": "Screenshot and accessibility tests of every Storybook story. Runs only inside the Playwright container (scripts/visual.sh), so baselines are pixel-identical locally and in CI.",
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "axe-core": "4.14.1"
   }
 }
