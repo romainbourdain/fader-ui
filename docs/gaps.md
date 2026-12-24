@@ -25,7 +25,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 41 | `combobox` | Combobox | 3 | L | combobox | - |  |
 | 44 | `menubar` | Menubar | 3 | M | menubar | - |  |
 | 45 | `navigation-menu` | NavigationMenu | 3 | L | navigation-menu | - |  |
-| 46 | `hover-card` | HoverCard | 3 | S | preview-card | - |  |
 | 48 | `drawer` | Drawer | 3 | M | drawer | - |  |
 | 49 | `scroll-area` | ScrollArea | 3 | S | scroll-area | - |  |
 | 52 | `table` | Table | 3 | M | custom | - |  |

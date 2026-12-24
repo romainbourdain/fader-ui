@@ -128,7 +128,8 @@ export const base = {
 
   'border-width-hairline': '0.0625rem',
   'border-width-focus': '0.125rem',
-  // The underline under the active tab (visual-language *Shared states*), in the text colour.
+  // The underline under the active tab (visual-language *Shared states*), in the text colour, and a
+  // hover card's link underline under the pointer and while its card is open.
   'border-width-underline': '0.125rem',
   'focus-gap': '0.25rem',
 
@@ -188,6 +189,8 @@ export const base = {
   'fader-line-width': '0.125rem',
   // Popover: the widest a popover grows before its content wraps, about 40 characters of body text.
   'popover-max-inline-size': '20rem',
+  // Hover card: the widest a preview grows, room for an avatar beside about 36 characters of body text.
+  'hover-card-max-inline-size': '20rem',
   // The highlighted row of a list or menu (visual-language *Shared states*): a short pill at its
   // leading edge, in the focus ring's main tone, about three quarters of the body text tall.
   'menu-marker-inline-size': '0.1875rem',

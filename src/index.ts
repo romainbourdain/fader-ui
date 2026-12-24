@@ -16,6 +16,7 @@ export * from './components/DropdownMenu';
 export * from './components/Fader';
 export * from './components/Field';
 export * from './components/FlipClock';
+export * from './components/HoverCard';
 export * from './components/Input';
 export * from './components/Kbd';
 export * from './components/Keycap';
