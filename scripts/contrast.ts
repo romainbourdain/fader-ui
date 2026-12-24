@@ -133,6 +133,22 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     const ratio = contrast(parseColor(tokens['color-aluminium-pointer'] ?? ''), lit);
     pairs.push({ group: 'Knob', theme, label: `aluminium pointer on face-top under the ${step} band`, ratio, min: 3 });
   }
+  // A lever switch (lever-switch spec, *Accessibility*). The lever's tip and rod end lie on the surface
+  // itself and carry the state: its dark outline or its pale metal (at the rod's darkest edge, the
+  // aluminium wall) reaches 3:1 on each surface. The collar or the nut (a shade darker than the lever,
+  // from aluminium face to wall) bounds it, and the lever and nut stand out from the dark collar.
+  add('Lever switch', 'lever outline or aluminium wall on canvases, materials and glass', ['color-cap-outline', 'color-aluminium-wall'], [...chrome, ...faces], 3);
+  add('Lever switch', 'collar (well) or nut (aluminium wall) on canvases, materials and glass', ['color-well', 'color-aluminium-wall'], [...chrome, ...faces], 3);
+  add('Lever switch', 'lever and nut (aluminium wall) against the collar (well)', ['color-aluminium-wall'], ['color-well'], 3);
+  // Invalid: the collar's danger edge is two lines, the pale danger shade inside and a deep red outside,
+  // so one of them reaches 3:1 on whatever surface the lever sits on.
+  pairs.push({
+    group: 'Lever switch',
+    theme,
+    label: 'invalid edge (danger-edge-deep or text-danger-on-dark) on canvases, materials and glass',
+    ratio: worst({ ...base, ...tokens }, ['color-danger-edge-deep', 'color-text-danger-on-dark'], [...chrome, ...faces]),
+    min: 3,
+  });
   // A fader cap's index line is printed in the cream material's ink. At its brightest the face is a
   // plain cream face (the cream text pairs above cover it); at its darkest the dish's band lies over it.
   for (const face of ['face', 'face-top']) {

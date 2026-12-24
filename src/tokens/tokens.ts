@@ -156,6 +156,9 @@ export const base = {
   'knob-cap-size-sm': '2.5rem',
   'knob-cap-size-md': '5rem',
   'knob-tick-width-major': '0.125rem',
+  // Lever switch (lever-switch spec, *Size*): the collar is about 1.6x body text across, never under
+  // the minimum target. The nut, the lever, the light's gap and the legends' gap are ratios of it.
+  'lever-switch-collar-size': '1.625rem',
   // Avatar (visual-language *Catalogue mapping*: a round inset): small and medium follow the small and
   // medium control heights, so an avatar lines up in a row of buttons; large is for a profile header.
   'avatar-size-sm': 'var(--fader-control-block-size-sm)',
@@ -236,6 +239,8 @@ export const base = {
   'duration-sheet': '200ms',
   'duration-disclosure': '160ms',
   'duration-sweep': '1.5s',
+  // A lever switch flipping over centre (lever-switch spec, *Motion*).
+  'duration-flip': '140ms',
   // Quick, with a slight overshoot on the way back up.
   'easing-press': 'cubic-bezier(0.3, 1.25, 0.5, 1)',
   'easing-out': 'cubic-bezier(0, 0, 0.58, 1)',
@@ -243,6 +248,8 @@ export const base = {
   // flap lands with a slight settle past rest.
   'easing-flap-fall': 'cubic-bezier(0.5, 0, 1, 0.6)',
   'easing-flap-land': 'cubic-bezier(0.2, 1.4, 0.55, 1)',
+  // A sprung toggle snapping over centre: slow to start, fast through the middle, a very small bounce on landing.
+  'easing-flip': 'cubic-bezier(0.6, 0, 0.35, 1.3)',
 
   'opacity-disabled': '0.55',
   // How much of its surface's muted text colour a skeleton takes: the shape is that text, ghosted.
@@ -283,6 +290,10 @@ export const base = {
   'color-text-warning-on-dark': '#f2c25a',
   'color-text-danger-on-light': '#a31c2b',
   'color-text-danger-on-dark': '#ff9ea6',
+  // The dark line of a two-tone danger edge (a lever switch's invalid collar, lever-switch spec): a deeper
+  // red than the danger text, so that it or the pale danger shade reaches 3:1 on every material,
+  // the mid-tone orange, teal and coral faces included, where neither danger text shade does.
+  'color-danger-edge-deep': '#8a1724',
 
   'key-min-inline-size': '7.5rem',
   'key-block-size': '6rem',
@@ -580,6 +591,10 @@ export const light = {
   // A lit dot-matrix pixel (dot-matrix spec, *Visual description*): a short halo in em, so it scales
   // with the pixel (the pixel sets its font-size to its own size). It bleeds into the gaps around it.
   'shadow-glow-pixel': '0 0 0.5em currentcolor, 0 0 1.25em color-mix(in srgb, currentcolor 35%, transparent)',
+  // The short shadow of a lever switch's lever, straight down (lever-switch spec, *Depth*). A filter
+  // function, so it follows the lever's outline; it tightens while the lever is pressed.
+  'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%))',
+  'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 35%))',
   // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
   // is the outline). Its spread is computed from the ring's tokens where the theme is declared, so
   // they move together when overridden there; an override of focus-gap or border-width-focus
@@ -708,6 +723,8 @@ export const dark = {
   'shadow-glow-lens':
     'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
   'shadow-glow-pixel': '0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent)',
+  'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%))',
+  'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%))',
   'shadow-focus-edge':
     '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies Record<keyof typeof light, string>;
