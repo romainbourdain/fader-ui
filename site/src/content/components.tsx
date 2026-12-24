@@ -923,6 +923,43 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'scroll-area',
+    name: 'ScrollArea',
+    folder: 'ScrollArea',
+    base: { name: 'Scroll Area', slug: 'scroll-area' },
+    description: 'A box whose content scrolls behind thin pill scrollbars that show on hover, while scrolling and on keyboard focus, with content fading out at the edges it continues past.',
+    hero: { id: 'scroll-area/default', title: 'Default' },
+    usage: 'scroll-area/usage',
+    examples: [
+      {
+        id: 'scroll-area/horizontal',
+        title: 'Horizontal',
+        description: 'A `ScrollArea.Scrollbar` with `orientation="horizontal"` runs along the bottom. `scrollbars="always"` on the root keeps the bars on screen.',
+      },
+      { id: 'scroll-area/both-axes', title: 'Both axes', description: 'Two scrollbars, and a `ScrollArea.Corner` where they meet so neither runs under the other.' },
+      { id: 'scroll-area/on-glass', title: 'On glass', description: 'In a glass card, named by the card’s title with `aria-labelledby`.' },
+    ],
+    accessibility: [
+      <>
+        While its content overflows, the viewport is in the tab order, so the keyboard can scroll it: the arrow keys, <Kbd>Page Up</Kbd>, <Kbd>Page Down</Kbd>, <Kbd>Home</Kbd>, <Kbd>End</Kbd> and{' '}
+        <Kbd>Space</Kbd>. Content that fits leaves it out of the tab order.
+      </>,
+      'Name the viewport with `aria-label` or `aria-labelledby`. A named viewport is a `region`, so a screen reader announces its name when it takes focus; an unnamed one has no role.',
+      'The focus ring goes round the whole area while the viewport has keyboard focus, and the scrollbars show.',
+      'Scrolling stays native: wheel, touch, trackpad and the keyboard all work as on any scrolling box. The scrollbars are for the pointer: they take no focus.',
+      'With the default `scrollbars="auto"`, the bars are hidden at rest. The edge fade still shows where content continues, without relying on colour. The thumb keeps 3:1 against the canvas and every glass tint.',
+      'What the keyboard scrolls into view (a focused item and its ring) stops a fade’s length from the edge, so it is never drawn faded.',
+      'Under reduced motion, the bars and the thumb change at once. In forced colours, the thumb is drawn in the system text colour, and in the highlight colour while active.',
+    ],
+    notes: [
+      'Give the root a block size (or a maximum block size) and an inline size where needed; the viewport fills it.',
+      'The scrollbars float over the content’s inline end and bottom edges, and `ScrollArea.Content` adds no padding: leave room there when text runs to the edge.',
+      'The fade is a mask on the viewport: glass inside a fading viewport blurs only what the viewport holds, not the page behind. Pass `fade={false}` to the viewport when that matters.',
+      'In a right-to-left page, wrap the area in Base UI’s `DirectionProvider` (from `@base-ui/react/direction-provider`; fader-ui does not re-export it): Base UI measures the inline overflow with it, and the fade follows.',
+      'The thumb is thinner than the minimum target size: dragging it is a shortcut, and every scroll it does can also be done with the wheel, touch or the keyboard.',
+    ],
+  },
+  {
     slug: 'select',
     name: 'Select',
     folder: 'Select',

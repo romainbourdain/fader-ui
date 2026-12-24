@@ -1,0 +1,157 @@
+@layer fader.components {
+  /*
+   * No fill of its own: it takes the look of what holds it. A column, so the viewport fills a block
+   * size or shrinks to a maximum block size set on the root. Base UI positions it (`relative`) for
+   * the scrollbars. The radius only shapes the focus ring and the clipped content's corners.
+   */
+  .root {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    border-radius: var(--fader-radius-control);
+  }
+
+  /*
+   * The box that scrolls. Base UI hides the native scrollbars and sets `overflow: scroll`. Its focus
+   * ring is drawn on the root: the fade mask would clip an outline drawn on the viewport itself.
+   */
+  .viewport {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    border-radius: inherit;
+    outline: none;
+  }
+
+  /*
+   * Content fades out at each edge it continues past, over the distance left to scroll in that
+   * direction, up to the fade size, so it starts and ends crisp. A mask, not a shadow in a colour,
+   * because the area sits on any backdrop. Base UI writes the distances (in pixels) on the viewport;
+   * the horizontal ones run from the inline start of its own direction context (`data-direction`).
+   */
+  .viewport[data-fade] {
+    --_fade: var(--fader-scroll-area-fade-size);
+    --_opaque: var(--fader-color-mask-opaque);
+    --_y-start: min(var(--_fade), var(--scroll-area-overflow-y-start, 0rem));
+    --_y-end: min(var(--_fade), var(--scroll-area-overflow-y-end, 0rem));
+    --_x-start: min(var(--_fade), var(--scroll-area-overflow-x-start, 0rem));
+    --_x-end: min(var(--_fade), var(--scroll-area-overflow-x-end, 0rem));
+    --_inline: to right;
+
+    mask-image:
+      linear-gradient(
+        to bottom,
+        transparent,
+        var(--_opaque) var(--_y-start),
+        var(--_opaque) calc(100% - var(--_y-end)),
+        transparent
+      ),
+      linear-gradient(
+        var(--_inline),
+        transparent,
+        var(--_opaque) var(--_x-start),
+        var(--_opaque) calc(100% - var(--_x-end)),
+        transparent
+      );
+    mask-composite: intersect;
+
+    /*
+     * Keep what the keyboard scrolls into view (a focused item and its ring) clear of the fade: the
+     * browser stops a fade's length short of each edge.
+     */
+    scroll-padding: var(--_fade);
+
+    &[data-direction='rtl'] {
+      --_inline: to left;
+    }
+  }
+
+  /*
+   * The strip the pointer can grab, along the inline end or the bottom (Base UI places it). The thumb
+   * fills it but for an even padding, so it sits thin and centred.
+   */
+  .scrollbar {
+    box-sizing: border-box;
+    padding: calc((var(--fader-scroll-area-scrollbar-size) - var(--fader-scroll-area-thumb-size)) / 2);
+    transition: opacity var(--fader-duration-hover) var(--fader-easing-out);
+
+    &[data-orientation='vertical'] {
+      inline-size: var(--fader-scroll-area-scrollbar-size);
+    }
+
+    &[data-orientation='horizontal'] {
+      block-size: var(--fader-scroll-area-scrollbar-size);
+    }
+  }
+
+  /* A thin pill at 3:1 against what the area sits on (visual-language *Catalogue mapping*). Base UI sizes it along the axis. */
+  .thumb {
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-scroll-thumb);
+    transition: background-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    &[data-orientation='horizontal'] {
+      block-size: 100%;
+    }
+  }
+
+  .corner {
+    background-color: transparent;
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring round the area while its viewport has keyboard focus; the root's box-shadow is free for its edge. */
+  .root:has(> .viewport:focus-visible) {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /*
+   * `auto`: the scrollbars stay hidden until the pointer is over the area, it scrolls (by any means),
+   * or its viewport has keyboard focus. The fade keeps the overflow visible meanwhile. Only this
+   * area's own scrollbars: a nested area decides for itself.
+   */
+  .root[data-scrollbars='auto']:not(:has(> .viewport:focus-visible)) > .scrollbar:not([data-hovering], [data-scrolling]) {
+    opacity: 0;
+
+    /* A hidden strip must not catch presses meant for the content under it (touch never hovers). */
+    pointer-events: none;
+  }
+
+  /* The thumb takes the stronger tone while the pointer is on its scrollbar, or drags it. */
+  @media (hover: hover) {
+    .scrollbar:hover > .thumb {
+      background-color: var(--fader-color-scroll-thumb-active);
+    }
+  }
+
+  .thumb:active {
+    background-color: var(--fader-color-scroll-thumb-active);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scrollbar,
+    .thumb {
+      transition: none;
+    }
+  }
+
+  /* Forced colours: the thumb in the system text colour, and in the highlight colour while active. */
+  @media (forced-colors: active) {
+    .thumb {
+      forced-color-adjust: none;
+      background-color: var(--fader-color-forced-canvas-text);
+    }
+
+    .thumb:active {
+      background-color: var(--fader-color-forced-highlight);
+    }
+
+    @media (hover: hover) {
+      .scrollbar:hover > .thumb {
+        background-color: var(--fader-color-forced-highlight);
+      }
+    }
+  }
+}

@@ -114,6 +114,10 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   add('Focus', 'focus ring or edge on canvases, materials and glass', ['color-focus', 'color-focus-edge'], [...chrome, ...faces], 3);
   // Inset: an on Toggle's edge sits on a Toggle group's inset bed.
   add('Edges', 'glass-field-edge on canvas, surface, inset and floating glass', ['color-glass-field-edge'], ['color-canvas', 'color-glass-surface', 'color-glass-inset', 'color-glass-floating'], 3);
+  // A scroll area's thumb sits on whatever holds the area: the canvas, the chassis or any glass tint.
+  for (const step of ['', '-active']) {
+    add('Edges', `scroll-thumb${step} on canvases and every glass tint`, [`color-scroll-thumb${step}`], chrome, 3);
+  }
   add('Edges', 'well interior or well-edge on canvases, materials and glass', ['color-well', 'color-well-edge'], [...chrome, ...faces], 3);
   add('Edges', 'lens-rim or well-edge on canvases, materials and glass', ['color-lens-rim', 'color-well-edge'], [...chrome, ...faces], 3);
   // A fader cap or slider thumb is cream in both themes with a dark outline: one of the two reaches
