@@ -1299,6 +1299,45 @@ export const components: ComponentDoc[] = [
     notes: ['For a setting that only applies when a form is submitted, use `Checkbox`.'],
   },
   {
+    slug: 'table',
+    name: 'Table',
+    folder: 'Table',
+    description: 'A table of data on a glass surface: rows separated by hairlines, the header row in caption style, and sideways scrolling when it is wider than its container.',
+    hero: { id: 'table/default', title: 'Default' },
+    usage: 'table/usage',
+    examples: [
+      {
+        id: 'table/footer-and-row-headers',
+        title: 'Footer and row headers',
+        description: 'A `Table.Head` at the start of a body row names that row. `Table.Footer` holds totals after a hairline, in a heavier weight.',
+      },
+      {
+        id: 'table/wide',
+        title: 'Wide',
+        description: 'A table wider than its container scrolls sideways inside it, and its columns fade out at the edge they continue past. The caption stays at the start.',
+      },
+    ],
+    accessibility: [
+      'Every part is the matching HTML table element (`table`, `caption`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`), so screen readers announce rows, columns and headers as for any table.',
+      'Name the table with `Table.Caption`, or with `aria-label` or `aria-labelledby` on `Table.Root` when it has no visible caption.',
+      '`Table.Head` sets `scope` from where it sits: `col` in `Table.Header`, `row` in the body and the footer. Pass `scope` for a header that spans a group of columns or rows.',
+      <>
+        While the table overflows its container, the box that scrolls it is in the tab order, so the keyboard can scroll it (the arrow keys, <Kbd>Page Up</Kbd>, <Kbd>Page Down</Kbd>, <Kbd>Home</Kbd>, <Kbd>End</Kbd>). It is a region
+        named like the table, and shows the focus ring.
+      </>,
+      'The header row is muted caption text that keeps 4.5:1 on glass. A hovered row takes the raised tint, which is decoration only.',
+      'Under reduced transparency, without background blur and in forced colours, the glass is opaque; in forced colours the separators and the border take the system colours.',
+    ],
+    notes: [
+      'There is no sorting, row selection, pagination or virtualisation: render the rows you want, in the order you want. Put a button in a `Table.Head` to make a column sortable yourself, and set `aria-sort` on that `Table.Head`.',
+      '`className` on `Table.Root` goes to the glass container, where you size the table. Every other prop goes to the `table` element.',
+      'A maximum block size on the container makes the rows scroll too, but there is no sticky header: the caption and the header row scroll away with the rows.',
+      'Use `align="end"` on the header and the cells of a column of numbers; figures are tabular, so digits line up.',
+      'The table is its own glass surface: put it on the page or in a module, not inside a glass card.',
+      'In a right-to-left page, wrap the table in Base UI’s `DirectionProvider`, as for `ScrollArea`, so the scrolling and the fade follow.',
+    ],
+  },
+  {
     slug: 'tabs',
     name: 'Tabs',
     folder: 'Tabs',
