@@ -4,6 +4,7 @@ export type {
   MenubarGroupLabelProps,
   MenubarGroupProps,
   MenubarItemProps,
+  MenubarItemVariant,
   MenubarLinkItemProps,
   MenubarMenuProps,
   MenubarPopupProps,

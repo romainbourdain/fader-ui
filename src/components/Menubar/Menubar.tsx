@@ -7,6 +7,7 @@ import {
   type DropdownMenuGroupLabelProps,
   type DropdownMenuGroupProps,
   type DropdownMenuItemProps,
+  type DropdownMenuItemVariant,
   type DropdownMenuLinkItemProps,
   type DropdownMenuPopupProps,
   type DropdownMenuRadioGroupProps,
@@ -75,6 +76,8 @@ export type MenubarPopupProps = DropdownMenuPopupProps;
 function Popup(props: MenubarPopupProps) {
   return <DropdownMenu.Popup {...props} />;
 }
+
+export type MenubarItemVariant = DropdownMenuItemVariant;
 
 export type MenubarItemProps = DropdownMenuItemProps;
 
