@@ -42,12 +42,15 @@
     /* Text roles for what sits inside (a drawer portalled from a module card does not inherit its tone). */
     --fader-color-text-muted-current: var(--fader-color-text-muted);
 
-    /* The grip and the content stack; only the content scrolls, so the grip stays in view. */
+    /*
+     * The popup itself scrolls: Base UI focuses it on open, so the keyboard scrolls it, and its padding
+     * is a frame where a mouse can start a swipe (Base UI ignores mouse presses on the content).
+     */
     position: absolute;
-    display: flex;
-    flex-direction: column;
     box-sizing: border-box;
-    overflow: hidden;
+    padding: var(--_padding);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
     outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
     background-color: var(--_bg);
@@ -116,12 +119,14 @@
   }
 
   /*
-   * The grip: a short pill on the inner edge of a top or bottom drawer, outside the scrolling content,
-   * that shows it can be swiped. Decorative (a pseudo-element, so assistive technology does not see it).
+   * The grip: a short pill on the inner edge of a top or bottom drawer, in the drawer's padding, that
+   * shows it can be swiped. It sticks to that edge while the content scrolls, so it stays in view.
+   * Decorative (a pseudo-element, so assistive technology does not see it).
    */
   .popup[data-swipe-direction='down']::before,
   .popup[data-swipe-direction='up']::after {
-    flex: none;
+    position: sticky;
+    display: block;
     inline-size: var(--fader-drawer-grip-inline-size);
     block-size: var(--fader-drawer-grip-block-size);
     border-radius: var(--fader-radius-pill);
@@ -130,37 +135,23 @@
   }
 
   .popup[data-swipe-direction='down']::before {
-    margin: var(--fader-space-3) auto 0;
+    /* Sticky offsets are measured inside the popup's padding: this one keeps the grip where it starts. */
+    top: calc(var(--fader-space-3) - var(--_padding));
+    margin: calc(var(--fader-space-3) - var(--_padding)) auto var(--fader-space-3);
   }
 
   .popup[data-swipe-direction='up']::after {
-    margin: 0 auto var(--fader-space-3);
+    bottom: calc(var(--fader-space-3) - var(--_padding));
+    margin: var(--fader-space-3) auto calc(var(--fader-space-3) - var(--_padding));
   }
 
-  /*
-   * Base UI's content part: the drawer's parts stack from top to bottom, and it scrolls when they are
-   * too long for the drawer. Next to the grip, its padding is shorter: the grip's margin makes it up.
-   */
+  /* Base UI's content part: the drawer's parts stack from top to bottom. */
   .content {
     --_gap: var(--fader-space-4);
 
     display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
     gap: var(--_gap);
-    box-sizing: border-box;
-    min-block-size: 0;
-    padding: var(--_padding);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .popup[data-swipe-direction='down'] > .content {
-    padding-top: var(--fader-space-3);
-  }
-
-  .popup[data-swipe-direction='up'] > .content {
-    padding-bottom: var(--fader-space-3);
   }
 
   .title {
