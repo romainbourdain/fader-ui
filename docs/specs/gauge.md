@@ -81,7 +81,7 @@ None. The gauge is not focusable and has no pointer behaviour. WAI-ARIA pattern:
 - **Light:** one light from above. The bezel's rim is brighter at the top. The hub catches a small highlight on its upper side and casts a tiny shadow on the needle.
 - **Peak light** sits in the bottom gap, to the right of the unit (centred in the gap when there is no unit); like the rest of the dial it never mirrors in a right-to-left container, about the size the `Led` spec gives a round light next to caption text. Its halo tints the dial a little around it.
 - **Themes:** the bezel stays ink in both themes; the dial is cream in the light theme and ink in the dark theme, and its ink and bands follow (see *Scale ink*). In the dark theme the ink dial is set apart from the ink bezel by the bezel's lighter inner rim and the shadow it casts onto the dial. In the light theme the bezel shadow is softer and shorter; in the dark theme the peak light reads stronger and the cover glass highlight is dimmer (*Light*, dark theme).
-- **Where it sits:** on a `Card` module, often in a row with knobs or beside a fader. On cream, orange and lilac modules the dark bezel stands out strongly; on an ink module its lighter rim separates it. On glass (smoked or milky), the opaque bezel is not blurred and reads as a solid object set into the glass. The label and readout below it inherit the surface's text roles (see the [card spec](card.md), *Text roles for contents*).
+- **Where it sits:** on a `Card` module, often in a row with knobs or beside a fader. On cream, teal, coral, orange and lilac modules the dark bezel stands out strongly; on an ink module its lighter rim separates it. On glass (smoked or milky), the opaque bezel is not blurred and reads as a solid object set into the glass. The label and readout below it inherit the surface's text roles (see the [card spec](card.md), *Text roles for contents*).
 
 ## Accessibility
 
@@ -93,7 +93,7 @@ None. The gauge is not focusable and has no pointer behaviour. WAI-ARIA pattern:
   - major and minor ticks: 3:1. The ticks are needed to read the needle's position, so minors count too;
   - the needle: 3:1 against the dial along its whole length, tip included, at both sizes: orange wall on the cream dial, orange face on the ink dial. **Risk:** the orange face on cream would fall under 3:1, which is why the cream dial uses the wall role; the PR that implements the gauge adds both pairs to the contrast checks. Where the needle crosses printed ink (a tick or a number) it lies in front with its shadow, and it stays readable against the dial on both sides of the ink, so no ratio against the ink is required;
   - zone bands: 3:1 against the dial, for both the warning and the danger text shades, on both dials;
-  - the extent of the scale is shown by its end ticks, which are always majors, so the needle's position reads as a share of the arc. The bezel is not a control boundary and needs no ratio against what the gauge sits on.
+  - the extent of the scale is shown by its end ticks, which are always majors, so the needle's position reads as a share of the arc. The bezel is not a control boundary and needs no ratio against what the gauge sits on. Every pair here is measured against the gauge's own dial, which stays the theme's neutral on every module tone (cream, ink, teal, coral, orange, lilac) and on glass; the needle never lies on the module, so a teal or coral module adds no needle pair.
   - the peak light: as the `Led` spec (lit against unlit at 3:1; on the cream dial the socket's dark rim carries 3:1, on the ink dial its edge line does).
 - **Colour:** the value is shown by the needle's angle and in text, the zones by band thickness and in words, the peak by lit versus unlit and in words.
 - **Forced colours:** the cover glass, gradients, shadows and halos disappear. The dial becomes the system background with a system-colour border (`CanvasText`), ticks, numbers, unit and zone bands are drawn in the system text colour (the bands keep their two thicknesses), and the needle in the system highlight colour, so it stays distinct from the scale. The hub is a small outlined circle. The peak light follows the `Led` spec: filled when lit, hollow when unlit.
@@ -104,6 +104,6 @@ None. The gauge is not focusable and has no pointer behaviour. WAI-ARIA pattern:
 - Non-linear and bipolar (centre-zero) scales, per-step ticks, and replaceable end labels.
 - Several needles on one dial, a peak-hold needle, and a needle that drags a marker.
 - Peak detection or timing, value smoothing and ballistics standards (VU, PPM): the consumer supplies the value and the peak.
-- A backlit dial, dark display glass, dial tones other than the theme's neutral (orange, lilac), other needle colours, and other bezel finishes.
+- A backlit dial, dark display glass, dial tones other than the theme's neutral (teal, coral, orange, lilac), other needle colours, and other bezel finishes.
 - A printed word next to the peak light; the unit slot and the value text carry the meaning.
 - Setting a value by dragging the needle: use `Knob`, `Fader` or `Slider`.

@@ -43,7 +43,7 @@ Legends, collar, nut, lever and light are decorative. The switch's name and stat
 
 - **Up is on. Decision:** always, in every theme and in right-to-left layouts. There is no prop to invert it (see *Out of scope*). The legends, when present, make the direction explicit.
 - **Finish. Decision:** one, the knob's *aluminium*: pale brushed metal for the nut and lever, sitting in the dark collar. A dark metal lever would vanish on ink and smoked glass, for the same reason the knob has no graphite finish.
-- **Tones. Decision:** none. The lever has no orange fill: its direction is the state, and metal has no "on" colour.
+- **Tones. Decision:** none. The lever has no accent fill: its direction is the state, and metal has no "on" colour.
 - **Size. Decision:** one size, sized from the text around it. The collar is about 1.6 times the body text height across and never under 24 px (the WCAG 2.5.8 floor). The nut is about two thirds of the collar. From the pivot to the end of its tip the lever is about 1.3 times the collar's diameter, so the tip clears the collar by a little under one collar diameter. The rod is about a sixth of the collar's diameter wide at the pivot, the tip about a third.
 - **Legends. Decision:** off by default. Two optional props carry the on and off texts; give both or neither. They should be one short word each.
 - **Light. Decision:** off by default, as on `Switch`. One boolean prop turns it on. It is then a round `Led` with the on colour, in its decorative mode, on the inline-end side of the collar (the right in left-to-right, the left in right-to-left, as `Switch` places its light), separated by about half the collar's diameter and centred on the pivot. **Decision:** the light follows the writing direction even though the lever does not mirror, because only the lever's vertical direction carries meaning. Its lit state always follows the checked state.
@@ -84,7 +84,7 @@ Legends, collar, nut, lever and light are decorative. The switch's name and stat
 
 ### On a Card `module` panel
 
-The collar is cut into the panel's material, and the legends are printed on it. On cream, orange and lilac, the dark collar and the lever's dark outline stand out; on ink, the pale nut and lever do. The light's socket brings its own edges (`Led`).
+The collar is cut into the panel's material, and the legends are printed on it. On cream, teal, coral, orange and lilac, the dark collar and the lever's dark outline stand out; on ink, the pale nut and lever do. The light's socket brings its own edges (`Led`).
 
 ### On a glass surface
 
@@ -96,7 +96,7 @@ The collar is opaque, so the blurred content behind the glass never shows throug
 - **Role and state:** `switch` with `aria-checked`, from Base UI, exactly as `Switch`.
 - **Decorative parts:** the legends, collar, nut, lever and light are `aria-hidden` or carry no semantics. The legends repeat the state that `aria-checked` already gives, so they are not announced. The `Led` is used in its decorative mode.
 - **Colour is never the only cue:** on and off differ by the lever's direction (a position, as the accessibility standard's *Visual* 3 asks), then by which legend is in the text role, then by the light.
-- **Contrast risks**, to be measured at the worst point of each gradient, in both themes, on cream, ink, orange and lilac modules and on glass over both canvases:
+- **Contrast risks**, to be measured at the worst point of each gradient, in both themes, on cream, ink, teal, coral, orange and lilac modules and on glass over both canvases:
   - **Lever versus the surface** (3:1). The tip and the end of the rod lie outside the collar, on the surface itself: on pale faces the dark outline provides 3:1, on dark faces the pale metal does. This is what carries the state, so it is the first pair to measure.
   - **Collar boundary versus the surface** (3:1): the dark collar on pale faces, the pale nut on dark faces (as for the knob).
   - **Lever and nut versus the collar** (3:1): pale metal on the dark well, at the darkest point of the brushing.

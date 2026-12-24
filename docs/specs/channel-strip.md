@@ -28,7 +28,7 @@ Between two sections that are both present, a fine **engraved line** runs across
 
 ## States and variants
 
-- **Tone**: as a Card module (`cream`, `ink`, `orange`, `lilac`; the default is the theme's neutral material). The instruments keep their own looks on every tone, as their specs require.
+- **Tone** (**Decision (operator, 2026-12-21, rules PR #53)**): as a Card module (`cream`, `ink`, `teal`, `coral`, `orange`, `lilac`; the default is the theme's neutral material). The instruments keep their own looks on every tone, as their specs require.
 - **Order** (**Decision**): sections appear in the order the consumer writes them, and the strip never reorders them visually, so the visual order and the source order always agree. The documented and demonstrated order is Knobs, Keys, Lights, Level, Name.
 - **Width** (**Decision**): the strip is as wide as its widest section, and at least about 6× the body text size. It does not stretch to its container. Small knobs keep it narrow; medium knobs make a wider strip. **Decision:** the strip declares in its own styles that it neither grows nor shrinks when placed in a row layout, so it keeps this width in a `Rack.Row`, which gives every other child an equal share (rack spec, *Rows*).
 - **Height and alignment** (**Decision**): the strip is as tall as its content. When it is stretched taller (in a `Rack.Row`, where modules match the tallest one), the extra space goes between the sections above the Level section and the Level section itself. Knobs therefore line up along the top of a row of strips, and faders and names line up along the bottom, whatever the number of knobs or keys on each channel. The Name keeps the same height on every strip (see *Name* below), so a long name does not lift its channel's fader.
@@ -72,7 +72,7 @@ None of its own. The strip and its sections never move. The instruments animate 
 - **Lights** (**Decision**): they are not focusable, so their state must be available as text, and it is announced once. In a light item, the `Led` is in its meaningful mode, with a label that starts with the caption and says the state ("Clip: on", "Clip: off"; led spec). The item hides its visible caption from assistive technology, so a screen reader reads "Clip: on" once, not "Clip: on, Clip". A development warning is logged when the light in an item has no accessible name, because the hidden caption would then leave nothing to read.
 - **Meter**: named with `aria-label` ("Level", or "Vocals level"), since it has no visible label in the Level section (see *Zero line*). A meter that has a visible fader next to it still needs its own name and value text (level meter spec).
 - **Contrast**:
-  - The Name and the captions reach 4.5:1 on every module tone, measured at both ends of the face gradient (card spec, *Contrast on modules*). Muted captions on orange and lilac are the main risk.
+  - The Name and the captions reach 4.5:1 on every module tone, measured at both ends of the face gradient (card spec, *Contrast on modules*). Muted captions on the accents (teal, coral, orange, lilac) are the main risk.
   - The instruments keep the contrast their own specs guarantee on every material; the strip changes none of their colours.
   - The engraved lines are decorative and need no 3:1.
   - A light's halo must not lower its caption below 4.5:1 (led spec).

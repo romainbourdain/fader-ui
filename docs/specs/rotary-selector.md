@@ -100,7 +100,7 @@ The selector is identical on both, as the knob is. The dark collar stands out on
 
 - **Roles:** a `radiogroup` named by the visible label (`aria-labelledby`), or by `aria-label` when there is none; each position is a `radio` named by its legend, with `aria-checked`. A screen reader announces, for example, "Mid, radio button, 3 of 4, selected". The legend is the whole name, so it must make sense on its own.
 - **Colour is never the only cue:** the selected position is shown by the pointer's angle against the ticks first, then by its legend's weight, then by its colour role.
-- **Contrast risks**, in both themes, on cream, ink, orange and lilac modules and on glass over both canvases:
+- **Contrast risks**, in both themes, on cream, ink, teal, coral, orange and lilac modules and on glass over both canvases:
   - **Control boundary** (3:1): the dark collar on pale faces, the pale cap on dark ones, as for the knob.
   - **Pointer** (3:1) against the face at its brightest and darkest points.
   - **Ticks** (3:1) and **legends** (4.5:1, both the text and the muted role) against the surface they are printed on; this holds because they use the roles that surface provides.

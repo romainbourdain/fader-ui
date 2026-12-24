@@ -78,7 +78,7 @@ The well, wall and face are decorative. The pad's name comes from the legend (or
 
 ### On a Card `module` panel
 
-The well is cut into the panel's material. On cream, orange and lilac, the dark rim separates the well from the panel; on ink, the edge line does. The lit halo tints the panel face slightly around the well. On an orange module, the on and lilac lights stay clearly apart from the orange material; on a lilac module, the on and orange lights do. **Decision:** a light of the module's own hue (the orange light on an orange module, the lilac light on a lilac one) is allowed: the dark well frames the lit face, so the pad is held apart from the panel by the dark rim and by being much brighter than the material. Its halo barely shows on a panel of the same hue, which does not matter, because the halo is decoration, not the signal.
+The well is cut into the panel's material. On cream, teal, coral, orange and lilac, the dark rim separates the well from the panel; on ink, the edge line does. The lit halo tints the panel face slightly around the well. On a teal module, all three lights stay clearly apart from the teal material. On an orange module, the on and lilac lights stay clearly apart from the orange material; on a lilac module, the on and orange lights do; on a coral module, the on and lilac lights do, while the orange light is close to coral in hue. **Decision:** a light of the module's own hue (the orange light on an orange module, the lilac light on a lilac one) is allowed: the dark well frames the lit face, so the pad is held apart from the panel by the dark rim and by being much brighter than the material. Its halo barely shows on a panel of the same hue, which does not matter, because the halo is decoration, not the signal. **Decision (operator, 2026-12-21, rules PR #53):** the orange light on a coral module is treated the same way, as a light close to the module's hue.
 
 ### On a glass surface
 
@@ -89,11 +89,11 @@ The well and the face are opaque, so the blurred content behind the glass never 
 - **Name:** from the legend; a pad without a legend needs an `aria-label`. The name says what the pad does or plays ("Kick", "Mute drums"), not its colour or position.
 - **Role and state:** momentary, `button` with no `aria-pressed` at all, even while held: its light is feedback, not a state. Latching, `button` with `aria-pressed`, from Base UI's toggle. Do not use `switch`; that is `Switch` and `LeverSwitch`.
 - **Colour is never the only cue:** a latched pad sits lower and is lit; lit and unlit differ by brightness (at least 3:1, below) and by the glowing gap, not by hue.
-- **Contrast risks**, to be measured in both themes and for each light tone, on cream, ink, orange and lilac modules and on glass over both canvases:
+- **Contrast risks**, to be measured in both themes and for each light tone, on cream, ink, teal, coral, orange and lilac modules and on glass over both canvases:
   - **Well boundary versus the surface** (3:1): the dark rim on pale faces, the edge line on dark ones.
   - **Lit versus unlit face** (3:1), at the dimmest point of the lit face (its corners) against the unlit face's brightest point (its top), so the state reads without the halo.
   - **Legend** (4.5:1): cream on the unlit face, ink on the lit face, each at the worst point of its gradient, for every tone.
-  - **Lit pad of the module's own hue** (3:1): the orange light on an orange module and the lilac light on a lilac one, measured between the lit face and the dark rim, and between the dark rim and the panel.
+  - **Lit pad of the module's own or a close hue** (3:1): the orange light on an orange or a coral module and the lilac light on a lilac one, measured between the lit face and the dark rim, and between the dark rim and the panel.
   - **Well boundary and focus ring against the halo** (3:1): when the pad is lit, the halo tints the surface where the well's edge line and the focus ring sit. Measure both there, at the halo's brightest point, for each tone; a latched pad with keyboard focus is the common case.
   - **Legend during the afterglow:** at the moment it turns back to cream (see *Motion*), record the contrast it reaches. This is a transition of about a quarter of a second; the steady lit and unlit states are the ones held to 4.5:1.
   - **Halo on text:** the halo must not lower a nearby label below 4.5:1.
