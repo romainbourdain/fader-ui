@@ -6,7 +6,7 @@ Every asset in this repository, with its source and licence (docs/standards/clea
 |---|---|---|---|---|
 | `assets/icon.svg` | Repository icon | fader-ui | MIT | Drawn in SVG for this project |
 | `src/components/Alert/icons.tsx` (note, success, warning and danger glyphs of Alert) | Icons | fader-ui | MIT | Drawn in SVG for this project |
-| `src/components/Accordion/Chevron.tsx` (disclosure chevron, used by Accordion and Collapsible) | Icon | fader-ui | MIT | Drawn in SVG for this project |
+| `src/components/Accordion/Chevron.tsx` (disclosure chevron, used by Accordion, Collapsible and NavigationMenu) | Icon | fader-ui | MIT | Drawn in SVG for this project |
 | `src/components/Keycap/Keycap.stories.tsx` (`Spark`, `Wave`, `Dot`) | Story glyphs | fader-ui | MIT | Drawn in SVG for this project |
 | `src/components/HoverCard/HoverCard.stories.tsx` (`portrait`), `site/src/examples/hover-card/default.tsx` (`portrait`) | Story and docs portraits | fader-ui | MIT | Drawn in SVG for this project |
 

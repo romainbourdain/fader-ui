@@ -22,7 +22,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 45 | `navigation-menu` | NavigationMenu | 3 | L | navigation-menu | - |  |
 | 61 | `rotary-selector` | RotarySelector | 3 | M | radio-group | `knob` | Rotary switch that clicks between labelled positions; reuses the Knob cap and scale ([spec](specs/rotary-selector.md)). |
 | 62 | `pad` | Pad | 3 | M | toggle | - | Square backlit pad, momentary or latching ([spec](specs/pad.md)). |
 | 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass ([spec](specs/gauge.md)). |

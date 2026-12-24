@@ -1013,6 +1013,47 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'navigation-menu',
+    name: 'NavigationMenu',
+    folder: 'NavigationMenu',
+    base: { name: 'Navigation Menu', slug: 'navigation-menu' },
+    description: 'Links to the sections of a site, as in its header: a glass surface pill of triggers and links, each trigger opening a panel of links on floating glass.',
+    hero: { id: 'navigation-menu/default', title: 'Default' },
+    usage: 'navigation-menu/usage',
+    examples: [
+      {
+        id: 'navigation-menu/two-columns',
+        title: 'Two columns',
+        description: '`columns={2}` on `Content` lays its links out in two columns. A `description` under each label says what the page holds.',
+      },
+      {
+        id: 'navigation-menu/current-page',
+        title: 'Current page',
+        description: '`active` on a `Link` marks the page you are on: Base UI sets `aria-current="page"`, and the link sits on a raised plate with an edge, on the bar or in a panel.',
+      },
+      {
+        id: 'navigation-menu/vertical',
+        title: 'Vertical',
+        description: 'With `orientation="vertical"`, the items stack in a column on the panel corner, the up and down arrows move between them, and each panel opens beside its trigger.',
+      },
+    ],
+    accessibility: [
+      'The root is a `<nav>` landmark; name it with `aria-label` when the page has more than one. The bar is a list, and each trigger a button with `aria-expanded`.',
+      <>
+        <Kbd>Tab</Kbd> reaches the bar; <Kbd>←</Kbd> <Kbd>→</Kbd> (<Kbd>↑</Kbd> <Kbd>↓</Kbd> when vertical) move between its items. <Kbd>Enter</Kbd>, <Kbd>Space</Kbd> or <Kbd>↓</Kbd> (<Kbd>→</Kbd> when vertical, <Kbd>←</Kbd> right to left) opens a panel, and <Kbd>Tab</Kbd> moves into it, where the arrow keys also move between the links; <Kbd>Esc</Kbd> closes it and returns focus to its trigger.
+      </>,
+      'The trigger of the open panel sits on a raised plate and its chevron turns; the current page has an edge around its plate; the highlighted link in a panel has a marker at its leading edge. None of these relies on colour alone.',
+      'A link’s `description` is part of its accessible name, so keep it short.',
+      'Panels also open on hover; under reduced motion, they appear, move and resize at once.',
+    ],
+    notes: [
+      'Put one `NavigationMenu.Popup` inside `Root`, after the `List`: it holds whichever panel is open, and slides from one trigger to the next, resizing to the new panel.',
+      'In a right-to-left app, wrap the menu in Base UI’s `DirectionProvider` so that the panel and the vertical chevrons follow the reading direction.',
+      'With a client-side router, render your router’s link through `Link` (`render`) and pass `closeOnClick` so the panel closes when the page changes.',
+      'There is no arrow, no backdrop, no menu nested inside a panel, no sizes and no custom chevron.',
+    ],
+  },
+  {
     slug: 'popover',
     name: 'Popover',
     folder: 'Popover',

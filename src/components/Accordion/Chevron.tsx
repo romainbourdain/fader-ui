@@ -1,6 +1,6 @@
 /**
  * The disclosure chevron, pointing down; the trigger's CSS turns it when its panel is open. Shared by
- * Accordion and Collapsible, not exported from the package. Drawn for fader-ui (clean-room rule 17,
+ * Accordion, Collapsible and NavigationMenu, not exported from the package. Drawn for fader-ui (clean-room rule 17,
  * ATTRIBUTION.md). It takes the text colour and is hidden from assistive technology.
  */
 export function Chevron({ className }: { className?: string | undefined }) {

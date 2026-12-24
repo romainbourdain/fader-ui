@@ -206,6 +206,9 @@ export const base = {
   // Dropdown menu: the narrowest a menu gets, so a short menu under a small button still reads as a
   // list, about 16 characters of body text.
   'menu-min-inline-size': '10rem',
+  // Navigation menu: the width of one column of links in a panel, room for a label and a one-line
+  // description of about 30 characters of body text. A two-column panel is twice that plus the gap.
+  'navigation-menu-column-inline-size': '15rem',
   // Toast: the width of a toast, about 40 characters of body text, and the space its stack keeps
   // from the viewport's edges (on a small screen it narrows to fit). Expanded, toasts sit a gap
   // apart; collapsed, each toast behind the front one shows a strip of its edge and is drawn a step
