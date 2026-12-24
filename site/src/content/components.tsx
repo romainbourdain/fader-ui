@@ -717,6 +717,40 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'lever-switch',
+    name: 'LeverSwitch',
+    folder: 'LeverSwitch',
+    base: { name: 'Switch', slug: 'switch' },
+    description: 'An on/off switch drawn as a metal toggle lever mounted through the panel: up is on, down is off. It behaves exactly like `Switch`, for module panels and hardware showcases.',
+    hero: { id: 'lever-switch/states', title: 'States' },
+    usage: 'lever-switch/usage',
+    examples: [
+      {
+        id: 'lever-switch/legends',
+        title: 'Legends',
+        description: '`checkedLegend` and `uncheckedLegend` print a short word above and below the lever’s travel; give both or neither. The one the lever points to takes the surface’s text colour, the other its muted colour.',
+      },
+      { id: 'lever-switch/with-light', title: 'With a light', description: '`light` adds a round light on the inline-end side of the lever, lit while the switch is on.' },
+      { id: 'lever-switch/controlled', title: 'Controlled', description: 'Use `checked` with `onCheckedChange`, or `defaultChecked`.' },
+      { id: 'lever-switch/on-module', title: 'On a module', description: 'Its usual place. The legends and a plain `<label>` take the module’s text roles; space levers about a collar apart.' },
+      { id: 'lever-switch/disabled', title: 'Disabled and read-only', description: 'Neither leans when pressed. A disabled lever fades; its light keeps its state.' },
+      { id: 'lever-switch/invalid', title: 'Invalid, in a field', description: 'Inside `Field`, the collar gains a red edge when the field is invalid, and the field shows the message.' },
+    ],
+    accessibility: [
+      <>
+        It has <code>role=&quot;switch&quot;</code> and <code>aria-checked</code>, like <code>Switch</code>. <Kbd>Space</Kbd> switches it; the arrow keys do nothing.
+      </>,
+      'It has no text of its own: name it by wrapping it in a `Label`, or with a `Field.Label`. The legends are drawing and are not read; the label names the setting.',
+      'On and off are shown by the lever’s direction, then by which legend is in the text colour, then by the light, so the state is not carried by colour.',
+      'Under reduced motion the lever jumps to its other side.',
+    ],
+    notes: [
+      'In a settings row of a glass form, or a panel header, use `Switch`: the lever is tall. To pick one of a few named settings, use a radio group.',
+      'Up is always on, in every theme and in right-to-left; there is no prop to invert it. Only the light follows the writing direction.',
+      'There is one size and one finish, no tones, and no three-position or spring-return lever. A click anywhere on it toggles it; it cannot be dragged.',
+    ],
+  },
+  {
     slug: 'native-select',
     name: 'NativeSelect',
     folder: 'NativeSelect',

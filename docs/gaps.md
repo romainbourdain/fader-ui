@@ -31,7 +31,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | 52 | `table` | Table | 3 | M | custom | - |  |
 | 53 | `input-otp` | OtpInput | 3 | M | otp-field | - |  |
 | 59 | `direction` | DirectionProvider | 3 | S | direction-provider | - |  |
-| 60 | `lever-switch` | LeverSwitch | 3 | M | switch | - | Metal toggle lever that flips up and down; on/off like `Switch` ([spec](specs/lever-switch.md)). |
 | 61 | `rotary-selector` | RotarySelector | 3 | M | radio-group | `knob` | Rotary switch that clicks between labelled positions; reuses the Knob cap and scale ([spec](specs/rotary-selector.md)). |
 | 62 | `pad` | Pad | 3 | M | toggle | - | Square backlit pad, momentary or latching ([spec](specs/pad.md)). |
 | 63 | `gauge` | Gauge | 3 | M | meter | - | Analogue dial with a needle over a printed scale, under glass ([spec](specs/gauge.md)). |

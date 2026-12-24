@@ -1,0 +1,354 @@
+/*
+ * The lever's tilt: 90deg points straight up (on), -90deg straight down (off). Seen from the front,
+ * the lever's apparent length is its full length times sin(tilt), so it shortens as it leans and
+ * shows only its tip over the nut halfway through a flip. Registered so the flip can be animated.
+ */
+@property --_lever-tilt {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: -90deg;
+}
+
+/* The brushed highlight's colour, registered so hover can fade it (a plain custom property would snap). */
+@property --_lever-highlight {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@layer fader.components {
+  /*
+   * The root is the hit area and carries the focus ring: the legends, the lever's whole travel and
+   * the light, so the ring keeps its shape whichever way the lever points. It sets no colour: the
+   * legends take the text roles of the surface it sits on (card spec, *Text roles for contents*).
+   */
+  .root {
+    /* The collar's diameter; every part is sized from it (lever-switch spec, *Size*). */
+    --_c: var(--fader-lever-switch-collar-size);
+
+    /* From the pivot to the tip's centre: the lever reaches 1.3 collars, its tip a third of one across. */
+    --_tip: calc(var(--_c) / 3);
+    --_arm: calc(var(--_c) * 1.3 - var(--_tip) / 2);
+    --_lever-tilt: -90deg;
+    --_lever-highlight: var(--fader-color-aluminium-highlight);
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--_c) / 2);
+    border-radius: var(--fader-radius-control);
+    vertical-align: middle;
+    cursor: pointer;
+
+    /* The flip snaps over centre; hover fades the highlight. */
+    transition:
+      --_lever-tilt var(--fader-duration-flip) var(--fader-easing-flip),
+      --_lever-highlight var(--fader-duration-hover) var(--fader-easing-out);
+  }
+
+  /* The drawing: the on legend, the lever's travel, the off legend, each a third of a collar apart. */
+  .body {
+    display: grid;
+    justify-items: center;
+    row-gap: calc(var(--_c) / 3);
+  }
+
+  /* A legend is printed in the surface's muted role; the one the lever points to takes its text role. */
+  .legend {
+    color: var(--fader-color-text-muted-current);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-caption);
+    font-weight: var(--fader-font-weight-control);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /*
+   * The travel: a collar wide, and tall enough for the lever pointing either way. Drawn parts are
+   * placed with physical properties because the drawing never mirrors (up is on in every direction).
+   */
+  .travel {
+    position: relative;
+    display: block;
+    inline-size: var(--_c);
+    block-size: calc(var(--_c) * 2.6);
+  }
+
+  .collar,
+  .nut {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    box-sizing: border-box;
+    border-radius: var(--fader-radius-pill);
+    translate: -50% -50%;
+  }
+
+  /*
+   * The collar: a shallow dark well cut into the surface, with no edge line at rest (the pale nut is
+   * the boundary on dark faces), as the knob's collar.
+   */
+  .collar {
+    inline-size: var(--_c);
+    block-size: var(--_c);
+    background-color: var(--fader-color-well);
+    box-shadow: var(--fader-shadow-sunken);
+  }
+
+  /*
+   * The nut: a round metal ring, raised low, a shade darker than the lever, its rim brightest at the
+   * top, with a thin dark outline and a dark pivot hole in its centre.
+   */
+  .nut {
+    inline-size: calc(var(--_c) * 2 / 3);
+    block-size: calc(var(--_c) * 2 / 3);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-aluminium-rim);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-cap-outline);
+    background-color: var(--fader-color-aluminium-face);
+    background-image:
+      radial-gradient(circle at 50% 50%, var(--fader-color-cap-outline) calc(var(--_c) / 9), transparent calc(var(--_c) / 9 + 0.03rem)),
+      radial-gradient(ellipse 80% 45% at 50% 0%, var(--_lever-highlight), transparent),
+      linear-gradient(180deg, var(--fader-color-aluminium-face), var(--fader-color-aluminium-wall));
+    box-shadow: var(--fader-shadow-raised-low);
+  }
+
+  /*
+   * The lever (Base UI's thumb): the rod and the tip, with one short shadow falling straight down
+   * from their outline, onto the nut and collar when up and onto the surface below when down.
+   */
+  .lever {
+    position: absolute;
+    inset: 0;
+    filter: var(--fader-drop-shadow-lever);
+    transition: filter var(--fader-duration-press) var(--fader-easing-press);
+  }
+
+  /*
+   * The rod: a dark outline shape with the metal inside it, from the pivot to the tip's centre. It
+   * widens slightly from a sixth of a collar at the pivot, and turns over the pivot by its scale.
+   */
+  .rod {
+    --_base: calc(var(--_c) / 6);
+    --_end: calc(var(--_c) * 0.24);
+
+    position: absolute;
+    bottom: 50%;
+    left: calc(50% - var(--_end) / 2);
+    inline-size: var(--_end);
+    block-size: var(--_arm);
+    background-color: var(--fader-color-cap-outline);
+    clip-path: polygon(0 0, 100% 0, calc(50% + var(--_base) / 2) 100%, calc(50% - var(--_base) / 2) 100%);
+    transform-origin: 50% 100%;
+    scale: 1 sin(var(--_lever-tilt));
+
+    /* The metal, with a soft highlight band along its length that stays put (it reflects a fixed light). */
+    &::before {
+      --_inner-base: calc(var(--_base) - 2 * var(--fader-border-width-hairline));
+
+      content: '';
+      position: absolute;
+      inset: 0 var(--fader-border-width-hairline);
+      background-color: var(--fader-color-aluminium-face);
+      background-image:
+        linear-gradient(90deg, transparent 15%, var(--_lever-highlight) 40%, transparent 65%),
+        linear-gradient(90deg, var(--fader-color-aluminium-wall), var(--fader-color-aluminium-face-top) 40%, var(--fader-color-aluminium-face) 75%, var(--fader-color-aluminium-wall));
+      clip-path: polygon(0 0, 100% 0, calc(50% + var(--_inner-base) / 2) 100%, calc(50% - var(--_inner-base) / 2) 100%);
+    }
+  }
+
+  /* The tip: a metal ball with a thin dark outline and a small bright spot on its upper side; it stays round. */
+  .tip {
+    position: absolute;
+    top: calc(50% - var(--_tip) / 2);
+    left: calc(50% - var(--_tip) / 2);
+    box-sizing: border-box;
+    inline-size: var(--_tip);
+    block-size: var(--_tip);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-cap-outline);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-aluminium-face);
+    background-image:
+      radial-gradient(circle at 50% 30%, var(--_lever-highlight), transparent 45%),
+      linear-gradient(180deg, var(--fader-color-aluminium-face-top), var(--fader-color-aluminium-face));
+    translate: 0 calc(-1 * sin(var(--_lever-tilt)) * var(--_arm));
+  }
+}
+
+@layer fader.states {
+  /* Two-tone ring outside the whole root: legends, both ends of the travel and the light. */
+  .root:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* On: the lever points up (it does not also sink) and the on legend takes the text role. */
+  .root[data-checked] {
+    --_lever-tilt: 90deg;
+
+    & .checkedLegend {
+      color: inherit;
+    }
+  }
+
+  .root[data-unchecked] .uncheckedLegend {
+    color: inherit;
+  }
+
+  /* The highlight band along the lever and the nut's rim strengthen slightly. Nothing moves. */
+  @media (hover: hover) {
+    .root:hover:not([data-disabled], [data-readonly]) {
+      --_lever-highlight: var(--fader-color-aluminium-highlight-hover);
+    }
+  }
+
+  /*
+   * Pressed: the lever leans a fifth of the way towards the other side (90deg to 54deg) and its
+   * shadow tightens; on release Base UI toggles it and it completes the flip. A cancelled press
+   * swings back.
+   */
+  .root:active:not([data-disabled], [data-readonly]) {
+    --_lever-tilt: -54deg;
+
+    transition:
+      --_lever-tilt var(--fader-duration-press) var(--fader-easing-out),
+      --_lever-highlight var(--fader-duration-hover) var(--fader-easing-out);
+
+    &[data-checked] {
+      --_lever-tilt: 54deg;
+    }
+
+    & .lever {
+      filter: var(--fader-drop-shadow-lever-pressed);
+      transition-timing-function: var(--fader-easing-out);
+    }
+  }
+
+  .root[data-readonly] {
+    cursor: default;
+  }
+
+  /*
+   * Invalid (a Base UI field, or aria-invalid): the collar gains a two-tone danger edge, the pale
+   * danger shade inside (it stands out from the dark well) and a deep red outside, so one of them
+   * reaches 3:1 on any surface.
+   */
+  .root:is([data-invalid], [aria-invalid='true']) .collar {
+    border: var(--fader-border-width-hairline) solid var(--fader-color-text-danger-on-dark);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-danger-edge-deep);
+  }
+
+  /* The shared fade; the light dims with the rest but keeps its state readable. */
+  .root[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  /* The lever jumps to its other side, and the press lean appears without travel. */
+  @media (prefers-reduced-motion: reduce) {
+    .root,
+    .root:active:not([data-disabled], [data-readonly]),
+    .lever {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (lever-switch spec, *Accessibility*): the collar is the canvas with a button-text
+   * outline and the nut a button-text ring. Off, the lever is solid button text; on, it fills with
+   * the highlight colour inside a button-text outline. Legends are canvas text; disabled parts are
+   * grey text. The lever's direction stays the main cue.
+   */
+  @media (forced-colors: active) {
+    .legend,
+    .collar,
+    .nut,
+    .rod,
+    .tip {
+      forced-color-adjust: none;
+    }
+
+    .root:is([data-checked], [data-unchecked]) .legend {
+      color: var(--fader-color-forced-canvas-text);
+    }
+
+    .collar {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-button-text);
+      outline: none;
+      background-color: var(--fader-color-forced-canvas);
+      box-shadow: none;
+    }
+
+    .nut {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-button-text);
+      outline: none;
+      background-color: var(--fader-color-forced-canvas);
+      background-image: radial-gradient(
+        circle at 50% 50%,
+        var(--fader-color-forced-button-text) calc(var(--_c) / 9),
+        transparent calc(var(--_c) / 9 + 0.03rem)
+      );
+      box-shadow: none;
+    }
+
+    /* Invalid keeps the system outline: the field's icon and message carry the error. */
+    .root:is([data-invalid], [aria-invalid='true']) .collar {
+      border-color: var(--fader-color-forced-button-text);
+      outline: none;
+    }
+
+    .lever {
+      filter: none;
+    }
+
+    .rod,
+    .rod::before {
+      background-color: var(--fader-color-forced-button-text);
+      background-image: none;
+    }
+
+    .tip {
+      border-color: var(--fader-color-forced-button-text);
+      background-color: var(--fader-color-forced-button-text);
+      background-image: none;
+    }
+
+    .root[data-checked] {
+      & .rod::before,
+      & .tip {
+        background-color: var(--fader-color-forced-highlight);
+      }
+    }
+
+    .root[data-disabled] {
+      & .legend {
+        color: var(--fader-color-forced-gray-text);
+      }
+
+      & .collar,
+      & .nut {
+        border-color: var(--fader-color-forced-gray-text);
+      }
+
+      & .nut {
+        background-image: radial-gradient(
+          circle at 50% 50%,
+          var(--fader-color-forced-gray-text) calc(var(--_c) / 9),
+          transparent calc(var(--_c) / 9 + 0.03rem)
+        );
+      }
+
+      & .rod,
+      & .rod::before,
+      & .tip {
+        border-color: var(--fader-color-forced-gray-text);
+        background-color: var(--fader-color-forced-gray-text);
+      }
+    }
+
+    .root:focus-visible {
+      outline-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
+    }
+  }
+}
