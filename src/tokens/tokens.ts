@@ -175,6 +175,14 @@ export const base = {
   // from the viewport's edges (on a small screen it narrows, and long content scrolls inside it).
   'dialog-inline-size': '32rem',
   'dialog-viewport-margin': '1rem',
+  // Drawer: a side drawer's width, about 45 characters of body text; the widest a top or bottom
+  // drawer grows, centred on a wide screen; and the strip of scrim it always leaves open on the far
+  // side, so there is somewhere to tap to close it. The grip on a top or bottom drawer is a short pill.
+  'drawer-inline-size': '24rem',
+  'drawer-sheet-inline-size': '40rem',
+  'drawer-viewport-margin': '3rem',
+  'drawer-grip-inline-size': '2.5rem',
+  'drawer-grip-block-size': '0.25rem',
   // Fader (fader spec, *States and variants*): the cap, about 2.5x body text across the groove and
   // 1.5x along it (5:3), small about two thirds of that; the travel of the index line, about 12x
   // body text by default and never under 6x; minor scale ticks (majors are twice as long) and the

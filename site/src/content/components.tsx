@@ -375,7 +375,7 @@ export const components: ComponentDoc[] = [
       '`Dialog.Actions` is a layout part of fader-ui’s own: it puts the buttons at the end edge, the main action last, and wraps them when the dialog is narrow.',
       'Content taller than the viewport scrolls inside the dialog.',
       'In a right-to-left app that sets `dir` on a container rather than on `<html>`, wrap the popup in Base UI’s `DirectionProvider` (from `@base-ui/react/direction-provider`; fader-ui does not re-export it).',
-      'There are no size variants, close icon in the corner, styles for nested dialogs, or drawer placement. For a confirmation that must be answered, use `AlertDialog`.',
+      'There are no size variants, close icon in the corner or styles for nested dialogs. For a confirmation that must be answered, use `AlertDialog`; for a panel at an edge of the screen, use `Drawer`.',
     ],
   },
   {
@@ -427,6 +427,41 @@ export const components: ComponentDoc[] = [
     notes: [
       'The pixel font covers printable ASCII and a few symbols (arrows, check, cross, heart, note, bullet, degree); anything else shows a hollow box. Glyphs keep their left-to-right order in a right-to-left container.',
       'There are no brightness levels, round dots, images or fonts to load, and no vertical or multi-line scrolling.',
+    ],
+  },
+  {
+    slug: 'drawer',
+    name: 'Drawer',
+    folder: 'Drawer',
+    base: { name: 'Drawer', slug: 'drawer' },
+    description: 'A panel on floating glass that slides in from an edge of the screen over a smoked scrim, for settings, details or a short task beside the page. A swipe towards its edge puts it away.',
+    hero: { id: 'drawer/default', title: 'Bottom' },
+    usage: 'drawer/usage',
+    examples: [
+      {
+        id: 'drawer/side',
+        title: 'From a side',
+        description: '`swipeDirection` picks the edge, which is also the way a swipe closes the drawer: `left` and `right` give a side panel as tall as the screen, `up` a drawer at the top.',
+      },
+      { id: 'drawer/controlled', title: 'Controlled', description: 'Use `open` with `onOpenChange` to close the drawer yourself, for example once the settings are saved.' },
+    ],
+    accessibility: [
+      'The popup has `role="dialog"`. `Drawer.Title` names it and `Drawer.Description` describes it.',
+      <>
+        Focus moves to the drawer itself when it opens (it shows the focus ring when opened from the keyboard) and stays inside it; it returns to the trigger when the drawer closes. <Kbd>Esc</Kbd>, a click on the scrim and a swipe
+        towards the drawer’s edge close it. Always give it a visible close button too: not everyone can swipe.
+      </>,
+      'While it is open, the page behind is inert and does not scroll.',
+      'The grip on a top or bottom drawer is decoration, hidden from assistive technology.',
+      'Under reduced motion it appears and disappears at once; a swipe still moves it.',
+    ],
+    notes: [
+      '`Drawer.Trigger` and `Drawer.Close` have no style of their own: render a `Button` through them with `render`.',
+      '`Drawer.Popup` puts Base UI’s `Drawer.Viewport` around itself and `Drawer.Content` around its children, so you do not write them. A mouse drag on the content selects text; touch swipes from anywhere.',
+      'The edge is physical: a `right` drawer is on the right in a right-to-left page too. Pick `left` or `right` from the reading direction if the drawer should open at the start side.',
+      'Content too long for the drawer scrolls inside it. It always leaves a strip of scrim open, so there is somewhere to tap.',
+      'In a right-to-left app that sets `dir` on a container rather than on `<html>`, wrap the popup in Base UI’s `DirectionProvider` (from `@base-ui/react/direction-provider`; fader-ui does not re-export it).',
+      'Snap points, nested drawer styles, an indented page behind the drawer, a swipe area to open it and size variants are not part of it yet. For a window in the middle of the screen, use `Dialog`.',
     ],
   },
   {

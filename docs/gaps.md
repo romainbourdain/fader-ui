@@ -23,7 +23,6 @@ Every component below also needs F5: it is built on the visual-language tokens a
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
 | 45 | `navigation-menu` | NavigationMenu | 3 | L | navigation-menu | - |  |
-| 48 | `drawer` | Drawer | 3 | M | drawer | - |  |
 | 52 | `table` | Table | 3 | M | custom | - |  |
 | 53 | `input-otp` | OtpInput | 3 | M | otp-field | - |  |
 | 59 | `direction` | DirectionProvider | 3 | S | direction-provider | - |  |
