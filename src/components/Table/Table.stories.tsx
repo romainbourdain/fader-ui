@@ -153,6 +153,49 @@ export const Plain: Story = {
   ),
 };
 
+/** In a box sized by its content (`fit-content`), the table takes the width its columns need. */
+export const ContentWidth: Story = {
+  parameters: { width: 'fit-content' },
+  render: () => (
+    <Table.Root>
+      <Table.Caption>Album takes</Table.Caption>
+      <Columns />
+      <Table.Body>
+        <Rows count={2} />
+      </Table.Body>
+    </Table.Root>
+  ),
+};
+
+/**
+ * A long caption on a table wider than its container wraps within the visible width, so all of it
+ * stays in view.
+ */
+export const LongCaption: Story = {
+  parameters: { width: '28rem' },
+  render: () => (
+    <Table.Root>
+      <Table.Caption>Channel settings for the second session, recorded on the small desk in the live room</Table.Caption>
+      <Table.Header>
+        <Table.Row>
+          {sends.map((send) => (
+            <Table.Head key={send}>{send}</Table.Head>
+          ))}
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          {sends.map((send, column) => (
+            <Table.Cell key={send} style={{ whiteSpace: 'nowrap' }}>
+              {send} {column + 1}
+            </Table.Cell>
+          ))}
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
+  ),
+};
+
 /** Wider than its container: it scrolls sideways, and the columns fade out at the edge they continue past. */
 export const Wide: Story = {
   parameters: { width: '28rem' },

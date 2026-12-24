@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, CSSProperties } from 'react';
 import { ScrollArea } from '../ScrollArea';
 import styles from './Table.module.css';
 
@@ -8,7 +8,7 @@ const merge = (own: string | undefined, className: string | undefined) => (class
 export type TableAlign = 'start' | 'center' | 'end';
 
 interface TableContextValue {
-  /** The id the Caption takes unless given its own, so a server render already names the scroll region. */
+  /** The id the Caption takes unless given its own; the scroll region refers to it while the table scrolls. */
   defaultCaptionId: string;
   setCaptionId: (id: string | undefined) => void;
 }
@@ -64,12 +64,27 @@ function Root({ className, ...props }: TableRootProps) {
     observer.observe(viewport, { attributes: true, attributeFilter: ['tabindex'] });
     return () => observer.disconnect();
   }, [viewport]);
+  // The viewport's inline size, so the caption's text wraps within what is in view rather than at
+  // the table's (possibly wider) width. Measured, because a size container would make a table sized
+  // by its content collapse.
+  const [viewportInline, setViewportInline] = useState<number | undefined>(undefined);
+  useEffect(() => {
+    if (!viewport || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => setViewportInline(viewport.clientWidth));
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [viewport]);
+
   const labelledBy = scrollable ? (props['aria-labelledby'] ?? (props['aria-label'] === undefined ? captionId : undefined)) : undefined;
   const label = scrollable && !labelledBy ? props['aria-label'] : undefined;
 
   return (
     <TableContext value={{ defaultCaptionId, setCaptionId }}>
-      <div className={merge(styles.root, className)}>
+      <div
+        className={merge(styles.root, className)}
+        data-measured={viewportInline === undefined ? undefined : ''}
+        style={viewportInline === undefined ? undefined : ({ '--_viewport-inline': `${viewportInline}px` } as CSSProperties)}
+      >
         <ScrollArea.Root className={styles.scroll ?? ''}>
           <ScrollArea.Viewport ref={setViewport} aria-labelledby={labelledBy} aria-label={label} className={styles.viewport ?? ''}>
             <ScrollArea.Content className={styles.content ?? ''}>

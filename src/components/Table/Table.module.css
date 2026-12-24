@@ -41,9 +41,6 @@
    */
   .viewport {
     --_scrolled-x: var(--scroll-area-overflow-x-start, 0rem);
-
-    /* The caption's text wraps at the viewport's width, not the table's (it may be wider). */
-    container-type: inline-size;
   }
 
   /*
@@ -83,13 +80,19 @@
   /*
    * The caption box is as wide as the table; its text sticks to the inline start while the table
    * scrolls sideways, at the cells' inset, and moves in as the edge fade grows so it is never faded.
-   * It wraps within the viewport, with the fade's room at each end, so a long caption stays in view.
    */
   .captionText {
     position: sticky;
-    max-inline-size: calc(100cqi - 2 * var(--fader-scroll-area-fade-size));
     inset-inline-start: max(var(--fader-space-3), min(var(--fader-scroll-area-fade-size), var(--_scrolled-x, 0rem)));
     display: inline-block;
+  }
+
+  /*
+   * Once the viewport is measured, a long caption wraps within it, with the fade's room at each end,
+   * so it stays in view while the table is wider than the viewport.
+   */
+  .root[data-measured] .captionText {
+    max-inline-size: calc(var(--_viewport-inline) - 2 * var(--fader-scroll-area-fade-size));
   }
 
   /*
