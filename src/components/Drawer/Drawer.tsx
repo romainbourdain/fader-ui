@@ -69,7 +69,7 @@ export interface DrawerPopupProps extends Omit<ComponentProps<typeof BaseDrawer.
  * It wraps Base UI's `Drawer.Viewport` (which listens for the swipe) around itself and
  * `Drawer.Content` around its children, so a mouse drag on the text selects it instead of moving the
  * drawer (touch still swipes from anywhere).
- * In a right-to-left app that sets `dir` on a container rather than on `<html>`, wrap it in Base UI's
+ * In a right-to-left app whose direction is set on a container rather than on `<html>`, set it with
  * `DirectionProvider`: the portal leaves that container, and the popup takes its direction from the provider.
  */
 function Popup({ className, children, ...props }: DrawerPopupProps) {

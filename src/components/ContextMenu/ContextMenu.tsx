@@ -68,7 +68,7 @@ export type ContextMenuPopupProps = Omit<DropdownMenuPopupProps, 'positionMethod
  * and the portal's `container`; the rest go to the popup. `sideOffset` adds to the gap. Base UI's
  * small offsets that keep the corner on the point apply only without `side` and with an `align`
  * other than `center`: set either and the menu sits by those props instead.
- * In a right-to-left app, wrap it in Base UI's `DirectionProvider` so that sides, alignment and
+ * In a right-to-left app, wrap it in `DirectionProvider` so that sides, alignment and
  * submenus follow the reading direction.
  */
 function Popup(props: ContextMenuPopupProps) {

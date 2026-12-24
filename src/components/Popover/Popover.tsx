@@ -56,7 +56,7 @@ export interface PopoverPositionerProps extends Omit<ComponentProps<typeof BaseP
  * Places the popup next to its trigger, on the floating layer (`--fader-z-floating`), with the
  * `--fader-floating-gap` between them. `side` (default `bottom`) and `align` choose where; Base UI
  * flips it to the other side when there is no room. `sideOffset` adds to the gap.
- * In a right-to-left app, wrap it in Base UI's `DirectionProvider` so that `inline-start` and
+ * In a right-to-left app, wrap it in `DirectionProvider` so that `inline-start` and
  * `inline-end` sides and `start`/`end` alignment follow the reading direction; without it, Base UI reads `inline-start` as left.
  */
 function Positioner({ className, arrowPadding = ARROW_PADDING, ...props }: PopoverPositionerProps) {

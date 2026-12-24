@@ -127,7 +127,7 @@ export interface SelectPopupProps
  * Put `Select.Item`, `Select.Group` and `Select.Separator` in it.
  * It takes Base UI's positioner props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…;
  * `sideOffset` adds to the gap) and the portal's `container`; the rest go to the popup.
- * In a right-to-left app, wrap it in Base UI's `DirectionProvider` so that `inline-start` and
+ * In a right-to-left app, wrap it in `DirectionProvider` so that `inline-start` and
  * `inline-end` sides and `start`/`end` alignment follow the reading direction.
  */
 function Popup({

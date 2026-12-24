@@ -7,7 +7,7 @@ const merge = (own: string | undefined, className: string | undefined) => (class
 export interface RadioGroupProps<Value = unknown> extends Omit<BaseRadioGroup.Props<Value>, 'className'> {
   /**
    * How the radios are laid out: stacked in a column, or in a row that wraps. Arrow keys move in both
-   * directions either way. In a right-to-left page, Left and Right follow Base UI's `DirectionProvider`,
+   * directions either way. In a right-to-left page, Left and Right follow `DirectionProvider`,
    * not the `dir` attribute, so without that provider they move against the row.
    */
   orientation?: 'vertical' | 'horizontal';
