@@ -1,7 +1,7 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ScrollArea } from './ScrollArea';
 
 function Area(props: ComponentProps<typeof ScrollArea.Viewport>) {
@@ -10,7 +10,7 @@ function Area(props: ComponentProps<typeof ScrollArea.Viewport>) {
       <ScrollArea.Viewport data-testid="viewport" {...props}>
         <ScrollArea.Content>Notes</ScrollArea.Content>
       </ScrollArea.Viewport>
-      <ScrollArea.Scrollbar>
+      <ScrollArea.Scrollbar keepMounted data-testid="scrollbar">
         <ScrollArea.Thumb />
       </ScrollArea.Scrollbar>
     </ScrollArea.Root>
@@ -63,5 +63,55 @@ describe('ScrollArea', () => {
     } finally {
       document.documentElement.removeAttribute('dir');
     }
+  });
+
+  describe('when a scrollbar changes length', () => {
+    // jsdom has no layout and no ResizeObserver: a stand-in records what each observer watches.
+    const observers: { callback: ResizeObserverCallback; targets: Element[] }[] = [];
+    beforeEach(() => {
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          private entry: { callback: ResizeObserverCallback; targets: Element[] };
+          constructor(callback: ResizeObserverCallback) {
+            this.entry = { callback, targets: [] };
+            observers.push(this.entry);
+          }
+          observe(target: Element) {
+            this.entry.targets.push(target);
+          }
+          unobserve() {}
+          disconnect() {
+            this.entry.targets = [];
+          }
+        },
+      );
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      observers.length = 0;
+    });
+
+    // Invariant: the scroll event a scrollbar sends the viewport when its length changes (so Base UI
+    // places the thumb again) reaches Base UI only, never the consumer's `onScroll`, while real scrolls
+    // still do. Breaks if the filter is dropped (every mount and corner resize would look like a scroll
+    // to the consumer) or catches every scroll. Only this test: no story passes `onScroll`.
+    it("keeps the re-measure scroll event from the consumer's onScroll", () => {
+      const onScroll = vi.fn();
+      render(<Area onScroll={onScroll} />);
+      const viewport = screen.getByTestId('viewport');
+      const scrollbar = screen.getByTestId('scrollbar');
+      const watching = observers.filter((o) => o.targets.includes(scrollbar));
+      expect(watching).toHaveLength(1);
+      const [watcher] = watching;
+
+      const dispatched = vi.spyOn(viewport, 'dispatchEvent');
+      watcher?.callback([], {} as ResizeObserver);
+      expect(dispatched).toHaveBeenCalledWith(expect.objectContaining({ type: 'scroll' }));
+      expect(onScroll).not.toHaveBeenCalled();
+
+      fireEvent.scroll(viewport);
+      expect(onScroll).toHaveBeenCalledTimes(1);
+    });
   });
 });

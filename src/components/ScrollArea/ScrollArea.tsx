@@ -1,9 +1,30 @@
 import { useDirection } from '@base-ui/react/direction-provider';
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area';
-import type { ComponentProps } from 'react';
+import { createContext, useCallback, useContext, useRef, type ComponentProps, type Ref, type RefObject } from 'react';
 import styles from './ScrollArea.module.css';
 
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
+
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === 'function') ref(value);
+  else if (ref) ref.current = value;
+}
+
+/*
+ * Base UI 1.10 places the thumb from the track's length as it measures it, and measures again only
+ * on a scroll or when the viewport or the content resizes. A track that changes length on its own
+ * leaves the thumb placed for the old length until the next scroll: with both scrollbars, the corner
+ * Base UI sizes after its first measurement shortens both tracks, so an area that mounts scrolled part
+ * way shows its thumbs too far along (by up to the scrollbar size). Each scrollbar watches its own
+ * length and, when it changes, sends the viewport a scroll event, which makes Base UI measure again.
+ */
+class TrackResizeEvent extends Event {
+  constructor() {
+    super('scroll');
+  }
+}
+
+const ViewportContext = createContext<RefObject<HTMLDivElement | null> | null>(null);
 
 export interface ScrollAreaRootProps extends Omit<ComponentProps<typeof BaseScrollArea.Root>, 'className'> {
   /**
@@ -22,7 +43,12 @@ export interface ScrollAreaRootProps extends Omit<ComponentProps<typeof BaseScro
  * the viewport fills it. It draws the focus ring while the viewport has keyboard focus.
  */
 function Root({ scrollbars = 'auto', className, ...props }: ScrollAreaRootProps) {
-  return <BaseScrollArea.Root {...props} data-scrollbars={scrollbars} className={merge(styles.root, className)} />;
+  const viewportRef = useRef<HTMLDivElement>(null);
+  return (
+    <ViewportContext.Provider value={viewportRef}>
+      <BaseScrollArea.Root {...props} data-scrollbars={scrollbars} className={merge(styles.root, className)} />
+    </ViewportContext.Provider>
+  );
 }
 
 export interface ScrollAreaViewportProps extends Omit<ComponentProps<typeof BaseScrollArea.Viewport>, 'className'> {
@@ -42,7 +68,15 @@ export interface ScrollAreaViewportProps extends Omit<ComponentProps<typeof Base
  * keyboard can scroll it (arrows, Page Up/Down, Home/End, Space). Name it with `aria-label` or
  * `aria-labelledby`: a named viewport is a `region`, announced by that name when it takes focus.
  */
-function Viewport({ fade = true, className, ...props }: ScrollAreaViewportProps) {
+function Viewport({ fade = true, className, ref, onScroll, ...props }: ScrollAreaViewportProps) {
+  const viewportRef = useContext(ViewportContext);
+  const setRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (viewportRef) viewportRef.current = node;
+      assignRef(ref, node);
+    },
+    [viewportRef, ref],
+  );
   // Base UI measures the inline overflow edges with its direction context, not with the `dir` the
   // CSS reads: `data-direction` tells the CSS which side of the box is the inline start for the fade.
   const direction = useDirection();
@@ -51,6 +85,11 @@ function Viewport({ fade = true, className, ...props }: ScrollAreaViewportProps)
     <BaseScrollArea.Viewport
       role={named ? 'region' : undefined}
       {...props}
+      ref={setRef}
+      // The scroll events the scrollbars send when their length changes are for Base UI only.
+      onScroll={(event) => {
+        if (!(event.nativeEvent instanceof TrackResizeEvent)) onScroll?.(event);
+      }}
       data-direction={direction}
       data-fade={fade ? '' : undefined}
       className={merge(styles.viewport, className)}
@@ -82,8 +121,22 @@ export interface ScrollAreaScrollbarProps extends Omit<ComponentProps<typeof Bas
  * (`horizontal`) that holds the thumb. A press on it jumps towards that point. It renders only while
  * its axis overflows (`keepMounted` keeps it). Put a `ScrollArea.Thumb` inside it.
  */
-function Scrollbar({ className, ...props }: ScrollAreaScrollbarProps) {
-  return <BaseScrollArea.Scrollbar {...props} className={merge(styles.scrollbar, className)} />;
+function Scrollbar({ className, ref, ...props }: ScrollAreaScrollbarProps) {
+  const viewportRef = useContext(ViewportContext);
+  const setRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      assignRef(ref, node);
+      if (!node || !viewportRef || typeof ResizeObserver === 'undefined') return undefined;
+      const observer = new ResizeObserver(() => viewportRef.current?.dispatchEvent(new TrackResizeEvent()));
+      observer.observe(node);
+      return () => {
+        observer.disconnect();
+        assignRef(ref, null);
+      };
+    },
+    [viewportRef, ref],
+  );
+  return <BaseScrollArea.Scrollbar {...props} ref={setRef} className={merge(styles.scrollbar, className)} />;
 }
 
 export interface ScrollAreaThumbProps extends Omit<ComponentProps<typeof BaseScrollArea.Thumb>, 'className'> {
