@@ -291,6 +291,12 @@
       box-shadow: none;
     }
 
+    /* Invalid keeps the system outline: the field's icon and message carry the error. */
+    .root:is([data-invalid], [aria-invalid='true']) .collar {
+      border-color: var(--fader-color-forced-button-text);
+      outline: none;
+    }
+
     .lever {
       filter: none;
     }
