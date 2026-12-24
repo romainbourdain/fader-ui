@@ -69,7 +69,8 @@ type Story = StoryObj<typeof meta>;
 
 /**
  * At the bottom edge, the default: as wide as the screen up to the sheet width, with a grip on top.
- * Base UI focuses the drawer itself when it opens, so it wears the focus ring.
+ * Base UI focuses the drawer itself when it opens; opened without a pointer, as here (or from the
+ * keyboard), it wears the focus ring.
  */
 export const Default: Story = {
   render: () => (
@@ -146,19 +147,41 @@ export const Left: Story = {
   ),
 };
 
-/** Content taller than the screen scrolls inside the drawer, which leaves a strip of scrim open above it. */
+const releaseNotes = [
+  'Faders follow the pointer directly, with no lag, and snap to unity gain when you hold the modifier key.',
+  'Level meters hold their peak for two seconds, then fall back at the speed set in the preferences.',
+  'Track names can be up to 32 characters long, and the channel strip shortens them from the middle.',
+  'The flip clock shows bars and beats or minutes and seconds; click it to switch between the two.',
+  'Exported stems keep the track colour in their file names, so they sort the same way as the mixer.',
+];
+
+/**
+ * Content taller than the screen scrolls inside the drawer, which leaves a strip of scrim open above
+ * it. The grip stays in place: only the content scrolls.
+ */
 export const LongContent: Story = {
   render: () => (
     <Stage blockSize="24rem">
       <Example trigger="Release notes">
         <Drawer.Title>What changed in this version</Drawer.Title>
-        {[
-          'Faders follow the pointer directly, with no lag, and snap to unity gain when you hold the modifier key.',
-          'Level meters hold their peak for two seconds, then fall back at the speed set in the preferences.',
-          'Track names can be up to 32 characters long, and the channel strip shortens them from the middle.',
-          'The flip clock shows bars and beats or minutes and seconds; click it to switch between the two.',
-          'Exported stems keep the track colour in their file names, so they sort the same way as the mixer.',
-        ].map((text) => (
+        {releaseNotes.map((text) => (
+          <p key={text} style={{ margin: 0 }}>{text}</p>
+        ))}
+        <Drawer.Actions>
+          <Drawer.Close render={<Button variant="primary" />}>Done</Drawer.Close>
+        </Drawer.Actions>
+      </Example>
+    </Stage>
+  ),
+};
+
+/** A top drawer with long content: the grip stays on its bottom edge, under the scrolling content. */
+export const TopLongContent: Story = {
+  render: () => (
+    <Stage blockSize="24rem">
+      <Example trigger="Release notes" swipeDirection="up">
+        <Drawer.Title>What changed in this version</Drawer.Title>
+        {releaseNotes.map((text) => (
           <p key={text} style={{ margin: 0 }}>{text}</p>
         ))}
         <Drawer.Actions>

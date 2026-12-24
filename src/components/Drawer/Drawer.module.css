@@ -42,11 +42,12 @@
     /* Text roles for what sits inside (a drawer portalled from a module card does not inherit its tone). */
     --fader-color-text-muted-current: var(--fader-color-text-muted);
 
+    /* The grip and the content stack; only the content scrolls, so the grip stays in view. */
     position: absolute;
+    display: flex;
+    flex-direction: column;
     box-sizing: border-box;
-    padding: var(--_padding);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;
     border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
     outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
     background-color: var(--_bg);
@@ -92,34 +93,35 @@
     border-bottom-right-radius: var(--_radius);
   }
 
-  /* Left and right: the drawer width, never wider than the viewport less the margin, and as tall as the viewport. */
+  /*
+   * Left and right: the drawer width, never wider than the viewport less the margin, and as tall as
+   * the viewport. Three of its edges are against the viewport, so it has square corners and a rim on
+   * its inner edge only.
+   */
   .popup:is([data-swipe-direction='left'], [data-swipe-direction='right']) {
     top: 0;
     bottom: 0;
     inline-size: min(var(--fader-drawer-inline-size), 100% - var(--_margin));
+    border-block-width: 0;
   }
 
   .popup[data-swipe-direction='left'] {
     left: 0;
     border-left-width: 0;
-    border-top-right-radius: var(--_radius);
-    border-bottom-right-radius: var(--_radius);
   }
 
   .popup[data-swipe-direction='right'] {
     right: 0;
     border-right-width: 0;
-    border-top-left-radius: var(--_radius);
-    border-bottom-left-radius: var(--_radius);
   }
 
   /*
-   * The grip: a short pill on the inner edge of a top or bottom drawer, in the drawer's padding, that
-   * shows it can be swiped. Decorative (a pseudo-element, so assistive technology does not see it).
+   * The grip: a short pill on the inner edge of a top or bottom drawer, outside the scrolling content,
+   * that shows it can be swiped. Decorative (a pseudo-element, so assistive technology does not see it).
    */
   .popup[data-swipe-direction='down']::before,
   .popup[data-swipe-direction='up']::after {
-    display: block;
+    flex: none;
     inline-size: var(--fader-drawer-grip-inline-size);
     block-size: var(--fader-drawer-grip-block-size);
     border-radius: var(--fader-radius-pill);
@@ -128,20 +130,37 @@
   }
 
   .popup[data-swipe-direction='down']::before {
-    margin: calc(var(--fader-space-3) - var(--_padding)) auto var(--fader-space-3);
+    margin: var(--fader-space-3) auto 0;
   }
 
   .popup[data-swipe-direction='up']::after {
-    margin: var(--fader-space-3) auto calc(var(--fader-space-3) - var(--_padding));
+    margin: 0 auto var(--fader-space-3);
   }
 
-  /* Base UI's content part: the drawer's parts stack from top to bottom. */
+  /*
+   * Base UI's content part: the drawer's parts stack from top to bottom, and it scrolls when they are
+   * too long for the drawer. Next to the grip, its padding is shorter: the grip's margin makes it up.
+   */
   .content {
     --_gap: var(--fader-space-4);
 
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: var(--_gap);
+    box-sizing: border-box;
+    min-block-size: 0;
+    padding: var(--_padding);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .popup[data-swipe-direction='down'] > .content {
+    padding-top: var(--fader-space-3);
+  }
+
+  .popup[data-swipe-direction='up'] > .content {
+    padding-bottom: var(--fader-space-3);
   }
 
   .title {
@@ -176,8 +195,9 @@
 
 @layer fader.states {
   /*
-   * Base UI focuses the popup itself when the drawer opens: the two-tone ring then goes round it (on
-   * its inner edges; the others are off screen), and its edge takes the shadow's place while focused.
+   * Base UI focuses the popup itself when the drawer opens. Opened from the keyboard, the two-tone ring
+   * then goes round it (on its inner edges; the others are off screen), and its edge takes the
+   * shadow's place while focused.
    */
   .popup:focus-visible {
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);

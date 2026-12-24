@@ -448,7 +448,7 @@ export const components: ComponentDoc[] = [
     accessibility: [
       'The popup has `role="dialog"`. `Drawer.Title` names it and `Drawer.Description` describes it.',
       <>
-        Focus moves to the drawer itself when it opens, which shows the focus ring, and stays inside it; it returns to the trigger when the drawer closes. <Kbd>Esc</Kbd>, a click on the scrim and a swipe
+        Focus moves to the drawer itself when it opens (it shows the focus ring when opened from the keyboard) and stays inside it; it returns to the trigger when the drawer closes. <Kbd>Esc</Kbd>, a click on the scrim and a swipe
         towards the drawer’s edge close it. Always give it a visible close button too: not everyone can swipe.
       </>,
       'While it is open, the page behind is inert and does not scroll.',
