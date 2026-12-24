@@ -65,7 +65,9 @@ export type ContextMenuPopupProps = Omit<DropdownMenuPopupProps, 'positionMethod
  * It fades and grows in, and fades out faster; under reduced motion it appears at once. Put the
  * items in it, and use it inside a `ContextMenu.SubmenuRoot` for the submenu's own items.
  * It takes Base UI's positioner props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…)
- * and the portal's `container`; the rest go to the popup.
+ * and the portal's `container`; the rest go to the popup. `sideOffset` adds to the gap. Base UI's
+ * small offsets that keep the corner on the point apply only without `side` and with an `align`
+ * other than `center`: set either and the menu sits by those props instead.
  * In a right-to-left app, wrap it in Base UI's `DirectionProvider` so that sides, alignment and
  * submenus follow the reading direction.
  */

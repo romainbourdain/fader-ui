@@ -299,7 +299,7 @@ export const components: ComponentDoc[] = [
     notes: [
       'It is `DropdownMenu` with another root and trigger: its popup and items render DropdownMenu’s classes (`fader-dropdown-menu-*`) and take DropdownMenu’s props, listed above under ContextMenu’s names.',
       '`ContextMenu.Trigger` renders a `<div>` that draws nothing but its focus ring: style the area yourself, or render your own element through it with `render`.',
-      'The menu opens at the point asked for, its top start corner just below and after it. `ContextMenu.Popup` takes Base UI’s placement props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…) and `container`.',
+      'The menu opens at the point asked for, its top start corner just below and after it. `ContextMenu.Popup` takes Base UI’s placement props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…) and `container`; `sideOffset` adds to the gap. Base UI keeps the corner on the point only without `side` and with an `align` other than `center`.',
       'In a right-to-left app, wrap it in Base UI’s `DirectionProvider` so that sides, alignment and submenus follow the reading direction.',
       'There is no arrow, backdrop, filtering or keyboard-shortcut slot.',
     ],
