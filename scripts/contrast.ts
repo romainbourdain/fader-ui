@@ -298,6 +298,18 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     pairs.push({ group: 'Tube digits', theme, label: `light-pixel-orange (${part}) against the well through the lit glass and the mesh`, ratio, min });
   }
   add('Tube digits', 'light-pixel-orange-core (numeral core) against the well (display glass)', ['color-light-pixel-orange-core'], ['color-display-glass'], 4.5);
+  // Photo (photo spec, *Accessibility*). A print's caption is printed on the paper in the cream material's
+  // text role, and a failed print shows its alt on the blank window in the same role. A failed screen shows
+  // its alt in the ink material's text role on the blank dark tone, in front of the scanlines.
+  add('Photo', 'cream-text (caption) on paper face', ['color-cream-text'], ['color-paper-face'], 4.5);
+  add('Photo', 'cream-text (alt of a failed print) on the blank window', ['color-cream-text'], ['color-paper-blank'], 4.5);
+  pairs.push({
+    group: 'Photo',
+    theme,
+    label: 'ink-text (alt of a failed screen) on the blank screen',
+    ratio: worst({ ...base, ...tokens }, ['color-ink-text'], ['color-photo-screen-blank']),
+    min: 4.5,
+  });
   return pairs;
 }
 

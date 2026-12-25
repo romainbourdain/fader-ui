@@ -312,6 +312,10 @@ export const base = {
   // content, and the controls and instrument modules in the card sit above it.
   'z-card-link': '1',
   'z-card-control': '2',
+  // Inside a photo (its own stacking context): the soft shadows under a print's corners sit behind the
+  // paper; the tape, and the alt text shown when an image fails, sit in front of the picture and its scanlines.
+  'z-photo-shadow': '-1',
+  'z-photo-front': '1',
   // Page level: a dialog's scrim sits just below the floating layer.
   'z-scrim': '1000',
   'z-floating': '1001',
@@ -432,6 +436,20 @@ export const base = {
 
   // The dish across a fader cap's face: a soft darker band (the cap is cream in both themes).
   'color-cap-dish': 'rgb(90 70 40 / 24%)',
+
+  // Photo (photo spec). Its geometry is a set of ratios of its own width (in the component); a photo
+  // that nothing sizes (a flex item without a width) falls back to this width. A tilted print turns by this angle.
+  'photo-inline-size': '16rem',
+  'photo-tilt': '2deg',
+  // Scanlines: the distance between two lines, a sixth of the photo's font size, rounded to whole
+  // pixels of this grid so every line and gap renders the same. Each line darkens the picture by about a third.
+  'photo-scanline-pitch': '0.1667em',
+  'photo-scanline-snap': '1px',
+  'color-photo-scanline': 'rgb(0 0 0 / 33%)',
+  // A screen with no picture yet (or a failed one): a flat, matte dark tone from the ink family.
+  'color-photo-screen-blank': palette.ink850,
+  // A screen switching on: the picture opens from a thin bright line to its full height, once.
+  'duration-switch-on': '250ms',
 } as const;
 
 type ThemeTokens = Record<string, string>;
@@ -682,6 +700,18 @@ export const light = {
   'color-cover-glass-highlight': 'rgb(255 255 255 / 22%)',
   'color-cover-glass-rim': 'rgb(255 255 255 / 70%)',
 
+  // Photo's print (photo spec, *Print*): off-white paper (an object, toned down in the dark theme), its
+  // faint darker outline against pale surfaces, the blank window of a print with no picture yet (a
+  // shade darker), the hairline around the window, the translucent warm tape, and the paper's shadow:
+  // soft and straight down, a little longer under the bottom corners (the corner shadow).
+  'color-paper-face': '#f9f7f1',
+  'color-paper-blank': '#e8e4da',
+  'color-paper-edge': 'rgb(60 48 36 / 22%)',
+  'color-paper-window-edge': 'rgb(40 30 20 / 30%)',
+  'color-tape': 'rgb(226 214 176 / 60%)',
+  'shadow-paper': '0 0.125rem 0.375rem rgb(40 30 20 / 20%), 0 0.0625rem 0.125rem rgb(40 30 20 / 16%)',
+  'shadow-paper-corner': '0 0.375rem 0.5rem rgb(40 30 20 / 26%)',
+
   // Focus: a deep violet ring with a thin pale edge outside it.
   'color-focus': palette.lilac800,
   'color-focus-edge': palette.cream50,
@@ -857,6 +887,15 @@ export const dark = {
   'color-gauge-needle': orangeDark.face,
   'color-cover-glass-highlight': 'rgb(255 255 255 / 6%)',
   'color-cover-glass-rim': 'rgb(255 255 255 / 22%)',
+
+  // Photo's print: the paper toned down so a print does not glare on a dark canvas; a deeper, shorter shadow.
+  'color-paper-face': '#e4e0d6',
+  'color-paper-blank': '#cfcabe',
+  'color-paper-edge': 'rgb(0 0 0 / 35%)',
+  'color-paper-window-edge': 'rgb(40 30 20 / 34%)',
+  'color-tape': 'rgb(214 204 172 / 55%)',
+  'shadow-paper': '0 0.125rem 0.25rem rgb(0 0 0 / 55%), 0 0.0625rem 0.0625rem rgb(0 0 0 / 45%)',
+  'shadow-paper-corner': '0 0.25rem 0.375rem rgb(0 0 0 / 60%)',
 
   // The reverse of the light theme: a pale lilac ring with a dark edge.
   'color-focus': palette.lilac300,

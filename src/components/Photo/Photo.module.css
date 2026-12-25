@@ -1,0 +1,376 @@
+@layer fader.components {
+  /*
+   * The photo's box. Every length inside follows from its own width (photo spec, *Width*): the root is an
+   * inline-size container, and its parts measure it in `cqi`. These private properties are substituted
+   * where they are used, so `100cqi` is the root's width in every part. A photo that nothing sizes (a flex
+   * item without a width) takes the photo width token as its intrinsic width.
+   */
+  .root {
+    --_w: 100cqi;
+
+    /*
+     * Print (photo spec, *Box*): the room every print keeps on all four sides, for the tape rising above the
+     * paper, the corners of a tilted print and the shadow, whatever its tape and tilt. The paper is the
+     * rest; its border is a sixteenth of the paper's width, and its bottom margin three times that.
+     */
+    --_reserve: max(var(--_w) * 0.085, 1rem);
+    --_paper: calc(var(--_w) - 2 * var(--_reserve));
+    --_border: calc(var(--_paper) / 16);
+    --_margin: calc(var(--_border) * 3);
+
+    /* Screen: the bezel is a twelfth of the screen's width; the picture's corners are concentric with it. */
+    --_bezel: calc(var(--_w) / 12);
+    --_bezel-radius: calc(var(--_w) / 8);
+
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    container-type: inline-size;
+    contain-intrinsic-inline-size: var(--fader-photo-inline-size);
+    font-family: var(--fader-font-family-sans);
+
+    /* Tilt turns the whole print, caption included, inside its box. It is a pose: not mirrored right to left. */
+    &[data-tilt='left'] {
+      rotate: calc(-1 * var(--fader-photo-tilt));
+    }
+
+    &[data-tilt='right'] {
+      rotate: var(--fader-photo-tilt);
+    }
+  }
+
+  /*
+   * The paper: matte off-white, flat, no wall, with a faint darker outline that keeps it apart from pale
+   * surfaces and a soft shadow straight down. It is not a stacking context, so its two corner shadows
+   * (below) sit behind it in the root's.
+   */
+  .paper {
+    position: absolute;
+    inset: var(--_reserve);
+    border-radius: calc(var(--_paper) / 160);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-paper-edge);
+    background-color: var(--fader-color-paper-face);
+    box-shadow: var(--fader-shadow-paper);
+
+    /*
+     * Uneven: a little more shadow under the bottom corners, as if they lift off the surface. Each is a
+     * shape under one bottom corner, turned so its outer end sinks lower.
+     */
+    &::before,
+    &::after {
+      position: absolute;
+      z-index: var(--fader-z-photo-shadow);
+      inset-block-end: 1%;
+      inline-size: 45%;
+      block-size: 30%;
+      content: '';
+      box-shadow: var(--fader-shadow-paper-corner);
+    }
+
+    &::before {
+      left: 2%;
+      rotate: -2.5deg;
+    }
+
+    &::after {
+      right: 2%;
+      rotate: 2.5deg;
+    }
+  }
+
+  /* The frame holds the window: the paper's border on a print, the bezel (or nothing) on a screen. */
+  .frame {
+    position: relative;
+
+    .root[data-variant='print'] & {
+      margin: calc(var(--_reserve) + var(--_border)) calc(var(--_reserve) + var(--_border)) 0;
+    }
+
+    /*
+     * The bezel: a thick, rounded ink frame (ink in both themes, like every display) with a lighter rim on
+     * its top edge and a short drop shadow.
+     */
+    .root[data-bezel] & {
+      padding: var(--_bezel);
+      border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-ink-rim);
+      border-radius: var(--_bezel-radius);
+      background-color: var(--fader-color-ink-face);
+      background-image: linear-gradient(180deg, var(--fader-color-ink-face-top), var(--fader-color-ink-face));
+      box-shadow: var(--fader-shadow-raised-low);
+    }
+
+    /* Without a caption, the bottom margin is empty paper: always deeper, so the object reads as a print. */
+    .root[data-variant='print'] &:last-child {
+      margin-block-end: calc(var(--_margin) + var(--_reserve));
+    }
+  }
+
+  /*
+   * The window: a fixed ratio that the image covers, centred and cropped. Its background is the look it has
+   * before the image arrives, and it always sits behind the image, never over it: a print's blank paper a
+   * shade darker than the border, or a screen's flat dark tone. A missed event never hides a painted picture.
+   */
+  .window {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: var(--_ratio);
+
+    /* Print: a hairline a shade darker than the paper where the picture stops. */
+    .root[data-variant='print'] & {
+      outline: var(--fader-border-width-hairline) solid var(--fader-color-paper-window-edge);
+      background-color: var(--fader-color-paper-blank);
+    }
+
+    /* Screen: a small radius of its own, about a twentieth of the picture's shorter side. */
+    .root[data-variant='screen'] & {
+      border-radius: calc(min(var(--_w), var(--_w) / var(--_ratio)) / 20);
+      background-color: var(--fader-color-photo-screen-blank);
+    }
+
+    /* In a bezel: concentric with it, and a thin dark inner edge where the bezel meets the picture. */
+    .root[data-bezel] & {
+      border-radius: calc(var(--_bezel-radius) - var(--_bezel));
+      outline: var(--fader-border-width-hairline) solid var(--fader-color-ink-wall);
+    }
+
+    /*
+     * Scanlines over the whole picture: thin dark lines a sixth of the photo's font size apart, rounded to
+     * whole pixels so every line and gap is the same. Each darkens what is under it by about a third, with
+     * slightly soft edges. They are static and stop at the picture's edge.
+     */
+    .root[data-variant='screen'] &::after {
+      --_snap: var(--fader-photo-scanline-snap);
+      --_pitch: max(2 * var(--_snap), round(nearest, var(--fader-photo-scanline-pitch), var(--_snap)));
+      --_line: max(var(--_snap), round(nearest, var(--_pitch) / 3, var(--_snap)));
+
+      position: absolute;
+      inset: 0;
+      content: '';
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0,
+        transparent calc(var(--_pitch) - var(--_line) - var(--_snap) / 2),
+        var(--fader-color-photo-scanline) calc(var(--_pitch) - var(--_line)),
+        var(--fader-color-photo-scanline) calc(var(--_pitch) - var(--_snap) / 4),
+        transparent var(--_pitch)
+      );
+      pointer-events: none;
+    }
+  }
+
+  /* The app's image, shown as given: no filter, no fading. It covers the window and is cropped to it. */
+  .image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    /* The browser's own alt text, drawn for a broken image until the error look replaces it, stays unseen. */
+    color: transparent;
+
+    /* A failed image is hidden from everyone: the visible copy of its alt takes over its name. */
+    .root[data-status='error'] & {
+      display: none;
+    }
+  }
+
+  /* The alt text of a failed image, centred in the window in the caption size, in front of the scanlines. */
+  .fallback {
+    position: absolute;
+    z-index: var(--fader-z-photo-front);
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: var(--fader-space-2);
+    overflow: hidden;
+    color: var(--fader-color-cream-text);
+    font-size: var(--fader-font-size-caption);
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    .root[data-variant='screen'] & {
+      color: var(--fader-color-ink-text);
+    }
+  }
+
+  /*
+   * Tape: translucent, matte and slightly warm, so the paper and the picture show through it, with jagged
+   * ends torn by hand. A top strip is a third of the paper's width and a quarter as tall as it is long,
+   * centred on the top edge and turned a few degrees; half of it lies on the surface above the paper.
+   */
+  .tape {
+    --_length: calc(var(--_paper) / 3);
+    --_height: calc(var(--_length) / 4);
+
+    position: absolute;
+    z-index: var(--fader-z-photo-front);
+    inline-size: var(--_length);
+    block-size: var(--_height);
+    background-color: var(--fader-color-tape);
+    clip-path: polygon(
+      2% 0,
+      98% 0,
+      96.5% 14%,
+      99.5% 30%,
+      97% 47%,
+      100% 63%,
+      96.5% 80%,
+      99% 100%,
+      1% 100%,
+      3.5% 84%,
+      0 68%,
+      2.5% 52%,
+      0.5% 35%,
+      3% 18%
+    );
+
+    &[data-place='top'] {
+      inset-block-start: calc(var(--_reserve) - var(--_height) / 2);
+      inset-inline: 0;
+      margin-inline: auto;
+      rotate: -3deg;
+    }
+
+    /*
+     * A corner strip is shorter, about a quarter of the paper's width, across one top corner at about 45°.
+     * The corner lies on the strip's outer edge, so most of the strip holds the paper.
+     */
+    &[data-place='left'],
+    &[data-place='right'] {
+      --_length: calc(var(--_paper) * 0.22);
+
+      inset-block-start: calc(var(--_reserve) + var(--_height) * 0.354 - var(--_height) / 2);
+    }
+
+    &[data-place='left'] {
+      left: calc(var(--_reserve) + var(--_height) * 0.354 - var(--_length) / 2);
+      rotate: -43deg;
+    }
+
+    &[data-place='right'] {
+      right: calc(var(--_reserve) + var(--_height) * 0.354 - var(--_length) / 2);
+      rotate: 46deg;
+    }
+  }
+
+  /*
+   * The caption. On a print it is printed in the bottom margin, centred, in the cream material's text role
+   * (the paper is close to cream and does not change with the theme); a long caption deepens the margin.
+   * On a screen it sits below the picture in the colour of the text around it.
+   */
+  .caption {
+    position: relative;
+    font-size: var(--fader-font-size-caption);
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    .root[data-variant='print'] & {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-block-size: var(--_margin);
+      margin: 0 calc(var(--_reserve) + var(--_border)) var(--_reserve);
+      padding-block: calc(var(--_border) / 2);
+      color: var(--fader-color-cream-text);
+    }
+
+    .root[data-variant='screen'] & {
+      margin-block-start: var(--fader-space-2);
+    }
+  }
+
+  /*
+   * A screen switching on: the picture opens from a thin bright line at mid-height to its full height, once.
+   * The component alternates the attribute between two values so that a new start restarts the animation.
+   */
+  .window[data-switch-on='a'] .image {
+    animation: switch-on-a var(--fader-duration-switch-on) var(--fader-easing-out);
+  }
+
+  .window[data-switch-on='b'] .image {
+    animation: switch-on-b var(--fader-duration-switch-on) var(--fader-easing-out);
+  }
+
+  @keyframes switch-on-a {
+    from {
+      clip-path: inset(calc(50% - var(--fader-border-width-hairline)) 0);
+      filter: brightness(3);
+    }
+
+    to {
+      clip-path: inset(0);
+      filter: none;
+    }
+  }
+
+  @keyframes switch-on-b {
+    from {
+      clip-path: inset(calc(50% - var(--fader-border-width-hairline)) 0);
+      filter: brightness(3);
+    }
+
+    to {
+      clip-path: inset(0);
+      filter: none;
+    }
+  }
+}
+
+@layer fader.states {
+  /* Reduced motion: the picture appears at once. */
+  @media (prefers-reduced-motion: reduce) {
+    .window .image {
+      animation: none;
+    }
+  }
+
+  /* More contrast: the screen drops its scanlines, and the picture shows plain. */
+  @media (prefers-contrast: more) {
+    .root[data-variant='screen'] .window::after {
+      display: none;
+    }
+  }
+
+  /*
+   * Forced colours: paper, tape, shadows and scanlines disappear, and the image is shown as is. The window
+   * gets a thin border in the system text colour, and the caption and the alt text of a failed image use it.
+   */
+  @media (forced-colors: active) {
+    .paper,
+    .tape,
+    .root[data-variant='screen'] .window::after {
+      display: none;
+    }
+
+    .frame {
+      .root[data-bezel] & {
+        box-shadow: none;
+      }
+    }
+
+    .window {
+      .root & {
+        outline: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+      }
+    }
+
+    .caption,
+    .fallback {
+      .root & {
+        color: var(--fader-color-forced-canvas-text);
+      }
+    }
+  }
+}
