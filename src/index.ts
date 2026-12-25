@@ -16,6 +16,7 @@ export * from './components/DirectionProvider';
 export * from './components/DotMatrix';
 export * from './components/Drawer';
 export * from './components/DropdownMenu';
+export * from './components/EmbossedLabel';
 export * from './components/Fader';
 export * from './components/Field';
 export * from './components/FlipClock';

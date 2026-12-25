@@ -14,6 +14,7 @@
     --fader-radius-check: 0.25rem;
     --fader-radius-panel: 1.25rem;
     --fader-radius-pill: 999rem;
+    --fader-radius-label-tape: 0.14em;
     --fader-depth-raised-high: 0.5rem;
     --fader-depth-raised-low: 0.125rem;
     --fader-depth-press-travel: 0.75;
@@ -49,6 +50,10 @@
     --fader-knob-cap-size-md: 5rem;
     --fader-knob-tick-width-major: 0.125rem;
     --fader-lever-switch-collar-size: 1.625rem;
+    --fader-label-tape-padding-block: 0.12em;
+    --fader-label-tape-padding-inline: 0.55em;
+    --fader-label-tape-gap: 0.35em;
+    --fader-letter-spacing-label-tape: 0.06em;
     --fader-avatar-size-sm: var(--fader-control-block-size-sm);
     --fader-avatar-size-md: var(--fader-control-block-size-md);
     --fader-avatar-size-lg: 4rem;
@@ -168,6 +173,17 @@
     --fader-color-flap-shade: rgb(0 0 0 / 55%);
     --fader-dot-matrix-pitch: 0.25rem;
     --fader-dot-matrix-pitch-large: 0.5rem;
+    --fader-color-label-tape-ink: #1d1a18;
+    --fader-color-label-tape-teal: #184c43;
+    --fader-color-label-tape-coral: #723830;
+    --fader-color-label-tape-orange: #773302;
+    --fader-color-label-tape-lilac: #553786;
+    --fader-color-label-tape-sheen: rgb(255 255 255 / 10%);
+    --fader-color-label-tape-bottom-edge: rgb(0 0 0 / 45%);
+    --fader-color-label-letter: #f3efe5;
+    --fader-color-label-letter-highlight: rgb(255 255 255 / 30%);
+    --fader-color-label-letter-shadow: rgb(0 0 0 / 60%);
+    --fader-text-shadow-label-relief: 0 calc(-1 * max(var(--fader-border-width-hairline), 0.04em)) 0 var(--fader-color-label-letter-highlight), 0 max(var(--fader-border-width-hairline), 0.05em) 0 var(--fader-color-label-letter-shadow);
     --fader-color-cap-dish: rgb(90 70 40 / 24%);
   }
 
@@ -310,6 +326,7 @@
     --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.25em color-mix(in srgb, currentcolor 35%, transparent);
     --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%));
     --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 35%));
+    --fader-shadow-label-tape: 0 0.0625rem 0.0625rem rgb(40 30 20 / 35%);
     --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
   }
 
@@ -451,6 +468,7 @@
     --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent);
     --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%));
     --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%));
+    --fader-shadow-label-tape: 0 0.0625rem 0.125rem rgb(0 0 0 / 65%);
     --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
   }
 
@@ -593,6 +611,7 @@
       --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent);
       --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%));
       --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%));
+      --fader-shadow-label-tape: 0 0.0625rem 0.125rem rgb(0 0 0 / 65%);
       --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
     }
   }

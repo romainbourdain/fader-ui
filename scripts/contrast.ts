@@ -235,8 +235,26 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
       pairs.push({ group: 'Dot matrix', theme, label: `light-pixel-${pixel} against ${behind.slice(6)}, both under the reflection band`, ratio, min: 4.5 });
     }
   }
+  // Embossed label (embossed-label spec, *Depth* and *Tape against its surface*): the tape always carries the
+  // pale well edge, so one of the two (the edge line or the deep tape itself) reaches 3:1 on whatever the label
+  // sits on, the default ink tape on the dark theme's ink module included.
+  for (const tone of labelTapes) {
+    pairs.push({
+      group: 'Embossed label',
+      theme,
+      label: `well-edge or label-tape-${tone} on canvases, materials and glass`,
+      ratio: worst({ ...base, ...tokens }, ['color-well-edge', `color-label-tape-${tone}`], [...chrome, ...faces]),
+      min: 3,
+    });
+  }
   return pairs;
 }
+
+/** The tones of an EmbossedLabel's tape, read from the tokens, so a new tape is checked as soon as it has its colour. */
+const labelTapes = Object.keys(base).flatMap((name) => {
+  const tone = /^color-label-tape-(.+)$/.exec(name)?.[1];
+  return tone && tone !== 'sheen' && tone !== 'bottom-edge' ? [tone] : [];
+});
 
 export function contrastPairs(): Pair[] {
   const pairs: Pair[] = [];
@@ -253,6 +271,15 @@ export function contrastPairs(): Pair[] {
       }
       pairs.push({ group: 'Accent text', theme: 'both', label: `text-${shade}-on-${side} on ${m} face and face-top`, ratio: lowest, min: 4.5 });
     }
+  }
+  // Embossed label: the letters are the same pale off-white on every tape, which is the same in both themes.
+  // Measured at the tape's plain face and at its lightest point, under the sheen band; the relief lines do not count.
+  for (const tone of labelTapes) {
+    const tape = parseColor(base[`color-label-tape-${tone}` as keyof typeof base]);
+    const lit = over(parseColor(base['color-label-tape-sheen']), tape);
+    const letter = parseColor(base['color-label-letter']);
+    const ratio = Math.min(contrast(letter, tape), contrast(letter, lit));
+    pairs.push({ group: 'Embossed label', theme: 'both', label: `label-letter on label-tape-${tone}, plain and under the sheen`, ratio, min: 4.5 });
   }
   return [...pairs, ...themePairs('light', light), ...themePairs('dark', dark)];
 }

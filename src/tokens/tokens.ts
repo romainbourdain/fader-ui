@@ -103,6 +103,10 @@ export const base = {
   'radius-check': '0.25rem',
   'radius-panel': '1.25rem',
   'radius-pill': '999rem',
+  // The corners of a strip of label tape (embossed-label spec, *Proportions*): about a tenth of the tape's
+  // height, smaller than the kbd radius, so the strip reads as cut tape and not as a key or a pill. In em,
+  // because the tape follows the font size of the text around it.
+  'radius-label-tape': '0.14em',
 
   // Depth: wall heights of the raised levels, and how far a control travels when pressed or latched.
   'depth-raised-high': '0.5rem',
@@ -160,6 +164,15 @@ export const base = {
   // Lever switch (lever-switch spec, *Size*): the collar is about 1.6x body text across, never under
   // the minimum target. The nut, the lever, the light's gap and the legends' gap are ratios of it.
   'lever-switch-collar-size': '1.625rem',
+  // Embossed label (embossed-label spec, *Room on the line* and *Proportions*), in em so the tape follows the
+  // surrounding font size. The padding makes the tape about twice the capital height tall and extends each end
+  // about one letter beyond the text; the gap, about a quarter of the tape's height, keeps the tape and its
+  // contact shadow clear of the lines above and below (and of a second wrapped piece). Letters are spaced a
+  // little open, as a label maker spaces them.
+  'label-tape-padding-block': '0.12em',
+  'label-tape-padding-inline': '0.55em',
+  'label-tape-gap': '0.35em',
+  'letter-spacing-label-tape': '0.06em',
   // Avatar (visual-language *Catalogue mapping*: a round inset): small and medium follow the small and
   // medium control heights, so an avatar lines up in a row of buttons; large is for a profile header.
   'avatar-size-sm': 'var(--fader-control-block-size-sm)',
@@ -360,6 +373,30 @@ export const base = {
   // rows) at about one and a half to two times body text; large is twice the pitch.
   'dot-matrix-pitch': '0.25rem',
   'dot-matrix-pitch-large': '0.5rem',
+
+  // Embossed label (embossed-label spec): plastic label tape is an object, the same in both themes. One tape
+  // face per tone, its own role and not the material wall, so the letters' contrast is not tied to a wall:
+  // each is deep enough that the pale letters reach 4.5:1 at the sheen, and that the tape reaches 3:1 on the
+  // mid-tone faces (orange) where the pale well edge does not. The coral tape is darker and duller than its
+  // wall: apart in hue from the orange tape (yellower) and in chroma from the danger reds (far more saturated).
+  'color-label-tape-ink': '#1d1a18',
+  'color-label-tape-teal': '#184c43',
+  'color-label-tape-coral': '#723830',
+  'color-label-tape-orange': '#773302',
+  'color-label-tape-lilac': '#553786',
+  // The soft band where the light catches the tape's satin surface (its lightest point, where the letters'
+  // contrast is measured), and the hairline darker edge along the tape's bottom.
+  'color-label-tape-sheen': 'rgb(255 255 255 / 10%)',
+  'color-label-tape-bottom-edge': 'rgb(0 0 0 / 45%)',
+  // The raised letters: pale stretched plastic on every tone, with a faint brighter edge on top of each
+  // stroke and a fine dark line under it. The relief is decorative and does not count towards contrast.
+  'color-label-letter': '#f3efe5',
+  'color-label-letter-highlight': 'rgb(255 255 255 / 30%)',
+  'color-label-letter-shadow': 'rgb(0 0 0 / 60%)',
+  // The relief lines: thinner than a bold stroke (a hairline at caption size), never wider, so they never
+  // touch the next letter. Straight up and down, with the light.
+  'text-shadow-label-relief':
+    '0 calc(-1 * max(var(--fader-border-width-hairline), 0.04em)) 0 var(--fader-color-label-letter-highlight), 0 max(var(--fader-border-width-hairline), 0.05em) 0 var(--fader-color-label-letter-shadow)',
 
   // The dish across a fader cap's face: a soft darker band (the cap is cream in both themes).
   'color-cap-dish': 'rgb(90 70 40 / 24%)',
@@ -622,6 +659,9 @@ export const light = {
   // function, so it follows the lever's outline; it tightens while the lever is pressed.
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%))',
   'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 35%))',
+  // The very short, tight contact shadow under a strip of label tape (embossed-label spec, *Depth*): it lies
+  // flat, so only its thinness shows.
+  'shadow-label-tape': '0 0.0625rem 0.0625rem rgb(40 30 20 / 35%)',
   // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
   // is the outline). Its spread is computed from the ring's tokens where the theme is declared, so
   // they move together when overridden there; an override of focus-gap or border-width-focus
@@ -754,6 +794,8 @@ export const dark = {
   'shadow-glow-pixel': '0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent)',
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%))',
   'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%))',
+  // A little deeper than in the light theme.
+  'shadow-label-tape': '0 0.0625rem 0.125rem rgb(0 0 0 / 65%)',
   'shadow-focus-edge':
     '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies Record<keyof typeof light, string>;
