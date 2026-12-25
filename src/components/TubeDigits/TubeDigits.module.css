@@ -146,7 +146,11 @@
       repeating-linear-gradient(180deg, var(--fader-color-tube-mesh) 0 var(--_line), transparent var(--_line) var(--_pitch));
   }
 
-  /* The envelope's inline size at a 45 CSS px font size, less its two hairline edges. */
+  /*
+   * The envelope's inline size at a 45 CSS px font size, less its two hairline edges, in rem (px are not
+   * allowed here): it assumes the default 16 px root font size. With a smaller root font size the mesh
+   * starts at a smaller display, with lines just under 1 CSS px.
+   */
   @container (min-inline-size: 2.4rem) {
     .mesh {
       display: block;

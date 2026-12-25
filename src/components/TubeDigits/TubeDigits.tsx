@@ -87,13 +87,29 @@ function parse(value: string): Parsed {
   return { tubes, text, invalid };
 }
 
-/** Whether a character code in the drawn picture stands for a tube with its dot lit. */
-const DOT_OFFSET = 0x100;
-/** One character per tube for the flash guard: a change of numeral, dot or lit state changes it. */
-const pictureOf = (tubes: Tube[]) => tubes.map((t) => (t.dot ? String.fromCharCode(t.char.charCodeAt(0) + DOT_OFFSET) : t.char)).join('');
-function tubeOf(code: string): Pick<Tube, 'char' | 'dot'> {
+/*
+ * The picture the flash guard holds: one character per tube, its numeral's code plus flags for its dot
+ * and for a separator before or after it. A change of numeral, dot or lit state changes the tube's
+ * character, and the separators are drawn from the same picture as the numerals, never ahead of them.
+ */
+const DOT = 0x100;
+const SEPARATOR_BEFORE = 0x200;
+const SEPARATOR_AFTER = 0x400;
+const pictureOf = (tubes: Tube[]) =>
+  tubes
+    .map((t) =>
+      String.fromCharCode(
+        t.char.charCodeAt(0) + (t.dot ? DOT : 0) + (t.separator === 'before' ? SEPARATOR_BEFORE : t.separator === 'after' ? SEPARATOR_AFTER : 0),
+      ),
+    )
+    .join('');
+function tubeOf(code: string): Tube {
   const n = code.charCodeAt(0);
-  return n >= DOT_OFFSET ? { char: String.fromCharCode(n - DOT_OFFSET), dot: true } : { char: code, dot: false };
+  return {
+    char: String.fromCharCode(n & 0xff),
+    dot: (n & DOT) !== 0,
+    separator: n & SEPARATOR_BEFORE ? 'before' : n & SEPARATOR_AFTER ? 'after' : undefined,
+  };
 }
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
@@ -126,7 +142,7 @@ interface TubeState {
 const restingLayers = (char: string, key: number): Layer[] => (char === ' ' ? [] : [{ key, char, enter: false, fading: false }]);
 
 /** The numeral's wire: an orange stroke with a pale core along it. */
-function Numeral({ layer, onFaded }: { layer: Layer; onFaded: (key: number) => void }) {
+function Numeral({ layer, onTransitionDone }: { layer: Layer; onTransitionDone: (layer: Layer) => void }) {
   const d = GLYPHS[layer.char];
   if (!d) return null;
   return (
@@ -134,9 +150,10 @@ function Numeral({ layer, onFaded }: { layer: Layer; onFaded: (key: number) => v
       className={styles.numeral}
       data-enter={layer.enter ? '' : undefined}
       data-fading={layer.fading ? '' : undefined}
-      // Only the end of its own fade-out removes it: a fade-in cut short by the fade-out is cancelled,
-      // and must not remove the numeral before it has faded.
-      onTransitionEnd={layer.fading ? (event) => event.target === event.currentTarget && onFaded(layer.key) : undefined}
+      // The end of its own fade-out removes it (a fade-in cut short by the fade-out is cancelled, so it
+      // never removes a numeral that has not faded); the end of its fade-in makes it a numeral at rest,
+      // which shows directly, with no fade, when a hidden display is shown again.
+      onTransitionEnd={layer.fading || layer.enter ? (event) => event.target === event.currentTarget && onTransitionDone(layer) : undefined}
     >
       <path className={styles.wire} d={d} />
       <path className={styles.core} d={d} />
@@ -165,7 +182,14 @@ function TubeView({ char, dot, separator, animate }: Tube & { animate: boolean }
     setState({ ...state, layers: state.layers.filter((layer) => !layer.fading) });
   }
 
-  const onFaded = useCallback((key: number) => setState((s) => ({ ...s, layers: s.layers.filter((layer) => layer.key !== key) })), []);
+  const onTransitionDone = useCallback(
+    ({ key, fading }: Layer) =>
+      setState((s) => ({
+        ...s,
+        layers: fading ? s.layers.filter((layer) => layer.key !== key) : s.layers.map((layer) => (layer.key === key ? { ...layer, enter: false } : layer)),
+      })),
+    [],
+  );
 
   const lit = char !== ' ' || dot;
   return (
@@ -175,7 +199,7 @@ function TubeView({ char, dot, separator, animate }: Tube & { animate: boolean }
         <svg className={styles.glyphs} viewBox="0 0 18 32" focusable="false">
           <g transform="translate(2.4 4.8)">
             {state.layers.map((layer) => (
-              <Numeral key={layer.key} layer={layer} onFaded={onFaded} />
+              <Numeral key={layer.key} layer={layer} onTransitionDone={onTransitionDone} />
             ))}
           </g>
         </svg>
@@ -333,7 +357,7 @@ export function TubeDigits({ value, valueText, announce = 'off', fade = true, ro
               const tube = tubeOf(code);
               return (
                 // A new tube count is a new layout: every tube mounts again, without a fade.
-                <TubeView key={`${shown.length}-${i}`} {...tube} separator={tubes[i]?.separator} animate={animate} />
+                <TubeView key={`${shown.length}-${i}`} {...tube} animate={animate} />
               );
             })}
           </span>

@@ -57,10 +57,11 @@ describe('TubeDigits', () => {
   });
 
   // Invariant: only tubes whose numeral changed cross-fade: the old numeral stays drawn, fading out,
-  // while the new one fades in, and the old one is removed once its fade ends. The first render fades
-  // nothing in. Breaks if every tube fades on any change, the old numeral is removed at once (the tube
-  // goes dark between digits), or fading layers are never removed; visual tests run under reduced
-  // motion and never see a fade.
+  // while the new one fades in, and the old one is removed once its fade ends; a numeral that has
+  // faded in is at rest, so it does not fade in again when a hidden display is shown. The first render
+  // fades nothing in. Breaks if every tube fades on any change, the old numeral is removed at once (the
+  // tube goes dark between digits), fading layers are never removed, or the fade-in marker stays (it
+  // replays on every display:none toggle); visual tests run under reduced motion and never see a fade.
   it('cross-fades only the tubes that changed, then drops the old numeral', () => {
     const { rerender } = render(<TubeDigits value="0199" label="Count" />);
     expect(entering()).toHaveLength(0);
@@ -70,6 +71,9 @@ describe('TubeDigits', () => {
     expect(drawn()).toBe('0|2|0|0');
     for (const layer of document.querySelectorAll(`.${styles.numeral}[data-fading]`)) fireEvent.transitionEnd(layer);
     expect(document.querySelectorAll(`.${styles.numeral}[data-fading]`)).toHaveLength(0);
+    expect(document.querySelectorAll(`.${styles.numeral}`)).toHaveLength(4);
+    for (const layer of entering()) fireEvent.transitionEnd(layer);
+    expect(entering()).toHaveLength(0);
     expect(document.querySelectorAll(`.${styles.numeral}`)).toHaveLength(4);
   });
 
@@ -107,8 +111,9 @@ describe('TubeDigits', () => {
   });
 
   // Invariant: on a large display updated fast, the drawing is held to about three changes a second
-  // (the shared flash guard, WCAG 2.3.1), while the text alternative stays current. Breaks if the tubes
-  // are drawn from the value directly instead of through the guard.
+  // (the shared flash guard, WCAG 2.3.1), separators included, while the text alternative stays current.
+  // Breaks if the tubes are drawn from the value directly instead of through the guard, or the
+  // separators are (a moved ":" would show beside the held numerals).
   it('holds fast changes on a large display, keeping the text current', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
     // Every tube as if drawn huge: 200 × 300 CSS px each.
@@ -116,11 +121,13 @@ describe('TubeDigits', () => {
     const { rerender } = render(<TubeDigits value="00" label="Stopwatch" fade={false} />);
     rerender(<TubeDigits value="11" label="Stopwatch" fade={false} />);
     expect(drawn()).toBe('1|1');
-    rerender(<TubeDigits value="22" label="Stopwatch" fade={false} />);
+    rerender(<TubeDigits value="2:2" label="Stopwatch" fade={false} />);
     expect(drawn()).toBe('1|1');
-    expect(screen.getByRole('group', { name: 'Stopwatch' })).toHaveTextContent(/^22$/);
+    expect(document.querySelectorAll(`.${styles.separator}`)).toHaveLength(0);
+    expect(screen.getByRole('group', { name: 'Stopwatch' })).toHaveTextContent(/^2:2$/);
     act(() => vi.advanceTimersByTime(400));
     expect(drawn()).toBe('2|2');
+    expect(tubes()[1]).toHaveAttribute('data-separator', 'before');
   });
 
   // Invariant: with `announce="polite"`, the live region exists empty from the first render, says a
