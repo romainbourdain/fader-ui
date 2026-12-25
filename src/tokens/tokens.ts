@@ -290,6 +290,9 @@ export const base = {
   'easing-flap-land': 'cubic-bezier(0.2, 1.4, 0.55, 1)',
   // A sprung toggle snapping over centre: slow to start, fast through the middle, a very small bounce on landing.
   'easing-flip': 'cubic-bezier(0.6, 0, 0.35, 1.3)',
+  // An instant change at the end of the transition's duration: a pad's legend turns back to cream partway
+  // through the afterglow (pad spec, *Motion*).
+  'easing-swap': 'steps(1, jump-end)',
 
   'opacity-disabled': '0.55',
   // How much of its surface's muted text colour a skeleton takes: the shape is that text, ghosted.
@@ -345,6 +348,15 @@ export const base = {
   'led-round-size': '0.6875em',
   'led-pill-inline-size': '1.5em',
   'led-pill-block-size': '0.375em',
+  // Pad (pad spec, *Size*): sized from the surrounding text, like Led. The face is about four body text
+  // heights on each side and never under 24 by 24 px; the well's gap and the wall are each a twelfth of
+  // it (in the component). The legend is bold at caption size, as a ratio of the text around the pad.
+  'pad-face-size': '4em',
+  'pad-face-min-size': '1.5rem',
+  'pad-legend-font-size': '0.8125em',
+  // The lit face is a little dimmer towards its corners (pad spec, *States*): this shade lies over the
+  // light there. One value for every light and both themes; scripts/contrast.ts measures the corner.
+  'color-pad-falloff': 'rgb(0 0 0 / 10%)',
   // Level meter (level-meter spec, *Visual description*). Bar: a segment is about three times as long
   // across the meter as it is thick; segments are separated by about half their thickness, and by about
   // one and a half thicknesses where the zone changes. The window's margin is one gap and the bezel
@@ -648,6 +660,8 @@ export const light = {
   // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
   'color-lens-highlight': 'rgb(255 255 255 / 8%)',
   'color-light-core': 'rgb(255 255 255 / 60%)',
+  // A pad's smoked face on hover (pad spec, *States*): its top rim strengthens (at rest it is the ink rim).
+  'color-pad-rim-hover': 'rgb(255 248 235 / 36%)',
 
   // The knob's aluminium cap (knob spec, *Finish*): an object, the same in both themes except its
   // brushed highlight, which dims slightly in the dark theme. The pointer is ink on the face.
@@ -700,6 +714,13 @@ export const light = {
   // A lit numeral's glow, in its own colour (set `color`): a filter, so it follows the wire's outline,
   // spreading about one stroke width on each side; stronger in the dark theme (visual-language *Light*).
   'drop-shadow-glow-tube': 'drop-shadow(0 0 0.025em currentcolor) drop-shadow(0 0 0.07em color-mix(in srgb, currentcolor 55%, transparent))',
+  // A pad's halo (pad spec, *Light*): shadow-glow in em, so it scales with the pad (sized from its font
+  // size) and stays within about a quarter of the face beyond the well at every size.
+  // A pad's halo (pad spec, *Light*): shadow-glow's halo in em, so it scales with the pad (sized from its
+  // font size) and stays within about a quarter of the face beyond the well at every size. The halo fades
+  // by opacity, so it needs no leading empty layer to line up with another shadow.
+  'shadow-glow-pad':
+    '0 0 0.25em currentcolor, 0 0 0.75em color-mix(in srgb, currentcolor 55%, transparent)',
   // The short shadow of a lever switch's lever, straight down (lever-switch spec, *Depth*). A filter
   // function, so it follows the lever's outline; it tightens while the lever is pressed.
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%))',
@@ -819,6 +840,7 @@ export const dark = {
   // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
   'color-lens-highlight': 'rgb(255 255 255 / 8%)',
   'color-light-core': 'rgb(255 255 255 / 60%)',
+  'color-pad-rim-hover': 'rgb(255 248 235 / 28%)',
 
   // The knob's aluminium cap: as in the light theme, with a dimmer brushed highlight.
   'color-aluminium-face': '#c4c8cb',
@@ -859,6 +881,8 @@ export const dark = {
   'shadow-glow-pixel': '0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent)',
   'shadow-tube-glass-lit': 'inset 0 0 0.3em var(--fader-color-tube-glass-tint)',
   'drop-shadow-glow-tube': 'drop-shadow(0 0 0.03em currentcolor) drop-shadow(0 0 0.08em color-mix(in srgb, currentcolor 70%, transparent))',
+  'shadow-glow-pad':
+    '0 0 0.25em currentcolor, 0 0 0.875em color-mix(in srgb, currentcolor 65%, transparent)',
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%))',
   'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%))',
   // A little deeper than in the light theme.

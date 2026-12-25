@@ -34,6 +34,7 @@ export * from './components/Menubar';
 export * from './components/NativeSelect';
 export * from './components/NavigationMenu';
 export * from './components/OtpInput';
+export * from './components/Pad';
 export * from './components/Popover';
 export * from './components/Progress';
 export * from './components/RadioGroup';

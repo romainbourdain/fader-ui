@@ -153,6 +153,30 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     ratio: worst({ ...base, ...tokens }, ['color-danger-edge-deep', 'color-text-danger-on-dark'], [...chrome, ...faces]),
     min: 3,
   });
+  // Pad (pad spec, *Accessibility*). Unlit, the face is the smoked lens; its brightest point is the top
+  // under its highlight, brighter still on hover (a second highlight layer). Lit, it is the light, at its
+  // dimmest in the corners under the falloff. The legend is cream unlit and ink lit (the cream
+  // material's text), each measured at its worst point; lit and unlit differ by 3:1 at those points.
+  const lens = parseColor(tokens['color-lens'] ?? '');
+  const lensHighlight = parseColor(tokens['color-lens-highlight'] ?? '');
+  const padTop = over(lensHighlight, over(lensHighlight, lens));
+  const padLights = ['on', 'pixel-orange', 'pixel-lilac'];
+  const padCorner = (light: string) => over(parseColor(base['color-pad-falloff']), parseColor(tokens[`color-light-${light}`] ?? ''));
+  for (const face of [over(lensHighlight, lens), padTop]) {
+    const hover = face === padTop ? ', hovered' : '';
+    pairs.push({ group: 'Pad', theme, label: `ink-text (legend) on the unlit face's top${hover}`, ratio: contrast(parseColor(tokens['color-ink-text'] ?? ''), face), min: 4.5 });
+  }
+  for (const light of padLights) {
+    pairs.push({ group: 'Pad', theme, label: `cream-text (legend) on the lit face's corner (light-${light} under the falloff)`, ratio: contrast(parseColor(tokens['color-cream-text'] ?? ''), padCorner(light)), min: 4.5 });
+    pairs.push({ group: 'Pad', theme, label: `lit face's corner (light-${light}) against the unlit face's hovered top`, ratio: contrast(padCorner(light), padTop), min: 3 });
+    // A light of the module's own hue is held apart by the dark rim between the lit face and the panel.
+    pairs.push({ group: 'Pad', theme, label: `lit face's corner (light-${light}) against the dark rim (lens rim)`, ratio: contrast(padCorner(light), parseColor(tokens['color-lens-rim'] ?? '')), min: 3 });
+    // The halo starts with a thin ring of the full light right outside the well's edge line, so the
+    // well's edges lie against the light itself wherever the halo is; the dark rim or the edge line
+    // reaches 3:1 against it. (The focus ring is not measured on the halo: the halo steps aside while
+    // the pad has keyboard focus.)
+    add('Pad', `lens-rim or well-edge against the halo's ring (light-${light})`, ['color-lens-rim', 'color-well-edge'], [`color-light-${light}`], 3);
+  }
   // A fader cap's index line is printed in the cream material's ink. At its brightest the face is a
   // plain cream face (the cream text pairs above cover it); at its darkest the dish's band lies over it.
   for (const face of ['face', 'face-top']) {
