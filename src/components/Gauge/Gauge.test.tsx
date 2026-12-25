@@ -94,7 +94,8 @@ describe('Gauge', () => {
 
   // Invariant: thresholds are clamped to the range, a zone given alone draws its band alone, and a
   // warning at or above danger is ignored with a development warning. Breaks if an inverted pair
-  // draws overlapping bands or puts the value in the wrong zone, which neither a story nor axe checks.
+  // draws overlapping bands or puts the value in the wrong zone, or if the check runs on clamped values
+  // (a well-ordered pair beyond the range would warn); neither a story nor axe checks this.
   it('ignores a warning at or above danger, and clamps thresholds', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { rerender } = render(<Gauge value={85} warning={90} danger={80} aria-label="Load" />);
@@ -104,6 +105,9 @@ describe('Gauge', () => {
     rerender(<Gauge value={50} warning={-40} aria-label="Load" />);
     expect(bands()).toEqual(['warning']);
     expect(screen.getByRole('meter').dataset.zone).toBe('warning');
+    // A well-ordered pair beyond the range clamps to the maximum but is not inverted: no warning.
+    rerender(<Gauge value={50} warning={200} danger={300} aria-label="Load" />);
+    expect(console.warn).toHaveBeenCalledOnce();
     rerender(<Gauge value={50} aria-label="Load" />);
     expect(bands()).toEqual([]);
     expect(screen.getByRole('meter').dataset.zone).toBeUndefined();

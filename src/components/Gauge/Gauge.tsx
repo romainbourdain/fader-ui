@@ -1,5 +1,6 @@
 import { Meter } from '@base-ui/react/meter';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
+import { base } from '../../tokens/tokens';
 import { Led } from '../Led';
 import styles from './Gauge.module.css';
 
@@ -40,10 +41,11 @@ const NUMBER_RADIUS = 0.65;
 
 /**
  * The room a number needs, in caption ems, to decide which numbers fit (gauge spec, *Numbers*): the
- * medium dial's radius (`gauge-dial-size-md` over two, in caption ems), a tabular digit's width,
- * and the half-character gap between two numbers. Estimates, so a server render prints the same.
+ * medium dial's radius in caption ems (read from the tokens, so it follows them), a tabular digit's
+ * width, and the half-character gap between two numbers. Estimates, so a server render prints the
+ * same; a consumer who overrides the dial size in CSS keeps the default's spacing.
  */
-const DIAL_RADIUS_EM = 10 / 2 / 0.8125;
+const DIAL_RADIUS_EM = Number.parseFloat(base['gauge-dial-size-md']) / 2 / Number.parseFloat(base['font-size-caption']);
 const CHAR_EM = 0.6;
 const GAP_EM = CHAR_EM / 2;
 
@@ -255,11 +257,12 @@ export function Gauge(props: GaugeProps) {
   const count = Math.round(clamp(Number.isFinite(divisions) ? divisions : DEFAULT_DIVISIONS, MIN_DIVISIONS, MAX_DIVISIONS));
   const span = max - min;
 
-  // Thresholds are clamped to the range; a warning at or above danger is ignored.
-  const danger = dangerProp == null || Number.isNaN(dangerProp) ? undefined : clamp(dangerProp, min, max);
-  const warningClamped = warningProp == null || Number.isNaN(warningProp) ? undefined : clamp(warningProp, min, max);
-  const warningIgnored = warningClamped != null && danger != null && warningClamped >= danger;
-  const warning = warningIgnored ? undefined : warningClamped;
+  // A warning at or above danger, as given, is ignored; the thresholds left are clamped to the range.
+  const givenDanger = dangerProp == null || Number.isNaN(dangerProp) ? undefined : dangerProp;
+  const givenWarning = warningProp == null || Number.isNaN(warningProp) ? undefined : warningProp;
+  const warningIgnored = givenWarning != null && givenDanger != null && givenWarning >= givenDanger;
+  const danger = givenDanger == null ? undefined : clamp(givenDanger, min, max);
+  const warning = givenWarning == null || warningIgnored ? undefined : clamp(givenWarning, min, max);
   useEffect(() => {
     if (warningIgnored && process.env.NODE_ENV !== 'production') {
       console.warn(`fader-ui Gauge: warning (${warningProp}) is at or above danger (${dangerProp}), so it is ignored.`);

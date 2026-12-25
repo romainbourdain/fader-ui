@@ -26,7 +26,7 @@ export const Values: Story = {
   render: () => (
     <div style={row}>
       <Gauge value={0} label="Minimum" showValue />
-      <Gauge value={37} label="37" showValue />
+      <Gauge value={37} label="Inside the range" showValue />
       <Gauge value={100} label="Maximum" showValue />
       <Gauge value={140} label="Above the range" showValue />
     </div>
@@ -40,8 +40,14 @@ export const Values: Story = {
 export const Zones: Story = {
   render: () => (
     <div style={row}>
-      {[60, 95, 131].map((v) => (
-        <Gauge key={v} value={v} min={0} max={150} warning={90} danger={120} unit="°C" label={`${v}`} showValue />
+      {(
+        [
+          [60, 'Normal'],
+          [95, 'High'],
+          [131, 'Too high'],
+        ] as const
+      ).map(([v, name]) => (
+        <Gauge key={v} value={v} min={0} max={150} warning={90} danger={120} unit="°C" label={name} showValue />
       ))}
     </div>
   ),
@@ -86,10 +92,10 @@ export const Units: Story = {
 export const Divisions: Story = {
   render: () => (
     <div style={row}>
-      <Gauge value={50} divisions={2} label="2" />
-      <Gauge value={30} divisions={6} max={60} label="6" />
-      <Gauge value={50} divisions={10} label="10, every second number" />
-      <Gauge value={500} divisions={12} max={1200} label="12, every third number" />
+      <Gauge value={50} divisions={2} label="2 divisions" />
+      <Gauge value={30} divisions={6} max={60} label="6 divisions" />
+      <Gauge value={50} divisions={10} label="10: every second number" />
+      <Gauge value={500} divisions={12} max={1200} label="12: every third number" />
     </div>
   ),
 };
