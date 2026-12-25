@@ -80,6 +80,14 @@ describe('RotarySelector', () => {
       [-24, 0], // right 16 px: half a detent from the start, to Low (no dead zone from the left)
     );
     expect(onValueChange.mock.calls.map(([value]) => value)).toEqual(['low']);
+
+    // From a disabled position in the middle, counter-clockwise too: half a detent left, to Low.
+    fireEvent.pointerUp(collar);
+    onValueChange.mockClear();
+    const middle = level.map((p) => (p.value === 'mid' ? { ...p, disabled: true } : p));
+    const { collar: second } = renderSelector({ positions: middle, value: 'mid', onValueChange, label: 'Middle' });
+    drag(second, [-1, 0], [-16, 0]);
+    expect(onValueChange.mock.calls.map(([value]) => value)).toEqual(['low']);
   });
 
   // Invariant: pressing the cap grabs it without changing the position and focuses the selected

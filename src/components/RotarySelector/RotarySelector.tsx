@@ -1,6 +1,6 @@
 import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
-import { useId, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import styles from './RotarySelector.module.css';
 
 /** One position of the selector: what it selects, the short word printed beside its tick, and whether it can be chosen. */
@@ -54,6 +54,10 @@ function positionAngles(count: number): number[] {
   return Array.from({ length: count }, (_, i) => (i - (count - 1) / 2) * spacing);
 }
 
+// The library build keeps `process.env.NODE_ENV` (Vite library mode) for the consumer's bundler to
+// replace, as Base UI's own build does.
+declare const process: { env: { NODE_ENV?: string } };
+
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
 /**
@@ -96,7 +100,11 @@ interface Drag {
   pointerId: number;
   x: number;
   y: number;
-  /** The dragged slot (an index among the enabled positions) before rounding, kept inside the ends so there is no dead zone. */
+  /**
+   * The dragged slot (an index among the enabled positions) before rounding, kept inside the ends so
+   * there is no dead zone; before the first detent of a drag that started between two slots, within
+   * half a slot of that start.
+   */
   raw: number;
   /** The slot the cap rests on, or null while it is still on a position that cannot be selected. */
   slot: number | null;
@@ -127,6 +135,13 @@ export function RotarySelector<Value>({
   const id = useId();
   const radios = useRef<(HTMLElement | null)[]>([]);
   const drag = useRef<Drag | null>(null);
+
+  // Above eight positions the legends crowd each other (rotary-selector spec, *Count*): use a Select.
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production' && (positions.length < 2 || positions.length > 8)) {
+      console.warn(`fader-ui RotarySelector: give two to eight positions (got ${positions.length}); for more, use Select.`);
+    }
+  }, [positions.length]);
 
   const angles = positionAngles(positions.length);
   const selected = positions.findIndex((p) => p.value === value);
