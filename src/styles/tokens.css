@@ -121,6 +121,7 @@
     --fader-duration-sweep: 1.5s;
     --fader-duration-flip: 140ms;
     --fader-duration-detent: 120ms;
+    --fader-duration-needle: 250ms;
     --fader-easing-press: cubic-bezier(0.3, 1.25, 0.5, 1);
     --fader-easing-out: cubic-bezier(0, 0, 0.58, 1);
     --fader-easing-flap-fall: cubic-bezier(0.5, 0, 1, 0.6);
@@ -174,6 +175,11 @@
     --fader-color-flap-shade: rgb(0 0 0 / 55%);
     --fader-dot-matrix-pitch: 0.25rem;
     --fader-dot-matrix-pitch-large: 0.5rem;
+    --fader-gauge-dial-size-sm: 5rem;
+    --fader-gauge-dial-size-md: 10rem;
+    --fader-gauge-tick-width-major: 0.125rem;
+    --fader-gauge-needle-width-tip: 0.125rem;
+    --fader-gauge-needle-width-hub-min: 0.1875rem;
     --fader-color-label-tape-ink: #1d1a18;
     --fader-color-label-tape-teal: #184c43;
     --fader-color-label-tape-coral: #723830;
@@ -309,6 +315,9 @@
     --fader-color-aluminium-highlight: rgb(255 255 255 / 60%);
     --fader-color-aluminium-highlight-hover: rgb(255 255 255 / 85%);
     --fader-color-aluminium-pointer: #1b1917;
+    --fader-color-gauge-needle: #a9461a;
+    --fader-color-cover-glass-highlight: rgb(255 255 255 / 22%);
+    --fader-color-cover-glass-rim: rgb(255 255 255 / 70%);
     --fader-color-focus: #5b3a92;
     --fader-color-focus-edge: #fdfbf6;
     --fader-shadow-sunken-deep: inset 0 0.25rem 0.5rem rgb(0 0 0 / 50%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 55%), 0 0.0625rem 0 rgb(255 255 255 / 60%);
@@ -328,6 +337,7 @@
     --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%));
     --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 35%));
     --fader-shadow-label-tape: 0 0.0625rem 0.0625rem rgb(40 30 20 / 35%);
+    --fader-drop-shadow-gauge-needle: drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 30%));
     --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
   }
 
@@ -451,6 +461,9 @@
     --fader-color-aluminium-highlight: rgb(255 255 255 / 45%);
     --fader-color-aluminium-highlight-hover: rgb(255 255 255 / 65%);
     --fader-color-aluminium-pointer: #1b1917;
+    --fader-color-gauge-needle: #ec7838;
+    --fader-color-cover-glass-highlight: rgb(255 255 255 / 6%);
+    --fader-color-cover-glass-rim: rgb(255 255 255 / 22%);
     --fader-color-focus: #d2b4f1;
     --fader-color-focus-edge: #121110;
     --fader-shadow-sunken-deep: inset 0 0.25rem 0.5rem rgb(0 0 0 / 70%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0.0625rem 0 rgb(255 248 235 / 14%);
@@ -470,6 +483,7 @@
     --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%));
     --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%));
     --fader-shadow-label-tape: 0 0.0625rem 0.125rem rgb(0 0 0 / 65%);
+    --fader-drop-shadow-gauge-needle: drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 55%));
     --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
   }
 
@@ -594,6 +608,9 @@
       --fader-color-aluminium-highlight: rgb(255 255 255 / 45%);
       --fader-color-aluminium-highlight-hover: rgb(255 255 255 / 65%);
       --fader-color-aluminium-pointer: #1b1917;
+      --fader-color-gauge-needle: #ec7838;
+      --fader-color-cover-glass-highlight: rgb(255 255 255 / 6%);
+      --fader-color-cover-glass-rim: rgb(255 255 255 / 22%);
       --fader-color-focus: #d2b4f1;
       --fader-color-focus-edge: #121110;
       --fader-shadow-sunken-deep: inset 0 0.25rem 0.5rem rgb(0 0 0 / 70%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0.0625rem 0 rgb(255 248 235 / 14%);
@@ -613,6 +630,7 @@
       --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%));
       --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%));
       --fader-shadow-label-tape: 0 0.0625rem 0.125rem rgb(0 0 0 / 65%);
+      --fader-drop-shadow-gauge-needle: drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 55%));
       --fader-shadow-focus-edge: 0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge);
     }
   }

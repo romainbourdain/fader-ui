@@ -247,6 +247,24 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
       min: 3,
     });
   }
+  // Gauge (gauge spec, *Accessibility*). Its dial is the theme's neutral (cream in light, ink in dark) on
+  // every surface, and everything printed on it, and the needle above it, lies under the clear cover
+  // glass. Each pair is measured at both ends of the dial's gradient, plain and under the glass's
+  // highlight at full strength (its brightest point), which lies over the part and the dial alike.
+  const glazed = (part: string, dial: string) =>
+    contrast(over(parseColor(tokens['color-cover-glass-highlight'] ?? ''), parseColor(tokens[part] ?? '')), over(parseColor(tokens['color-cover-glass-highlight'] ?? ''), parseColor(tokens[dial] ?? '')));
+  const gauge = (label: string, part: string, min: number) => {
+    add('Gauge', `${label} on the dial (neutral face and face-top)`, [part], ['color-neutral-face', 'color-neutral-face-top'], min);
+    const ratio = Math.min(glazed(part, 'color-neutral-face'), glazed(part, 'color-neutral-face-top'));
+    pairs.push({ group: 'Gauge', theme, label: `${label} on the dial, both under the cover glass highlight`, ratio, min });
+  };
+  // Majors are printed in the same ink as the numbers, so the 4.5:1 text pair covers their 3:1.
+  gauge('neutral-text (numbers, unit, major ticks)', 'color-neutral-text', 4.5);
+  gauge('neutral-text-muted (minor ticks)', 'color-neutral-text-muted', 3);
+  // The needle: the orange wall on the cream dial, the orange face on the ink dial (single-tone, so the tip counts too).
+  gauge('gauge-needle (orange)', 'color-gauge-needle', 3);
+  gauge('text-warning (warning band)', 'color-text-warning', 3);
+  gauge('text-danger (danger band)', 'color-text-danger', 3);
   return pairs;
 }
 

@@ -634,6 +634,57 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'gauge',
+    name: 'Gauge',
+    folder: 'Gauge',
+    base: { name: 'Meter', slug: 'meter' },
+    description: 'An analogue dial: an orange needle over a printed scale, under clear cover glass, in an ink bezel. It shows one measured value in a range, such as a temperature, a pressure or a load. It is a reading, not a control; your app supplies the value.',
+    hero: { id: 'gauge/default', title: 'Default' },
+    usage: 'gauge/usage',
+    examples: [
+      {
+        id: 'gauge/zones',
+        title: 'Zones',
+        description: 'With `warning` and `danger`, bands are printed outside the ticks from each threshold: the danger band is twice as thick as the warning band. A value equal to a threshold is in its zone, and the value text adds “high” or “too high” (`zoneLabels` changes the words).',
+      },
+      {
+        id: 'gauge/peak',
+        title: 'Peak light',
+        description: '`peak` draws a red light in the bottom gap: `true` lit, `false` unlit, absent no light. You decide what a peak is and how long it holds; the light changes at most three times a second, and the value text adds “peak” (`peakLabel`).',
+      },
+      {
+        id: 'gauge/units',
+        title: 'Units and formatting',
+        description: '`unit` is printed under the hub and added to the readout and the value text (“2.5 bar”). `formatValue` turns a number into text without the unit, for the numbers on the scale too. Keep the unit short.',
+      },
+      {
+        id: 'gauge/divisions',
+        title: 'Divisions',
+        description: '`divisions` (5 by default, kept between 2 and 12) sets the major ticks. Where neighbouring numbers would touch, the dial prints every second or third one from `min`, always the maximum; the ticks are never thinned.',
+      },
+      { id: 'gauge/sizes', title: 'Sizes', description: '`sm` (majors only, no numbers) fits beside a line of text; `md` is the default.' },
+      { id: 'gauge/decorative', title: 'Decorative', description: '`decorative` hides the whole gauge from assistive technology, so the same value must be given in text beside it.' },
+      {
+        id: 'gauge/live',
+        title: 'Changing value',
+        description: 'The needle swings to each new value in about a quarter of a second, from wherever it is, without overshoot. The value text never waits for it.',
+      },
+      { id: 'gauge/on-module', title: 'On a module', description: 'Its usual place, in a row with knobs. The bezel makes it an object, so it looks the same on glass and on every module tone; the label and readout take the surface’s text colours.' },
+    ],
+    accessibility: [
+      'It is a `meter`: not focusable, and nothing on it is interactive.',
+      'The types require a name: `label` (a visible caption), `aria-label` or `aria-labelledby`, unless the gauge is `decorative`.',
+      'The value text is the formatted value and `unit`, never a percentage of the range. A gauge whose number means nothing without a unit must set `unit` or a `formatValue` that says it.',
+      'Zones are told by the band’s thickness and in words in the value text, the peak by lit versus unlit and in words, so colour is never the only signal.',
+      'It is not a live region: if crossing a threshold matters, announce it with your own status message. Under reduced motion the needle jumps and the light switches without fading.',
+    ],
+    notes: [
+      'One component, not compound, like `LevelMeter`: the types can require a name, and the label and readout sit in fixed places under the bezel.',
+      'The dial is the theme’s neutral (cream in light, ink in dark) wherever the gauge sits, and never mirrors: clockwise is more, also right to left.',
+      'There is no peak detection, smoothing or VU ballistics, no non-linear or centre-zero scale and one needle only. Values and thresholds are clamped to `min`–`max`; a warning at or above danger is ignored with a warning in development.',
+    ],
+  },
+  {
     slug: 'field',
     name: 'Field',
     folder: 'Field',
