@@ -1174,6 +1174,52 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'photo',
+    name: 'Photo',
+    folder: 'Photo',
+    description: 'An image your app supplies, shown as a physical object: a print on white paper held by tape, or a picture on an old screen with fine horizontal scanlines.',
+    hero: { id: 'photo/default', title: 'Default' },
+    usage: 'photo/usage',
+    examples: [
+      { id: 'photo/tape', title: 'Tape', description: '`tape` holds a print with one strip across the `top` (default), a strip across each top corner (`corners`), or `none`.' },
+      {
+        id: 'photo/tilt',
+        title: 'Tilt',
+        description: '`tilt` turns the whole print a little to the `left` or `right`. Every print keeps the same room on all sides for its tape, tilt and shadow, so prints line up in a grid. The tilt does not mirror right to left.',
+      },
+      {
+        id: 'photo/ratio',
+        title: 'Ratio',
+        description: '`ratio` is the window’s width over its height, 1 for a print and 4 / 3 for a screen by default. The image covers the window, centred and cropped; pass the image’s own ratio to keep all of it.',
+      },
+      {
+        id: 'photo/screen',
+        title: 'Screen',
+        description: '`variant="screen"` lays fine, static scanlines over the picture. `bezel` frames it in thick ink, so it stands out on any surface. When an image loads, the screen switches on: the picture opens from a thin bright line.',
+      },
+      { id: 'photo/on-module', title: 'On a module', description: 'A print looks taped to the panel; a screen’s caption takes the module’s text colour.' },
+      {
+        id: 'photo/failed',
+        title: 'Failed image',
+        description: 'If the image fails, the window keeps its empty look (blank paper, or a dark screen) and shows the alt text, never the browser’s broken-image icon.',
+      },
+    ],
+    accessibility: [
+      'The `<img>` is named by `alt`, which the types require. Describe the picture, not its frame: never “photo of” or “TV screen”. Pass `alt=""` for a decorative image.',
+      'With a `caption`, the root is a `<figure>` named by its `<figcaption>`. Let the alt say what is in the picture and the caption add who, when or where, without repeating each other.',
+      'If the image fails, the hidden `<img>` loses its name, so the visible alt text in the window takes it over as an image: one element carries the name at every moment.',
+      'It is not focusable and has no interaction. To make a photo a link, wrap it in one: the link brings the name, the focus ring and the keyboard.',
+      'The paper, tape, shadow, bezel and scanlines are hidden from assistive technology. Under more contrast, a screen drops its scanlines; in forced colours they all disappear and the window gets a system-colour border.',
+      'The switch-on plays once per image, at most three times a second, and never under reduced motion. The scanlines never move. They lower a picture’s fine detail, so do not use a screen for a chart or a screenshot of text.',
+    ],
+    notes: [
+      'There is no size prop: a photo takes the width it is given, and its border, margins, tape and bezel are ratios of it. A photo nothing sizes (a flex item without a width) is 16rem wide (`--fader-photo-inline-size`).',
+      'It renders one native `<img>` and never fetches, decodes or caches the image itself. `srcSet`, `sizes`, `loading`, `decoding`, `width`, `height`, `crossOrigin`, `onLoad` and `onError` go to the `<img>`; everything else goes to the root.',
+      '`data-status` on the root is `loading`, `loaded` or `error`. There is no retry, no blur-up placeholder, no lightbox and no colour filter on the image.',
+      '`tape` and `tilt` are ignored on a screen, and `bezel` on a print.',
+    ],
+  },
+  {
     slug: 'popover',
     name: 'Popover',
     folder: 'Popover',

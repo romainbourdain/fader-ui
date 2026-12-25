@@ -9,5 +9,6 @@ Every asset in this repository, with its source and licence (docs/standards/clea
 | `src/components/Accordion/Chevron.tsx` (disclosure chevron, used by Accordion, Collapsible and NavigationMenu) | Icon | fader-ui | MIT | Drawn in SVG for this project |
 | `src/components/Keycap/Keycap.stories.tsx` (`Spark`, `Wave`, `Dot`) | Story glyphs | fader-ui | MIT | Drawn in SVG for this project |
 | `src/components/HoverCard/HoverCard.stories.tsx` (`portrait`), `site/src/examples/hover-card/default.tsx` (`portrait`) | Story and docs portraits | fader-ui | MIT | Drawn in SVG for this project |
+| `src/components/Photo/scenes.ts` (`hills`, `portrait`, `tea`, `night`, used by the Photo stories), `site/src/examples/photo/*.tsx` (`hills`, `night`) | Story and docs pictures | fader-ui | MIT | Drawn in SVG for this project |
 
 Dependencies are listed in `package.json`; Base UI is MIT-licensed.
