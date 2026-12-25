@@ -14,6 +14,7 @@ Work from the PR alone; do not trust its description, verify it. Read-only: do n
    - **Base UI**: the right part, not re-implemented; props forwarded; our API per `components.md`.
    - **Styling**: tokens only; layers; data-attribute variants; reduced motion; both themes.
    - **Accessibility**: names, roles, keyboard, focus ring, contrast notes for gradients, state not by colour alone.
+   - **Docs**: if the PR changes a component (any file in `src/components/<Component>/` except stories and tests), its docs page in `site/` matches the change: new or changed props, parts, variants and behaviour have an example or a line, and nothing on the page is now wrong. A PR that changes no component needs no docs change.
    - **Tests**: each test has an invariant and would fail on a plausible break; no weakened or skipped tests; changed baselines are explained.
    - **Honesty**: the verification section matches what CI shows (`gh pr checks <n>`). Checks still pending are reported as unverified; do not wait for them.
    - **Clean room**: no copied CSS, SVG, wording or brand names.

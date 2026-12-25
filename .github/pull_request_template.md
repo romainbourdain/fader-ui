@@ -19,6 +19,7 @@ Gap: `<id>` <!-- or Closes #N. If partial: what is left. -->
 - [ ] `bun run check`
 - [ ] `bun run test:visual`
 - [ ] `docs/parity.md` regenerated and `docs/gaps.md` row removed (component PRs)
+- [ ] Docs page in `site/` matches the change, or the PR changes no component
 
 ### Accessibility
 <!-- UI changes: keyboard path tested, accessible names, worst-point contrast on gradient faces. -->
