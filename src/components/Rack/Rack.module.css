@@ -24,6 +24,9 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     box-sizing: border-box;
 
+    /* Tall enough for both screws of an ear, so they never overlap or leave the rounded corners. */
+    min-block-size: calc(2 * (var(--_frame-radius) * 0.85 + var(--_slot-block) / 2));
+
     /* Flush chassis, lit by a faint lighter top edge. */
     border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-chassis-edge);
     border-radius: var(--_frame-radius);
