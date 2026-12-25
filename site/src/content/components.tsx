@@ -1181,6 +1181,44 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'rotary-selector',
+    name: 'RotarySelector',
+    folder: 'RotarySelector',
+    base: { name: 'Radio Group', slug: 'radio-group' },
+    description: 'A rotary switch that clicks between a few named positions, such as Off, Low, Mid and High, with the knob’s aluminium cap and one tick per position. It is a radio group: one position is always selected, and the choice applies at once.',
+    hero: { id: 'rotary-selector/default', title: 'Default' },
+    usage: 'rotary-selector/usage',
+    examples: [
+      {
+        id: 'rotary-selector/positions',
+        title: 'Positions',
+        description: 'Two to eight positions, an eighth of a turn apart and centred on the top; seven fill the knob’s arc and eight sit a little closer. Without `value` or `defaultValue`, the first enabled position is selected.',
+      },
+      { id: 'rotary-selector/controlled', title: 'Controlled', description: 'Use `value` with `onValueChange`, or `defaultValue`. The values can be of any type.' },
+      { id: 'rotary-selector/on-module', title: 'On a module', description: 'The ticks, legends and label take the module’s text roles; the cap and collar look the same on every surface.' },
+      {
+        id: 'rotary-selector/disabled',
+        title: 'Disabled and read-only',
+        description: '`disabled` on a position fades it and the cap skips it; on the selector, the dial fades. A read-only selector does not turn.',
+      },
+      { id: 'rotary-selector/invalid', title: 'Invalid, in a field', description: 'Inside `Field`, the field’s label names the group, and the collar gains a red edge when the field is invalid.' },
+    ],
+    accessibility: [
+      <>
+        It is a <code>radiogroup</code> with one <code>radio</code> per position: <Kbd>Tab</Kbd> enters and leaves it, <Kbd>→</Kbd> <Kbd>↓</Kbd> select the next position (clockwise) and <Kbd>←</Kbd> <Kbd>↑</Kbd> the previous one, wrapping round at the ends. Disabled positions are skipped.
+      </>,
+      'Each legend is its position’s name, so it must make sense read aloud (“Low”, not “LO”). Name the group with `label`, `aria-label`, or a `Field.Label`.',
+      'The selected position is shown by the pointer’s angle against the ticks, then by its legend’s weight, then by its colour.',
+      'The focus ring goes round the whole dial. In read-only, the arrows move focus without selecting, and the ring then goes round the focused position.',
+      'Under reduced motion the cap jumps to its new position.',
+    ],
+    notes: [
+      'Drag the cap up or right to turn it clockwise, down or left to turn it back: it clicks to the next position about every 32 px and stops at the ends. Clicking a legend or its tick selects it; a click on the cap does nothing.',
+      'For a continuous value use `Knob`; for the same choice in an ordinary form use `RadioGroup`, and use `Select` for more than eight options or long names.',
+      'There is one size and one finish. Legends are one short word each, upright; there are no icons, lights per position or custom angles. The drawing does not mirror in right-to-left: clockwise is always next.',
+    ],
+  },
+  {
     slug: 'scroll-area',
     name: 'ScrollArea',
     folder: 'ScrollArea',

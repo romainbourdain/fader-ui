@@ -277,6 +277,8 @@ export const base = {
   'duration-sweep': '1.5s',
   // A lever switch flipping over centre (lever-switch spec, *Motion*).
   'duration-flip': '140ms',
+  // A rotary selector's cap clicking into its next detent, whatever the distance (rotary-selector spec, *Motion*).
+  'duration-detent': '120ms',
   // Quick, with a slight overshoot on the way back up.
   'easing-press': 'cubic-bezier(0.3, 1.25, 0.5, 1)',
   'easing-out': 'cubic-bezier(0, 0, 0.58, 1)',
