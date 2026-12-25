@@ -39,7 +39,7 @@ Legends, collar, nut, lever and light are decorative. The switch's name and stat
 | Focus visible | The two-tone focus ring (visual-language *Focus*) is a rounded rectangle drawn **outside the whole root**: legends, collar, both ends of the lever's travel and the light. It does not move with the lever and never has to fit between parts. |
 | Disabled | The shared disabled look: everything fades by the shared opacity, the lever does not lean when pressed, the cursor shows "not allowed", and the light dims but keeps its state readable. |
 | Read-only | Like rest, but the lever does not lean and the switch cannot be toggled. The cursor stays default. |
-| Invalid | **Decision:** inside a field that is invalid, the collar gains an edge line in the danger text shade for that surface (the light counterpart on dark faces), at 3:1 against the surface. The field shows a danger icon and an error message. Nothing shakes or flashes. |
+| Invalid | **Decision:** inside a field that is invalid, the collar gains a two-tone danger edge: the pale danger shade inside, against the dark well, and a deep danger red outside, so that one of the two lines reaches 3:1 against any surface (the component cannot know whether it sits on a pale or a dark face, and neither danger text shade reaches 3:1 on every material). The deep red is its own colour role, used only for this edge (visual language, *Shared states*, Invalid). The field shows a danger icon and an error message. Nothing shakes or flashes. |
 
 - **Up is on. Decision:** always, in every theme and in right-to-left layouts. There is no prop to invert it (see *Out of scope*). The legends, when present, make the direction explicit.
 - **Finish. Decision:** one, the knob's *aluminium*: pale brushed metal for the nut and lever, sitting in the dark collar. A dark metal lever would vanish on ink and smoked glass, for the same reason the knob has no graphite finish.
@@ -101,7 +101,7 @@ The collar is opaque, so the blurred content behind the glass never shows throug
   - **Collar boundary versus the surface** (3:1): the dark collar on pale faces, the pale nut on dark faces (as for the knob).
   - **Lever and nut versus the collar** (3:1): pale metal on the dark well, at the darkest point of the brushing.
   - **Legends** (4.5:1): both roles, against the surface they are printed on; this holds because they use the text roles that surface provides.
-  - **Invalid edge** (3:1): the danger edge line against the surface, on pale and dark faces.
+  - **Invalid edge** (3:1): at least one of the two danger edge lines against the surface, on every canvas, material and glass tint.
   - **Focus ring** (3:1): against every material and both canvases.
 - **Forced colours:** gradients, shadows and glows disappear, and the parts use system colours:
   - The collar is `Canvas` with a `ButtonText` outline; the nut is a `ButtonText` ring.
