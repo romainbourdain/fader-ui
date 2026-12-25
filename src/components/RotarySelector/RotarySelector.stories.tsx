@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card, type CardTone } from '../Card';
 import { Field } from '../Field';
 import { RotarySelector, type RotarySelectorPosition } from './RotarySelector';
+import styles from './RotarySelector.module.css';
 
 const row = { display: 'flex', gap: '2rem', alignItems: 'flex-start', flexWrap: 'wrap' } as const;
 const glass = {
@@ -113,7 +114,7 @@ export const Focused: Story = {
 export const Turning: Story = {
   args: { defaultValue: 'mid' },
   play: ({ canvasElement }) => {
-    const collar = canvasElement.querySelector('[role="radiogroup"] [aria-hidden="true"]');
+    const collar = canvasElement.querySelector(`.${styles.collar}`);
     const { left = 0, top = 0, width = 0 } = collar?.getBoundingClientRect() ?? {};
     collar?.dispatchEvent(
       new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0, pointerId: 1, isPrimary: true, clientX: left + width / 2, clientY: top + width / 2 }),

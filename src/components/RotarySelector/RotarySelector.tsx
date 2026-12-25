@@ -98,8 +98,10 @@ interface Drag {
   y: number;
   /** The dragged slot (an index among the enabled positions) before rounding, kept inside the ends so there is no dead zone. */
   raw: number;
-  /** The slot the cap rests on, or null when it starts on a position that cannot be selected. */
+  /** The slot the cap rests on, or null while it is still on a position that cannot be selected. */
   slot: number | null;
+  /** Where the drag started, between two slots when the cap started on a position that cannot be selected. */
+  start: number;
 }
 
 /**
@@ -155,9 +157,10 @@ export function RotarySelector<Value>({
     event.preventDefault();
     focusPosition(selected);
     const slot = enabled.indexOf(selected);
-    // Starting on a position that cannot be selected, the cap sits between its enabled neighbours.
-    const raw = slot >= 0 ? slot : Math.max(0, enabled.filter((i) => i < selected).length - 0.5);
-    drag.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, raw, slot: slot >= 0 ? slot : null };
+    // On a position that cannot be selected (or a value no position has), the cap starts between its
+    // enabled neighbours, half a slot from each.
+    const start = slot >= 0 ? slot : enabled.filter((i) => i < selected).length - 0.5;
+    drag.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, raw: start, slot: slot >= 0 ? slot : null, start };
     setDragging(true);
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
@@ -171,11 +174,28 @@ export function RotarySelector<Value>({
     current.y = event.clientY;
     // Disabled mid-drag, it stops turning; the travel is still tracked, so re-enabling it does not jump.
     if (inert(event.currentTarget)) return;
-    current.raw = Math.min(enabled.length - 1, Math.max(0, current.raw + travel / DRAG_STEP));
+    current.raw += travel / DRAG_STEP;
+    // From between two slots, the first detent is half a slot away, towards an enabled position.
+    // Until then the travel stays inside that half slot (at the start, on a side with no enabled
+    // position), so there is no dead zone on the way back.
+    if (current.slot === null) {
+      const first = current.raw >= current.start + 0.5 ? current.start + 0.5 : current.raw <= current.start - 0.5 ? current.start - 0.5 : undefined;
+      const index = first === undefined ? undefined : enabled[first];
+      const position = index === undefined ? undefined : positions[index];
+      if (first === undefined || index === undefined || !position || !change(position.value, dragDetails(event.nativeEvent))) {
+        const low = current.start - (current.start - 0.5 >= 0 ? 0.5 : 0);
+        const high = current.start + (current.start + 0.5 <= enabled.length - 1 ? 0.5 : 0);
+        current.raw = Math.min(high, Math.max(low, current.raw));
+        return;
+      }
+      current.slot = first;
+      focusPosition(index);
+    }
+    current.raw = Math.min(enabled.length - 1, Math.max(0, current.raw));
     const target = Math.round(current.raw);
     // Click through every position on the way, so each one reached fires once.
-    while (current.slot !== target) {
-      const next = current.slot === null ? target : current.slot + Math.sign(target - current.slot);
+    for (let slot = current.slot; slot !== target; slot = current.slot) {
+      const next = slot + Math.sign(target - slot);
       const index = enabled[next];
       const position = index === undefined ? undefined : positions[index];
       if (index === undefined || !position || !change(position.value, dragDetails(event.nativeEvent))) return;

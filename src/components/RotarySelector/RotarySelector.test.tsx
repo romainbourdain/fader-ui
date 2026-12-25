@@ -64,6 +64,24 @@ describe('RotarySelector', () => {
     expect(checked()).toHaveFocus();
   });
 
+  // Invariant: a drag that starts on a position that cannot be selected (a disabled one, set by the
+  // app) leaves it only after half a detent of travel, towards an enabled position that way, with no
+  // dead zone on the way back. Breaks if the start is rounded to a neighbour (the first jitter of a
+  // click on the cap would select it) or the travel is clamped to the ends before the first detent.
+  it('leaves a disabled starting position only after half a detent', () => {
+    const onValueChange = vi.fn();
+    const positions = level.map((p) => (p.value === 'off' ? { ...p, disabled: true } : p));
+    const { collar } = renderSelector({ positions, value: 'off', onValueChange });
+
+    drag(
+      collar,
+      [1, 0], // a 1 px jitter: nothing
+      [-40, 0], // left 41 px: no enabled position counter-clockwise, nothing
+      [-24, 0], // right 16 px: half a detent from the start, to Low (no dead zone from the left)
+    );
+    expect(onValueChange.mock.calls.map(([value]) => value)).toEqual(['low']);
+  });
+
   // Invariant: pressing the cap grabs it without changing the position and focuses the selected
   // radio; the root carries data-dragging only while the pointer is down; a consumer's cancel() keeps
   // the position during a drag, as Base UI keeps it for a click. Breaks if the press selects, the
