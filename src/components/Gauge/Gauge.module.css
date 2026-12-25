@@ -1,0 +1,296 @@
+@layer fader.components {
+  /*
+   * The gauge and, under it, its optional label and readout in the caption size, in the colour of the
+   * text around it (card spec, *Text roles for contents*). The dial carries its own ink: it is the
+   * theme's neutral wherever the gauge sits.
+   */
+  .root {
+    /* The dial's diameter; every drawn part is sized from it (gauge spec, *Proportions*). */
+    --_d: var(--fader-gauge-dial-size-md);
+    --_r: calc(var(--_d) / 2);
+    --_bezel: calc(var(--_d) / 12);
+
+    /* The bottom gap's centre, from the dial's top: under the hub, between the end numbers (medium), or
+       below the end ticks' inner ends on the small dial, where there are no numbers and less room. */
+    --_foot: 77.5%;
+
+    display: inline-grid;
+    grid-template-areas:
+      'display'
+      'label'
+      'value';
+    gap: var(--fader-space-1);
+    justify-items: center;
+    vertical-align: middle;
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-caption);
+
+    &[data-size='sm'] {
+      --_d: var(--fader-gauge-dial-size-sm);
+      --_foot: 86%;
+    }
+  }
+
+  .label {
+    grid-area: label;
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  .value {
+    grid-area: value;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * The bezel: a thick round ink frame (ink in both themes, like every display) with a lighter rim
+   * along its top and a short drop shadow. Drawn parts use physical properties: the dial is a printed
+   * object and never mirrors in a right-to-left container.
+   */
+  .bezel {
+    position: relative;
+    grid-area: display;
+    display: block;
+    inline-size: calc(var(--_d) + var(--_bezel) * 2);
+    block-size: calc(var(--_d) + var(--_bezel) * 2);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-ink-face);
+    background-image: linear-gradient(180deg, var(--fader-color-ink-face-top), var(--fader-color-ink-face));
+    box-shadow: var(--fader-shadow-raised-low);
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: '';
+      border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-ink-rim);
+      border-radius: var(--fader-radius-pill);
+    }
+  }
+
+  /*
+   * The dial: a flat printed face in the theme's neutral material, lighter towards the top. The bezel's
+   * inner edge shades its top edge, so it sits a little below the bezel, and the bezel's lighter inner
+   * rim (the outline) sets the ink dial apart from the ink bezel in the dark theme.
+   */
+  .dial {
+    position: absolute;
+    inset: var(--_bezel);
+    overflow: hidden;
+    border-radius: var(--fader-radius-pill);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-ink-rim);
+    background-color: var(--fader-color-neutral-face);
+    background-image: linear-gradient(180deg, var(--fader-color-neutral-face-top), var(--fader-color-neutral-face));
+    box-shadow: var(--fader-shadow-sunken);
+    color: var(--fader-color-neutral-text);
+  }
+
+  /* The printed scale: zone bands, then minor and major ticks, in the dial's own ink. */
+  .scale {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .band {
+    fill: none;
+    stroke: var(--fader-color-text-warning);
+
+    &[data-zone='danger'] {
+      stroke: var(--fader-color-text-danger);
+    }
+  }
+
+  /* Tick widths are screen lengths, the same at both sizes: majors a little thicker than hairline minors. */
+  .major,
+  .minor {
+    stroke: var(--fader-color-neutral-text);
+    stroke-linecap: round;
+    stroke-width: var(--fader-gauge-tick-width-major);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .minor {
+    stroke: var(--fader-color-neutral-text-muted);
+    stroke-width: var(--fader-border-width-hairline);
+  }
+
+  /* A number at its major, upright, centred on the numbers' ring (the component sets --_x and --_y). */
+  .number {
+    position: absolute;
+    top: calc(50% + var(--_y) * 50%);
+    left: calc(50% + var(--_x) * 50%);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    translate: -50% -50%;
+  }
+
+  /*
+   * The bottom gap under the hub: the unit, then the peak light to its right (centred alone). The
+   * order is fixed, as the dial never mirrors.
+   */
+  .foot {
+    position: absolute;
+    top: var(--_foot);
+    left: 50%;
+    display: flex;
+    gap: var(--fader-space-1);
+    align-items: center;
+    direction: ltr;
+    line-height: 1;
+    white-space: nowrap;
+    translate: -50% -50%;
+  }
+
+  /* The needle floats just above the dial; its shadow falls straight down, whatever its angle. */
+  .needleLayer {
+    position: absolute;
+    inset: 0;
+    filter: var(--fader-drop-shadow-gauge-needle);
+  }
+
+  /*
+   * The needle: single-tone orange, from the middle of the tick ring through the hub to a short tail
+   * (a fifth of its length). It tapers from the hub to a fine rounded tip, never under the minimum
+   * widths, and swings to a new angle with an ease-out, from wherever it is.
+   */
+  .needle {
+    --_length: calc(var(--_r) * 0.84);
+    --_tail: calc(var(--_length) * 0.2);
+    --_hub-width: max(calc(var(--_d) / 30), var(--fader-gauge-needle-width-hub-min));
+    --_tip: var(--fader-gauge-needle-width-tip);
+
+    position: absolute;
+    top: calc(50% - var(--_length));
+    left: calc(50% - var(--_hub-width) / 2);
+    inline-size: var(--_hub-width);
+    block-size: calc(var(--_length) + var(--_tail));
+    transform-origin: 50% var(--_length);
+    rotate: var(--_angle);
+    transition: rotate var(--fader-duration-needle) var(--fader-easing-out);
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: '';
+      border-radius: 0 0 var(--fader-radius-pill) var(--fader-radius-pill);
+      background-color: var(--fader-color-gauge-needle);
+      clip-path: polygon(
+        calc(50% - var(--_tip) / 2) calc(var(--_tip) / 2),
+        calc(50% + var(--_tip) / 2) calc(var(--_tip) / 2),
+        100% var(--_length),
+        100% 100%,
+        0 100%,
+        0 var(--_length)
+      );
+    }
+
+    /* The rounded tip. */
+    &::after {
+      position: absolute;
+      top: 0;
+      left: calc(50% - var(--_tip) / 2);
+      inline-size: var(--_tip);
+      block-size: var(--_tip);
+      content: '';
+      border-radius: var(--fader-radius-pill);
+      background-color: var(--fader-color-gauge-needle);
+    }
+  }
+
+  /* The hub: a small aluminium cap over the pivot, raised low, catching the light on its upper side. */
+  .hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    box-sizing: border-box;
+    inline-size: calc(var(--_d) / 10);
+    block-size: calc(var(--_d) / 10);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-aluminium-rim);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-aluminium-face);
+    background-image: linear-gradient(180deg, var(--fader-color-aluminium-face-top), var(--fader-color-aluminium-face));
+    box-shadow: var(--fader-shadow-raised-low);
+    translate: -50% -50%;
+  }
+
+  /*
+   * The cover glass, in front of everything: clear, no tint, a soft crescent of highlight across the
+   * upper third (brightest at the bezel, fading towards the hub) and a faint rim, strongest at the top.
+   * Neither moves.
+   */
+  .glass {
+    position: absolute;
+    inset: 0;
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-cover-glass-rim);
+    border-radius: var(--fader-radius-pill);
+    background-image: radial-gradient(circle farthest-corner at 50% 120%, transparent 73%, var(--fader-color-cover-glass-highlight) 92%);
+    pointer-events: none;
+  }
+}
+
+@layer fader.states {
+  /* Reduced motion: the needle jumps to its new angle. The gauge keeps following its value. */
+  @media (prefers-reduced-motion: reduce) {
+    .needle {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (gauge spec, *Accessibility*): the glass, gradients and shadows go. The dial is the
+   * system background with a system-text border; the scale (bands at their two thicknesses), numbers
+   * and unit are system text; the needle is the highlight colour; the hub an outlined circle.
+   */
+  @media (forced-colors: active) {
+    .bezel,
+    .bezel::before,
+    .dial,
+    .scale,
+    .number,
+    .foot,
+    .needle::before,
+    .needle::after,
+    .hub {
+      forced-color-adjust: none;
+    }
+
+    .bezel,
+    .dial,
+    .hub {
+      background: var(--fader-color-forced-canvas);
+      box-shadow: none;
+    }
+
+    .bezel::before,
+    .glass {
+      display: none;
+    }
+
+    .dial {
+      outline-color: var(--fader-color-forced-canvas-text);
+      color: var(--fader-color-forced-canvas-text);
+    }
+
+    .band,
+    .major,
+    .minor,
+    .band[data-zone='danger'] {
+      stroke: var(--fader-color-forced-canvas-text);
+    }
+
+    .needleLayer {
+      filter: none;
+    }
+
+    .needle::before,
+    .needle::after {
+      background-color: var(--fader-color-forced-highlight);
+    }
+
+    .hub {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+    }
+  }
+}

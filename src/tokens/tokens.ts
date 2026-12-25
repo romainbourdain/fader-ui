@@ -279,6 +279,8 @@ export const base = {
   'duration-flip': '140ms',
   // A rotary selector's cap clicking into its next detent, whatever the distance (rotary-selector spec, *Motion*).
   'duration-detent': '120ms',
+  // A gauge's needle swinging to a new value, whatever the distance (gauge spec, *Motion*).
+  'duration-needle': '250ms',
   // Quick, with a slight overshoot on the way back up.
   'easing-press': 'cubic-bezier(0.3, 1.25, 0.5, 1)',
   'easing-out': 'cubic-bezier(0, 0, 0.58, 1)',
@@ -375,6 +377,15 @@ export const base = {
   // rows) at about one and a half to two times body text; large is twice the pitch.
   'dot-matrix-pitch': '0.25rem',
   'dot-matrix-pitch-large': '0.5rem',
+  // Gauge (gauge spec, *Sizes* and *Visual description*): the dial is about 5x (small) or 10x (medium)
+  // body text across; the bezel, scale and hub are ratios of it (in the component). Major ticks are a little
+  // thicker than the hairline minors, at both sizes. The needle is never narrower than about 2 CSS px at its
+  // tip and 3 CSS px at the hub, so the small dial's needle stays visible.
+  'gauge-dial-size-sm': '5rem',
+  'gauge-dial-size-md': '10rem',
+  'gauge-tick-width-major': '0.125rem',
+  'gauge-needle-width-tip': '0.125rem',
+  'gauge-needle-width-hub-min': '0.1875rem',
 
   // Embossed label (embossed-label spec): plastic label tape is an object, the same in both themes. One tape
   // face per tone, its own role and not the material wall, so the letters' contrast is not tied to a wall:
@@ -630,6 +641,13 @@ export const light = {
   'color-aluminium-highlight-hover': 'rgb(255 255 255 / 85%)',
   'color-aluminium-pointer': palette.ink800,
 
+  // A gauge (gauge spec): the needle is the orange material, single-tone, in the role that reaches 3:1
+  // on the theme's dial: the orange wall on the cream dial, the orange face on the ink dial. The clear
+  // cover glass adds no tint: a soft highlight across its upper part and a faint rim just inside the bezel.
+  'color-gauge-needle': orange.wall,
+  'color-cover-glass-highlight': 'rgb(255 255 255 / 22%)',
+  'color-cover-glass-rim': 'rgb(255 255 255 / 70%)',
+
   // Focus: a deep violet ring with a thin pale edge outside it.
   'color-focus': palette.lilac800,
   'color-focus-edge': palette.cream50,
@@ -664,6 +682,8 @@ export const light = {
   // The very short, tight contact shadow under a strip of label tape (embossed-label spec, *Depth*): it lies
   // flat, so only its thinness shows.
   'shadow-label-tape': '0 0.0625rem 0.0625rem rgb(40 30 20 / 35%)',
+  // A gauge's needle floating just above its dial: a short, soft shadow straight down (gauge spec, *Light*).
+  'drop-shadow-gauge-needle': 'drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 30%))',
   // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
   // is the outline). Its spread is computed from the ring's tokens where the theme is declared, so
   // they move together when overridden there; an override of focus-gap or border-width-focus
@@ -773,6 +793,11 @@ export const dark = {
   'color-aluminium-highlight-hover': 'rgb(255 255 255 / 65%)',
   'color-aluminium-pointer': palette.ink800,
 
+  // A gauge: the orange face on the ink dial; the cover glass highlight is dimmer in the dark theme.
+  'color-gauge-needle': orangeDark.face,
+  'color-cover-glass-highlight': 'rgb(255 255 255 / 6%)',
+  'color-cover-glass-rim': 'rgb(255 255 255 / 22%)',
+
   // The reverse of the light theme: a pale lilac ring with a dark edge.
   'color-focus': palette.lilac300,
   'color-focus-edge': palette.ink900,
@@ -798,6 +823,7 @@ export const dark = {
   'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%))',
   // A little deeper than in the light theme.
   'shadow-label-tape': '0 0.0625rem 0.125rem rgb(0 0 0 / 65%)',
+  'drop-shadow-gauge-needle': 'drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 55%))',
   'shadow-focus-edge':
     '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies Record<keyof typeof light, string>;

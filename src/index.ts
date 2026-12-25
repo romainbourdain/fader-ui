@@ -20,6 +20,7 @@ export * from './components/EmbossedLabel';
 export * from './components/Fader';
 export * from './components/Field';
 export * from './components/FlipClock';
+export * from './components/Gauge';
 export * from './components/HoverCard';
 export * from './components/Input';
 export * from './components/Kbd';
