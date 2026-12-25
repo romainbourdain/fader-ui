@@ -1,0 +1,79 @@
+@layer fader.components {
+  /*
+   * The outer box: the text's line. Its line height is the tape's height plus a gap, so the line that
+   * holds the label grows to fit the tape and its contact shadow, and two wrapped pieces of tape sit
+   * apart. The tape's height comes from the font size (an estimate of the font's content box plus the
+   * tape's padding), never from the line height, so more line spacing only widens the gap.
+   */
+  .root {
+    --_tape: var(--fader-color-label-tape-ink);
+
+    font-family: var(--fader-font-family-sans);
+    font-weight: var(--fader-font-weight-legend);
+    line-height: calc(1.2em + 2 * var(--fader-label-tape-padding-block) + var(--fader-label-tape-gap));
+    letter-spacing: var(--fader-letter-spacing-label-tape);
+    text-transform: none;
+
+    &[data-tone='teal'] {
+      --_tape: var(--fader-color-label-tape-teal);
+    }
+
+    &[data-tone='coral'] {
+      --_tape: var(--fader-color-label-tape-coral);
+    }
+
+    &[data-tone='orange'] {
+      --_tape: var(--fader-color-label-tape-orange);
+    }
+
+    &[data-tone='lilac'] {
+      --_tape: var(--fader-color-label-tape-lilac);
+    }
+  }
+
+  /*
+   * The tape, on an inline span: each line of a wrapped label is its own piece, with its own cut ends,
+   * edge line and shadow (box-decoration-break). It lies flat: the pale well edge all round (brighter
+   * along the top, where the light catches the cut edge), a hairline darker edge along the bottom, a
+   * soft sheen in the upper part and a very short contact shadow. The letters are pale, with a fine
+   * relief from the light above.
+   */
+  .tape {
+    padding-block: var(--fader-label-tape-padding-block);
+    padding-inline: var(--fader-label-tape-padding-inline);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
+    border-block-start-color: color-mix(in srgb, var(--fader-color-well-edge), var(--fader-color-label-letter) 50%);
+    border-radius: var(--fader-radius-label-tape);
+    background-color: var(--_tape);
+    background-image:
+      linear-gradient(
+        180deg,
+        transparent 6%,
+        var(--fader-color-label-tape-sheen) 22%,
+        var(--fader-color-label-tape-sheen) 36%,
+        transparent 58%
+      ),
+      linear-gradient(
+        0deg,
+        var(--fader-color-label-tape-bottom-edge) var(--fader-border-width-hairline),
+        transparent var(--fader-border-width-hairline)
+      );
+    background-clip: padding-box;
+    box-shadow: var(--fader-shadow-label-tape);
+    color: var(--fader-color-label-letter);
+    text-shadow: var(--fader-text-shadow-label-relief);
+    box-decoration-break: clone;
+  }
+}
+
+@layer fader.states {
+  /*
+   * Forced colours drop the tape, the sheen and the relief: the letters take the system text colour,
+   * and a thin system-colour border keeps each piece of tape reading as a tag, not loose text.
+   */
+  @media (forced-colors: active) {
+    .tape {
+      border-color: var(--fader-color-forced-canvas-text);
+    }
+  }
+}

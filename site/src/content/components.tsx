@@ -542,6 +542,32 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'embossed-label',
+    name: 'EmbossedLabel',
+    folder: 'EmbossedLabel',
+    description: 'A short name on a strip of plastic label tape with raised letters, as if punched out on a label maker and stuck on the device: the name of a module, a channel or a rack.',
+    hero: { id: 'embossed-label/tones', title: 'Tones' },
+    usage: 'embossed-label/usage',
+    examples: [
+      { id: 'embossed-label/on-module', title: 'On a module', description: 'It looks the same on every module, on glass and on the canvas: the pale edge line keeps the tape apart from dark surfaces, the deep tape from pale ones.' },
+      { id: 'embossed-label/in-text', title: 'In text', description: 'The letters sit on the text’s baseline, and the line that holds the label grows to fit the tape.' },
+      { id: 'embossed-label/sizes', title: 'Sizes', description: 'It takes the font size of the text around it: set `font-size` on it or its parent to resize it.' },
+      { id: 'embossed-label/wrapped', title: 'Wrapped', description: 'It is meant for a few words. In a narrow container the text wraps, and each line becomes its own piece of tape; it is never cut off.' },
+      { id: 'embossed-label/as-label', title: 'As a field’s label', description: '`render` renders another element, such as a `label` tied to a field or a heading. The tape stays on an inline span inside it.' },
+    ],
+    accessibility: [
+      'It is plain text in a `span` with no role, so it can sit in a heading, a card title, a table cell or a form label and its text joins their name. With `render`, it becomes that heading or label itself.',
+      'Its text is its own content, with no `aria-label`: it is read, translated and found by in-page search. The tape, the sheen and the relief are drawn by CSS and are not part of the text.',
+      'The letters reach 4.5:1 against every tape, at the tape’s lightest point. In forced colours the tape disappears and each piece keeps a thin border in the system text colour.',
+      'The tone is decoration: a label never shows a status by its colour alone. Use `Badge`, an `Led` with text, or words in the label.',
+    ],
+    notes: [
+      'It is not focusable and does nothing when clicked. For a panel’s ordinary title use `Card.Title`, for a status or a count `Badge`, and to show a key `Kbd`.',
+      'The text is shown as given, never in capitals; write a short tag of two or three letters in capitals yourself.',
+      'There are five deep tapes and one pale letter colour, the same in both themes. There is no cream, clear or bright tape, because pale raised letters cannot be read on them.',
+    ],
+  },
+  {
     slug: 'fader',
     name: 'Fader',
     folder: 'Fader',
