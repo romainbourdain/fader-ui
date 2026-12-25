@@ -54,7 +54,7 @@ export const catalog: CatalogItem[] = [
   { id: 'embossed-label', component: 'EmbossedLabel', source: 'fader', group: 'hardware', base: 'custom', priority: 3, size: 'S', needsSpec: true, note: 'Strip of plastic label tape with raised letters, stuck on a module.' },
   { id: 'rack', component: 'Rack', source: 'fader', group: 'layout', base: 'custom', priority: 3, size: 'M', needsSpec: true, note: 'The chassis as a component: module panels stacked in a frame with rack ears and screws.' },
   { id: 'channel-strip', component: 'ChannelStrip', source: 'fader', group: 'hardware', base: 'custom', priority: 3, size: 'M', needsSpec: true, note: 'Mixing-desk channel: a tall module that lays out knobs, a fader, a level meter, keys and LEDs.' },
-  { id: 'led-activity', component: 'LedActivity', source: 'fader', group: 'hardware', base: 'custom', priority: 4, size: 'M', needsSpec: true, note: 'Blinking, pulsing and chasing activity lights for Led; WCAG 2.2.2, 2.3.1 and reduced motion. Its spec may rename it or fold it into Led.' },
+  { id: 'led-activity', component: 'LedChase', source: 'fader', group: 'hardware', base: 'custom', priority: 4, size: 'M', needsSpec: true, note: 'Activity lights: blink and pulse as an activity prop of Led, and LedChase, a row a running light crosses; bursts under 5 s by default (WCAG 2.2.2), under three flashes a second (2.3.1), steady under reduced motion.' },
 
   // ---- shadcn catalogue: actions ----
   { id: 'button', component: 'Button', source: 'shadcn', group: 'actions', base: 'button', priority: 1, size: 'M' },
