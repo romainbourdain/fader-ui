@@ -104,20 +104,27 @@ export function Photo({
   const imgRef = useRef<HTMLImageElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const lastSwitchOn = useRef(-Infinity);
+  // The src of an image that had already completed when the photo first saw it: its load event, which the
+  // browser still fires afterwards, must not switch the screen on over a picture already shown.
+  const completedSrc = useRef<string | null>(null);
 
   // The status belongs to one `src`: a new `src` starts loading again, in the same render.
   const [state, setState] = useState<{ src: string; status: PhotoStatus }>({ src, status: 'loading' });
   if (state.src !== src) setState({ src, status: 'loading' });
   const status = state.src === src ? state.status : 'loading';
 
+  const hasCaption = caption !== undefined && caption !== null && caption !== false && caption !== '';
+
   const settle = (next: PhotoStatus) => setState((current) => (current.src === src ? { src, status: next } : current));
 
-  // A cached or server-rendered image can finish before its events are listened to. It shows at once: the
-  // switch-on plays only on a load event, so a picture already painted never closes and reopens.
+  // A cached or server-rendered image can finish before its events are listened to. It shows at once, and the
+  // load event the browser may still fire for it does not switch a screen on: a picture already shown never
+  // closes and reopens.
   useBeforePaint(() => {
     stopSwitchOn();
     const img = imgRef.current;
     if (!img) return;
+    completedSrc.current = img.complete ? src : null;
     let current = true;
     readComplete(img, (next) => {
       if (current) setState((s) => (s.src === src ? { src, status: next } : s));
@@ -125,7 +132,8 @@ export function Photo({
     return () => {
       current = false;
     };
-  }, [src]);
+    // A new root element (a caption added or removed) is a new <img>: read it again.
+  }, [src, hasCaption]);
 
   function stopSwitchOn() {
     windowRef.current?.removeAttribute('data-switch-on');
@@ -148,7 +156,9 @@ export function Photo({
 
   const handleLoad: ReactEventHandler<HTMLImageElement> = (event) => {
     settle('loaded');
-    if (!print) switchOn();
+    const alreadyShown = completedSrc.current === src;
+    completedSrc.current = null;
+    if (!print && !alreadyShown) switchOn();
     onLoad?.(event);
   };
 
@@ -159,7 +169,6 @@ export function Photo({
   };
 
   const windowRatio = ratio !== undefined && Number.isFinite(ratio) && ratio > 0 ? ratio : print ? 1 : 4 / 3;
-  const hasCaption = caption !== undefined && caption !== null && caption !== false && caption !== '';
   // Both are plain HTMLElements to a ref; a figure without a caption would add a grouping and no name.
   const Root = (hasCaption ? 'figure' : 'div') as 'figure';
 

@@ -13,7 +13,7 @@ export default function PhotoOnModule() {
       <Card.Body>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 12rem)', gap: '1.5rem', alignItems: 'start' }}>
           <Photo src={hills} alt="Green hills at dusk above a still lake" caption="Lake Orta, June" tilt="left" />
-          <Photo variant="screen" bezel src={night} alt="A city skyline at night under a crescent moon" caption="Channel 4" />
+          <Photo variant="screen" bezel src={night} alt="A city skyline at night under a crescent moon" caption="Late news" />
         </div>
       </Card.Body>
     </Card.Root>

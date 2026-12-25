@@ -105,7 +105,7 @@ export const Widths: Story = {
 
 /** A screen, without a bezel by default: the picture under fine horizontal scanlines, like a filter. 4 / 3 by default. */
 export const Screen: Story = {
-  args: { variant: 'screen', src: night, alt: 'A city skyline at night, a few windows lit under a crescent moon', caption: 'Channel 4, late news' },
+  args: { variant: 'screen', src: night, alt: 'A city skyline at night, a few windows lit under a crescent moon', caption: 'The late news, 11 pm' },
 };
 
 /** `bezel` frames the screen in thick ink, so it stands out on any surface. */
@@ -209,7 +209,7 @@ export const RightToLeft: Story = {
   render: (args) => (
     <div dir="rtl" style={grid(2, '14rem')}>
       <Photo {...args} tilt="left" tape="corners" caption="Lake Orta, June: a caption that wraps onto a second line" />
-      <Photo {...args} variant="screen" bezel src={night} alt="A city skyline at night, a few windows lit under a crescent moon" caption="Channel 4" />
+      <Photo {...args} variant="screen" bezel src={night} alt="A city skyline at night, a few windows lit under a crescent moon" caption="Late news" />
     </div>
   ),
 };

@@ -43,22 +43,27 @@ describe('Photo', () => {
   });
 
   // Invariant: an image that completed before the photo listened to it (cached, or server-rendered) gets its
-  // status from the image itself, and a new src starts loading again.
-  // Breaking change: dropping the check on mount and on a new src, which leaves a cached photo "loading" forever.
+  // status from the image itself, shows at once (its later load event does not switch a screen on over it),
+  // and a new src starts loading again.
+  // Breaking change: dropping the check on mount and on a new src, which leaves a cached photo "loading"
+  // forever, or switching on for the load event the browser still fires for a cached image.
   // Only this test: the stories' images load after the photo mounts, through the events.
   it('reads an image that has already completed, and starts again on a new src', () => {
     stubImages(true, 400);
-    const { container, rerender } = render(<Photo src="cached.png" alt="Tea" />);
+    const { container, rerender } = render(<Photo variant="screen" src="cached.png" alt="Tea" />);
     const root = container.firstElementChild as HTMLElement;
+    const img = container.querySelector('img') as HTMLImageElement;
     expect(root.dataset['status']).toBe('loaded');
+    fireEvent.load(img);
+    expect((img.parentElement as HTMLElement).dataset['switchOn']).toBeUndefined();
 
     stubImages(false, 0);
-    rerender(<Photo src="next.png" alt="Tea" />);
+    rerender(<Photo variant="screen" src="next.png" alt="Tea" />);
     expect(root.dataset['status']).toBe('loading');
 
     // Complete with no size and nothing to decode: broken.
     stubImages(true, 0);
-    rerender(<Photo src="broken.png" alt="Tea" />);
+    rerender(<Photo variant="screen" src="broken.png" alt="Tea" />);
     expect(root.dataset['status']).toBe('error');
   });
 
