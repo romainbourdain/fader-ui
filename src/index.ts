@@ -36,6 +36,7 @@ export * from './components/OtpInput';
 export * from './components/Popover';
 export * from './components/Progress';
 export * from './components/RadioGroup';
+export * from './components/RotarySelector';
 export * from './components/ScrollArea';
 export * from './components/Select';
 export * from './components/Separator';

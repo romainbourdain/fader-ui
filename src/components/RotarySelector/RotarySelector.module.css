@@ -1,0 +1,387 @@
+/*
+ * The cap's angle, registered so a turn can be eased from detent to detent (the pointer and the
+ * knurl both read it; a plain custom property would snap).
+ */
+@property --_rotary-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* The brushed highlight's colour, registered so hover can fade it, as on the knob. */
+@property --_rotary-highlight {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@layer fader.components {
+  /*
+   * The dial, then the group's label centred below it. The root sets no colour: ticks, legends and
+   * the label take the text roles of the surface it sits on (`color` and
+   * --fader-color-text-muted-current, card spec *Text roles for contents*).
+   */
+  .root {
+    /* The knob's medium cap; every part of the dial is sized from it (knob spec, *Proportions*). */
+    --_cap: var(--fader-knob-cap-size-md);
+    --_r: calc(var(--_cap) / 2);
+    --_skirt: calc(var(--_cap) / 12);
+    --_settle: 0rem;
+    --_rotary-highlight: var(--fader-color-aluminium-highlight);
+
+    display: inline-grid;
+    justify-items: center;
+
+    /* Room for the focus ring round the dial above the label. */
+    gap: var(--fader-space-4);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-caption);
+  }
+
+  .label {
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  /*
+   * The dial holds the collar, the cap and every position (tick and legend). It is sized from how far
+   * the positions reach (--_reach-*, set from their angles): each legend's near edge sits just outside
+   * the tick ring, at --_anchor from the centre, and a legend is at most --_legend wide (one short
+   * word). It never shrinks inside the tick ring. Drawn parts use physical properties because the
+   * drawing never mirrors in right-to-left (rotary-selector spec, *Positions on the dial*).
+   */
+  .dial {
+    --_ring: calc(var(--_r) * 1.4);
+    --_anchor: calc(var(--_r) * 1.5);
+    --_legend: 4.5em;
+    --_legend-height: var(--fader-target-size-min);
+    --_half: max(var(--_ring), calc(var(--_anchor) * var(--_reach-x) + var(--_legend) * (1 + var(--_reach-x)) / 2));
+    --_top: max(var(--_ring), calc(var(--_anchor) * var(--_reach-top) + var(--_legend-height) * (1 + var(--_reach-top)) / 2));
+    --_bottom: max(var(--_ring), calc(var(--_anchor) * var(--_reach-bottom) + var(--_legend-height) * (1 + var(--_reach-bottom)) / 2));
+
+    position: relative;
+    inline-size: calc(var(--_half) * 2);
+    block-size: calc(var(--_top) + var(--_bottom));
+    border-radius: var(--fader-radius-control);
+  }
+
+  /*
+   * The collar: the knob's shallow dark well round the cap, with no edge line at rest (the pale cap
+   * is the boundary on dark faces). Pressing on it, or on the cap, grabs the cap.
+   */
+  .collar {
+    position: absolute;
+    top: var(--_top);
+    left: 50%;
+    box-sizing: border-box;
+    inline-size: calc(var(--_r) * 2.2);
+    block-size: calc(var(--_r) * 2.2);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-well);
+    box-shadow: var(--fader-shadow-sunken);
+    overflow: clip;
+    translate: -50% -50%;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  /*
+   * The cap: the knob's raised aluminium cylinder seen from just above. Its wall (::before) carries
+   * the knurl, which turns with the pointer; the face covers all of it but the skirt.
+   */
+  .cap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    isolation: isolate;
+    inline-size: var(--_cap);
+    block-size: var(--_cap);
+    translate: -50% -50%;
+
+    /* The turn clicks into its detent: one duration whatever the distance, landing without bounce. */
+    transition: --_rotary-angle var(--fader-duration-detent) var(--fader-easing-out);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: var(--fader-z-control-wall);
+      border-radius: var(--fader-radius-pill);
+      background-color: var(--fader-color-aluminium-wall);
+      background-image:
+        linear-gradient(180deg, transparent calc(100% - var(--_skirt) * 1.6), var(--fader-color-aluminium-rim) calc(100% - var(--_skirt)), transparent),
+        repeating-conic-gradient(from var(--_rotary-angle), var(--fader-color-aluminium-knurl) 0deg 1.5deg, transparent 1.5deg 4deg);
+      box-shadow: var(--fader-shadow-raised-high);
+      transition: box-shadow var(--fader-duration-press) var(--fader-easing-out);
+    }
+  }
+
+  /* The face: fine circular brushing, two highlight bands that stay put, a rim at the top, as the knob's. */
+  .face {
+    position: absolute;
+    top: 0;
+    left: calc(var(--_skirt) / 2);
+    inline-size: calc(var(--_cap) - var(--_skirt));
+    block-size: calc(var(--_cap) - var(--_skirt));
+    z-index: var(--fader-z-control-face);
+    box-sizing: border-box;
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-aluminium-rim);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-aluminium-face);
+    background-image:
+      conic-gradient(
+        from 135deg,
+        var(--_rotary-highlight),
+        transparent 55deg,
+        transparent 125deg,
+        var(--_rotary-highlight) 180deg,
+        transparent 235deg,
+        transparent 305deg,
+        var(--_rotary-highlight)
+      ),
+      repeating-radial-gradient(circle, var(--fader-color-aluminium-brush) 0 0.0625rem, transparent 0.0625rem 0.125rem),
+      linear-gradient(180deg, var(--fader-color-aluminium-face-top), var(--fader-color-aluminium-face));
+    translate: 0 var(--_settle);
+    transition:
+      translate var(--fader-duration-press) var(--fader-easing-out),
+      --_rotary-highlight var(--fader-duration-press) var(--fader-easing-out);
+  }
+
+  /* The knob's pointer: from 55 % to 85 % of the face radius, turned to the selected position. */
+  .pointer {
+    position: absolute;
+    inset: 0;
+    rotate: var(--_rotary-angle);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 7.5%;
+      left: calc(50% - var(--_cap) / 40);
+      inline-size: calc(var(--_cap) / 20);
+      block-size: 15%;
+      border-radius: var(--fader-radius-pill);
+      background-color: var(--fader-color-aluminium-pointer);
+    }
+  }
+
+  /*
+   * A position (Base UI's radio): its legend, upright, with its near edge on the line from the
+   * centre through its tick at --_anchor. Translating by half its size along that line keeps the
+   * near edge there whatever the legend's width, so side legends clear the ticks as top ones do.
+   */
+  .position {
+    /* The anchor inside the position's own box, and how far its tick reaches inwards from it. */
+    --_sin: sin(var(--_tick));
+    --_cos: cos(var(--_tick));
+    --_inward: calc(var(--_anchor) - var(--_ring) + var(--_r) * 0.2);
+
+    position: absolute;
+    top: calc(var(--_top) - var(--_anchor) * var(--_cos));
+    left: calc(50% + var(--_anchor) * var(--_sin));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--fader-target-size-min);
+    min-block-size: var(--_legend-height);
+    padding-inline: var(--fader-space-1);
+    border-radius: var(--fader-radius-control);
+    color: var(--fader-color-text-muted-current);
+    line-height: 1;
+    white-space: nowrap;
+    outline: none;
+    cursor: pointer;
+    translate: calc(-50% + 50% * var(--_sin)) calc(-50% - 50% * var(--_cos));
+    user-select: none;
+
+    /*
+     * The hit area and the focus ring: the legend's box grown inwards to cover its tick, so legend
+     * and tick are one target and one rounded rectangle.
+     */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(max(0rem, var(--_inward) * -1 * var(--_cos)) * -1) calc(max(0rem, var(--_inward) * -1 * var(--_sin)) * -1)
+        calc(max(0rem, var(--_inward) * var(--_cos)) * -1) calc(max(0rem, var(--_inward) * var(--_sin)) * -1);
+      border-radius: var(--fader-radius-control);
+    }
+  }
+
+  /*
+   * The knob's major tick, from 1.2x to 1.4x the cap radius: placed at the anchor (on the position's
+   * edge facing the centre), turned to the position's angle and moved inwards to the tick ring.
+   */
+  .tick {
+    --_width: var(--fader-knob-tick-width-major);
+
+    position: absolute;
+    top: calc(50% + 50% * var(--_cos));
+    left: calc(50% - 50% * var(--_sin) - var(--_width) / 2);
+    inline-size: var(--_width);
+    block-size: calc(var(--_r) * 0.2);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-text-muted-current);
+    transform: rotate(var(--_tick)) translateY(calc(var(--_anchor) - var(--_ring)));
+    transform-origin: 50% 0;
+  }
+
+  .legend {
+    font-weight: var(--fader-font-weight-caption);
+  }
+}
+
+@layer fader.states {
+  /* Selected: the pointer points at it (the cap's angle), and its legend takes the text role, semibold. */
+  .position[data-checked] {
+    color: inherit;
+
+    & .legend {
+      font-weight: var(--fader-font-weight-control-selected);
+    }
+  }
+
+  @media (hover: hover) {
+    /* Over the cap, the face's highlight strengthens slightly, as on the knob. */
+    .root:not([data-disabled], [data-readonly]) .collar:hover {
+      --_rotary-highlight: var(--fader-color-aluminium-highlight-hover);
+    }
+
+    /* Over a legend or its tick, the legend previews where a click turns the cap: the text role, not the weight. */
+    .position:hover:not([data-disabled], [data-readonly]) {
+      color: inherit;
+    }
+  }
+
+  .root[data-readonly] {
+    & .collar,
+    & .position {
+      cursor: default;
+    }
+  }
+
+  /*
+   * Invalid (a Base UI field, or aria-invalid): the collar gains the lever switch's two-tone danger
+   * edge, the pale danger shade inside and a deep red outside, so one of them reaches 3:1 on any surface.
+   */
+  .root:is([data-invalid], [aria-invalid='true']) .collar {
+    border: var(--fader-border-width-hairline) solid var(--fader-color-text-danger-on-dark);
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-danger-edge-deep);
+  }
+
+  /* A disabled position fades, legend and tick; inside a disabled selector the whole dial fades once. */
+  .root:not([data-disabled]) .position[data-disabled] {
+    opacity: var(--fader-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  /* The shared fade on the dial; the label keeps its contrast, as the knob's does. */
+  .root[data-disabled] .dial {
+    opacity: var(--fader-opacity-disabled);
+
+    & .collar,
+    & .position {
+      cursor: not-allowed;
+    }
+  }
+
+  /*
+   * Focus: the two-tone ring round the whole dial and its legends while focus is on the selected
+   * position, which the pointer already shows; round the focused position (its legend and tick)
+   * when it is not the selected one, as the arrows move focus in read-only.
+   */
+  .dial:has(.position[data-checked]:focus-visible),
+  .position:focus-visible:not([data-checked])::before {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* Turning: the cap settles a third of its wall and its shadow tightens, as the knob's while dragged. */
+  .root[data-dragging]:not([data-disabled], [data-readonly]) {
+    --_settle: calc(var(--_skirt) * var(--fader-depth-drag-travel));
+
+    & .collar {
+      cursor: grabbing;
+    }
+
+    & .cap::before {
+      box-shadow: var(--fader-shadow-raised-high-pressed);
+    }
+  }
+
+  /* The cap jumps to its new position, and the settle is instant. */
+  @media (prefers-reduced-motion: reduce) {
+    .cap,
+    .cap::before,
+    .face {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (rotary-selector spec, *Accessibility*): no gradients or shadows. The cap is a
+   * circle with a button-text border, the pointer and ticks are button text; the selected legend
+   * sits on a highlight plate, the others are canvas text, disabled ones grey text. The focus ring
+   * is the system highlight.
+   */
+  @media (forced-colors: active) {
+    .collar,
+    .cap::before,
+    .face,
+    .pointer::before,
+    .tick,
+    .legend {
+      forced-color-adjust: none;
+    }
+
+    .collar,
+    .cap::before {
+      background: none;
+      box-shadow: none;
+    }
+
+    .face {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-button-text);
+      background: var(--fader-color-forced-canvas);
+    }
+
+    .pointer::before,
+    .tick {
+      background-color: var(--fader-color-forced-button-text);
+    }
+
+    .legend {
+      padding-inline: var(--fader-space-1);
+      border-radius: var(--fader-radius-control);
+      color: var(--fader-color-forced-canvas-text);
+    }
+
+    .position[data-checked] .legend {
+      background-color: var(--fader-color-forced-highlight);
+      color: var(--fader-color-forced-highlight-text);
+    }
+
+    .position[data-disabled] {
+      & .legend {
+        color: var(--fader-color-forced-gray-text);
+      }
+
+      & .tick {
+        background-color: var(--fader-color-forced-gray-text);
+      }
+    }
+
+    /* Invalid keeps the system border: the field's icon and message carry the error. */
+    .root:is([data-invalid], [aria-invalid='true']) .collar {
+      border-color: var(--fader-color-forced-button-text);
+      outline: none;
+    }
+
+    .dial:has(.position[data-checked]:focus-visible),
+    .position:focus-visible:not([data-checked])::before {
+      outline-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
+    }
+  }
+}

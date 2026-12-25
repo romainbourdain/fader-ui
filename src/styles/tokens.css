@@ -120,6 +120,7 @@
     --fader-duration-disclosure: 160ms;
     --fader-duration-sweep: 1.5s;
     --fader-duration-flip: 140ms;
+    --fader-duration-detent: 120ms;
     --fader-easing-press: cubic-bezier(0.3, 1.25, 0.5, 1);
     --fader-easing-out: cubic-bezier(0, 0, 0.58, 1);
     --fader-easing-flap-fall: cubic-bezier(0.5, 0, 1, 0.6);
