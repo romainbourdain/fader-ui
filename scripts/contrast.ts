@@ -265,6 +265,15 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   gauge('gauge-needle (orange)', 'color-gauge-needle', 3);
   gauge('text-warning (warning band)', 'color-text-warning', 3);
   gauge('text-danger (danger band)', 'color-text-danger', 3);
+  // Tube digits (tube-digits spec, *Accessibility*). The numeral's orange wire (its pale core only adds
+  // contrast) reaches 4.5:1 against the well seen through the glass, at its worst: the lit glass's warm
+  // tint at full strength, with the mesh over it. The decimal dot, the same light, reaches 3:1 there.
+  const throughGlass = over(parseColor(tokens['color-tube-mesh'] ?? ''), over(parseColor(tokens['color-tube-glass-tint'] ?? ''), parseColor(tokens['color-display-glass'] ?? '')));
+  for (const [part, min] of [['numeral wire', 4.5], ['decimal dot', 3]] as const) {
+    const ratio = contrast(parseColor(tokens['color-light-pixel-orange'] ?? ''), throughGlass);
+    pairs.push({ group: 'Tube digits', theme, label: `light-pixel-orange (${part}) against the well through the lit glass and the mesh`, ratio, min });
+  }
+  add('Tube digits', 'light-pixel-orange-core (numeral core) against the well (display glass)', ['color-light-pixel-orange-core'], ['color-display-glass'], 4.5);
   return pairs;
 }
 

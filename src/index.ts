@@ -52,5 +52,6 @@ export * from './components/Toast';
 export * from './components/Toggle';
 export * from './components/ToggleGroup';
 export * from './components/Tooltip';
+export * from './components/TubeDigits';
 export { tokenVar } from './tokens/tokens';
 export type { BaseToken, ThemeToken, Token } from './tokens/tokens';

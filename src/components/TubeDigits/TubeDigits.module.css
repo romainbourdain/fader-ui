@@ -1,0 +1,369 @@
+@layer fader.components {
+  /*
+   * The display is sized from its font size (tube-digits spec, *States and variants*): a numeral's cell
+   * is 1em tall and 0.6em wide, a tube 1.6em tall and 0.9em wide, and every other length is a ratio of
+   * the tube. Consumers resize it with `font-size`. The numeral's drawing (viewBox 18 × 32, a unit
+   * being 0.05em) is laid out on the same tube, so these two sizes are not tokens.
+   */
+  .root {
+    --_tube-w: 0.9em;
+    --_tube-h: 1.6em;
+    --_gap: calc(var(--_tube-w) / 10);
+    --_group-gap: calc(var(--_tube-w) / 2);
+    --_inset: calc(var(--_tube-w) / 6);
+    --_bezel: calc(var(--_tube-w) / 5);
+    --_radius: calc(var(--_tube-w) / 3);
+
+    /*
+     * The wire: a fifteenth of the numeral's height, never under its minimum. The dot (and a separator's
+     * lights) are two and a half wires across, never under their minimum; measured on the wire's ratio,
+     * not its minimum, so at body size the dot stays small enough to hang clear of the numeral.
+     */
+    --_stroke: max(var(--fader-tube-digits-stroke-min), calc(1em / 15));
+    --_dot: max(var(--fader-tube-digits-dot-min), calc(1em / 6));
+
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    font-size: var(--fader-tube-digits-font-size);
+  }
+
+  /*
+   * The value as text, for assistive technology only (and the polite live region, when there is one).
+   * Kept inside the display's box, so a long text never widens a scrolling container.
+   */
+  .text {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  /*
+   * The bezel: a thick, rounded ink frame (ink in both themes, like every display) with a lighter rim
+   * along its top and a short drop shadow, so the display reads as an object on any surface.
+   */
+  .bezel {
+    display: inline-flex;
+    padding: var(--_bezel);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-ink-rim);
+    border-radius: calc(var(--_radius) + var(--_bezel));
+    background-color: var(--fader-color-ink-face);
+    background-image: linear-gradient(180deg, var(--fader-color-ink-face-top), var(--fader-color-ink-face));
+    box-shadow: var(--fader-shadow-raised-low);
+  }
+
+  /*
+   * The well: a deep recess with a near-black interior that holds every tube, so their glow always has a
+   * dark background behind it; the panel shows only around the bezel.
+   */
+  .well {
+    display: flex;
+    padding: var(--_inset);
+    border-radius: var(--_radius);
+    background-color: var(--fader-color-display-glass);
+    box-shadow: var(--fader-shadow-sunken-deep);
+  }
+
+  /* The tubes, about a tenth of a tube apart. Always left to right (the component sets `dir="ltr"`). */
+  .row {
+    display: flex;
+  }
+
+  .tube {
+    position: relative;
+    flex: none;
+    inline-size: var(--_tube-w);
+    block-size: var(--_tube-h);
+
+    & + & {
+      margin-inline-start: var(--_gap);
+    }
+
+    /* A group starts here: half a tube from the one before, with the separator in that gap. */
+    &[data-separator='before'] {
+      margin-inline-start: var(--_group-gap);
+    }
+
+    &[data-separator='after'] {
+      margin-inline-end: var(--_group-gap);
+    }
+  }
+
+  /*
+   * The envelope: a tall column of clear glass with a full round dome, its straight base standing in the
+   * socket. It adds no tint: a faint edge, a brighter rim along the dome, and nothing drawn inside it
+   * leaves it (the glow fades out within the tube).
+   */
+  .envelope {
+    position: absolute;
+    inset-block: 0 calc(var(--_tube-h) / 20);
+    inset-inline: 0;
+    overflow: hidden;
+    border: var(--fader-border-width-hairline) solid var(--fader-color-clear-glass-edge);
+    border-block-start-color: var(--fader-color-clear-glass-rim);
+    border-radius: calc(var(--_tube-w) / 2) calc(var(--_tube-w) / 2) calc(var(--_tube-w) / 20) calc(var(--_tube-w) / 20);
+    transition: box-shadow var(--fader-duration-light-off) var(--fader-easing-out);
+    container-type: inline-size;
+
+    /*
+     * The highlight band: a narrow soft streak along the side towards the light, the same on every tube.
+     * It stays in the glass's margin, so it never crosses the numeral.
+     */
+    &::after {
+      position: absolute;
+      inset-block: calc(var(--_tube-h) / 8) calc(var(--_tube-h) / 5);
+      inset-inline-start: calc(var(--_tube-w) / 18);
+      inline-size: calc(var(--_tube-w) / 12);
+      content: '';
+      border-radius: var(--fader-radius-pill);
+      background-image: linear-gradient(
+        180deg,
+        transparent,
+        var(--fader-color-clear-glass-highlight) 20%,
+        var(--fader-color-clear-glass-highlight) 50%,
+        transparent
+      );
+    }
+  }
+
+  /*
+   * The mesh: a fine grid behind the numeral, lines a third of a wire wide and a wire apart, just lighter
+   * than the well. Only drawn while its lines can be at least 1 CSS px wide and about 3 CSS px apart
+   * (a font size of 45 CSS px and up); smaller tubes show the well alone rather than a grey wash.
+   */
+  .mesh {
+    --_line: calc(1em / 45);
+    --_pitch: calc(4em / 45);
+
+    position: absolute;
+    inset-block: calc(var(--_tube-h) / 11) calc(var(--_tube-h) / 5);
+    inset-inline: calc(var(--_tube-w) / 9);
+    display: none;
+    background-image:
+      repeating-linear-gradient(90deg, var(--fader-color-tube-mesh) 0 var(--_line), transparent var(--_line) var(--_pitch)),
+      repeating-linear-gradient(180deg, var(--fader-color-tube-mesh) 0 var(--_line), transparent var(--_line) var(--_pitch));
+  }
+
+  /*
+   * The envelope's inline size at a 45 CSS px font size, less its two hairline edges, in rem (px are not
+   * allowed here): it assumes the default 16 px root font size. With a smaller root font size the mesh
+   * starts at a smaller display, with lines just under 1 CSS px.
+   */
+  @container (min-inline-size: 2.4rem) {
+    .mesh {
+      display: block;
+    }
+  }
+
+  /*
+   * The numeral, drawn over the whole tube (the envelope clips it). The glow is a
+   * filter in the light's colour, so it follows the wire.
+   */
+  .glyphs {
+    position: absolute;
+    inset-block-start: calc(var(--fader-border-width-hairline) * -1);
+    inset-inline-start: calc(var(--fader-border-width-hairline) * -1);
+    inline-size: var(--_tube-w);
+    block-size: var(--_tube-h);
+    overflow: visible;
+    color: var(--fader-color-light-pixel-orange);
+    filter: var(--fader-drop-shadow-glow-tube);
+  }
+
+  /* A numeral fades in with the light-on timing when a change mounts it. */
+  .numeral {
+    transition: opacity var(--fader-duration-light-on) var(--fader-easing-out);
+  }
+
+  /*
+   * The wire: an even orange stroke with round ends and joins, its width in CSS px whatever the
+   * drawing's scale, and a pale core along it.
+   */
+  .wire,
+  .core {
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: var(--_stroke);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .core {
+    stroke: var(--fader-color-light-pixel-orange-core);
+    stroke-width: calc(var(--_stroke) * 0.4);
+  }
+
+  /*
+   * The decimal dot: a round light at the lower right of its tube, off until the value lights it, with
+   * the numeral's glow. It hangs just under the numeral's baseline (1.165em down the tube), so it never
+   * touches a wire that ends there, even at body size where the minimum stroke and dot leave no room
+   * beside the numeral.
+   */
+  .dot {
+    position: absolute;
+    inset-block-start: calc(1.165em - var(--fader-border-width-hairline) + var(--_stroke) * 0.75);
+    inset-inline-end: calc(var(--_dot) / 10);
+    inline-size: var(--_dot);
+    block-size: var(--_dot);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-light-pixel-orange);
+    color: var(--fader-color-light-pixel-orange);
+    opacity: 0;
+    filter: var(--fader-drop-shadow-glow-tube);
+    transition: opacity var(--fader-duration-light-off) var(--fader-easing-out);
+  }
+
+  /* The socket: a short dark base with a faint highlight along its top edge. */
+  .socket {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    box-sizing: border-box;
+    block-size: calc(var(--_tube-h) / 10);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-tube-socket-rim);
+    border-radius: calc(var(--_tube-w) / 20);
+    background-color: var(--fader-color-tube-socket);
+  }
+
+  /*
+   * A separator: two small glowing dots in the gap between groups, at one and two thirds of the
+   * numeral's height, without a tube of their own. Decorative; they never blink.
+   */
+  .separator {
+    position: absolute;
+    inset-block: 0;
+    inline-size: var(--_group-gap);
+
+    [data-separator='before'] > & {
+      inset-inline-end: 100%;
+    }
+
+    [data-separator='after'] > & {
+      inset-inline-start: 100%;
+    }
+  }
+
+  /* Its font size is its own size, so the halo (in em) scales with it. */
+  .light {
+    position: absolute;
+    inset-block-start: calc(100% * (0.24 + 1 / 3) / 1.6);
+    inset-inline-start: 50%;
+    inline-size: 1em;
+    block-size: 1em;
+    font-size: var(--_dot);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-light-pixel-orange);
+    box-shadow: var(--fader-shadow-glow-pixel);
+    color: var(--fader-color-light-pixel-orange);
+    translate: -50% -50%;
+
+    & + & {
+      inset-block-start: calc(100% * (0.24 + 2 / 3) / 1.6);
+    }
+  }
+}
+
+@layer fader.states {
+  /* A lit tube: a faint warm tint reaches the inner side of its glass and the top of its socket. */
+  .tube[data-lit] {
+    & .envelope {
+      box-shadow: var(--fader-shadow-tube-glass-lit);
+      transition-duration: var(--fader-duration-light-on);
+    }
+
+    & .socket {
+      background-image: linear-gradient(180deg, var(--fader-color-tube-glass-tint), transparent);
+    }
+  }
+
+  /*
+   * A digit change (tube-digits spec, *Motion*): the old numeral fades out with the light-off afterglow
+   * while the new one fades in with the light-on timing, overlapping, so the tube is never dark between
+   * two digits. Nothing moves.
+   */
+  .numeral[data-fading] {
+    opacity: 0;
+    transition-duration: var(--fader-duration-light-off);
+  }
+
+  @starting-style {
+    .numeral[data-enter] {
+      opacity: 0;
+    }
+  }
+
+  .dot[data-lit] {
+    opacity: initial;
+    transition-duration: var(--fader-duration-light-on);
+  }
+
+  /*
+   * Reduced motion: the new numeral replaces the old one at once. The component already skips the fade;
+   * this also switches the dot and the glass tint without fading.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .numeral,
+    .dot,
+    .envelope {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (tube-digits spec, *Accessibility*): glass, glows, the mesh and the highlight go. The
+   * well gets a system-colour border, each tube a thin system-colour outline, and numerals, decimal
+   * dots and separators are drawn in the system text colour.
+   */
+  @media (forced-colors: active) {
+    .bezel,
+    .well,
+    .envelope,
+    .glyphs,
+    .dot,
+    .light {
+      forced-color-adjust: none;
+      background-color: var(--fader-color-forced-canvas);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .bezel {
+      border-color: transparent;
+    }
+
+    .well {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+    }
+
+    .envelope,
+    .tube[data-lit] .envelope {
+      border-color: var(--fader-color-forced-canvas-text);
+      box-shadow: none;
+    }
+
+    .envelope::after,
+    .mesh,
+    .socket {
+      display: none;
+    }
+
+    .glyphs {
+      background-color: transparent;
+      color: var(--fader-color-forced-canvas-text);
+      filter: none;
+    }
+
+    .core {
+      stroke: var(--fader-color-forced-canvas-text);
+    }
+
+    .dot,
+    .light {
+      background-color: var(--fader-color-forced-canvas-text);
+      filter: none;
+    }
+  }
+}

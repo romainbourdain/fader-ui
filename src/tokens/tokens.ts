@@ -410,6 +410,13 @@ export const base = {
   // touch the next letter. Straight up and down, with the light.
   'text-shadow-label-relief':
     '0 calc(-1 * max(var(--fader-border-width-hairline), 0.04em)) 0 var(--fader-color-label-letter-highlight), 0 max(var(--fader-border-width-hairline), 0.05em) 0 var(--fader-color-label-letter-shadow)',
+  // Tube digits (tube-digits spec, *Visual description*). The root's font size (consumers resize the
+  // display with `font-size`): the numeral's cell is 1em tall, a tube about 1.6em tall and 0.9em wide
+  // (ratios in the component). The wire-like stroke is a fifteenth of the numeral's height but never
+  // thinner than 1.5 CSS px; the decimal dot is two and a half times that ratio across but never under 3 CSS px.
+  'tube-digits-font-size': '2.5rem',
+  'tube-digits-stroke-min': '0.0938rem',
+  'tube-digits-dot-min': '0.1875rem',
 
   // The dish across a fader cap's face: a soft darker band (the cap is cream in both themes).
   'color-cap-dish': 'rgb(90 70 40 / 24%)',
@@ -549,6 +556,19 @@ export const light = {
   // The soft reflection band across the upper part of a display's glass (visual-language *Materials*).
   'color-display-reflection': 'rgb(255 255 255 / 6%)',
   'color-scrim': 'rgb(38 32 26 / 40%)',
+  // Clear glass (visual-language *Materials*, tube-digits spec): the tube envelope adds no tint of its own,
+  // only a faint edge, a brighter rim at the dome and a soft highlight band; the socket is a dark base with
+  // a faint highlight along its top edge, and the mesh a grid just lighter than the well. Lit, a warm tint
+  // reaches the inner side of the glass. Decorative, except that the numeral keeps 4.5:1 through them.
+  'color-clear-glass-edge': 'rgb(255 248 235 / 14%)',
+  'color-clear-glass-rim': 'rgb(255 248 235 / 34%)',
+  'color-clear-glass-highlight': 'rgb(255 255 255 / 20%)',
+  'color-tube-socket': palette.ink800,
+  'color-tube-socket-rim': 'rgb(255 248 235 / 26%)',
+  'color-tube-mesh': 'rgb(255 240 220 / 9%)',
+  'color-tube-glass-tint': 'rgb(255 157 92 / 14%)',
+  // The pale, almost yellow-white core along a lit numeral's orange wire (tube-digits spec, *Data model*).
+  'color-light-pixel-orange-core': '#ffedd6',
 
   // Chrome text: on the canvas and on glass. `-current` is the inherited muted role that a
   // card or module resets for what it contains (card spec, *Text roles*).
@@ -675,6 +695,11 @@ export const light = {
   // A lit dot-matrix pixel (dot-matrix spec, *Visual description*): a short halo in em, so it scales
   // with the pixel (the pixel sets its font-size to its own size). It bleeds into the gaps around it.
   'shadow-glow-pixel': '0 0 0.5em currentcolor, 0 0 1.25em color-mix(in srgb, currentcolor 35%, transparent)',
+  // A lit tube's glass (tube-digits spec, *Glow*): the warm tint on its inner side, in em so it scales.
+  'shadow-tube-glass-lit': 'inset 0 0 0.3em var(--fader-color-tube-glass-tint)',
+  // A lit numeral's glow, in its own colour (set `color`): a filter, so it follows the wire's outline,
+  // spreading about one stroke width on each side; stronger in the dark theme (visual-language *Light*).
+  'drop-shadow-glow-tube': 'drop-shadow(0 0 0.025em currentcolor) drop-shadow(0 0 0.07em color-mix(in srgb, currentcolor 55%, transparent))',
   // The short shadow of a lever switch's lever, straight down (lever-switch spec, *Depth*). A filter
   // function, so it follows the lever's outline; it tightens while the lever is pressed.
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%))',
@@ -717,6 +742,19 @@ export const dark = {
   // The soft reflection band across the upper part of a display's glass (visual-language *Materials*).
   'color-display-reflection': 'rgb(255 255 255 / 6%)',
   'color-scrim': 'rgb(0 0 0 / 55%)',
+  // Clear glass (visual-language *Materials*, tube-digits spec): the tube envelope adds no tint of its own,
+  // only a faint edge, a brighter rim at the dome and a soft highlight band; the socket is a dark base with
+  // a faint highlight along its top edge, and the mesh a grid just lighter than the well. Lit, a warm tint
+  // reaches the inner side of the glass. Decorative, except that the numeral keeps 4.5:1 through them.
+  'color-clear-glass-edge': 'rgb(255 248 235 / 12%)',
+  'color-clear-glass-rim': 'rgb(255 248 235 / 30%)',
+  'color-clear-glass-highlight': 'rgb(255 255 255 / 16%)',
+  'color-tube-socket': palette.ink800,
+  'color-tube-socket-rim': 'rgb(255 248 235 / 22%)',
+  'color-tube-mesh': 'rgb(255 240 220 / 9%)',
+  'color-tube-glass-tint': 'rgb(255 157 92 / 20%)',
+  // The pale, almost yellow-white core along a lit numeral's orange wire (tube-digits spec, *Data model*).
+  'color-light-pixel-orange-core': '#ffedd6',
 
   'color-text': palette.cream100,
   'color-text-muted': '#c2baa9',
@@ -819,6 +857,8 @@ export const dark = {
   'shadow-glow-lens':
     'inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',
   'shadow-glow-pixel': '0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent)',
+  'shadow-tube-glass-lit': 'inset 0 0 0.3em var(--fader-color-tube-glass-tint)',
+  'drop-shadow-glow-tube': 'drop-shadow(0 0 0.03em currentcolor) drop-shadow(0 0 0.08em color-mix(in srgb, currentcolor 70%, transparent))',
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%))',
   'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%))',
   // A little deeper than in the light theme.
