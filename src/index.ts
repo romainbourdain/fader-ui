@@ -38,6 +38,7 @@ export * from './components/Pad';
 export * from './components/Photo';
 export * from './components/Popover';
 export * from './components/Progress';
+export * from './components/Rack';
 export * from './components/RadioGroup';
 export * from './components/RotarySelector';
 export * from './components/ScrollArea';

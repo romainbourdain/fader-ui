@@ -1282,6 +1282,49 @@ export const components: ComponentDoc[] = [
     notes: ['Horizontal only. There are no sizes, buffer value, vertical bar or label below the bar.', 'The groove and fill are the slider’s, with the same tones.'],
   },
   {
+    slug: 'rack',
+    name: 'Rack',
+    folder: 'Rack',
+    description: 'A chassis that holds module panels and makes them read as one device: a recessed tray in a frame with a screwed-in rack ear on each side.',
+    hero: { id: 'rack/mixer', title: 'Mixer' },
+    usage: 'rack/usage',
+    examples: [
+      { id: 'rack/stacked', title: 'Stacked', description: 'Modules placed directly in `Rack.Root` span the tray, one above another, a gutter apart.' },
+      {
+        id: 'rack/rows',
+        title: 'Rows',
+        description: 'In a `Rack.Row`, modules share the width equally and stretch to the tallest, so their footers line up. Rows and full-width modules mix in one rack.',
+      },
+      {
+        id: 'rack/module-tones',
+        title: 'Module tones',
+        description:
+          'Modules keep their own tone in a rack, the same in both themes; the chassis follows the theme. This sheet puts the accents side by side only to compare them: a real rack keeps them to about one module in three. The row wraps where a module would get narrower than about 12× the body text.',
+      },
+      { id: 'rack/without-ears', title: 'Without ears', description: '`ears={false}` leaves the tray in its rails: for a rack in a narrow column, or several racks stacked.' },
+      {
+        id: 'rack/narrow',
+        title: 'Narrow',
+        description: 'Narrower than about 20× the body text, a rack leaves its ears out, measured on its own width, not the viewport’s. `data-ears` still follows the prop.',
+      },
+    ],
+    accessibility: [
+      <>
+        The rack is a plain <code>div</code> with no role and no name: its modules carry the titles. When it is a major part of the page, render it as <code>&lt;section /&gt;</code> and name it with{' '}
+        <code>aria-label</code> or <code>aria-labelledby</code>.
+      </>,
+      'A row that forms a meaningful bank can be given `role="group"` and a name.',
+      'The ears, screws and engraved seams are decorative and hidden from assistive technology. The rack adds no keys: Tab moves through the instruments module by module, in source order, which is always the visual order.',
+      'Rows wrap and the ears drop out at narrow widths, so a rack scrolls only vertically on a 320 px wide screen.',
+    ],
+    notes: [
+      'Put `Card` modules (`variant="module"`) in it. Glass cards, loose instruments, a rack in a rack and a rack in a module are not supported; a rack in a glass card is.',
+      'A module with a width of its own opts out of the equal share with `flex: none` on its own class.',
+      'The rack fills its container’s width and measures itself for the narrow layout, so it has no width of its own: where its container sizes to its content (a flex row, an auto grid column, an inline block), give it one, such as `flex: 1` or `inline-size: 100%`.',
+      'There are no rack units, spanning modules, filler plates or chassis tones.',
+    ],
+  },
+  {
     slug: 'radio-group',
     name: 'RadioGroup',
     alsoExports: ['Radio'],
