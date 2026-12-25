@@ -154,6 +154,9 @@ function Numeral({ layer, onTransitionDone }: { layer: Layer; onTransitionDone: 
       // never removes a numeral that has not faded); the end of its fade-in makes it a numeral at rest,
       // which shows directly, with no fade, when a hidden display is shown again.
       onTransitionEnd={layer.fading || layer.enter ? (event) => event.target === event.currentTarget && onTransitionDone(layer) : undefined}
+      // A fade-in cut short by hiding the display is cancelled, not ended: it is at rest all the same.
+      // (A fade-out that cuts a fade-in short also cancels it; that one must not remove the numeral.)
+      onTransitionCancel={layer.enter && !layer.fading ? (event) => event.target === event.currentTarget && onTransitionDone(layer) : undefined}
     >
       <path className={styles.wire} d={d} />
       <path className={styles.core} d={d} />
