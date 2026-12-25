@@ -1320,7 +1320,7 @@ export const components: ComponentDoc[] = [
     notes: [
       'Put `Card` modules (`variant="module"`) in it. Glass cards, loose instruments, a rack in a rack and a rack in a module are not supported; a rack in a glass card is.',
       'A module with a width of its own opts out of the equal share with `flex: none` on its own class.',
-      'The rack fills its container’s width; inside a row flex container, give it `flex: 1`.',
+      'The rack fills its container’s width and measures itself for the narrow layout, so it has no width of its own: where its container sizes to its content (a flex row, an auto grid column, an inline block), give it one, such as `flex: 1` or `inline-size: 100%`.',
       'There are no rack units, spanning modules, filler plates or chassis tones.',
     ],
   },
