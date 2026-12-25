@@ -16,6 +16,10 @@ An activity light is a lit light that moves: it blinks, pulses, or runs along a 
 
 Calm surfaces, lively details (visual-language, principle 6): **Decision:** a screen should show at most one or two activity lights at a time. The library cannot enforce this; the docs page says it.
 
+## Anatomy
+
+No new part. An activity light is a `Led` (socket, lens, core, halo, from back to front, as in the LED spec), and the activity only changes the lens, core and halo over time; the socket never animates. `LedChase` is a row element holding its lights, from the inline start to the inline end; the row itself draws nothing. Every part is decorative unless a `label` makes the light or the row meaningful (see *Accessibility*).
+
 ## API
 
 **Decision: blink and pulse are a prop of `Led`; the chase is a new component, `LedChase`.** The item keeps its id (`led-activity`) and this spec, and its component becomes `LedChase` (the catalogue entry and the gaps row are updated in this spec's PR).
@@ -34,7 +38,7 @@ Why the chase is its own component and not a third value of the same prop:
 - **`activity`**: `'blink'` or `'pulse'`. Absent, the light is steady, exactly as today. It only acts while `lit` is true: an unlit light is dark, whatever its activity.
 - **`continuous`**: a boolean, false by default. See *Duration and WCAG 2.2.2*.
 
-`Led`'s public activity does not offer the chase; only `LedChase` drives it. How `LedChase` gives each of its lights its place in the chase is an implementation choice, with one constraint: the per-light timing is drawn by `Led`'s own styles, never by `LedChase` setting `Led`'s private properties from outside.
+`Led`'s public activity does not offer the chase; only `LedChase` drives it. **Decision:** the light is drawn by an internal part in `Led`'s folder, not exported from the package, that takes a chase position (its place in the row and the row's length) in addition to `Led`'s props. `Led` renders it without a position; `LedChase` renders `count` of them, each with its position. So the per-light chase timing is drawn by `Led`'s own styles, and `LedChase` never sets `Led`'s private properties from outside (styling conventions).
 
 **Decision:** `Keycap` and `Switch` keep their decorative, steady light and expose no activity. `Pad` keeps its own deferral (pad spec, *Out of scope*).
 
@@ -42,9 +46,9 @@ Why the chase is its own component and not a third value of the same prop:
 
 A row of lights that one running light crosses again and again, like the scanning row on a piece of test equipment.
 
-- **`count`**: the number of lights, **Decision:** from 3 to 12, 5 by default. Fewer than 3 does not read as movement; more than 12 makes one pass too long for a burst (below).
-- **`lit`**: whether the chase is on. Unlit, every light in the row is dark. The same word as `Led`, so "unlit" means the same thing.
-- **`tone`** and **`shape`**: as on `Led`, for every light of the row. One tone per row.
+- **`count`**: the number of lights, **Decision:** from 3 to 12, 5 by default. Fewer than 3 does not read as movement. Past about 12, a row of small lights starts to read as a bar graph (that is `LevelMeter`), and each pass grows slow: 12 lights take 2.4 s a pass, so a burst (below) shows just one.
+- **`lit`**: whether the chase is on, false by default. Unlit, every light in the row is dark. The same word as `Led`, so "unlit" means the same thing.
+- **`tone`** and **`shape`**: as on `Led` (`on` and `round` by default), for every light of the row. One tone per row.
 - **`label`**: as on `Led`. With it, the row is one image named by the label; without it, the row is decorative.
 - **`continuous`**: as on `Led`.
 - **`className`**: merged last, on the row.
@@ -186,6 +190,10 @@ The tokens this spec needs, by role (names are suggestions that follow the styli
 - **Durations:** the blink cycle (about 1 s), the pulse cycle (about 2 s), the chase step (about 200 ms), and the burst limit (about 4 s), or a cycle count per mode derived from it. Whichever form, the token comment says that every burst stays under 5 s and every mode under three flashes a second, and a test guards those two limits if they are computed rather than written out.
 - **Easing:** a symmetric ease in and out for the pulse. The blink edges and the chase reuse the light-on and light-off durations and the ease-out easing.
 - **Pulse low point:** how much of the lit look remains at the bottom of a pulse (core strength and halo reach), as one token, chosen to keep the 3:1 against the unlit lens.
+
+**One PR.** This gap ships both halves together: the `activity` prop on `Led` and `LedChase`. Parity marks the item done as soon as `LedChase` exists, so the PR that closes the row MUST also include `Led`'s activity.
+
+**The LED spec.** This spec replaces two lines of [led.md](led.md) (its *Motion* decision "no blinking or pulsing mode" and its first *Out of scope* item). The PR that implements this gap updates those two lines to point here, so the two specs do not disagree once the feature exists.
 
 Visual tests run with reduced motion emulated and animations disabled, so their baselines show the steady states. The animated look is checked by hand in Storybook in both themes, and the PR says so.
 
