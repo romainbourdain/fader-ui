@@ -159,25 +159,27 @@ export const OnModules: Story = {
   ),
 };
 
-/** An invalid lever in a field, its label and message in the text role of the surface around it. */
-function InvalidLever({ label, message }: { label: string; message: string }) {
+/**
+ * A lever in an invalid field. On a module it has a plain label, so it takes the panel's text role;
+ * on glass it has a `Label`, which uses the chrome text roles.
+ */
+function InvalidLever({ label, onGlass = false }: { label: string; onGlass?: boolean }) {
   return (
-    <Field.Root invalid style={{ display: 'grid', gap: '0.5rem', justifyItems: 'center' }}>
-      <Field.Label style={item}>
+    <Field.Root invalid>
+      <Field.Label render={onGlass ? <Label /> : undefined} style={item}>
         <LeverSwitch checkedLegend="On" uncheckedLegend="Off" />
         {label}
       </Field.Label>
-      <Field.Error match style={{ margin: 0, fontSize: 'var(--fader-font-size-caption)' }}>
-        {message}
-      </Field.Error>
     </Field.Root>
   );
 }
 
 /**
- * Invalid on every module material and on glass (the canvas is the `Invalid` story): the collar's
- * two-tone danger edge, the pale line inside and the deep red outside, so one of the two stands out
- * from every surface: the deep red on cream, the accents and the light canvas, the pale line on ink.
+ * The collar's two-tone danger edge on every module material and on glass (the canvas is in the
+ * `Invalid` story, with the field's message). The pale line is inside and the deep red outside, so one
+ * of the two stands out from every surface: the deep red on cream, the accents and the light canvas
+ * and glass, the pale line on ink and the dark canvas and glass. This story shows the edge only: the
+ * field's danger icon and message belong to `Field`.
  */
 export const InvalidOnSurfaces: Story = {
   render: () => (
@@ -188,12 +190,12 @@ export const InvalidOnSurfaces: Story = {
             <Card.Title>{moduleTitles[tone]}</Card.Title>
           </Card.Header>
           <Card.Body style={row}>
-            <InvalidLever label="Arm" message="Arm to record." />
+            <InvalidLever label="Arm" />
           </Card.Body>
         </Card.Root>
       ))}
       <div style={glass}>
-        <InvalidLever label="Arm" message="Arm to record." />
+        <InvalidLever label="Arm" onGlass />
       </div>
     </div>
   ),
