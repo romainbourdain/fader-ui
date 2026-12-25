@@ -159,6 +159,46 @@ export const OnModules: Story = {
   ),
 };
 
+/** An invalid lever in a field, its label and message in the text role of the surface around it. */
+function InvalidLever({ label, message }: { label: string; message: string }) {
+  return (
+    <Field.Root invalid style={{ display: 'grid', gap: '0.5rem', justifyItems: 'center' }}>
+      <Field.Label style={item}>
+        <LeverSwitch checkedLegend="On" uncheckedLegend="Off" />
+        {label}
+      </Field.Label>
+      <Field.Error match style={{ margin: 0, fontSize: 'var(--fader-font-size-caption)' }}>
+        {message}
+      </Field.Error>
+    </Field.Root>
+  );
+}
+
+/**
+ * Invalid on every module material and on glass (the canvas is the `Invalid` story): the collar's
+ * two-tone danger edge, the pale line inside and the deep red outside, so one of the two stands out
+ * from every surface: the deep red on cream, the accents and the light canvas, the pale line on ink.
+ */
+export const InvalidOnSurfaces: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+      {(Object.keys(moduleTitles) as CardTone[]).map((tone) => (
+        <Card.Root key={tone} variant="module" tone={tone}>
+          <Card.Header>
+            <Card.Title>{moduleTitles[tone]}</Card.Title>
+          </Card.Header>
+          <Card.Body style={row}>
+            <InvalidLever label="Arm" message="Arm to record." />
+          </Card.Body>
+        </Card.Root>
+      ))}
+      <div style={glass}>
+        <InvalidLever label="Arm" message="Arm to record." />
+      </div>
+    </div>
+  ),
+};
+
 /** Directly on a glass surface: the collar is opaque, and the legends use the chrome text roles. */
 export const OnGlass: Story = {
   render: () => (
