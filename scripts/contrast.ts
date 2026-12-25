@@ -250,8 +250,11 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   return pairs;
 }
 
-/** The tones of an EmbossedLabel's tape. */
-const labelTapes = ['ink', 'teal', 'coral', 'orange', 'lilac'] as const;
+/** The tones of an EmbossedLabel's tape, read from the tokens, so a new tape is checked as soon as it has its colour. */
+const labelTapes = Object.keys(base).flatMap((name) => {
+  const tone = /^color-label-tape-(.+)$/.exec(name)?.[1];
+  return tone && tone !== 'sheen' && tone !== 'bottom-edge' ? [tone] : [];
+});
 
 export function contrastPairs(): Pair[] {
   const pairs: Pair[] = [];
@@ -272,7 +275,7 @@ export function contrastPairs(): Pair[] {
   // Embossed label: the letters are the same pale off-white on every tape, which is the same in both themes.
   // Measured at the tape's plain face and at its lightest point, under the sheen band; the relief lines do not count.
   for (const tone of labelTapes) {
-    const tape = parseColor(base[`color-label-tape-${tone}`]);
+    const tape = parseColor(base[`color-label-tape-${tone}` as keyof typeof base]);
     const lit = over(parseColor(base['color-label-tape-sheen']), tape);
     const letter = parseColor(base['color-label-letter']);
     const ratio = Math.min(contrast(letter, tape), contrast(letter, lit));

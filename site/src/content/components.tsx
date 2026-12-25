@@ -549,7 +549,7 @@ export const components: ComponentDoc[] = [
     hero: { id: 'embossed-label/tones', title: 'Tones' },
     usage: 'embossed-label/usage',
     examples: [
-      { id: 'embossed-label/on-module', title: 'On a module', description: 'It looks the same on every module, on glass and on the canvas: the pale edge line keeps the tape apart from dark surfaces, the deep tape from pale ones.' },
+      { id: 'embossed-label/on-module', title: 'On a module', description: 'As a module’s title and a tag in its footer. It looks the same on every module, on glass and on the canvas: the pale edge line keeps the tape apart from dark surfaces, the deep tape from pale ones.' },
       { id: 'embossed-label/in-text', title: 'In text', description: 'The letters sit on the text’s baseline, and the line that holds the label grows to fit the tape.' },
       { id: 'embossed-label/sizes', title: 'Sizes', description: 'It takes the font size of the text around it: set `font-size` on it or its parent to resize it.' },
       { id: 'embossed-label/wrapped', title: 'Wrapped', description: 'It is meant for a few words. In a narrow container the text wraps, and each line becomes its own piece of tape; it is never cut off.' },

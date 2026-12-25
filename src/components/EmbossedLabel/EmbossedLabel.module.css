@@ -3,7 +3,9 @@
    * The outer box: the text's line. Its line height is the tape's height plus a gap, so the line that
    * holds the label grows to fit the tape and its contact shadow, and two wrapped pieces of tape sit
    * apart. The tape's height comes from the font size (an estimate of the font's content box plus the
-   * tape's padding), never from the line height, so more line spacing only widens the gap.
+   * tape's padding), never from the line height, so more line spacing only widens the gap. The 1.2em
+   * estimate fits the library's system sans stack (1.12 to 1.19em); a taller consumer font makes a taller
+   * tape, which may then need a larger line height.
    */
   .root {
     --_tape: var(--fader-color-label-tape-ink);

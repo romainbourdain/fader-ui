@@ -659,13 +659,13 @@ export const light = {
   // function, so it follows the lever's outline; it tightens while the lever is pressed.
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%))',
   'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 35%))',
+  // The very short, tight contact shadow under a strip of label tape (embossed-label spec, *Depth*): it lies
+  // flat, so only its thinness shows.
+  'shadow-label-tape': '0 0.0625rem 0.0625rem rgb(40 30 20 / 35%)',
   // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
   // is the outline). Its spread is computed from the ring's tokens where the theme is declared, so
   // they move together when overridden there; an override of focus-gap or border-width-focus
   // further down the page must restate this token too.
-  // The very short, tight contact shadow under a strip of label tape (embossed-label spec, *Depth*): it lies
-  // flat, so only its thinness shows.
-  'shadow-label-tape': '0 0.0625rem 0.0625rem rgb(40 30 20 / 35%)',
   'shadow-focus-edge':
     '0 0 0 calc(var(--fader-focus-gap) + var(--fader-border-width-focus) + var(--fader-border-width-hairline)) var(--fader-color-focus-edge)',
 } as const satisfies ThemeTokens;
