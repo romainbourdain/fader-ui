@@ -53,7 +53,7 @@
       z-index: var(--fader-z-control-wall);
       border-radius: calc(var(--_radius) + var(--_gap) + 3 * var(--fader-border-width-hairline));
       background-color: currentcolor;
-      box-shadow: var(--fader-shadow-glow);
+      box-shadow: var(--fader-shadow-glow-pad);
       opacity: 0;
       transition: opacity var(--fader-duration-light-off) var(--fader-easing-out);
     }
@@ -218,8 +218,11 @@
     }
   }
 
-  /* Held or struck: most of the wall height down, also from the latched position. */
-  .root:is([data-held], [data-struck]):not([data-disabled]) {
+  /*
+   * Held or struck: most of the wall height down, also from the latched position. A repeat of a held
+   * Enter (`data-struck="repeat"`) relights the pad without taking it down again.
+   */
+  .root:is([data-held], [data-struck='']):not([data-disabled]) {
     --_press: calc(var(--_wall) * var(--fader-depth-press-travel));
 
     & .pad::before {
@@ -228,7 +231,7 @@
   }
 
   /* Going down is quick and plain; the springy easing-press only plays on the way back up. */
-  .root:is([data-held], [data-struck], [data-pressed]):not([data-disabled]) {
+  .root:is([data-held], [data-struck=''], [data-pressed]):not([data-disabled]) {
     & .pad,
     & .pad::before {
       transition-timing-function: var(--fader-easing-out);
@@ -264,7 +267,9 @@
     .pad,
     .pad::before,
     .light,
-    .legend {
+    .legend,
+    .root:is([data-held], [data-struck]):not([data-disabled]) .legend,
+    .root[data-mode='latching'][data-pressed] .legend {
       transition: none;
     }
   }

@@ -56,7 +56,7 @@ export function Pad(props: PadProps) {
     'data-mode': mode,
     'data-tone': tone,
     'data-held': strike.held ? '' : undefined,
-    'data-struck': strike.struck ? '' : undefined,
+    'data-struck': strike.struck === 'repeat' ? 'repeat' : strike.struck ? '' : undefined,
     className: className ? `${styles.root} ${className}` : styles.root,
     ...strike.handlers,
   };

@@ -101,16 +101,22 @@ export const Held: Story = {
   play: ({ canvasElement }) => holdPads(canvasElement),
 };
 
-/** Disabled: the pad fades and does not move or light when pressed. A latched pad keeps its light, dimmed. */
+/**
+ * Disabled: the pad fades and does not move or light when pressed (both pads here are pressed and
+ * held, and stay as they were). A latched pad keeps its light, dimmed.
+ */
 export const Disabled: Story = {
   render: () => (
     <div style={row}>
-      <Pad disabled>Kick</Pad>
-      <Pad mode="latching" disabled defaultPressed>
+      <Pad data-hold disabled>
+        Kick
+      </Pad>
+      <Pad data-hold mode="latching" disabled defaultPressed>
         Loop
       </Pad>
     </div>
   ),
+  play: ({ canvasElement }) => holdPads(canvasElement),
 };
 
 /** Without a legend, the pad needs an `aria-label`; a longer legend wraps inside the face. */

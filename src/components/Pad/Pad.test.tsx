@@ -92,6 +92,23 @@ describe('Pad', () => {
     expect(pad).not.toHaveAttribute('data-struck');
   });
 
+  // Invariant: a held Enter relights the pad on each key repeat without keeping it down; only its first
+  // press takes the pad down. Breaks if repeats strike like a first press (key repeat is faster than a
+  // strike, so the pad would stay down for as long as Enter is held).
+  it('relights on each repeat of a held Enter without taking the pad down again', () => {
+    render(<Pad>Kick</Pad>);
+    const pad = screen.getByRole('button');
+
+    fireEvent.keyDown(pad, { key: 'Enter' });
+    fireEvent.click(pad, { detail: 0 });
+    expect(pad).toHaveAttribute('data-struck', '');
+
+    act(() => vi.advanceTimersByTime(PRESS));
+    fireEvent.keyDown(pad, { key: 'Enter', repeat: true });
+    fireEvent.click(pad, { detail: 0 });
+    expect(pad).toHaveAttribute('data-struck', 'repeat');
+  });
+
   // Invariant: the activation that ends a hold does not strike, so the pad rises as soon as it is
   // released, by Space or by the pointer. Breaks if every click strikes, which keeps the pad down after release.
   it('rises at once when a hold ends in an activation', () => {

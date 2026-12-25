@@ -1151,14 +1151,15 @@ export const components: ComponentDoc[] = [
       {
         id: 'pad/on-module',
         title: 'On a module',
-        description: 'Its usual place. The dark rim separates the well from pale and accent panels, the pale edge line from ink. A lit pad tints the panel just round its well.',
+        description:
+          'Its usual place. The dark rim separates the well from pale and accent panels, the pale edge line from ink. A lit pad tints the panel just round its well: keep text at least three quarters of the font size away from the well, or the halo can take it below 4.5:1 (muted text on ink is the closest case).',
       },
       { id: 'pad/disabled', title: 'Disabled', description: 'A disabled pad fades and does not move or light when pressed; a latched one keeps its light, dimmed.' },
     ],
     accessibility: [
       <>
         Momentary, it is a plain button with no pressed state, even while held: its light is feedback. Latching, it is a toggle button with <code>aria-pressed</code>. <Kbd>Space</Kbd> holds it down and activates it on
-        release; <Kbd>Enter</Kbd> activates it at once (held, it repeats), with a short strike so every activation lights the pad.
+        release; <Kbd>Enter</Kbd> activates it at once with a short strike, so every activation lights the pad. A held Enter repeats: each repeat fires (or toggles) and relights the pad, which does not stay down.
       </>,
       'It activates on release, as every button does: a press that slides off the pad is cancelled, and the pad rises and goes dark.',
       'The legend is the accessible name; without one, pass an `aria-label`. Name what it does or plays (“Kick”, “Mute drums”), not its colour or position.',
@@ -1166,6 +1167,7 @@ export const components: ComponentDoc[] = [
       'Under reduced motion the face changes height without travel and the light goes out without the afterglow; a strike from Enter still shows the lit pad for the length of a press.',
     ],
     notes: [
+      'A momentary pad is built on Base UI’s Button and a latching pad on its Toggle; each forwards the rest of that part’s props.',
       'For an option on a panel, use `Keycap`; for an ordinary action, `Button`; for a setting, `Switch`.',
       'It does not fire on pointer down, does not measure velocity or pressure, and cannot be lit by the app without a strike. There is no grid of pads, no status or custom colour, and no icon on the face.',
     ],
