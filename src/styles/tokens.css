@@ -54,6 +54,10 @@
     --fader-label-tape-padding-inline: 0.55em;
     --fader-label-tape-gap: 0.35em;
     --fader-letter-spacing-label-tape: 0.06em;
+    --fader-rack-ear-inline-size: 1.5rem;
+    --fader-rack-screw-size: 0.625rem;
+    --fader-rack-narrow-inline-size: 20rem;
+    --fader-rack-module-min-inline-size: 12rem;
     --fader-avatar-size-sm: var(--fader-control-block-size-sm);
     --fader-avatar-size-md: var(--fader-control-block-size-md);
     --fader-avatar-size-lg: 4rem;
@@ -260,6 +264,10 @@
     --fader-color-chassis: #dad2bf;
     --fader-color-chassis-rim: #f6f1e6;
     --fader-color-well: #262321;
+    --fader-color-chassis-edge: rgb(255 255 255 / 70%);
+    --fader-color-engraved-dark: rgb(60 44 28 / 45%);
+    --fader-color-engraved-light: rgb(255 255 255 / 45%);
+    --fader-color-slot: #262321;
     --fader-color-well-edge: #b3aa98;
     --fader-color-cap-outline: #1b1917;
     --fader-color-display-glass: #0b0a09;
@@ -362,6 +370,7 @@
     --fader-shadow-raised-high-pressed: 0 0.25rem 0.5rem -0.25rem rgb(40 30 20 / 30%);
     --fader-shadow-raised-high-latched: 0 0.5rem 0.875rem -0.375rem rgb(40 30 20 / 32%), 0 0.0625rem 0.1875rem rgb(40 30 20 / 16%);
     --fader-shadow-panel: 0 0.375rem 0.75rem -0.25rem rgb(40 30 20 / 28%), 0 0.0625rem 0.125rem rgb(40 30 20 / 14%);
+    --fader-shadow-chassis-tray: inset 0 0.25rem 0.375rem -0.125rem rgb(40 30 20 / 32%), inset 0 -0.0625rem 0 rgb(255 255 255 / 60%);
     --fader-shadow-floating: 0 1.5rem 3rem -0.75rem rgb(40 30 20 / 28%);
     --fader-shadow-glow: inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent);
     --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%);
@@ -425,6 +434,10 @@
     --fader-color-chassis: #0b0a09;
     --fader-color-chassis-rim: #2a2724;
     --fader-color-well: #1b1917;
+    --fader-color-chassis-edge: rgb(255 248 235 / 9%);
+    --fader-color-engraved-dark: rgb(0 0 0 / 70%);
+    --fader-color-engraved-light: rgb(255 248 235 / 8%);
+    --fader-color-slot: #1b1917;
     --fader-color-well-edge: #b3aa98;
     --fader-color-cap-outline: #1b1917;
     --fader-color-display-glass: #0b0a09;
@@ -527,6 +540,7 @@
     --fader-shadow-raised-high-pressed: 0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%);
     --fader-shadow-raised-high-latched: 0 0.5rem 1rem -0.375rem rgb(0 0 0 / 65%), 0 0.0625rem 0.1875rem rgb(0 0 0 / 45%);
     --fader-shadow-panel: 0 0.375rem 0.875rem -0.25rem rgb(0 0 0 / 60%), 0 0.0625rem 0.125rem rgb(0 0 0 / 40%);
+    --fader-shadow-chassis-tray: inset 0 0.25rem 0.375rem -0.125rem rgb(0 0 0 / 70%), inset 0 -0.0625rem 0 rgb(255 248 235 / 7%);
     --fader-shadow-floating: 0 1.5rem 3rem -0.75rem rgb(0 0 0 / 65%);
     --fader-shadow-glow: inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent);
     --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%);
@@ -591,6 +605,10 @@
       --fader-color-chassis: #0b0a09;
       --fader-color-chassis-rim: #2a2724;
       --fader-color-well: #1b1917;
+      --fader-color-chassis-edge: rgb(255 248 235 / 9%);
+      --fader-color-engraved-dark: rgb(0 0 0 / 70%);
+      --fader-color-engraved-light: rgb(255 248 235 / 8%);
+      --fader-color-slot: #1b1917;
       --fader-color-well-edge: #b3aa98;
       --fader-color-cap-outline: #1b1917;
       --fader-color-display-glass: #0b0a09;
@@ -693,6 +711,7 @@
       --fader-shadow-raised-high-pressed: 0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%);
       --fader-shadow-raised-high-latched: 0 0.5rem 1rem -0.375rem rgb(0 0 0 / 65%), 0 0.0625rem 0.1875rem rgb(0 0 0 / 45%);
       --fader-shadow-panel: 0 0.375rem 0.875rem -0.25rem rgb(0 0 0 / 60%), 0 0.0625rem 0.125rem rgb(0 0 0 / 40%);
+      --fader-shadow-chassis-tray: inset 0 0.25rem 0.375rem -0.125rem rgb(0 0 0 / 70%), inset 0 -0.0625rem 0 rgb(255 248 235 / 7%);
       --fader-shadow-floating: 0 1.5rem 3rem -0.75rem rgb(0 0 0 / 65%);
       --fader-shadow-glow: inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent);
       --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%);

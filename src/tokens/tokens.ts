@@ -173,6 +173,13 @@ export const base = {
   'label-tape-padding-inline': '0.55em',
   'label-tape-gap': '0.35em',
   'letter-spacing-label-tape': '0.06em',
+  // Rack (rack spec, *Visual description* and *Narrow widths*): an ear is about 1.5x body text wide, a
+  // screw head about 0.6x across. Under the narrow width (about 20x body text, the rack's own width) the
+  // ears and their screws are left out. A module in a Rack.Row never gets narrower than about 12x body text.
+  'rack-ear-inline-size': '1.5rem',
+  'rack-screw-size': '0.625rem',
+  'rack-narrow-inline-size': '20rem',
+  'rack-module-min-inline-size': '12rem',
   // Avatar (visual-language *Catalogue mapping*: a round inset): small and medium follow the small and
   // medium control heights, so an avatar lines up in a row of buttons; large is for a profile header.
   'avatar-size-sm': 'var(--fader-control-block-size-sm)',
@@ -577,6 +584,14 @@ export const light = {
   'color-chassis': palette.cream250,
   'color-chassis-rim': palette.cream100,
   'color-well': palette.ink700,
+  // The rails and ears of a rack (rack spec): flush chassis, lit by a faint lighter top edge.
+  'color-chassis-edge': 'rgb(255 255 255 / 70%)',
+  // An engraved line on flush chassis or a module face (visual-language *Flush*): a dark line with a
+  // faint light line beside it. Translucent, so it reads on any surface; decorative, so no contrast pair.
+  'color-engraved-dark': 'rgb(60 44 28 / 45%)',
+  'color-engraved-light': 'rgb(255 255 255 / 45%)',
+  // The dark interior of a screw's slot in a rack ear, like a well interior (rack spec, *Screws*).
+  'color-slot': palette.ink700,
   // Pale line around wells, tracks and sockets: 3:1 against dark faces (ink, dark glass).
   'color-well-edge': palette.stone400,
   // The thin dark outline of a fader cap or slider thumb (cream in both themes): 3:1 against pale surfaces.
@@ -727,6 +742,9 @@ export const light = {
   'shadow-raised-high-pressed': '0 0.25rem 0.5rem -0.25rem rgb(40 30 20 / 30%)',
   'shadow-raised-high-latched': '0 0.5rem 0.875rem -0.375rem rgb(40 30 20 / 32%), 0 0.0625rem 0.1875rem rgb(40 30 20 / 16%)',
   'shadow-panel': '0 0.375rem 0.75rem -0.25rem rgb(40 30 20 / 28%), 0 0.0625rem 0.125rem rgb(40 30 20 / 14%)',
+  // A rack's tray, a shallow recess in the chassis (rack spec, *Tray*): a soft shadow under its top inner
+  // edge and a faint highlight on its bottom lip.
+  'shadow-chassis-tray': 'inset 0 0.25rem 0.375rem -0.125rem rgb(40 30 20 / 32%), inset 0 -0.0625rem 0 rgb(255 255 255 / 60%)',
   'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(40 30 20 / 28%)',
   // The halo of a lit element, in its own colour: set `color` to the light, then use this shadow.
   // It starts with an empty inset so it lines up with shadow-lens and the halo fades, not snaps.
@@ -785,6 +803,10 @@ export const dark = {
   'color-chassis': palette.ink950,
   'color-chassis-rim': '#2a2724',
   'color-well': palette.ink800,
+  'color-chassis-edge': 'rgb(255 248 235 / 9%)',
+  'color-engraved-dark': 'rgb(0 0 0 / 70%)',
+  'color-engraved-light': 'rgb(255 248 235 / 8%)',
+  'color-slot': palette.ink800,
   'color-well-edge': palette.stone400,
   // The thin dark outline of a fader cap or slider thumb (cream in both themes): 3:1 against pale surfaces.
   'color-cap-outline': palette.ink800,
@@ -911,6 +933,7 @@ export const dark = {
   'shadow-raised-high-pressed': '0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%)',
   'shadow-raised-high-latched': '0 0.5rem 1rem -0.375rem rgb(0 0 0 / 65%), 0 0.0625rem 0.1875rem rgb(0 0 0 / 45%)',
   'shadow-panel': '0 0.375rem 0.875rem -0.25rem rgb(0 0 0 / 60%), 0 0.0625rem 0.125rem rgb(0 0 0 / 40%)',
+  'shadow-chassis-tray': 'inset 0 0.25rem 0.375rem -0.125rem rgb(0 0 0 / 70%), inset 0 -0.0625rem 0 rgb(255 248 235 / 7%)',
   'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(0 0 0 / 65%)',
   'shadow-glow':
     'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',

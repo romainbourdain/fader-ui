@@ -1,0 +1,187 @@
+@layer fader.components {
+  /*
+   * The frame (rack spec, *Geometry*): rails of even thickness (one gutter) round the tray, and an ear
+   * against each side rail. The tray's radius is the panel radius plus its padding, so it is
+   * concentric with the modules; the frame's outer radius is the tray's plus the rail. The whole
+   * silhouette is one rounded rectangle: the ears' outer corners take the frame's radius.
+   *
+   * The root is a size container, so the ears can drop out below the narrow width, measured on the
+   * rack itself and not on the viewport.
+   */
+  .root {
+    --_rail: var(--fader-gutter);
+    --_pad: var(--fader-gutter);
+    --_tray-radius: calc(var(--fader-radius-panel) + var(--_pad));
+    --_frame-radius: calc(var(--_tray-radius) + var(--_rail));
+
+    /* A screw head, and the oval slot it sits in: about twice as wide as the screw. */
+    --_screw: var(--fader-rack-screw-size);
+    --_slot-inline: calc(var(--_screw) * 1.8);
+    --_slot-block: calc(var(--_screw) * 1.25);
+
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    box-sizing: border-box;
+
+    /*
+     * The ears' seams and slots stop at the rounded silhouette. Nothing else reaches the edge: the
+     * modules sit a rail and a gutter inside it, with their shadows and focus rings.
+     */
+    overflow: clip;
+
+    /* Flush chassis, lit by a faint lighter top edge. */
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-chassis-edge);
+    border-radius: var(--_frame-radius);
+    background-color: var(--fader-color-chassis);
+  }
+
+  /*
+   * The tray, a shade darker than the canvas, edged with the chassis rim and a little recessed. Its
+   * padding equals the gutter (counted from its outer edge), so every module sits the same distance
+   * from its neighbours and from the tray's edge.
+   */
+  .tray {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fader-gutter);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: var(--_rail);
+    padding: calc(var(--_pad) - var(--fader-border-width-hairline));
+    border: var(--fader-border-width-hairline) solid var(--fader-color-chassis-rim);
+    border-radius: var(--_tray-radius);
+    background-color: var(--fader-color-chassis);
+    box-shadow: var(--fader-shadow-chassis-tray);
+  }
+
+  /*
+   * An ear: chassis like the rails (the frame's background shows through), the full height of the
+   * frame, with a screw near its top and one near its bottom. Below the narrow width (the rack's own
+   * width, the root's container) it is zero wide, so it and its screws are left out and the rails
+   * close round the tray. A container query condition cannot read a token, so the width is clamped
+   * from the token instead: the full ear above the threshold, none below it.
+   */
+  .ear {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    inline-size: clamp(0rem, (100cqi - var(--fader-rack-narrow-inline-size)) * 1000, var(--fader-rack-ear-inline-size));
+
+    /* Each screw's centre sits a little inside the frame's corner radius, clear of the rounded edge. */
+    padding-block: calc(var(--_frame-radius) * 0.85 - var(--_slot-block) / 2);
+    overflow: hidden;
+
+    /* The engraved seam between the ear and its rail: a dark line with a faint light line beside it. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      box-sizing: border-box;
+      inline-size: calc(2 * var(--fader-border-width-hairline));
+      border-inline: var(--fader-border-width-hairline) solid var(--fader-color-engraved-dark);
+    }
+
+    &[data-side='start'] {
+      grid-column: 1;
+
+      &::after {
+        inset-inline-end: 0;
+        border-inline-end-color: var(--fader-color-engraved-light);
+      }
+    }
+
+    &[data-side='end'] {
+      grid-column: 3;
+
+      &::after {
+        inset-inline-start: 0;
+        border-inline-start-color: var(--fader-color-engraved-light);
+      }
+    }
+  }
+
+  /* The oval slot cut into the ear: a little recessed, dark inside. */
+  .slot {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_slot-inline);
+    block-size: var(--_slot-block);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-slot);
+    box-shadow: var(--fader-shadow-sunken);
+  }
+
+  /*
+   * A domed screw head in the knob's aluminium: a soft highlight towards the top, a short shadow below,
+   * and a single slot across, turned to the screw's own fixed angle (--_turn, set by the component).
+   */
+  .screw {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: var(--_screw);
+    block-size: var(--_screw);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-aluminium-rim);
+    border-radius: var(--fader-radius-pill);
+    background-color: var(--fader-color-aluminium-face);
+    background-image:
+      radial-gradient(circle at 50% 25%, var(--fader-color-aluminium-highlight), transparent 60%),
+      linear-gradient(180deg, var(--fader-color-aluminium-face-top), var(--fader-color-aluminium-face));
+    box-shadow: var(--fader-shadow-raised-low);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 12%;
+      inset-block-start: 50%;
+      block-size: max(var(--fader-border-width-hairline), calc(var(--_screw) * 0.15));
+      border-radius: var(--fader-radius-pill);
+      background-color: var(--fader-color-slot);
+      translate: 0 -50%;
+      rotate: var(--_turn);
+    }
+  }
+
+  /*
+   * A shelf of modules side by side. Each child gets an equal share of the width, never less than the
+   * module minimum before the row wraps (a lone module on a line narrower than that still shrinks, so
+   * nothing is cut off). The child rule has no specificity, so a component with a width of its own
+   * (ChannelStrip) or a consumer's class opts out with `flex: none`. Children stretch to the tallest
+   * module of their line, so footers line up. Order is never changed.
+   */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fader-gutter);
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
+  :where(.row) > * {
+    flex: 1 1 var(--fader-rack-module-min-inline-size);
+  }
+
+  /*
+   * Forced colours: the shading, the seam, the slots and the screws are not drawn. The frame keeps one
+   * system-colour border round its silhouette and the tray one round its edge (rack spec).
+   */
+  @media (forced-colors: active) {
+    .root {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+    }
+
+    .tray {
+      border-color: var(--fader-color-forced-canvas-text);
+    }
+
+    .ear::after,
+    .slot {
+      display: none;
+    }
+  }
+}
