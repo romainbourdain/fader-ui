@@ -716,8 +716,11 @@ export const light = {
   'drop-shadow-glow-tube': 'drop-shadow(0 0 0.025em currentcolor) drop-shadow(0 0 0.07em color-mix(in srgb, currentcolor 55%, transparent))',
   // A pad's halo (pad spec, *Light*): shadow-glow in em, so it scales with the pad (sized from its font
   // size) and stays within about a quarter of the face beyond the well at every size.
+  // A pad's halo (pad spec, *Light*): shadow-glow's halo in em, so it scales with the pad (sized from its
+  // font size) and stays within about a quarter of the face beyond the well at every size. The halo fades
+  // by opacity, so it needs no leading empty layer to line up with another shadow.
   'shadow-glow-pad':
-    'inset 0 0 0 transparent, 0 0 0.25em currentcolor, 0 0 0.75em color-mix(in srgb, currentcolor 55%, transparent)',
+    '0 0 0.25em currentcolor, 0 0 0.75em color-mix(in srgb, currentcolor 55%, transparent)',
   // The short shadow of a lever switch's lever, straight down (lever-switch spec, *Depth*). A filter
   // function, so it follows the lever's outline; it tightens while the lever is pressed.
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%))',
@@ -879,7 +882,7 @@ export const dark = {
   'shadow-tube-glass-lit': 'inset 0 0 0.3em var(--fader-color-tube-glass-tint)',
   'drop-shadow-glow-tube': 'drop-shadow(0 0 0.03em currentcolor) drop-shadow(0 0 0.08em color-mix(in srgb, currentcolor 70%, transparent))',
   'shadow-glow-pad':
-    'inset 0 0 0 transparent, 0 0 0.25em currentcolor, 0 0 0.875em color-mix(in srgb, currentcolor 65%, transparent)',
+    '0 0 0.25em currentcolor, 0 0 0.875em color-mix(in srgb, currentcolor 65%, transparent)',
   'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%))',
   'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%))',
   // A little deeper than in the light theme.

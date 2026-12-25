@@ -353,7 +353,7 @@
     --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.25em color-mix(in srgb, currentcolor 35%, transparent);
     --fader-shadow-tube-glass-lit: inset 0 0 0.3em var(--fader-color-tube-glass-tint);
     --fader-drop-shadow-glow-tube: drop-shadow(0 0 0.025em currentcolor) drop-shadow(0 0 0.07em color-mix(in srgb, currentcolor 55%, transparent));
-    --fader-shadow-glow-pad: inset 0 0 0 transparent, 0 0 0.25em currentcolor, 0 0 0.75em color-mix(in srgb, currentcolor 55%, transparent);
+    --fader-shadow-glow-pad: 0 0 0.25em currentcolor, 0 0 0.75em color-mix(in srgb, currentcolor 55%, transparent);
     --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%));
     --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 35%));
     --fader-shadow-label-tape: 0 0.0625rem 0.0625rem rgb(40 30 20 / 35%);
@@ -511,7 +511,7 @@
     --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent);
     --fader-shadow-tube-glass-lit: inset 0 0 0.3em var(--fader-color-tube-glass-tint);
     --fader-drop-shadow-glow-tube: drop-shadow(0 0 0.03em currentcolor) drop-shadow(0 0 0.08em color-mix(in srgb, currentcolor 70%, transparent));
-    --fader-shadow-glow-pad: inset 0 0 0 transparent, 0 0 0.25em currentcolor, 0 0 0.875em color-mix(in srgb, currentcolor 65%, transparent);
+    --fader-shadow-glow-pad: 0 0 0.25em currentcolor, 0 0 0.875em color-mix(in srgb, currentcolor 65%, transparent);
     --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%));
     --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%));
     --fader-shadow-label-tape: 0 0.0625rem 0.125rem rgb(0 0 0 / 65%);
@@ -670,7 +670,7 @@
       --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent);
       --fader-shadow-tube-glass-lit: inset 0 0 0.3em var(--fader-color-tube-glass-tint);
       --fader-drop-shadow-glow-tube: drop-shadow(0 0 0.03em currentcolor) drop-shadow(0 0 0.08em color-mix(in srgb, currentcolor 70%, transparent));
-      --fader-shadow-glow-pad: inset 0 0 0 transparent, 0 0 0.25em currentcolor, 0 0 0.875em color-mix(in srgb, currentcolor 65%, transparent);
+      --fader-shadow-glow-pad: 0 0 0.25em currentcolor, 0 0 0.875em color-mix(in srgb, currentcolor 65%, transparent);
       --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%));
       --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%));
       --fader-shadow-label-tape: 0 0.0625rem 0.125rem rgb(0 0 0 / 65%);

@@ -68,7 +68,11 @@ export function Pad(props: PadProps) {
           <span className={styles.light} />
         </span>
       </span>
-      {children != null && children !== false ? <span className={styles.legend}>{children}</span> : null}
+      {children != null && children !== false ? (
+        <span className={styles.legend}>
+          <span className={styles.legendText}>{children}</span>
+        </span>
+      ) : null}
     </>
   );
 

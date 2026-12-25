@@ -1164,6 +1164,7 @@ export const components: ComponentDoc[] = [
       'It activates on release, as every button does: a press that slides off the pad is cancelled, and the pad rises and goes dark.',
       'The legend is the accessible name; without one, pass an `aria-label`. Name what it does or plays (“Kick”, “Mute drums”), not its colour or position.',
       'A latched pad sits lower and is lit, and lit and unlit differ by brightness, so the state is not carried by colour. In forced colours, a lit pad is filled with the system highlight colour.',
+      'A lit pad’s halo tints the surface round its well: keep text at least three quarters of the font size away from the well, so it stays at 4.5:1.',
       'Under reduced motion the face changes height without travel and the light goes out without the afterglow; a strike from Enter still shows the lit pad for the length of a press.',
     ],
     notes: [

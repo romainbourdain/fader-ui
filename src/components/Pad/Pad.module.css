@@ -174,15 +174,23 @@
     inset-inline-start: calc(var(--fader-border-width-hairline) + var(--_gap) + var(--_face) / 10);
     max-inline-size: calc(var(--_face) * 0.8);
     color: var(--fader-color-ink-text);
-    font-size: var(--fader-pad-legend-font-size);
-    font-weight: var(--fader-font-weight-legend);
-    line-height: 1.1;
     text-align: start;
     overflow-wrap: anywhere;
     transform: translateY(var(--_press));
     transition:
       transform var(--fader-duration-press) var(--fader-easing-press),
       color calc(var(--fader-duration-light-off) * var(--_swap)) var(--fader-easing-swap);
+  }
+
+  /*
+   * The legend's text, at caption size. Its own element, so that the sizes above, in em through
+   * `--_face`, resolve at the pad's font size and not at the legend's.
+   */
+  .legendText {
+    display: block;
+    font-size: var(--fader-pad-legend-font-size);
+    font-weight: var(--fader-font-weight-legend);
+    line-height: 1.1;
   }
 }
 
