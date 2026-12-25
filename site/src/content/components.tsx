@@ -1688,4 +1688,44 @@ export const components: ComponentDoc[] = [
       'There are no detached triggers (`createHandle`), popup moving between triggers or cursor-tracking styles.',
     ],
   },
+  {
+    slug: 'tube-digits',
+    name: 'TubeDigits',
+    folder: 'TubeDigits',
+    description: 'Numerals that glow inside clear glass tubes, one tube per digit, standing in a dark well inside an ink bezel: for a counter, a score, a frequency or a time that is the centrepiece of a module. It only displays; your app formats the value and changes it.',
+    hero: { id: 'tube-digits/default', title: 'Default' },
+    usage: 'tube-digits/usage',
+    examples: [
+      {
+        id: 'tube-digits/characters',
+        title: 'Characters',
+        description: 'Digits, `-` and space (an unlit tube) take a tube each. `.` lights the decimal dot of the tube before it, and `:` puts two dots between groups. Keep the length fixed (`"0042"`, not `"42"`) so the display keeps its size. `valueText` says what the number means.',
+      },
+      {
+        id: 'tube-digits/sizes',
+        title: 'Sizes',
+        description: 'Set `font-size` on the display: the tubes, the well and the bezel scale together. The default is 2.5rem. From a font size of 45 CSS px, a fine mesh shows behind each numeral.',
+        stack: true,
+      },
+      {
+        id: 'tube-digits/changing',
+        title: 'Changing value',
+        description: 'Only the tubes whose numeral changes cross-fade: the old numeral fades out a little slower than the new one fades in, so the tube is never dark between two digits. A change during a fade goes straight to the latest numeral. `fade={false}` changes numerals at once. This score is announced politely once it has been steady for a second.',
+      },
+      { id: 'tube-digits/on-module', title: 'On a module', description: 'Under the card’s title, which names it through `aria-labelledby`, with a status at the top right and the unit below. The bezel makes it an object on glass and on every module tone.' },
+    ],
+    accessibility: [
+      'It is not focusable and takes no input. The root is a `group` (or pass `role="timer"` for elapsed or remaining time), named by `label` or `aria-labelledby`; the types require one of them.',
+      'The tubes are hidden from assistive technology. The value as drawn (or `valueText`) is in the page once, as text that is always current.',
+      'By default nothing is announced, so a clock never speaks on its own. `announce="polite"` is for counters whose changes matter: a change is announced once it has been steady for a second, and a value that keeps changing at most once every five seconds, with its latest value.',
+      'The numerals are drawn, so users cannot resize or restyle them (an image of text): keep to short numeric readouts, and show a long or essential reading as real text too.',
+      'Under reduced motion, and with `fade={false}`, numerals change at once. On a large display updated fast, changes are held to about three a second, so the glow never flashes (WCAG 2.3.1); the text stays current.',
+      'A display that updates by itself for more than five seconds, such as a clock with seconds or a running counter, is moving content (WCAG 2.2.2): give users a way to pause or hide it.',
+    ],
+    notes: [
+      'It never reads the clock or runs a timer, and never pads, rounds or localises: leading zeros, the decimal separator and the unit are yours. Put a unit beside the display, not in the value.',
+      'A `.` with no tube before it (write `"0.5"`, not `".5"`), a second `.` on the same tube, and any other character show as an unlit tube, are read as a space, and log a warning in development.',
+      'The numerals run left to right in a right-to-left page too; the display itself takes its place from the container. There is one glow colour and no size prop, and the glow never flickers.',
+    ],
+  },
 ];

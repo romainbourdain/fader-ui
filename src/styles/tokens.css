@@ -191,6 +191,9 @@
     --fader-color-label-letter-highlight: rgb(255 255 255 / 30%);
     --fader-color-label-letter-shadow: rgb(0 0 0 / 60%);
     --fader-text-shadow-label-relief: 0 calc(-1 * max(var(--fader-border-width-hairline), 0.04em)) 0 var(--fader-color-label-letter-highlight), 0 max(var(--fader-border-width-hairline), 0.05em) 0 var(--fader-color-label-letter-shadow);
+    --fader-tube-digits-font-size: 2.5rem;
+    --fader-tube-digits-stroke-min: 0.0938rem;
+    --fader-tube-digits-dot-min: 0.1875rem;
     --fader-color-cap-dish: rgb(90 70 40 / 24%);
   }
 
@@ -249,6 +252,14 @@
     --fader-color-display-cell: #1e1c1a;
     --fader-color-display-reflection: rgb(255 255 255 / 6%);
     --fader-color-scrim: rgb(38 32 26 / 40%);
+    --fader-color-clear-glass-edge: rgb(255 248 235 / 14%);
+    --fader-color-clear-glass-rim: rgb(255 248 235 / 34%);
+    --fader-color-clear-glass-highlight: rgb(255 255 255 / 20%);
+    --fader-color-tube-socket: #1b1917;
+    --fader-color-tube-socket-rim: rgb(255 248 235 / 26%);
+    --fader-color-tube-mesh: rgb(255 240 220 / 9%);
+    --fader-color-tube-glass-tint: rgb(255 157 92 / 14%);
+    --fader-color-light-pixel-orange-core: #ffedd6;
     --fader-color-text: #1b1917;
     --fader-color-text-muted: #4f4a44;
     --fader-color-text-muted-current: var(--fader-color-text-muted);
@@ -334,6 +345,8 @@
     --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%);
     --fader-shadow-glow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 50%), 0 0 0.25rem currentcolor, 0 0 0.75rem color-mix(in srgb, currentcolor 55%, transparent);
     --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.25em color-mix(in srgb, currentcolor 35%, transparent);
+    --fader-shadow-tube-glass-lit: inset 0 0 0.3em var(--fader-color-tube-glass-tint);
+    --fader-drop-shadow-glow-tube: drop-shadow(0 0 0.025em currentcolor) drop-shadow(0 0 0.07em color-mix(in srgb, currentcolor 55%, transparent));
     --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%));
     --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 35%));
     --fader-shadow-label-tape: 0 0.0625rem 0.0625rem rgb(40 30 20 / 35%);
@@ -395,6 +408,14 @@
     --fader-color-display-cell: #1e1c1a;
     --fader-color-display-reflection: rgb(255 255 255 / 6%);
     --fader-color-scrim: rgb(0 0 0 / 55%);
+    --fader-color-clear-glass-edge: rgb(255 248 235 / 12%);
+    --fader-color-clear-glass-rim: rgb(255 248 235 / 30%);
+    --fader-color-clear-glass-highlight: rgb(255 255 255 / 16%);
+    --fader-color-tube-socket: #1b1917;
+    --fader-color-tube-socket-rim: rgb(255 248 235 / 22%);
+    --fader-color-tube-mesh: rgb(255 240 220 / 9%);
+    --fader-color-tube-glass-tint: rgb(255 157 92 / 20%);
+    --fader-color-light-pixel-orange-core: #ffedd6;
     --fader-color-text: #f6f1e6;
     --fader-color-text-muted: #c2baa9;
     --fader-color-text-muted-current: var(--fader-color-text-muted);
@@ -480,6 +501,8 @@
     --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%);
     --fader-shadow-glow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent);
     --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent);
+    --fader-shadow-tube-glass-lit: inset 0 0 0.3em var(--fader-color-tube-glass-tint);
+    --fader-drop-shadow-glow-tube: drop-shadow(0 0 0.03em currentcolor) drop-shadow(0 0 0.08em color-mix(in srgb, currentcolor 70%, transparent));
     --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%));
     --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%));
     --fader-shadow-label-tape: 0 0.0625rem 0.125rem rgb(0 0 0 / 65%);
@@ -542,6 +565,14 @@
       --fader-color-display-cell: #1e1c1a;
       --fader-color-display-reflection: rgb(255 255 255 / 6%);
       --fader-color-scrim: rgb(0 0 0 / 55%);
+      --fader-color-clear-glass-edge: rgb(255 248 235 / 12%);
+      --fader-color-clear-glass-rim: rgb(255 248 235 / 30%);
+      --fader-color-clear-glass-highlight: rgb(255 255 255 / 16%);
+      --fader-color-tube-socket: #1b1917;
+      --fader-color-tube-socket-rim: rgb(255 248 235 / 22%);
+      --fader-color-tube-mesh: rgb(255 240 220 / 9%);
+      --fader-color-tube-glass-tint: rgb(255 157 92 / 20%);
+      --fader-color-light-pixel-orange-core: #ffedd6;
       --fader-color-text: #f6f1e6;
       --fader-color-text-muted: #c2baa9;
       --fader-color-text-muted-current: var(--fader-color-text-muted);
@@ -627,6 +658,8 @@
       --fader-shadow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%);
       --fader-shadow-glow-lens: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent);
       --fader-shadow-glow-pixel: 0 0 0.5em currentcolor, 0 0 1.5em color-mix(in srgb, currentcolor 50%, transparent);
+      --fader-shadow-tube-glass-lit: inset 0 0 0.3em var(--fader-color-tube-glass-tint);
+      --fader-drop-shadow-glow-tube: drop-shadow(0 0 0.03em currentcolor) drop-shadow(0 0 0.08em color-mix(in srgb, currentcolor 70%, transparent));
       --fader-drop-shadow-lever: drop-shadow(0 0.125rem 0.0625rem rgb(0 0 0 / 65%));
       --fader-drop-shadow-lever-pressed: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 55%));
       --fader-shadow-label-tape: 0 0.0625rem 0.125rem rgb(0 0 0 / 65%);
