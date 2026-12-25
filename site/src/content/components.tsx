@@ -1132,6 +1132,45 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'pad',
+    name: 'Pad',
+    folder: 'Pad',
+    base: { name: 'Toggle', slug: 'toggle' },
+    description: 'A square backlit pad that lights from within when it is struck, like a pad on a sampler: momentary, it fires on each strike and its light dies away; latching, it stays lit while on.',
+    hero: { id: 'pad/states', title: 'States' },
+    usage: 'pad/usage',
+    examples: [
+      {
+        id: 'pad/latching',
+        title: 'Latching',
+        description: '`mode="latching"` makes it an on/off button that sits lower and stays lit while on. Use `pressed` with `onPressedChange`, or `defaultPressed`.',
+      },
+      { id: 'pad/tones', title: 'Tones', description: '`tone` picks the light: the warm `on` light (default), `orange` or `lilac`. Unlit, every pad is the same dark face.' },
+      { id: 'pad/no-legend', title: 'Without a legend', description: 'A pad with no legend needs an `aria-label` that says what it does or plays.' },
+      { id: 'pad/sizes', title: 'Sizes', description: 'It is sized from the surrounding text: set `font-size` to resize it. The face is four times the font size, and never under 24 px.' },
+      {
+        id: 'pad/on-module',
+        title: 'On a module',
+        description: 'Its usual place. The dark rim separates the well from pale and accent panels, the pale edge line from ink. A lit pad tints the panel just round its well.',
+      },
+      { id: 'pad/disabled', title: 'Disabled', description: 'A disabled pad fades and does not move or light when pressed; a latched one keeps its light, dimmed.' },
+    ],
+    accessibility: [
+      <>
+        Momentary, it is a plain button with no pressed state, even while held: its light is feedback. Latching, it is a toggle button with <code>aria-pressed</code>. <Kbd>Space</Kbd> holds it down and activates it on
+        release; <Kbd>Enter</Kbd> activates it at once (held, it repeats), with a short strike so every activation lights the pad.
+      </>,
+      'It activates on release, as every button does: a press that slides off the pad is cancelled, and the pad rises and goes dark.',
+      'The legend is the accessible name; without one, pass an `aria-label`. Name what it does or plays (“Kick”, “Mute drums”), not its colour or position.',
+      'A latched pad sits lower and is lit, and lit and unlit differ by brightness, so the state is not carried by colour. In forced colours, a lit pad is filled with the system highlight colour.',
+      'Under reduced motion the face changes height without travel and the light goes out without the afterglow; a strike from Enter still shows the lit pad for the length of a press.',
+    ],
+    notes: [
+      'For an option on a panel, use `Keycap`; for an ordinary action, `Button`; for a setting, `Switch`.',
+      'It does not fire on pointer down, does not measure velocity or pressure, and cannot be lit by the app without a strike. There is no grid of pads, no status or custom colour, and no icon on the face.',
+    ],
+  },
+  {
     slug: 'popover',
     name: 'Popover',
     folder: 'Popover',

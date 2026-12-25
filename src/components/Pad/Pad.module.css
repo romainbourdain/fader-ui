@@ -1,0 +1,317 @@
+@layer fader.components {
+  /*
+   * The root is the well's whole box: the hit area, and the element the focus ring goes round (its own
+   * box-shadow stays free for the ring's edge tone). Its `color` is the light, which the halo and the
+   * glow round the face take through currentcolor. It isolates, so the halo paints above its box-shadow.
+   */
+  .root {
+    /* Sizes: the face (from the surrounding text, never under 24 px), and a twelfth of it for the well's gap and the wall. */
+    --_face: max(var(--fader-pad-face-min-size), var(--fader-pad-face-size));
+    --_gap: calc(var(--_face) / 12);
+    --_wall: calc(var(--_face) / 12);
+
+    /*
+     * The face's corners: the key radius at the default size (1.125rem on a 4rem face, 9 / 32), scaled
+     * with the pad, so a pad resized by its font size keeps its shape and never reads as a circle.
+     */
+    --_radius: calc(var(--_face) * 9 / 32);
+    --_press: 0rem;
+
+    /* The light colour (`tone`), and when the legend turns back to cream during the afterglow (see .legend). */
+    --_light: var(--fader-color-light-on);
+    --_swap: 0.36;
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--_radius) + var(--_gap) + var(--fader-border-width-hairline));
+    background: none;
+    box-shadow: none;
+    color: var(--_light);
+    font-family: var(--fader-font-family-sans);
+    font-size: inherit;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /*
+     * The halo: a short glow the lit pad casts on the surface just outside the well (behind the well,
+     * above the root's own box-shadow, outside the well's clip). It starts with a thin ring of the full
+     * light right outside the well's edge line, so the edges always lie against the light, never against
+     * a half-tinted surface that neither of them would stand out from. It fades with the afterglow.
+     */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(-2 * var(--fader-border-width-hairline));
+      z-index: var(--fader-z-control-wall);
+      border-radius: calc(var(--_radius) + var(--_gap) + 3 * var(--fader-border-width-hairline));
+      background-color: currentcolor;
+      box-shadow: var(--fader-shadow-glow);
+      opacity: 0;
+      transition: opacity var(--fader-duration-light-off) var(--fader-easing-out);
+    }
+
+    &[data-tone='orange'] {
+      --_light: var(--fader-color-light-pixel-orange);
+      --_swap: 0.21;
+    }
+
+    &[data-tone='lilac'] {
+      --_light: var(--fader-color-light-pixel-lilac);
+      --_swap: 0.29;
+    }
+  }
+
+  /*
+   * The well: a square recess with the dark well interior, a gap of a twelfth of the face all round,
+   * and the Led socket's two edges: a dark rim (border) for pale surfaces, a pale edge line (outline)
+   * for dark ones. It clips the pad's glow to its interior, so the light never covers its edges.
+   */
+  .well {
+    position: relative;
+    display: block;
+    box-sizing: content-box;
+    inline-size: calc(var(--_face) + 2 * var(--_gap));
+    block-size: calc(var(--_face) + 2 * var(--_gap));
+    border: var(--fader-border-width-hairline) solid var(--fader-color-lens-rim);
+    border-radius: inherit;
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
+    background-color: var(--fader-color-well);
+    box-shadow: var(--fader-shadow-sunken);
+
+    /* Not `hidden`: that would make the well a scroll container. */
+    overflow: clip;
+  }
+
+  /*
+   * The pad: face over wall, raised high. Its footprint fills the well less the gap, and the face sits a
+   * wall height above it, so the wall shows as a band below the face down to the well floor. Pressed,
+   * the face goes down over the wall, which stays put (as on a keycap).
+   */
+  .pad {
+    position: absolute;
+    inset-block-start: var(--_gap);
+    inset-inline-start: var(--_gap);
+    isolation: isolate;
+    inline-size: var(--_face);
+    block-size: calc(var(--_face) + var(--_wall));
+    border-radius: var(--_radius);
+    transform: translateY(var(--_press));
+    transition: transform var(--fader-duration-press) var(--fader-easing-press);
+
+    /* The wall: a darker shade of the face, with the raised-high drop shadow into the well. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: var(--_wall) 0 0;
+      z-index: var(--fader-z-control-wall);
+      border-radius: inherit;
+      background-color: var(--fader-color-ink-wall);
+      box-shadow: var(--fader-shadow-raised-high);
+      transform: translateY(calc(-1 * var(--_press)));
+      transition:
+        transform var(--fader-duration-press) var(--fader-easing-press),
+        box-shadow var(--fader-duration-press) var(--fader-easing-press);
+    }
+
+    /*
+     * The face, unlit: the Led's smoked lens made large. Matte and dark, darker at the bottom, with a
+     * soft highlight along the top edge and a thin bright rim at the top.
+     */
+    &::after {
+      --_rim: var(--fader-color-ink-rim);
+      --_highlight: transparent;
+
+      content: '';
+      position: absolute;
+      inset: 0 0 var(--_wall);
+      z-index: var(--fader-z-control-face);
+      box-sizing: border-box;
+      border-block-start: var(--fader-border-width-hairline) solid var(--_rim);
+      border-radius: inherit;
+      background-color: var(--fader-color-lens);
+      background-image:
+        linear-gradient(var(--_highlight), var(--_highlight)),
+        radial-gradient(ellipse 75% 35% at 50% 0%, var(--fader-color-lens-highlight), transparent),
+        linear-gradient(180deg, var(--fader-color-lens) 45%, var(--fader-color-lens-rim));
+    }
+  }
+
+  /*
+   * The light: fills the face from beneath, brightest in the middle and a little dimmer towards the
+   * corners, and leaks round the face into the well's gap (the glow). It fades out with the afterglow.
+   */
+  .light {
+    position: absolute;
+    inset: 0 0 var(--_wall);
+    border-radius: inherit;
+    background-color: var(--_light);
+    background-image:
+      radial-gradient(closest-side, color-mix(in srgb, var(--fader-color-light-core) 50%, transparent), transparent),
+      radial-gradient(circle farthest-corner, transparent 50%, var(--fader-color-pad-falloff));
+    box-shadow: var(--fader-shadow-glow);
+    opacity: 0;
+    transition: opacity var(--fader-duration-light-off) var(--fader-easing-out);
+  }
+
+  /*
+   * The legend: bottom-left of the face with an inset of a tenth of its side, bold at caption size. Cream
+   * on the dark face, ink on the lit one. During the afterglow it turns back to cream at the point where
+   * the two have equal contrast against the fading face (`--_swap` of the afterglow, per light: a fifth to
+   * a third of it with the ease-out fade, the mean of both themes, computed from the light tokens over
+   * the lens at the face's corner).
+   */
+  .legend {
+    position: absolute;
+    inset-block-end: calc(var(--fader-border-width-hairline) + var(--_gap) + var(--_face) / 10);
+    inset-inline-start: calc(var(--fader-border-width-hairline) + var(--_gap) + var(--_face) / 10);
+    max-inline-size: calc(var(--_face) * 0.8);
+    color: var(--fader-color-ink-text);
+    font-size: var(--fader-pad-legend-font-size);
+    font-weight: var(--fader-font-weight-legend);
+    line-height: 1.1;
+    text-align: start;
+    overflow-wrap: anywhere;
+    transform: translateY(var(--_press));
+    transition:
+      transform var(--fader-duration-press) var(--fader-easing-press),
+      color calc(var(--fader-duration-light-off) * var(--_swap)) var(--fader-easing-swap);
+  }
+}
+
+@layer fader.states {
+  /* The face brightens slightly and its top rim strengthens; no light (forced colours keep the plain face). */
+  @media (hover: hover) and (forced-colors: none) {
+    .root:hover:not([data-disabled]) .pad::after {
+      --_rim: var(--fader-color-pad-rim-hover);
+      --_highlight: var(--fader-color-lens-highlight);
+    }
+  }
+
+  /*
+   * Two-tone ring round the well. Its edge tone fills the space where the halo would be, so the halo
+   * steps aside while the pad has keyboard focus and the ring never lies on it.
+   */
+  .root:focus-visible {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+
+    &::before {
+      visibility: hidden;
+    }
+  }
+
+  /* Latched (a latching pad that is on): halfway down. */
+  .root[data-mode='latching'][data-pressed] {
+    --_press: calc(var(--_wall) * var(--fader-depth-latch-travel));
+
+    & .pad::before {
+      box-shadow: var(--fader-shadow-raised-high-latched);
+    }
+  }
+
+  /* Held or struck: most of the wall height down, also from the latched position. */
+  .root:is([data-held], [data-struck]):not([data-disabled]) {
+    --_press: calc(var(--_wall) * var(--fader-depth-press-travel));
+
+    & .pad::before {
+      box-shadow: var(--fader-shadow-raised-high-pressed);
+    }
+  }
+
+  /* Going down is quick and plain; the springy easing-press only plays on the way back up. */
+  .root:is([data-held], [data-struck], [data-pressed]):not([data-disabled]) {
+    & .pad,
+    & .pad::before {
+      transition-timing-function: var(--fader-easing-out);
+    }
+  }
+
+  /*
+   * Lit (held, struck, or latched on): the light comes on at once, with no fade-in, and the legend turns
+   * ink with it. A latched pad that is disabled keeps its light; a disabled pad never lights from a press.
+   */
+  .root:is([data-held], [data-struck]):not([data-disabled]),
+  .root[data-mode='latching'][data-pressed] {
+    &::before,
+    & .light {
+      opacity: initial; /* fully lit */
+      transition: none;
+    }
+
+    & .legend {
+      color: var(--fader-color-cream-text);
+      transition: transform var(--fader-duration-press) var(--fader-easing-out);
+    }
+  }
+
+  .root[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  /* The face changes height without travel, and the light and legend change without the afterglow. */
+  @media (prefers-reduced-motion: reduce) {
+    .root::before,
+    .pad,
+    .pad::before,
+    .light,
+    .legend {
+      transition: none;
+    }
+  }
+
+  /*
+   * Forced colours (pad spec, *Accessibility*): the well is outlined in the system text colour; unlit, the
+   * face is a button face with a button-text border and legend; lit, it is filled with the highlight
+   * colour and the legend takes the highlight text colour. The pressed and latched positions remain.
+   */
+  @media (forced-colors: active) {
+    .root::before {
+      display: none;
+    }
+
+    .well {
+      forced-color-adjust: none;
+      border-color: var(--fader-color-forced-canvas-text);
+      outline: none;
+      background-color: var(--fader-color-forced-canvas);
+      box-shadow: none;
+    }
+
+    .pad::before {
+      background-color: var(--fader-color-forced-button-text);
+      box-shadow: none;
+    }
+
+    .pad::after {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-button-text);
+      background-color: var(--fader-color-forced-button-face);
+      background-image: none;
+    }
+
+    .light {
+      background-color: var(--fader-color-forced-highlight);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .legend {
+      forced-color-adjust: none;
+      color: var(--fader-color-forced-button-text);
+    }
+
+    .root:is([data-held], [data-struck]):not([data-disabled]) .legend,
+    .root[data-mode='latching'][data-pressed] .legend {
+      color: var(--fader-color-forced-highlight-text);
+    }
+  }
+}
