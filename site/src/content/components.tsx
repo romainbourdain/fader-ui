@@ -1663,7 +1663,7 @@ export const components: ComponentDoc[] = [
       <>
         Screen readers do not reliably read a live region that appears already filled, so also set <code>aria-busy</code> on the region that is loading.
       </>,
-      'Under reduced motion the ring stays still. In forced colours the dots take the system text colour, and the lit one the highlight colour.',
+      'Under reduced motion the ring stays still. In forced colours the dots take the system text colour, and the lit one the highlight colour and grows.',
     ],
   },
   {
