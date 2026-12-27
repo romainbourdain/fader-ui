@@ -996,7 +996,7 @@ export const components: ComponentDoc[] = [
       {
         id: 'level-meter/zones',
         title: 'Zones',
-        description: 'With `warning` and `danger`, the segments from each threshold light amber and red, a wider gap separates the zones, and the value text adds “high” or “too high” (`zoneLabels` changes the words).',
+        description: 'With `warning` and `danger`, the segments light green below `warning` (instead of the plain yellow), amber from it and red from `danger`; a wider gap separates the zones, and the value text adds “high” or “too high” (`zoneLabels` changes the words).',
       },
       {
         id: 'level-meter/peak',
@@ -1036,7 +1036,7 @@ export const components: ComponentDoc[] = [
     ],
     notes: [
       'One component, not compound: a single component can require a name in its types, and the label and readout sit in fixed places outside the bezel.',
-      'It does not read audio. There is no built-in peak hold or smoothing, no printed scale, no stereo pair and no needle, and the light colours are fixed.',
+      'It does not read audio. There is no built-in peak hold or smoothing, no printed scale, no stereo pair and no needle, and the light colours are fixed. For a needle over a printed scale, use `Gauge`.',
       'Values are clamped to `min`–`max`. A segment lights once the value reaches the middle of its slice, and a threshold inside a slice gives the whole segment the higher zone.',
     ],
   },
@@ -1056,9 +1056,19 @@ export const components: ComponentDoc[] = [
       },
       { id: 'lever-switch/with-light', title: 'With a light', description: '`light` adds a round light on the inline-end side of the lever, lit while the switch is on.' },
       { id: 'lever-switch/controlled', title: 'Controlled', description: 'Use `checked` with `onCheckedChange`, or `defaultChecked`.' },
-      { id: 'lever-switch/on-module', title: 'On a module', description: 'Its usual place. The legends and a plain `<label>` take the module’s text roles; space levers about a collar apart.' },
+      {
+        id: 'lever-switch/on-module',
+        title: 'On a module',
+        description:
+          'Its usual place, on any of the six module tones: the dark collar and lever outline stand out on cream and the accents, the pale nut and lever on ink. The legends and a plain `<label>` take the module’s text roles; space levers about a collar apart.',
+      },
       { id: 'lever-switch/disabled', title: 'Disabled and read-only', description: 'Neither leans when pressed. A disabled lever fades; its light keeps its state.' },
-      { id: 'lever-switch/invalid', title: 'Invalid, in a field', description: 'Inside `Field`, the collar gains a red edge when the field is invalid, and the field shows the message.' },
+      {
+        id: 'lever-switch/invalid',
+        title: 'Invalid, in a field',
+        description:
+          'When the field is invalid (inside `Field`, or with `aria-invalid`), the collar gains a two-tone danger edge: a pale line inside and a deep red outside, so one of them stands out on every module tone, on glass and on the canvas. The field shows its icon and message.',
+      },
     ],
     accessibility: [
       <>
@@ -1069,7 +1079,7 @@ export const components: ComponentDoc[] = [
       'Under reduced motion the lever jumps to its other side.',
     ],
     notes: [
-      'In a settings row of a glass form, or a panel header, use `Switch`: the lever is tall. To pick one of a few named settings, use a radio group.',
+      'In a settings row of a glass form, or a panel header, use `Switch`: the lever is tall. To pick one of a few named settings, use a `RadioGroup`, or a `RotarySelector` on a module panel.',
       'Up is always on, in every theme and in right-to-left; there is no prop to invert it. Only the light follows the writing direction.',
       'There is one size and one finish, no tones, and no three-position or spring-return lever. A click anywhere on it toggles it; it cannot be dragged.',
     ],
@@ -1152,7 +1162,7 @@ export const components: ComponentDoc[] = [
       'The list that opens cannot be glass. The select sets `color-scheme`, so browsers draw it light or dark with the theme. Option colours apply in Chromium and Firefox on Windows and Linux; macOS, iOS and Android menus follow only the scheme.',
       '`className` and `style` go on the outer box: set the width there. Every other prop goes to the `<select>`, which carries the state attributes.',
       'One choice only: `multiple` and the native `size` attribute are not supported, and a native select has no read-only state.',
-      'For a list drawn on floating glass, use `Select`.',
+      'For a list drawn on floating glass, use `Select`; to narrow a long list by typing, `Combobox`.',
     ],
   },
   {
@@ -1230,7 +1240,7 @@ export const components: ComponentDoc[] = [
     ],
     notes: [
       'Put one `NavigationMenu.Popup` inside `Root`, after the `List`: it holds whichever panel is open, and slides from one trigger to the next, resizing to the new panel.',
-      'In a right-to-left app, wrap the menu in Base UI’s `DirectionProvider` so that the panel and the vertical chevrons follow the reading direction.',
+      'In a right-to-left app, wrap the menu in `DirectionProvider` so that the panel and the vertical chevrons follow the reading direction.',
       'With a client-side router, render your router’s link through `Link` (`render`) and pass `closeOnClick` so the panel closes when the page changes.',
       'In a vertical menu the chevrons point to the inline end, the popup’s default side; they do not follow another `side` on `Popup`, nor a flip near the screen’s edge.',
       'There is no arrow, no backdrop, no menu nested inside a panel, no sizes and no custom chevron.',
@@ -1352,7 +1362,7 @@ export const components: ComponentDoc[] = [
     notes: [
       '`Popover.Trigger` and `Popover.Close` have no style of their own: render a `Button` through them.',
       'The popup grows up to `--fader-popover-max-inline-size` and never past the room beside the trigger; taller content scrolls. Its children sit in an inner box, `fader-popover-content`: `className` styles the panel, not that box.',
-      '`openOnHover` is passed to Base UI, but has no styles or examples of its own.',
+      '`openOnHover` is passed to Base UI, but has no styles or examples of its own. For a preview of what a link leads to, shown on hover or focus, use `HoverCard`, which shares the popover’s floating glass.',
       'In a right-to-left app, wrap the positioner in `DirectionProvider` so that `inline-start`, `inline-end`, `start` and `end` follow the reading direction.',
       'For a hint shown on hover or focus, use `Tooltip`.',
     ],
@@ -1382,7 +1392,7 @@ export const components: ComponentDoc[] = [
     accessibility: [
       'It is a `progressbar` with `aria-valuenow`, and the text from `formatValue` as `aria-valuetext` (a percentage without it).',
       '`Progress.Label` names it. Say what is being done (“Uploading files”): for an indeterminate bar, that is the only state there is.',
-      'A progress bar is not a live region, so screen readers do not reliably announce its changes. When the end matters, say it in a status region too, such as an `Alert` with `role="status"`.',
+      'A progress bar is not a live region, so screen readers do not reliably announce its changes. When the end matters, say it in a status region too, such as an `Alert` with `role="status"` or a `Toast`.',
     ],
     notes: ['Horizontal only. There are no sizes, buffer value, vertical bar or label below the bar.', 'The groove and fill are the slider’s, with the same tones.'],
   },
@@ -1465,6 +1475,7 @@ export const components: ComponentDoc[] = [
       'In a field, the group’s `Field.Label` is a native label that points at no input, so clicking it does nothing.',
       'In a right-to-left page, Left and Right follow `DirectionProvider`, not a bare `dir` attribute; `DirectionProvider` sets both.',
       '`Radio` lives in RadioGroup’s folder, so its class is `fader-radiogroup-radio`. There are no sizes, and no description line under each option.',
+      'On a module panel, a `RotarySelector` offers the same kind of choice as a rotary switch.',
     ],
   },
   {
@@ -1488,7 +1499,12 @@ export const components: ComponentDoc[] = [
         title: 'Disabled and read-only',
         description: '`disabled` on a position fades it and the cap skips it; on the selector, the dial fades. A read-only selector does not turn.',
       },
-      { id: 'rotary-selector/invalid', title: 'Invalid, in a field', description: 'Inside `Field`, the field’s label names the group, and the collar gains a red edge when the field is invalid.' },
+      {
+        id: 'rotary-selector/invalid',
+        title: 'Invalid, in a field',
+        description:
+          'Inside `Field`, the field’s label names the group, and the collar gains `LeverSwitch`’s two-tone danger edge when the field is invalid: a pale line inside and a deep red outside, so one of them stands out on any surface.',
+      },
     ],
     accessibility: [
       <>
@@ -1539,6 +1555,7 @@ export const components: ComponentDoc[] = [
       'The scrollbars float over the content’s inline end and bottom edges, and `ScrollArea.Content` adds no padding: leave room there when text runs to the edge.',
       'The fade is a mask on the viewport: glass inside a fading viewport blurs only what the viewport holds, not the page behind. Pass `fade={false}` to the viewport when that matters.',
       'In a right-to-left page, wrap the area in `DirectionProvider`: Base UI measures the inline overflow with it, and the fade follows.',
+      'When a scrollbar appears or changes length (the `Corner` shortens both tracks, for example), the viewport gets an extra `scroll` event that does not move it, so that Base UI places the thumbs again. `onScroll` on the viewport does not see it; a capture or native listener does.',
       'The thumb is thinner than the minimum target size: dragging it is a shortcut, and every scroll it does can also be done with the wheel, touch or the keyboard.',
     ],
   },
