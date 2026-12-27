@@ -1,0 +1,237 @@
+/*
+ * The login demo (#/demo/login). Every rule is scoped under `.login-demo`, the page's `main`, and every colour,
+ * shadow, font, radius and duration is a fader-ui token. The Dialog and the toasts are portalled out of the page and
+ * keep their own styles: nothing here reaches them.
+ */
+
+/* The page fills the viewport under the demo bar; a few soft accent glows give the glass something to frost. */
+.login-demo {
+  box-sizing: border-box;
+  display: grid;
+  place-items: start center;
+  min-block-size: calc(100dvh - var(--docs-demo-bar-size));
+  padding: clamp(var(--fader-space-5), 7vh, 5rem) var(--fader-space-4) var(--fader-space-6);
+  background:
+    radial-gradient(ellipse 40rem 30rem at 12% 18%, color-mix(in srgb, var(--fader-color-teal-face) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 36rem 28rem at 88% 82%, color-mix(in srgb, var(--fader-color-lilac-face) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 24rem 20rem at 70% 8%, color-mix(in srgb, var(--fader-color-orange-face) 16%, transparent), transparent 70%),
+    var(--fader-color-canvas);
+}
+
+.login-demo-shell {
+  display: grid;
+  gap: var(--fader-space-5);
+  inline-size: min(100%, 60rem);
+}
+
+/* Brand row: the logo, the product name (the page's h1) and the demo badge. */
+.login-demo .login-demo-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--fader-space-3);
+}
+.login-demo .login-demo-logo {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  color: var(--fader-color-text);
+}
+.login-demo .login-demo-brand-text {
+  min-inline-size: 0;
+}
+.login-demo .login-demo-title {
+  margin: 0;
+  font-size: var(--fader-font-size-legend);
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-large);
+  line-height: 1.1;
+}
+.login-demo .login-demo-tagline {
+  margin: 0;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+.login-demo .login-demo-brand > :last-child {
+  margin-inline-start: auto;
+}
+
+/* Console beside the form on wide screens, above it on narrow ones (the DOM order: console, then form). */
+.login-demo .login-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fader-space-5);
+  align-items: start;
+}
+@media (min-width: 56rem) {
+  .login-demo .login-demo-grid {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  }
+}
+
+/* Console: an ink module with the dot-matrix screen, the status lights and the clock. */
+.login-demo .login-demo-console-body {
+  display: grid;
+  gap: var(--fader-space-5);
+}
+.login-demo .login-demo-matrix {
+  justify-self: center;
+  max-inline-size: 100%;
+}
+.login-demo .login-demo-statuses {
+  display: grid;
+  gap: var(--fader-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.login-demo .login-demo-status {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--fader-space-3);
+  padding-block: var(--fader-space-1);
+  border-block-end: var(--fader-border-width-hairline) solid var(--fader-color-engraved-dark);
+}
+.login-demo .login-demo-status:last-child {
+  border-block-end: 0;
+}
+.login-demo .login-demo-status-word {
+  color: var(--fader-color-text-muted-current);
+  font-size: var(--fader-font-size-caption);
+  font-weight: var(--fader-font-weight-legend);
+}
+.login-demo .login-demo-clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-3) var(--fader-space-4);
+}
+/* The label sits on the ink module, so it takes the module's text colour, not the glass one. */
+.login-demo .login-demo-console .login-demo-check {
+  color: inherit;
+}
+.login-demo .login-demo-flaps {
+  font-size: calc(var(--fader-flip-clock-font-size) * 0.6);
+}
+
+/* The glass card that holds the current step. */
+.login-demo .login-demo-tabs,
+.login-demo .login-demo-panel {
+  display: grid;
+  gap: var(--fader-space-5);
+}
+.login-demo .login-demo-form {
+  display: grid;
+  gap: var(--fader-space-4);
+}
+.login-demo .login-demo-secret {
+  display: flex;
+  gap: var(--fader-space-2);
+}
+.login-demo .login-demo-grow {
+  flex: 1;
+  min-inline-size: 0;
+}
+.login-demo .login-demo-glyph {
+  flex: none;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+}
+.login-demo .login-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-2) var(--fader-space-4);
+}
+/* The trailing action stays at the end even when the row wraps. */
+.login-demo .login-demo-row > :last-child {
+  margin-inline-start: auto;
+}
+.login-demo .login-demo-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-3);
+}
+.login-demo .login-demo-submit {
+  inline-size: 100%;
+}
+.login-demo .login-demo-hint {
+  margin: 0;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+  text-align: center;
+}
+.login-demo .login-demo-token {
+  display: grid;
+  justify-items: center;
+  gap: var(--fader-space-2);
+}
+.login-demo .login-demo-tubes {
+  max-inline-size: 100%;
+  font-size: calc(var(--fader-tube-digits-font-size) * 0.8);
+}
+.login-demo .login-demo-caption {
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+.login-demo .login-demo-break {
+  overflow-wrap: anywhere;
+}
+
+/* The demo password, set apart on a small raised glass plate. */
+.login-demo .login-demo-code {
+  padding: 0 var(--fader-space-1);
+  border: var(--fader-border-width-hairline) solid var(--fader-color-glass-field-edge);
+  border-radius: var(--fader-radius-check);
+  background: var(--fader-color-glass-raised);
+  font-family: var(--fader-font-family-sans);
+  font-weight: var(--fader-font-weight-legend);
+}
+
+/* A step's heading takes focus when the step changes; it is not a control, so it shows no ring. */
+.login-demo h2[tabindex='-1']:focus {
+  outline: none;
+}
+
+.login-demo .login-demo-note {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+  text-align: center;
+}
+.login-demo .login-demo-note p {
+  margin: 0;
+}
+.login-demo .login-demo-note strong {
+  color: var(--fader-color-text);
+}
+
+/* On a phone the console stays short, so the form starts near the top: the lights sit in one row, and the clock (decoration) is left out. */
+@media (max-width: 30rem) {
+  .login-demo {
+    padding: var(--fader-space-4) var(--fader-space-3);
+  }
+  .login-demo .login-demo-console-body {
+    gap: var(--fader-space-4);
+  }
+  .login-demo .login-demo-statuses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .login-demo .login-demo-status {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--fader-space-2);
+    border-block-end: 0;
+  }
+  .login-demo .login-demo-status-word {
+    grid-column: 2;
+  }
+  .login-demo .login-demo-clock {
+    display: none;
+  }
+  .login-demo .login-demo-tubes {
+    font-size: calc(var(--fader-tube-digits-font-size) * 0.6);
+  }
+}
