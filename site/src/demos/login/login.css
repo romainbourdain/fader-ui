@@ -18,7 +18,7 @@
     var(--fader-color-canvas);
 }
 
-.login-demo-shell {
+.login-demo .login-demo-shell {
   display: grid;
   gap: var(--fader-space-5);
   inline-size: min(100%, 60rem);

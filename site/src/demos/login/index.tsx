@@ -39,6 +39,7 @@ const CHECK_MS = 1200;
 const CODE_LENGTH = 6;
 // One step title is mounted at a time; the card names itself after it (see the card below).
 const STEP_TITLE_ID = 'login-demo-step-title';
+const CODE_CAPTION_ID = 'login-demo-code-caption';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Step = 'auth' | 'code' | 'done';
@@ -83,8 +84,8 @@ function strength(password: string): number {
   return Math.min(score, password.length >= 12 ? 4 : 3);
 }
 
-/** Runs `done` after the fake check; cancelled if the page goes away first. */
-function useCheck(): [boolean, (done: () => void) => void] {
+/** Runs `done` after the fake check; `cancel` drops a pending one, and leaving the page cancels it too. */
+function useCheck(): [boolean, (done: () => void) => void, () => void] {
   const [busy, setBusy] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -95,7 +96,11 @@ function useCheck(): [boolean, (done: () => void) => void] {
       done();
     }, CHECK_MS);
   };
-  return [busy, run];
+  const cancel = () => {
+    window.clearTimeout(timer.current);
+    setBusy(false);
+  };
+  return [busy, run, cancel];
 }
 
 /* Glyphs drawn for this page (clean-room rule 17), in the label colour. */
@@ -503,8 +508,17 @@ function CodeStep({
         </Card.Description>
       </Card.Header>
       <div className="login-demo-token">
-        <TubeDigits value={code} valueText={code.split('').join(' ')} label="Demo code" className="login-demo-tubes" />
-        <span className="login-demo-caption">Demo code</span>
+        {/* Named by its caption, so "Demo code" is read once; a new code is read out after "Send a new code". */}
+        <TubeDigits
+          value={code}
+          valueText={code.split('').join(' ')}
+          aria-labelledby={CODE_CAPTION_ID}
+          announce="polite"
+          className="login-demo-tubes"
+        />
+        <span id={CODE_CAPTION_ID} className="login-demo-caption">
+          Demo code
+        </span>
       </div>
       <form noValidate onSubmit={submit} className="login-demo-form">
         <Field.Root invalid={error !== null}>
@@ -531,9 +545,11 @@ function CodeStep({
         </Field.Root>
         <SubmitButton busy={busy} idle="Verify" working="Verifying" />
         <div className="login-demo-row">
+          {/* Both wait for a running check: it was started with the current code and account. */}
           <Button
             variant="ghost"
             size="sm"
+            disabled={busy}
             onClick={() => {
               setValue('');
               setError(null);
@@ -543,7 +559,7 @@ function CodeStep({
           >
             Send a new code
           </Button>
-          <Button variant="ghost" size="sm" onClick={onBack}>
+          <Button variant="ghost" size="sm" disabled={busy} onClick={onBack}>
             Change account
           </Button>
         </div>
@@ -668,7 +684,7 @@ function LoginPage() {
   const [account, setAccount] = useState({ email: '', name: '', remember: false });
   const [code, setCode] = useState('');
   const [wrong, setWrong] = useState(false);
-  const [busy, check] = useCheck();
+  const [busy, check, cancelCheck] = useCheck();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const shownStep = useRef(step);
   const { add } = Toast.useManager();
@@ -691,7 +707,8 @@ function LoginPage() {
   };
 
   const restart = () => {
-    // Forget everything typed: the forms remount empty.
+    // Forget everything typed: the forms remount empty. A pending check would act on what was just forgotten.
+    cancelCheck();
     setAccount({ email: '', name: '', remember: false });
     setCode('');
     setWrong(false);
