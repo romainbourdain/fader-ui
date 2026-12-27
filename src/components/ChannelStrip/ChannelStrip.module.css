@@ -1,0 +1,188 @@
+@layer fader.components {
+  /*
+   * The strip is a Card module (its material, panel, padding and text roles come from Card). On top of
+   * it: as wide as its widest section (at least about 6x the body text), never stretched or shrunk in a
+   * row layout (Rack.Row gives other modules an equal share), and sections a module's padding (the
+   * well inset, as Card pads a module) apart. The
+   * selector carries Card's data-variant so it outranks Card's own `.root` rule whichever stylesheet
+   * comes first.
+   */
+  .root[data-variant] {
+    --_strip-leading: 1.5;
+
+    flex: none;
+    gap: var(--fader-well-inset);
+    inline-size: max-content;
+    min-inline-size: calc(6 * var(--fader-font-size-body));
+    line-height: var(--_strip-leading);
+  }
+
+  /*
+   * Every section centres its content across the strip and clips nothing, so the focus rings drawn
+   * outside the knobs, keys and fader stay whole.
+   */
+  .section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /*
+   * The engraved line between two sections that are both present (visual-language *Flush*): a dark
+   * line with a faint light line just below it, in the middle of the space between them, across the
+   * strip's inner width. Decorative: a pseudo-element is never read.
+   */
+  .section ~ .section::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(-1 * var(--fader-well-inset) / 2 - var(--fader-border-width-hairline));
+    inset-inline: 0;
+    box-sizing: border-box;
+    block-size: calc(2 * var(--fader-border-width-hairline));
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-engraved-dark);
+    border-block-end: var(--fader-border-width-hairline) solid var(--fader-color-engraved-light);
+  }
+
+  .knobs {
+    gap: var(--fader-space-3);
+  }
+
+  .keys {
+    gap: var(--fader-space-2);
+  }
+
+  /*
+   * Light items in one row, a light's width apart (the Led is sized from the font size, so is the
+   * gap), wrapping when they do not fit. The row widens the strip only to its widest item (its
+   * min-content width, then at least the strip's inner width), so it wraps to the width the other
+   * sections set rather than widening the strip to fit every item on one line.
+   */
+  .lights {
+    inline-size: min-content;
+    min-inline-size: 100%;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: var(--fader-space-2) var(--fader-led-round-size);
+  }
+
+  /* One light centred over its caption, a little apart so the halo stays clear of the text. */
+  .light {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--fader-space-2);
+  }
+
+  .caption {
+    font-size: var(--fader-font-size-caption);
+    font-weight: var(--fader-font-weight-control);
+  }
+
+  /*
+   * The fader at the inline start, the meters at the inline end (mirrored right to left), a gutter
+   * apart; a stereo pair of meters sits closer. When the strip is stretched taller (a Rack.Row), the
+   * extra space goes above this section, so faders and names line up along the bottom of a row.
+   *
+   * Zero line (channel-strip spec): the fader's index line at its minimum and the centre of the
+   * meter's lowest segment sit on one line. Both are bottom-aligned and each meter is lifted by the
+   * difference of their distances from the bottom of their boxes:
+   * - the fader's: the room under its control (the cap's wall and a gap, fader styles), its label and
+   *   readout rows if shown (each a row gap plus one caption line), and half the cap's length;
+   * - the meter's: the two row gaps a vertical meter keeps under its bezel even with no label or
+   *   readout (its grid always has those rows), the bezel (one segment thick), the window's edge line
+   *   and margin, and half a segment.
+   * The fader is the section's `role="group"` child (Base UI's slider root); its size and the number
+   * of rows under its control are read from it.
+   */
+  .level {
+    --_strip-cap-length: var(--fader-fader-cap-length-md);
+    --_strip-rows: 0;
+    --_strip-caption-row: calc(var(--fader-space-1) + var(--_strip-leading) * var(--fader-font-size-caption));
+    --_strip-fader-floor: calc(
+      var(--fader-depth-raised-high) + var(--fader-space-3) + var(--_strip-rows) * var(--_strip-caption-row) +
+        var(--_strip-cap-length) / 2
+    );
+
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: var(--fader-space-1);
+    margin-block-start: auto;
+
+    &:has(> [role='group'][data-size='sm']) {
+      --_strip-cap-length: var(--fader-fader-cap-length-sm);
+    }
+
+    &:has(> [role='group'] > :nth-child(2)) {
+      --_strip-rows: 1;
+    }
+
+    &:has(> [role='group'] > :nth-child(3)) {
+      --_strip-rows: 2;
+    }
+  }
+
+  .level > [role='meter'] {
+    --_strip-meter-floor: calc(
+      2 * var(--fader-space-1) + 1.5 * var(--fader-level-meter-segment-thickness) + var(--fader-level-meter-gap) +
+        var(--fader-border-width-hairline)
+    );
+
+    margin-block-end: calc(var(--_strip-fader-floor) - var(--_strip-meter-floor));
+
+    &[data-size='compact'] {
+      --_strip-meter-floor: calc(
+        2 * var(--fader-space-1) + 1.5 * var(--fader-level-meter-segment-thickness-compact) +
+          var(--fader-level-meter-gap-compact) + var(--fader-border-width-hairline)
+      );
+    }
+  }
+
+  .level > [role='group'] + [role='meter'] {
+    margin-inline-start: calc(var(--fader-gutter) - var(--fader-space-1));
+  }
+
+  /*
+   * The Name: the panel-title role, centred, in the material's text colour. It always takes two lines'
+   * height, and each element in it two of its own lines (an EmbossedLabel's line is taller than the
+   * text's), so names of one or two lines keep the faders of a row aligned. It widens the strip only to
+   * its longest word (its min-content width, then at least the strip's inner width): a long name wraps
+   * between words rather than widening the strip.
+   */
+  .name {
+    --_strip-leading-title: 1.3;
+
+    display: block;
+    box-sizing: border-box;
+    inline-size: min-content;
+    min-inline-size: 100%;
+    min-block-size: 2lh;
+    margin: 0;
+    font-size: var(--fader-font-size-title);
+    font-weight: var(--fader-font-weight-title);
+    line-height: var(--_strip-leading-title);
+    text-align: center;
+    overflow-wrap: break-word;
+
+    & > * {
+      display: inline-block;
+      max-inline-size: 100%;
+      min-block-size: 2lh;
+      vertical-align: top;
+    }
+  }
+
+  /* Without a Level section, the extra height of a stretched strip goes above the Name instead. */
+  .root[data-variant]:not(:has(> .level)) > .name {
+    margin-block-start: auto;
+  }
+
+  /* Forced colours: the engraved lines become one thin system-colour line. */
+  @media (forced-colors: active) {
+    .section ~ .section::before {
+      border-block-start-color: var(--fader-color-forced-canvas-text);
+      border-block-end-color: transparent;
+    }
+  }
+}

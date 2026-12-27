@@ -215,6 +215,63 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'channel-strip',
+    name: 'ChannelStrip',
+    folder: 'ChannelStrip',
+    description:
+      'One channel of a mixing desk: a tall module that lays out the instruments for one source (knobs, keys, lights, a fader beside its meter) with its name at the bottom.',
+    hero: { id: 'channel-strip/default', title: 'Channel' },
+    usage: 'channel-strip/usage',
+    examples: [
+      {
+        id: 'channel-strip/mixer',
+        title: 'Mixer',
+        description:
+          'Strips side by side in a `Rack.Row`. Each keeps its own width; stretched to the tallest, the knobs line up along the top and the faders and names along the bottom, whatever the number of knobs. A muted channel shows it on its mute key.',
+      },
+      {
+        id: 'channel-strip/tones',
+        title: 'Tones',
+        description:
+          'The Card module tones; without `tone`, the theme’s neutral. The instruments keep their own looks. This sheet puts the accents side by side only to compare them: a real mixer keeps them to about one strip in three.',
+      },
+      {
+        id: 'channel-strip/lights',
+        title: 'Lights',
+        description:
+          '`ChannelStrip.Light` puts a caption under your `Led`. The caption is hidden from assistive technology: label the light with the caption and its state (“Clip: on”). Items that do not fit wrap onto a second row.',
+      },
+      {
+        id: 'channel-strip/letter-keys',
+        title: 'Letter keys',
+        description: 'Short keys sit side by side in a row of your own. A key that shows a single letter is named by what it does, starting with the letter.',
+      },
+      {
+        id: 'channel-strip/embossed-name',
+        title: 'Name on label tape',
+        description: 'An `EmbossedLabel` in the Name, for a hand-labelled desk. Taped names take two of the tape’s own lines, so they line up with each other.',
+      },
+    ],
+    accessibility: [
+      'The strip is a `group` named by its `ChannelStrip.Name`: a screen reader announces “Vocals, group” on entering it, so each control keeps a short name (“Mute”) and eight channels are still told apart. A development warning is logged when a strip has no Name.',
+      <>
+        The Name is not a heading, since it comes after the controls it names. For heading navigation, render it as one: <code>render=&#123;&lt;h3 /&gt;&#125;</code>.
+      </>,
+      'The strip adds no keys and is not focusable. Tab moves through the knobs, the keys and the fader in source order, which is always the visual order, and finishes one channel before the next.',
+      'A light is read once, by its own label: the caption under it is hidden. A development warning is logged when the light in a `ChannelStrip.Light` has no label.',
+      'Name each meter with `aria-label` (“Level”, “Left level”): it shows no visible label in the Level section.',
+      'The engraved lines between sections are decorative. In forced colours they become a thin system-colour line.',
+    ],
+    notes: [
+      'The sections only place what you put in them: the strip never renders an instrument or changes its props, except the caption of a light item.',
+      'The documented order is Knobs, Keys, Lights, Level, Name; the strip never reorders sections. Every section but the Name is optional.',
+      'Put the fader first in the Level section and the meters after it. The meters are lifted so that the fader’s minimum and each meter’s lowest segment sit on one line; this holds for a meter with no visible label or readout.',
+      'The Name always takes two lines’ height, so names of one or two lines keep the faders of a row aligned; a longer name wraps between words. Keep names short.',
+      'A name on label tape takes two of the tape’s own lines, which are taller than text lines: in one row, use plain names or taped names for every strip, not a mix, or the faders will not line up.',
+      'There are no horizontal strips, two-column knob layouts, compact mode, selected channel or keyboard model across channels.',
+    ],
+  },
+  {
     slug: 'checkbox',
     name: 'Checkbox',
     folder: 'Checkbox',
