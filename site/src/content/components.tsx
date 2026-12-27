@@ -597,7 +597,8 @@ export const components: ComponentDoc[] = [
       '`DropdownMenu.Trigger` has no style of its own: render a `Button` through it.',
       '`DropdownMenu.Popup` wraps Base UI’s portal and positioner, so it takes their placement props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…) and `container`. It lines up with the trigger’s start edge by default.',
       'In a right-to-left app, wrap it in `DirectionProvider` so that sides, alignment and submenus follow the reading direction.',
-      'There is no arrow, backdrop, detached trigger, filtering or keyboard-shortcut slot. A `Kbd` can go in an item, but nothing lays it out.',
+      'There is no arrow, backdrop, detached trigger, filtering or keyboard-shortcut slot. A `Kbd` can go in an item, but nothing lays it out. For a list that narrows as you type, use `Combobox`.',
+      '`ContextMenu` opens the same popup and items where you right-click or long-press, and `Menubar` from a row of menus.',
     ],
   },
   {
@@ -656,6 +657,7 @@ export const components: ComponentDoc[] = [
       'Vertical only, with one value. Set the travel with the `--fader-fader-travel` token on the root or an ancestor; it never goes under `--fader-fader-travel-min`.',
       'In a right-to-left page the scale moves to the other side of the groove; nothing else mirrors.',
       'There is no horizontal fader, wheel input, double-click reset, fine adjustment, read-only state, tick labels, bipolar fill or detents. For a horizontal control, use `Slider`.',
+      'For a whole mixing-desk channel, with the fader, its meter, knobs and keys laid out, use `ChannelStrip`.',
     ],
   },
   {
@@ -714,7 +716,7 @@ export const components: ComponentDoc[] = [
       {
         id: 'gauge/units',
         title: 'Units and formatting',
-        description: '`unit` is printed under the hub and added to the readout and the value text (“2.5 bar”). `formatValue` turns a number into text without the unit, for the numbers on the scale too. Keep the unit short.',
+        description: '`unit` is printed under the hub and added to the readout and the value text (“2.5 bar”). `formatValue` turns a number into text without the unit, for the numbers on the scale too. Keep the unit short. `showValue` prints the readout under the dial; without it, there is none.',
       },
       {
         id: 'gauge/divisions',
@@ -763,7 +765,11 @@ export const components: ComponentDoc[] = [
         description: 'Without children, `Field.Error` shows what `validate` returns (or the browser’s message), here after the field loses focus.',
       },
       { id: 'field/disabled', title: 'Disabled', description: 'The label fades and the control is disabled with it.' },
-      { id: 'field/with-switch', title: 'With a switch', description: 'Any fader-ui or Base UI control takes the field’s label and state.' },
+      {
+        id: 'field/with-switch',
+        title: 'With a switch',
+        description: 'A control built on a Base UI form control (`Switch`, `Checkbox`, `RadioGroup`, `Slider`, `Combobox`…) takes the field’s label and state. `Keycap`, `Toggle` and `Pad` do not: they are buttons, named by their own text.',
+      },
       {
         id: 'field/with-radio-group',
         title: 'With a radio group',
@@ -834,7 +840,7 @@ export const components: ComponentDoc[] = [
       'Every input needs a name: a visible `Label` linked with `htmlFor` or a `Field.Label`, or an `aria-label` when there is no visible text.',
       'An error is shown by text and by the border; keep the message specific ("Enter a tempo from 20 to 300").',
     ],
-    notes: ['`size` replaces the native `size` attribute. To set a width, use CSS.'],
+    notes: ['`size` replaces the native `size` attribute. To set a width, use CSS.', 'For text on several lines, use `Textarea`; for a one-time code, `OtpInput`; for a text field with a list of suggestions, `Combobox`.'],
   },
   {
     slug: 'kbd',
@@ -870,7 +876,7 @@ export const components: ComponentDoc[] = [
       'On is shown three ways: the light is lit, the key sits lower, and `aria-pressed` is set.',
       'The label is the accessible name. The icon is hidden from assistive technology.',
     ],
-    notes: ['`tone` is one of two neutrals (`cream`, `ink`) or four accents (`teal`, `coral`, `orange`, `lilac`).', 'For a flat glass on/off button in a toolbar, use `Toggle`.'],
+    notes: ['`tone` is one of two neutrals (`cream`, `ink`) or four accents (`teal`, `coral`, `orange`, `lilac`).', 'For a flat glass on/off button in a toolbar, use `Toggle`; for a square backlit pad that you strike, `Pad`.'],
   },
   {
     slug: 'knob',
@@ -897,6 +903,7 @@ export const components: ComponentDoc[] = [
     notes: [
       'Drag up or right to turn it up, down or left to turn it down; a full sweep is the same distance whatever the size.',
       'The scale takes the text colours of the surface it sits on, such as a module card.',
+      'For a knob that clicks between a few named positions, use `RotarySelector`.',
     ],
   },
   {
@@ -953,7 +960,10 @@ export const components: ComponentDoc[] = [
       </>,
       'Every activity stays under three flashes a second (WCAG 2.3.1). If you blink a steady light yourself by toggling `lit` (with network traffic, for example), hold each on or off state long enough that it changes at most three times a second.',
     ],
-    notes: ['Keep activity for a state that deserves attention for a moment: a steady light carries the same information more calmly. Show at most one or two activity lights on a screen at a time.'],
+    notes: [
+      'Keep activity for a state that deserves attention for a moment: a steady light carries the same information more calmly. Show at most one or two activity lights on a screen at a time.',
+      'For a row of lights that one running light crosses, use `LedChase`.',
+    ],
   },
   {
     slug: 'led-chase',
@@ -982,6 +992,7 @@ export const components: ComponentDoc[] = [
     notes: [
       'The running light goes from the inline start to the end, so it runs from right to left in a right-to-left layout. To play a burst again for the same state, remount the row (a new `key`).',
       'Show at most one or two activity lights on a screen at a time.',
+      'For one light that blinks or pulses, use `Led` with `activity`.',
     ],
   },
   {
