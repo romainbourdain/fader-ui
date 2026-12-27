@@ -1,6 +1,7 @@
 /*
- * The portfolio demo's page layout. Every rule is scoped under `.pf`, and every colour, shadow, font,
- * radius and duration is a fader-ui token. Components keep their own styles: these rules only place them.
+ * The portfolio demo's page layout. Every rule is scoped under `.pf`, except the project details, which
+ * open in a portal outside it and are scoped under `.pf-detail`. Every colour, shadow, font, radius
+ * and duration is a fader-ui token. Components keep their own styles: these rules only place them.
  */
 
 .pf {
@@ -31,14 +32,14 @@
   }
 }
 
-.pf-email a,
-.pf-footer a {
+.pf .pf-email a,
+.pf .pf-footer a {
   color: var(--fader-color-text-lilac);
   text-underline-offset: 0.2em;
 }
 /* Buttons rendered as links keep the browser's underline unless told otherwise. */
-.pf-nav a,
-.pf-actions a {
+.pf .pf-nav a,
+.pf .pf-actions a {
   text-decoration: none;
 }
 .pf a:focus-visible {
@@ -46,19 +47,22 @@
   outline-offset: var(--fader-focus-gap);
   box-shadow: var(--fader-shadow-focus-edge);
 }
-.pf-main:focus-visible {
+/* Sections take focus when a section link is followed, so the next Tab continues from there; no ring on the whole section. */
+.pf .pf-main:focus-visible,
+.pf .pf-section:focus-visible {
   outline: none;
 }
 
-.pf-muted {
+.pf .pf-muted,
+.pf-detail .pf-muted {
   color: var(--fader-color-text-muted);
 }
 
 /* Header: a glass pill under the demo bar. */
-.pf-header {
+.pf .pf-header {
   padding: var(--fader-space-4) var(--_pad) 0;
 }
-.pf-header-bar {
+.pf .pf-header-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -72,9 +76,22 @@
   background: var(--fader-color-glass-surface);
   backdrop-filter: blur(var(--fader-blur-glass-surface));
 }
+/* Without a blur to read through, or when the user asks for less transparency, the bar is opaque. */
 @media (prefers-reduced-transparency: reduce) {
-  .pf-header-bar {
+  .pf .pf-header-bar {
     background: var(--fader-color-glass-surface-opaque);
+    backdrop-filter: none;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .pf .pf-header-bar {
+    background: var(--fader-color-glass-surface-opaque);
+  }
+}
+@media (forced-colors: active) {
+  .pf .pf-header-bar {
+    background: var(--fader-color-forced-canvas);
+    border-color: var(--fader-color-forced-canvas-text);
     backdrop-filter: none;
   }
 }
@@ -88,10 +105,10 @@
   letter-spacing: var(--fader-letter-spacing-large);
   text-decoration: none;
 }
-.pf-nav {
+.pf .pf-nav {
   margin-inline-start: auto;
 }
-.pf-nav ul {
+.pf .pf-nav ul {
   display: flex;
   gap: var(--fader-space-1);
   margin: 0;
@@ -99,12 +116,12 @@
   list-style: none;
 }
 /* The section in view: an underline in the text colour, not colour alone. */
-.pf-nav [aria-current='location'] {
+.pf .pf-nav [aria-current='location'] {
   text-decoration: underline;
   text-decoration-thickness: var(--fader-border-width-underline);
   text-underline-offset: 0.35em;
 }
-.pf-theme {
+.pf .pf-theme {
   display: inline-flex;
   align-items: center;
   gap: var(--fader-space-2);
@@ -112,7 +129,7 @@
   color: var(--fader-color-text-muted);
 }
 
-.pf-main {
+.pf .pf-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--_section-gap);
@@ -122,20 +139,21 @@
 }
 
 /* Hero */
-.pf-hero {
+.pf .pf-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 4rem);
 }
-.pf-hero-copy {
+.pf .pf-hero-copy {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--fader-space-5);
 }
-.pf-roles,
-.pf-tags {
+.pf .pf-roles,
+.pf .pf-tags,
+.pf-detail .pf-tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fader-space-2);
@@ -143,7 +161,7 @@
   padding: 0;
   list-style: none;
 }
-.pf-title {
+.pf .pf-title {
   margin: 0;
   font-size: clamp(var(--fader-font-size-display), 8.5vw, calc(var(--fader-font-size-display) * 1.9));
   font-weight: var(--fader-font-weight-display);
@@ -151,7 +169,7 @@
   line-height: 0.95;
   text-wrap: balance;
 }
-.pf-lead {
+.pf .pf-lead {
   margin: 0;
   max-inline-size: 34rem;
   font-size: var(--fader-font-size-legend);
@@ -159,7 +177,7 @@
   color: var(--fader-color-text-muted);
   text-wrap: pretty;
 }
-.pf-status {
+.pf .pf-status {
   display: inline-flex;
   align-items: center;
   gap: var(--fader-space-3);
@@ -171,52 +189,52 @@
   background: var(--fader-color-glass-raised);
   font-weight: var(--fader-font-weight-control-selected);
 }
-.pf-actions {
+.pf .pf-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fader-space-3);
 }
 
-.pf-unit-display {
+.pf .pf-unit-display {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--fader-space-5);
 }
-.pf-unit-display > :first-child {
+.pf .pf-unit-display > :first-child {
   flex: 1 1 100%;
 }
-.pf-unit-readout {
+.pf .pf-unit-readout {
   flex: 1 1 10rem;
   margin: 0;
   max-inline-size: 16rem;
   color: var(--fader-color-ink-text-muted);
   font-size: var(--fader-font-size-caption);
 }
-.pf-unit-readout strong {
+.pf .pf-unit-readout strong {
   display: block;
   color: var(--fader-color-ink-text);
   font-size: var(--fader-font-size-body);
 }
-.pf-counter {
-  font-size: 2.25rem;
+.pf .pf-counter {
+  font-size: calc(var(--fader-font-size-title) * 1.8);
 }
 
 /* Sections */
-.pf-section {
+.pf .pf-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.5rem, 3vw, 2.5rem);
 }
-.pf-section-head {
+.pf .pf-section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
   gap: var(--fader-space-5);
 }
-.pf-kicker {
+.pf .pf-kicker {
   margin: 0 0 var(--fader-space-2);
   font-size: var(--fader-font-size-caption);
   font-weight: var(--fader-font-weight-title);
@@ -224,7 +242,7 @@
   color: var(--fader-color-text-muted);
   font-variant-numeric: tabular-nums;
 }
-.pf-section h2 {
+.pf .pf-section h2 {
   margin: 0;
   font-size: clamp(calc(var(--fader-font-size-legend) * 1.3), 4.5vw, calc(var(--fader-font-size-display) * 0.9));
   font-weight: var(--fader-font-weight-display);
@@ -232,7 +250,7 @@
   line-height: 1.05;
   text-wrap: balance;
 }
-.pf-section-lead {
+.pf .pf-section-lead {
   margin: var(--fader-space-3) 0 0;
   max-inline-size: 38rem;
   color: var(--fader-color-text-muted);
@@ -240,7 +258,7 @@
 }
 
 /* Work */
-.pf-grid {
+.pf .pf-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   gap: clamp(1rem, 2.5vw, 1.75rem);
@@ -248,13 +266,13 @@
   padding: 0;
   list-style: none;
 }
-.pf-grid > li {
+.pf .pf-grid > li {
   display: grid;
 }
-.pf-project-media {
+.pf .pf-project-media {
   padding: var(--fader-space-3) var(--fader-space-3) 0;
 }
-.pf-project-footer {
+.pf .pf-project-footer {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--fader-space-2);
@@ -263,7 +281,7 @@
 }
 
 /* The card's stretched link is a button (it opens the details), so it drops the browser's button look. */
-.pf-project-link {
+.pf .pf-project-link {
   appearance: none;
   padding: 0;
   border: 0;
@@ -303,7 +321,7 @@
 .pf-detail-text p {
   margin: 0;
 }
-.pf-list {
+.pf-detail .pf-list {
   margin: 0;
   padding-inline-start: 1.25rem;
 }
@@ -317,49 +335,49 @@
 }
 
 /* Studio */
-.pf-studio-rack {
+.pf .pf-studio-rack {
   inline-size: 100%;
 }
-.pf-booking {
+.pf .pf-booking {
   flex-grow: 2;
 }
 /* On a phone the four channels sit two by two, and the booking module takes the full width below them. */
 @media (max-width: 30rem) {
-  .pf-skills {
+  .pf .pf-skills {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pf-skills > * {
+  .pf .pf-skills > * {
     inline-size: auto;
     min-inline-size: 0;
   }
-  .pf-skills > .pf-booking {
+  .pf .pf-skills > .pf-booking {
     grid-column: 1 / -1;
   }
 }
-.pf-booking-body {
+.pf .pf-booking-body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--fader-space-4) var(--fader-space-5);
 }
-.pf-booking-body p {
+.pf .pf-booking-body p {
   flex: 1 1 9rem;
   margin: 0;
 }
 
-.pf-sketchpad-body {
+.pf .pf-sketchpad-body {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--fader-space-5) clamp(1.5rem, 4vw, 3rem);
 }
-.pf-pads {
+.pf .pf-pads {
   display: grid;
   grid-template-columns: repeat(2, auto);
   gap: var(--fader-space-3);
 }
-.pf-sketchpad-controls {
+.pf .pf-sketchpad-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -367,24 +385,24 @@
   gap: var(--fader-space-5);
 }
 @media (max-width: 52rem) {
-  .pf-sketchpad-body {
+  .pf .pf-sketchpad-body {
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
   }
-  .pf-pads {
+  .pf .pf-pads {
     grid-template-columns: repeat(4, auto);
   }
-  .pf-sketchpad-controls {
+  .pf .pf-sketchpad-controls {
     justify-content: flex-start;
   }
 }
 @media (max-width: 26rem) {
-  .pf-pads {
+  .pf .pf-pads {
     grid-template-columns: repeat(2, auto);
   }
 }
 
-.pf-process {
+.pf .pf-process {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
@@ -392,10 +410,10 @@
   padding: 0;
   list-style: none;
 }
-.pf-process > li {
+.pf .pf-process > li {
   display: grid;
 }
-.pf-step-number {
+.pf .pf-step-number {
   display: block;
   margin-block-end: var(--fader-space-2);
   font-size: var(--fader-font-size-caption);
@@ -404,76 +422,76 @@
 }
 
 /* Experience */
-.pf-experience {
+.pf .pf-experience {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(2rem, 5vw, 4rem);
 }
-.pf-role-head {
+.pf .pf-role-head {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: var(--fader-space-3);
   text-align: start;
 }
-.pf-role-years {
+.pf .pf-role-years {
   color: var(--fader-color-text-muted);
   font-variant-numeric: tabular-nums;
 }
-.pf-role-body {
+.pf .pf-role-body {
   margin: 0 0 var(--fader-space-3);
   max-inline-size: 36rem;
 }
-.pf-talks h3 {
+.pf .pf-talks h3 {
   margin: 0 0 var(--fader-space-3);
   font-size: var(--fader-font-size-title);
   font-weight: var(--fader-font-weight-title);
 }
-.pf-talk-kind {
+.pf .pf-talk-kind {
   display: block;
   font-size: var(--fader-font-size-caption);
   color: var(--fader-color-text-muted);
 }
 
 /* Contact */
-.pf-contact {
+.pf .pf-contact {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
   gap: clamp(2rem, 5vw, 4rem);
 }
-.pf-contact-intro {
+.pf .pf-contact-intro {
   display: grid;
   gap: var(--fader-space-5);
 }
-.pf-contact-intro .pf-section-lead {
+.pf .pf-contact-intro .pf-section-lead {
   margin: 0;
 }
-.pf-email {
+.pf .pf-email {
   display: grid;
   gap: var(--fader-space-1);
 }
-.pf-email-row {
+.pf .pf-email-row {
   display: flex;
   align-items: center;
   gap: var(--fader-space-2);
   font-size: var(--fader-font-size-title);
   font-weight: var(--fader-font-weight-title);
 }
-.pf-form {
+.pf .pf-form {
   display: grid;
   gap: var(--fader-space-5);
 }
-.pf-form-row {
+.pf .pf-form-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: var(--fader-space-5);
 }
-.pf-topics {
+.pf .pf-topics {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fader-space-2) var(--fader-space-5);
 }
-.pf-form-actions {
+.pf .pf-form-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -482,7 +500,7 @@
 }
 
 /* Footer */
-.pf-footer {
+.pf .pf-footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -494,35 +512,35 @@
   font-size: var(--fader-font-size-caption);
   color: var(--fader-color-text-muted);
 }
-.pf-footer p {
+.pf .pf-footer p {
   margin: 0;
 }
 
 /* Narrow screens: one column. */
 @media (max-width: 60rem) {
-  .pf-hero,
-  .pf-experience,
-  .pf-contact {
+  .pf .pf-hero,
+  .pf .pf-experience,
+  .pf .pf-contact {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 44rem) {
-  .pf-header-bar {
+  .pf .pf-header-bar {
     border-radius: var(--fader-radius-panel);
   }
-  .pf-nav {
+  .pf .pf-nav {
     order: 3;
     flex-basis: 100%;
     margin-inline-start: 0;
     overflow-x: auto;
   }
-  .pf-nav ul {
+  .pf .pf-nav ul {
     justify-content: space-between;
   }
-  .pf-nav a {
+  .pf .pf-nav a {
     padding-inline: var(--fader-space-2);
   }
-  .pf-theme {
+  .pf .pf-theme {
     margin-inline-start: auto;
   }
 }

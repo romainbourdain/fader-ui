@@ -72,7 +72,7 @@ function useMediaQuery(query: string): boolean {
   );
 }
 
-/** The section in view, for `aria-current` in the page's navigation. */
+/** The section in view, for `aria-current` in the page's navigation; none while the hero is in view. */
 function useSectionInView(): string | undefined {
   const [current, setCurrent] = useState<string>();
   useEffect(() => {
@@ -80,6 +80,8 @@ function useSectionInView(): string | undefined {
       (entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setCurrent(visible[0].target.id);
+        // Back above the first section: no section is current any more.
+        else if ((document.getElementById(sections[0].id)?.getBoundingClientRect().top ?? 0) > window.innerHeight * 0.3) setCurrent(undefined);
       },
       { rootMargin: '-30% 0px -60% 0px' },
     );
@@ -92,8 +94,17 @@ function useSectionInView(): string | undefined {
   return current;
 }
 
-/** A link to a section of this page: the hash router reads `#/demo/portfolio#work` as page + section. */
-function SectionLink({ id, children, onClick, ...props }: Omit<ComponentProps<'a'>, 'href'> & { id: string }) {
+/**
+ * Moves keyboard focus to a section (or to the main content for the top of the page) once a link has
+ * scrolled there, so the next Tab continues from it. The hash router's `#/demo/portfolio#work` matches no
+ * element id, so the browser does not move focus itself.
+ */
+function focusSection(id: string | undefined) {
+  requestAnimationFrame(() => document.getElementById(id ?? 'main')?.focus({ preventScroll: true }));
+}
+
+/** A link to a section of this page (or its top): the hash router reads `#/demo/portfolio#work` as page + section. */
+function SectionLink({ id, children, onClick, ...props }: Omit<ComponentProps<'a'>, 'href'> & { id?: string | undefined }) {
   const route = useRoute();
   return (
     <a
@@ -103,6 +114,7 @@ function SectionLink({ id, children, onClick, ...props }: Omit<ComponentProps<'a
         onClick?.(event);
         // The section already in the URL fires no hashchange, so scroll by hand.
         if (route.anchor === id) scrollToAnchor(id);
+        focusSection(id);
       }}
     >
       {children}
@@ -116,13 +128,13 @@ function PageHeader() {
   return (
     <header className="pf-header">
       <div className="pf-header-bar">
-        <a className="pf-brand" href={hrefFor(PATH)} onClick={() => scrollToAnchor(undefined)}>
+        <SectionLink className="pf-brand">
           <Avatar.Root size="sm">
             <Avatar.Image src={portrait} alt="" />
             <Avatar.Fallback aria-hidden="true">JH</Avatar.Fallback>
           </Avatar.Root>
           {NAME}
-        </a>
+        </SectionLink>
         <nav className="pf-nav" aria-label="Sections">
           <ul>
             {sections.map(({ id, label }) => (
@@ -344,7 +356,7 @@ function Work({ onAsk }: { onAsk: (project: Project) => void }) {
   );
 
   return (
-    <section id="work" className="pf-section" aria-labelledby="pf-work-title">
+    <section id="work" tabIndex={-1} className="pf-section" aria-labelledby="pf-work-title">
       <div className="pf-section-head">
         <div>
           <p className="pf-kicker">01 · Selected work</p>
@@ -422,7 +434,7 @@ function Work({ onAsk }: { onAsk: (project: Project) => void }) {
 
 function Studio() {
   return (
-    <section id="studio" className="pf-section" aria-labelledby="pf-studio-title">
+    <section id="studio" tabIndex={-1} className="pf-section" aria-labelledby="pf-studio-title">
       <div className="pf-section-head">
         <div>
           <p className="pf-kicker">02 · Studio</p>
@@ -481,7 +493,7 @@ function Studio() {
 
 function Experience() {
   return (
-    <section id="experience" className="pf-section" aria-labelledby="pf-experience-title">
+    <section id="experience" tabIndex={-1} className="pf-section" aria-labelledby="pf-experience-title">
       <div className="pf-section-head">
         <div>
           <p className="pf-kicker">03 · Experience</p>
@@ -533,7 +545,10 @@ function Experience() {
                   <Table.Cell>{talk.year}</Table.Cell>
                   <Table.Cell>
                     {talk.title}
-                    <span className="pf-talk-kind">{talk.kind}</span>
+                    <span className="pf-talk-kind">
+                      <span className="docs-sr-only">, </span>
+                      {talk.kind}
+                    </span>
                   </Table.Cell>
                   <Table.Cell>{talk.where}</Table.Cell>
                 </Table.Row>
@@ -618,7 +633,7 @@ function Contact({ draft, setDraft }: { draft: Draft; setDraft: (draft: Draft) =
   };
 
   return (
-    <section id="contact" className="pf-section pf-contact" aria-labelledby="pf-contact-title">
+    <section id="contact" tabIndex={-1} className="pf-section pf-contact" aria-labelledby="pf-contact-title">
       <div className="pf-contact-intro">
         <p className="pf-kicker">04 · Contact</p>
         <h2 id="pf-contact-title">Have something people will touch or hear?</h2>
@@ -704,7 +719,7 @@ export default function PortfolioPage() {
     const topic: Topic = project.disciplines.includes('interface') && project.disciplines.includes('sound') ? 'both' : project.disciplines.includes('sound') ? 'sound' : 'interface';
     setDraft({ ...draft, topic, message: draft.message || `I saw ${project.title} and I have a project like it: ` });
     window.location.hash = hrefFor(PATH, 'contact');
-    // Once the section is in place, the first empty field takes focus.
+    // Once the section is in place, the name field takes focus: the form starts there.
     requestAnimationFrame(() => {
       const field = document.querySelector<HTMLInputElement>('#contact input[name="name"]');
       field?.focus({ preventScroll: true });
@@ -729,9 +744,7 @@ export default function PortfolioPage() {
           </p>
           <p>
             Built with this design system. <a href={hrefFor('/')}>Read the docs</a> ·{' '}
-            <a href={hrefFor(PATH)} onClick={() => scrollToAnchor(undefined)}>
-              Back to top
-            </a>
+            <SectionLink>Back to top</SectionLink>
           </p>
         </footer>
       </div>

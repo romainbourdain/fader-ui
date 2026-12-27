@@ -98,8 +98,9 @@ export function Sketchpad() {
 
     // The output meter follows the note's envelope, from the volume down to silence.
     cancelAnimationFrame(frame.current);
+    if (volume === 0) return;
     let start: number | undefined;
-    const peak = Math.max(volume, 8);
+    const peak = volume;
     const step = (time: number) => {
       start ??= time;
       const t = (time - start) / 1000;
@@ -112,7 +113,8 @@ export function Sketchpad() {
 
   // Keys 1 to 4 play the pads while focus is inside the module, so the shortcuts never fire elsewhere.
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    // A held key plays once, not at the keyboard's repeat rate.
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
     const index = notes.findIndex((note) => note.key === event.key);
     if (index < 0) return;
     event.preventDefault();
@@ -164,13 +166,13 @@ export function Sketchpad() {
         </div>
       </Card.Body>
       <Card.Footer>
-        {supported ? (
+        {supported && (
           <span>
             Keys <Kbd>1</Kbd> to <Kbd>4</Kbd> play the pads while the sketchpad has focus.
           </span>
-        ) : (
-          <span role="status">This browser cannot play sound, so the pads stay silent.</span>
         )}
+        {/* Always in the page, so the message is announced when it fills in. */}
+        <span role="status">{supported ? null : 'This browser cannot play sound, so the pads stay silent.'}</span>
       </Card.Footer>
     </Card.Root>
   );
