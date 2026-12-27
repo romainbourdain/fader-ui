@@ -598,7 +598,7 @@ export const components: ComponentDoc[] = [
       '`DropdownMenu.Popup` wraps Base UI’s portal and positioner, so it takes their placement props (`side`, `align`, `sideOffset`, `collisionPadding`, `anchor`…) and `container`. It lines up with the trigger’s start edge by default.',
       'In a right-to-left app, wrap it in `DirectionProvider` so that sides, alignment and submenus follow the reading direction.',
       'There is no arrow, backdrop, detached trigger, filtering or keyboard-shortcut slot. A `Kbd` can go in an item, but nothing lays it out. For a list that narrows as you type, use `Combobox`.',
-      '`ContextMenu` opens the same popup and items where you right-click or long-press, and `Menubar` from a row of menus.',
+      '`ContextMenu` opens the same popup and items where you right-click or long-press, and `Menubar` opens them from a row of menus.',
     ],
   },
   {
@@ -768,7 +768,7 @@ export const components: ComponentDoc[] = [
       {
         id: 'field/with-switch',
         title: 'With a switch',
-        description: 'A control built on a Base UI form control (`Switch`, `Checkbox`, `RadioGroup`, `Slider`, `Combobox`…) takes the field’s label and state. `Keycap`, `Toggle` and `Pad` do not: they are buttons, named by their own text.',
+        description: 'A control built on a Base UI form control, such as `Switch`, `Checkbox`, `RadioGroup`, `Slider` or `Combobox`, takes the field’s label and state. `Keycap`, `Toggle` and `Pad` do not: name them with their own text or an `aria-label`.',
       },
       {
         id: 'field/with-radio-group',
@@ -840,7 +840,10 @@ export const components: ComponentDoc[] = [
       'Every input needs a name: a visible `Label` linked with `htmlFor` or a `Field.Label`, or an `aria-label` when there is no visible text.',
       'An error is shown by text and by the border; keep the message specific ("Enter a tempo from 20 to 300").',
     ],
-    notes: ['`size` replaces the native `size` attribute. To set a width, use CSS.', 'For text on several lines, use `Textarea`; for a one-time code, `OtpInput`; for a text field with a list of suggestions, `Combobox`.'],
+    notes: [
+      '`size` replaces the native `size` attribute. To set a width, use CSS.',
+      'For text on several lines, use `Textarea`; for a one-time code, `OtpInput`; for a text field with a list of suggestions, `Combobox`.',
+    ],
   },
   {
     slug: 'kbd',
