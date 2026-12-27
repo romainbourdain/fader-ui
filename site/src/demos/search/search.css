@@ -1,0 +1,684 @@
+/*
+ * The search demo (#/demo/search). Every rule is scoped under `.sx-root`: the page's own root, and the two
+ * drawers' popups, which Base UI portals out of it. Layout only where a component is involved: its look stays its own.
+ */
+
+.sx-page {
+  --_mark-ink: var(--fader-color-ink-face);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-block-size: calc(100dvh - var(--docs-demo-bar-size));
+  overflow-x: clip;
+}
+
+/* A soft canvas glow behind the top of the page, so the glass above it has something to frost. */
+.sx-page::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  block-size: 42rem;
+  background:
+    radial-gradient(40rem 22rem at 12% 0%, color-mix(in oklab, var(--fader-color-teal-face) 26%, transparent), transparent 70%),
+    radial-gradient(34rem 20rem at 88% 8%, color-mix(in oklab, var(--fader-color-lilac-face) 24%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.sx-root .sx-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sx-root .sx-wrap {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 78rem;
+  margin-inline: auto;
+  padding-inline: var(--fader-space-5);
+}
+
+/* Masthead */
+.sx-root .sx-masthead-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-2) var(--fader-space-4);
+  padding-block: var(--fader-space-4);
+}
+.sx-root .sx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+  font-size: var(--fader-font-size-title);
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-large);
+}
+.sx-root .sx-brand-mark {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  color: var(--fader-color-contrast-fill);
+
+  --_mark-ink: var(--fader-color-contrast-text);
+}
+.sx-root .sx-masthead-note {
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+
+/* Main and hero */
+.sx-root .sx-main {
+  flex: 1;
+  padding-block-end: var(--fader-space-6);
+}
+.sx-root .sx-main:focus-visible {
+  outline: none;
+}
+.sx-root .sx-hero {
+  padding-block: var(--fader-space-6) var(--fader-space-5);
+}
+.sx-root .sx-title {
+  max-inline-size: 22ch;
+  margin: 0;
+  font-size: var(--fader-font-size-display);
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-display);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.sx-root .sx-lede {
+  max-inline-size: 60ch;
+  margin: var(--fader-space-3) 0 0;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-title);
+  line-height: 1.45;
+}
+
+/* Search field: the icon, the field and the clear button share one box. */
+.sx-root .sx-search {
+  max-inline-size: 46rem;
+  margin-block-start: var(--fader-space-5);
+}
+.sx-root .sx-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sx-root .sx-input {
+  inline-size: 100%;
+  padding-inline: calc(var(--fader-space-4) + 1.25rem + var(--fader-space-2)) calc(var(--fader-space-2) + 2.25rem + var(--fader-space-2));
+  font-size: var(--fader-font-size-title);
+}
+/* The browser's own clear mark would sit beside ours. */
+.sx-root .sx-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.sx-root .sx-field-icon {
+  position: absolute;
+  inset-inline-start: var(--fader-space-4);
+  z-index: 1;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--fader-color-text-muted);
+  pointer-events: none;
+}
+.sx-root .sx-clear {
+  position: absolute;
+  inset-inline-end: var(--fader-space-2);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fader-radius-pill);
+  background: transparent;
+  color: var(--fader-color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--fader-duration-hover) var(--fader-easing-out);
+}
+@media (hover: hover) {
+  .sx-root .sx-clear:hover {
+    background: var(--fader-color-glass-raised);
+    color: var(--fader-color-text);
+  }
+}
+.sx-root .sx-clear svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+.sx-root .sx-clear:focus-visible {
+  outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+  outline-offset: calc(-1 * var(--fader-border-width-focus));
+  box-shadow: var(--fader-shadow-focus-edge);
+}
+.sx-root .sx-keys {
+  margin: var(--fader-space-2) 0 0;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+
+/* Rows of small buttons: popular searches, suggestions, character toggles, active filters. */
+.sx-root .sx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sx-root .sx-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fader-space-2) var(--fader-space-3);
+  margin-block-start: var(--fader-space-4);
+}
+.sx-root .sx-popular-title {
+  margin: 0;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+  font-weight: var(--fader-font-weight-legend);
+}
+
+/* Filters and results side by side on a wide screen; the filters move into a drawer on a narrow one. */
+.sx-root .sx-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fader-space-5);
+  align-items: start;
+}
+.sx-root .sx-aside {
+  display: none;
+}
+@media (min-width: 62rem) {
+  .sx-root .sx-layout {
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+  }
+  .sx-root .sx-aside {
+    position: sticky;
+    inset-block-start: calc(var(--docs-demo-bar-size) + var(--fader-space-4));
+    display: block;
+  }
+  .sx-root .sx-filters-button {
+    display: none;
+  }
+}
+.sx-root .sx-panel {
+  max-block-size: calc(100dvh - var(--docs-demo-bar-size) - 2 * var(--fader-space-4));
+}
+.sx-root .sx-panel-scroll {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin-inline: calc(-1 * var(--fader-space-2));
+}
+.sx-root .sx-panel-viewport {
+  padding-inline: var(--fader-space-2) var(--fader-space-4);
+  padding-block: var(--fader-space-1) var(--fader-space-2);
+}
+
+.sx-root .sx-filters {
+  display: grid;
+  gap: var(--fader-space-4);
+}
+.sx-root .sx-fieldset {
+  display: grid;
+  gap: var(--fader-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sx-root .sx-legend {
+  margin: 0 0 var(--fader-space-1);
+  padding: 0;
+  font-size: var(--fader-font-size-body);
+  font-weight: var(--fader-font-weight-title);
+}
+.sx-root .sx-checks {
+  display: grid;
+  gap: var(--fader-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sx-root .sx-check {
+  display: flex;
+  align-items: center;
+  gap: var(--fader-space-3);
+  min-block-size: 2rem;
+  font-weight: var(--fader-font-weight-body);
+}
+.sx-root .sx-check-label {
+  flex: 1;
+}
+.sx-root .sx-count {
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+.sx-root .sx-rule {
+  margin: 0;
+}
+.sx-root .sx-tempo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--fader-space-2) var(--fader-space-3);
+}
+.sx-root .sx-tempo > :last-child {
+  grid-column: 1 / -1;
+}
+.sx-root .sx-tempo-value {
+  justify-self: end;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+.sx-root .sx-hint {
+  margin: calc(-1 * var(--fader-space-2)) 0 0;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+  font-weight: var(--fader-font-weight-caption);
+  line-height: 1.4;
+}
+.sx-root .sx-hint-inline {
+  display: block;
+  margin: 0;
+}
+.sx-root .sx-select {
+  display: grid;
+  gap: var(--fader-space-2);
+}
+.sx-root .sx-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-3);
+}
+
+/* Results toolbar: the readout, the summary and the view tools. */
+.sx-root .sx-results {
+  display: grid;
+  gap: var(--fader-space-4);
+  min-inline-size: 0;
+}
+.sx-root .sx-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'readout'
+    'summary'
+    'tools';
+  align-items: center;
+  gap: var(--fader-space-3) var(--fader-space-4);
+}
+@media (min-width: 48rem) {
+  .sx-root .sx-toolbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'readout summary tools';
+  }
+}
+.sx-root .sx-readout {
+  grid-area: readout;
+  justify-self: start;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--fader-space-3);
+  padding: var(--fader-space-2);
+  border-radius: var(--fader-radius-panel);
+}
+.sx-root .sx-readout-leds {
+  display: grid;
+  gap: var(--fader-space-1);
+  padding-inline-end: var(--fader-space-2);
+  color: var(--fader-color-ink-text-muted);
+  font-size: var(--fader-font-size-caption);
+  font-weight: var(--fader-font-weight-caption);
+}
+.sx-root .sx-readout-led {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+}
+.sx-root .sx-summary {
+  grid-area: summary;
+  min-inline-size: 0;
+}
+.sx-root .sx-summary-title {
+  margin: 0;
+  font-size: var(--fader-font-size-title);
+  font-weight: var(--fader-font-weight-title);
+  line-height: 1.3;
+}
+.sx-root .sx-summary-title:focus-visible {
+  border-radius: var(--fader-radius-control);
+  outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+  outline-offset: var(--fader-focus-gap);
+  box-shadow: var(--fader-shadow-focus-edge);
+}
+.sx-root .sx-summary-note {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+.sx-root .sx-summary-query {
+  color: var(--fader-color-text);
+  font-weight: var(--fader-font-weight-title);
+}
+.sx-root .sx-tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--fader-space-3);
+}
+.sx-root .sx-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+}
+.sx-root .sx-sort-trigger {
+  inline-size: 11.5rem;
+}
+@media (max-width: 47.99rem) {
+  .sx-root .sx-tools {
+    justify-content: space-between;
+  }
+  /* The sort field takes a line of its own under the filters button and the layout switch. */
+  .sx-root .sx-sort {
+    order: 1;
+    flex: 1 1 100%;
+  }
+  .sx-root .sx-sort-trigger {
+    flex: 1;
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+}
+/* On the narrowest screens the readout keeps its display only; the summary beside it says the same in words. */
+@media (max-width: 29.99rem) {
+  .sx-root .sx-readout-leds {
+    display: none;
+  }
+}
+
+.sx-root .sx-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fader-space-2) var(--fader-space-3);
+}
+.sx-root .sx-chip svg {
+  color: var(--fader-color-text-muted);
+}
+
+/* Results: a grid of cards, or a list of rows. */
+.sx-root .sx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: var(--fader-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sx-root .sx-grid[data-view='list'] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fader-space-3);
+}
+.sx-root .sx-grid > li {
+  display: grid;
+}
+.sx-root .sx-card-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.sx-root .sx-card-body {
+  display: grid;
+  gap: var(--fader-space-3);
+  align-content: start;
+}
+.sx-root .sx-card-footer {
+  justify-content: space-between;
+}
+.sx-root .sx-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) {
+  .sx-root .sx-grid[data-view='list'] .sx-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--fader-space-2) var(--fader-space-5);
+  }
+  .sx-root .sx-grid[data-view='list'] .sx-card-body {
+    grid-column: 1;
+  }
+  .sx-root .sx-grid[data-view='list'] .sx-card-footer {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-wrap: nowrap;
+    gap: var(--fader-space-4);
+  }
+}
+.sx-root .sx-grid[data-view='list'] .sx-wave {
+  display: none;
+}
+
+/* The query's words, marked: a lilac plate and a heavier weight, so colour is not the only cue. */
+.sx-root .sx-mark {
+  border-radius: var(--fader-radius-check);
+  background: var(--fader-color-plate-lilac);
+  color: var(--fader-color-plate-lilac-text);
+  font-weight: var(--fader-font-weight-title);
+  text-decoration: underline;
+  text-decoration-thickness: var(--fader-border-width-hairline);
+  text-underline-offset: 0.15em;
+  box-decoration-break: clone;
+}
+
+/* A sound's waveform in a dark well, lit in its type's accent; a playhead crosses it while auditioned. */
+.sx-root .sx-wave {
+  --_wave: var(--fader-color-teal-face);
+
+  position: relative;
+  overflow: hidden;
+  block-size: 3.25rem;
+  padding: var(--fader-space-2) var(--fader-space-3);
+  border-radius: var(--fader-radius-control);
+  background: var(--fader-color-well);
+  box-shadow: var(--fader-shadow-sunken);
+  color: var(--_wave);
+}
+.sx-root .sx-wave[data-tone='coral'] {
+  --_wave: var(--fader-color-coral-face);
+}
+.sx-root .sx-wave[data-tone='lilac'] {
+  --_wave: var(--fader-color-lilac-face);
+}
+.sx-root .sx-wave[data-tone='orange'] {
+  --_wave: var(--fader-color-orange-face);
+}
+.sx-root .sx-wave svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+  opacity: var(--fader-opacity-disabled);
+  transition: opacity var(--fader-duration-light-off) var(--fader-easing-out);
+}
+.sx-root .sx-wave[data-playing] svg {
+  opacity: 1;
+  transition-duration: var(--fader-duration-light-on);
+}
+.sx-root .sx-wave-head {
+  position: absolute;
+  inset-block: var(--fader-space-1);
+  inset-inline-start: var(--fader-space-3);
+  inline-size: var(--fader-border-width-focus);
+  border-radius: var(--fader-radius-pill);
+  background: var(--fader-color-light-on);
+  box-shadow: var(--fader-shadow-glow);
+  opacity: 0;
+}
+@keyframes sx-sweep {
+  from {
+    inset-inline-start: var(--fader-space-3);
+  }
+  to {
+    inset-inline-start: calc(100% - var(--fader-space-3));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sx-root .sx-wave[data-playing] .sx-wave-head {
+    opacity: 1;
+    animation: sx-sweep calc(var(--fader-duration-led-pulse) * 2) linear infinite;
+  }
+}
+
+/* Loading: skeleton cards in the shape of the real ones. */
+.sx-root .sx-card-skeleton {
+  display: grid;
+  gap: var(--fader-space-2);
+  align-content: start;
+  padding: calc(var(--fader-radius-panel) - var(--fader-radius-control));
+  border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+  border-radius: var(--fader-radius-panel);
+  outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+  background: var(--fader-color-glass-surface);
+}
+.sx-root .sx-skel-title {
+  inline-size: 55%;
+  font-size: var(--fader-font-size-title);
+}
+.sx-root .sx-skel-line {
+  inline-size: 75%;
+}
+.sx-root .sx-skel-wave {
+  block-size: 3.25rem;
+  margin-block: var(--fader-space-1);
+}
+.sx-root .sx-skel-row {
+  display: flex;
+  gap: var(--fader-space-1);
+}
+.sx-root .sx-skel-tag {
+  inline-size: 3.5rem;
+}
+.sx-root .sx-grid[data-view='list'] .sx-skel-wave {
+  display: none;
+}
+
+/* Empty state */
+.sx-root .sx-empty {
+  align-items: start;
+  padding: var(--fader-space-6);
+}
+.sx-root .sx-empty-art {
+  margin-block-end: var(--fader-space-2);
+}
+
+/* Show more */
+.sx-root .sx-more {
+  display: grid;
+  justify-items: center;
+  gap: var(--fader-space-3);
+  padding-block: var(--fader-space-3);
+}
+.sx-root .sx-more-count {
+  margin: 0;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+
+/* Footer */
+.sx-root .sx-footer {
+  border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+.sx-root .sx-footer p {
+  margin: 0;
+  padding-block: var(--fader-space-5);
+}
+
+/* The details drawer */
+.sx-root.sx-details .sx-deck {
+  margin-block: var(--fader-space-2);
+}
+.sx-root .sx-deck-body {
+  display: grid;
+  justify-items: start;
+  gap: var(--fader-space-3);
+}
+.sx-root .sx-deck-body .sx-wave {
+  justify-self: stretch;
+  block-size: 4.5rem;
+}
+.sx-root .sx-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--fader-space-3) var(--fader-space-4);
+  margin: 0;
+}
+.sx-root .sx-facts dt {
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+.sx-root .sx-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sx-root .sx-similar {
+  display: grid;
+  gap: var(--fader-space-2);
+}
+.sx-root .sx-fav-wide {
+  margin-inline-end: auto;
+}
+
+/* The filters drawer */
+.sx-root.sx-sheet .sx-filters {
+  padding-block: var(--fader-space-2);
+}
+
+@media (max-width: 40rem) {
+  .sx-root .sx-wrap {
+    padding-inline: var(--fader-space-4);
+  }
+  .sx-root .sx-hero {
+    padding-block: var(--fader-space-5) var(--fader-space-4);
+  }
+  .sx-root .sx-title {
+    font-size: calc(var(--fader-font-size-display) * 0.72);
+  }
+  .sx-root .sx-lede {
+    font-size: var(--fader-font-size-body);
+  }
+  .sx-root .sx-input {
+    font-size: var(--fader-font-size-body);
+  }
+  .sx-root .sx-empty {
+    padding: var(--fader-space-5);
+  }
+}
