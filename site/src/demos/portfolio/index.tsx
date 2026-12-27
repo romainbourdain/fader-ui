@@ -448,7 +448,7 @@ function Studio() {
             <ChannelStrip.Root key={skill.name} {...(i === 1 && { tone: 'coral' as const })}>
               <ChannelStrip.Lights>
                 <ChannelStrip.Light caption="Daily">
-                  <Led lit={skill.use === 'Daily'} tone="success" label={`Daily: ${skill.use === 'Daily' ? 'on' : 'off'}`} />
+                  <Led lit={skill.daily} tone="success" label={`Daily: ${skill.daily ? 'on' : 'off'}`} />
                 </ChannelStrip.Light>
               </ChannelStrip.Lights>
               <ChannelStrip.Level>

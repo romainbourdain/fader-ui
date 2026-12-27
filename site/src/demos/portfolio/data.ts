@@ -151,12 +151,12 @@ export const talks = [
   { year: 2024, title: 'Knobs are not nostalgia', kind: 'Essay', where: 'Panel Notes, issue 12' },
 ] as const;
 
-/** The disciplines as channels: a level out of ten and how often the skill is in use. */
+/** The disciplines as channels: a level out of ten, and whether the skill is in use every day. */
 export const skills = [
-  { name: 'Interface', level: 9, use: 'Daily' },
-  { name: 'Sound', level: 9, use: 'Daily' },
-  { name: 'Prototypes', level: 7, use: 'Weekly' },
-  { name: 'Research', level: 6, use: 'Weekly' },
+  { name: 'Interface', level: 9, daily: true },
+  { name: 'Sound', level: 9, daily: true },
+  { name: 'Prototypes', level: 7, daily: false },
+  { name: 'Research', level: 6, daily: false },
 ] as const;
 
 export const process = [
