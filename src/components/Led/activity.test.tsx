@@ -80,18 +80,31 @@ describe('activity lights', () => {
   });
 
   // Invariant: a pulse starts at full brightness (no low target before the light-on lead), never looks
-  // unlit, and its burst stops by itself within five seconds, at full. Breaks if the lead is dropped (a light
-  // mounted pulsing would start at its low point), the pulse is drawn as a blink, or its burst never stops.
+  // unlit, and its burst stops by itself within five seconds, after whole cycles: the last half cycle is a
+  // full one back up to full brightness. Breaks if the lead is dropped (a light mounted pulsing would start at
+  // its low point), the burst is counted without the lead (it would stop at the low point and jump up), the
+  // pulse is drawn as a blink, or its burst never stops.
   it('pulses from full without going dark, then holds lit within five seconds', () => {
     render(<Led lit activity="pulse" data-testid="led" />);
     const led = screen.getByTestId('led');
-    expect(led).not.toHaveAttribute('data-pulse');
-    advance(200);
-    expect(led).toHaveAttribute('data-pulse', 'low');
-    const samples = record(led, 8000);
-    expect(samples.every((s) => s.lit[0])).toBe(true);
-    expect(stoppedAt(samples)).toBeLessThan(5000);
-    expect(led).not.toHaveAttribute('data-pulse');
+    const targets = [led.getAttribute('data-pulse')];
+    for (let time = 50; time <= 8000; time += 50) {
+      act(() => {
+        vi.advanceTimersByTime(50);
+      });
+      targets.push(led.getAttribute('data-pulse'));
+      expect(led).toHaveAttribute('data-lit');
+    }
+    expect(targets[0]).toBeNull();
+    expect(targets[4]).toBe('low');
+    const start = targets.indexOf('low');
+    const stop = targets.findIndex((target, i) => i > start && target === null);
+    expect(stop * 50).toBeLessThan(5000);
+    // Low and high alternate in whole cycles, and the burst stops after a whole half cycle going up.
+    const halves = targets.slice(start, stop).filter((target, i, all) => target !== all[i - 1]);
+    expect(halves).toEqual(['low', 'high', 'low', 'high']);
+    expect(targets.slice(stop - 19, stop).every((target) => target === 'high')).toBe(true);
+    expect(led).not.toHaveAttribute('data-active');
   });
 
   // Invariant: for every row length (3 to 12, and counts outside that clamped to it), no light of a chase

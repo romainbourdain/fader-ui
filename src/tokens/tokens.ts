@@ -290,7 +290,8 @@ export const base = {
   'duration-needle': '250ms',
   // Activity lights (led-activity spec, *Modes*): one blink cycle (on, then off), one pulse cycle (full, low,
   // full) and one chase step (the running light moving on by one light). A burst runs whole cycles (whole passes
-  // for a chase, at least one) within duration-led-burst, then the light holds steady lit. Every burst stays
+  // for a chase, at least one) within duration-led-burst (a pulse first holds full for the light-on fade, so its
+  // burst is 4.16 s), then the light holds steady lit. Every burst stays
   // under 5 s (WCAG 2.2.2) and every mode under three flashes a second per light (WCAG 2.3.1): a blink flashes
   // once a second, a pulse never goes dark, and a chase lights each light once a pass, a pass of at least three
   // steps. src/components/Led/activity.test.tsx guards both limits, which the components compute from these.
