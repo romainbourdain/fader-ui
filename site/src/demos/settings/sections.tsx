@@ -187,7 +187,7 @@ export function ProfileSection({ settings, set, errors, onLeave }: SectionProps 
             {errors.bio ? (
               <Field.Error match>{errors.bio}</Field.Error>
             ) : (
-              <Field.Description>{left === 1 ? '1 character left.' : `${left} characters left.`}</Field.Description>
+              <Field.Description>{left < 0 ? `${-left} over the limit.` : left === 1 ? '1 character left.' : `${left} characters left.`}</Field.Description>
             )}
           </Field.Root>
         </Card.Body>
@@ -596,8 +596,11 @@ export function AppearanceSection({ settings, set }: SectionProps) {
           <Card.Description>Try them with the output check under Audio.</Card.Description>
         </Card.Header>
         <Card.Body className="tm-grid-2">
-          <Field.Root>
-            <Field.Label id="tm-meter-style">Style</Field.Label>
+          {/* A toggle group is not a labelable control, so its visible name is plain text it points to. */}
+          <div className="tm-group">
+            <span id="tm-meter-style" className="tm-group-label">
+              Style
+            </span>
             <ToggleGroup
               className="tm-segmented"
               aria-labelledby="tm-meter-style"
@@ -613,7 +616,7 @@ export function AppearanceSection({ settings, set }: SectionProps) {
                 Grille
               </Toggle>
             </ToggleGroup>
-          </Field.Root>
+          </div>
           <Slider.Root
             min={0}
             max={3}
@@ -713,11 +716,20 @@ const inThirtyDays = () =>
     year: 'numeric',
   }).format(new Date(Date.now() + 30 * 24 * 3600 * 1000));
 
-export function DangerSection({ settings, onReset }: { settings: Settings; onReset: () => void }) {
+/** `handle` is the saved one: a draft edit must not change what the delete dialog asks for. `deletion` lives in the page, since hidden tab panels unmount. */
+export function DangerSection({
+  handle,
+  deletion,
+  setDeletion,
+  onReset,
+}: {
+  handle: string;
+  deletion: string | null;
+  setDeletion: (date: string | null) => void;
+  onReset: () => void;
+}) {
   const { add } = Toast.useManager();
   const [confirm, setConfirm] = useState('');
-  const [deletion, setDeletion] = useState<string | null>(null);
-  const handle = settings.handle;
 
   return (
     <>
@@ -763,7 +775,8 @@ export function DangerSection({ settings, onReset }: { settings: Settings; onRes
                 <AlertDialog.Popup>
                   <AlertDialog.Title>Reset every setting?</AlertDialog.Title>
                   <AlertDialog.Description>
-                    Your profile, audio, notification and appearance choices go back to their defaults. You can still discard this before saving.
+                    Your profile, audio, notification, accent and meter choices go back to their defaults. The theme stays as it is. You can still discard this
+                    before saving.
                   </AlertDialog.Description>
                   <AlertDialog.Actions>
                     <AlertDialog.Close render={<Button />}>Cancel</AlertDialog.Close>
@@ -842,7 +855,7 @@ export function DangerSection({ settings, onReset }: { settings: Settings; onRes
                   <AlertDialog.Actions>
                     <AlertDialog.Close render={<Button />}>Cancel</AlertDialog.Close>
                     <AlertDialog.Close
-                      render={<Button variant="destructive" disabled={confirm !== handle} />}
+                      render={<Button variant="destructive" disabled={confirm.trim() === '' || confirm.trim() !== handle} />}
                       onClick={() => {
                         const date = inThirtyDays();
                         setDeletion(date);

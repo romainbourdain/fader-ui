@@ -1,5 +1,5 @@
 import { Avatar, Badge, Button, Kbd, Led, ScrollArea, Tabs, Toast } from 'fader-ui';
-import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type ComponentType } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType } from 'react';
 import type { DemoMeta } from '../registry.ts';
 import { AudioIcon, BellIcon, BrandMark, DangerIcon, KeysIcon, PaletteIcon, ProfileIcon } from './icons.tsx';
 import { countChanges, defaults, initials, validate, type Errors, type ProfileField, type Settings } from './model.ts';
@@ -63,7 +63,7 @@ function SettingsPage() {
   const [tried, setTried] = useState(false);
   const wide = useMedia('(min-width: 60rem)');
   const reducedMotion = useMedia('(prefers-reduced-motion: reduce)');
-  const isMac = useMemo(() => /Mac|iPhone|iPad/.test(navigator.platform), []);
+  const [deletion, setDeletion] = useState<string | null>(null);
 
   const set: SetSetting = useCallback((key, value) => setDraft((current) => ({ ...current, [key]: value })), []);
   const changes = countChanges(draft, saved);
@@ -118,6 +118,8 @@ function SettingsPage() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 's') {
+        // Inside an open dialog the page behind is inert: leave the key alone.
+        if (event.target instanceof Element && event.target.closest('[role="dialog"], [role="alertdialog"]')) return;
         event.preventDefault();
         onSaveKey();
       }
@@ -191,7 +193,7 @@ function SettingsPage() {
             <ShortcutsSection {...props} />
           </Tabs.Panel>
           <Tabs.Panel value="danger" className="tm-panel" aria-labelledby="tm-danger-title">
-            <DangerSection settings={draft} onReset={() => setDraft(defaults)} />
+            <DangerSection handle={saved.handle} deletion={deletion} setDeletion={setDeletion} onReset={() => setDraft(defaults)} />
           </Tabs.Panel>
         </Tabs.Root>
 
@@ -212,7 +214,7 @@ function SettingsPage() {
           </p>
           <div className="tm-savebar-actions">
             <span className="tm-savebar-hint" aria-hidden="true">
-              <Kbd>{isMac ? '⌘' : 'Ctrl'}</Kbd>
+              <Kbd>{draft.keymap === 'mac' ? '⌘' : 'Ctrl'}</Kbd>
               <Kbd>S</Kbd>
             </span>
             <Button variant="ghost" onClick={discard} disabled={changes === 0}>

@@ -57,7 +57,7 @@ export const defaults: Settings = {
   accent: 'teal',
   meterStyle: 'bar',
   peakHold: 1.5,
-  keymap: 'mac',
+  keymap: typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? 'mac' : 'pc',
 };
 
 /** How many settings differ between two snapshots. */

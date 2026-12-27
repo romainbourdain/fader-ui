@@ -35,7 +35,6 @@
   background: radial-gradient(closest-side, color-mix(in srgb, var(--_accent) 42%, transparent), transparent);
   content: '';
   pointer-events: none;
-  transition: background var(--fader-duration-enter) var(--fader-easing-out);
 }
 .tm-settings::before {
   inset-block-start: 4rem;
@@ -358,6 +357,17 @@
   outline: var(--fader-border-width-underline) solid var(--fader-color-text);
   outline-offset: var(--fader-focus-gap);
 }
+.tm-settings .tm-group {
+  display: grid;
+  gap: var(--fader-space-2);
+  align-content: start;
+}
+.tm-settings .tm-group-label {
+  color: var(--fader-color-text);
+  font-size: var(--fader-font-size-body);
+  font-weight: var(--fader-font-weight-control);
+  line-height: 1.25;
+}
 .tm-settings .tm-segmented {
   justify-self: start;
 }
@@ -514,12 +524,5 @@
   .tm-settings .tm-savebar {
     background: var(--fader-color-glass-floating-opaque);
     backdrop-filter: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tm-settings::before,
-  .tm-settings::after {
-    transition: none;
   }
 }
