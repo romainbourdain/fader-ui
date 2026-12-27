@@ -1579,7 +1579,8 @@ export const components: ComponentDoc[] = [
       'Pass `items` to `Select.Root` (a list of `{ value, label }` or a value-to-label map) so that `Select.Value` shows the chosen label rather than the raw value.',
       'The list opens below the trigger, at least as wide as it, lined up with its start. These are fader-ui’s defaults, not Base UI’s: `alignItemWithTrigger` turns on the mode where the chosen item sits over the trigger.',
       '`Select.Popup` holds Base UI’s portal, positioner, popup and list, and takes the positioner’s placement props (`side`, `align`, `sideOffset`…) and the portal’s `container`.',
-      '`multiple` is passed to Base UI but has no styles of its own. There is no filtering, scroll arrows or arrow. For the browser’s own menu, use `NativeSelect`.',
+      'In a right-to-left app, wrap the popup in `DirectionProvider` so that `inline-start`, `inline-end`, `start` and `end` follow the reading direction.',
+      '`multiple` is passed to Base UI but has no styles of its own. There are no scroll arrows and no arrow. To narrow the options as the user types, use `Combobox`; for the browser’s own menu, use `NativeSelect`.',
     ],
   },
   {
@@ -1616,7 +1617,7 @@ export const components: ComponentDoc[] = [
       'Under reduced motion the band is removed and the shape stays still. In forced colours the shape is drawn in the system’s grey text colour.',
     ],
     notes: [
-      'Its colour is the surface’s muted text, ghosted, not the inset glass tint the visual language first named: an operator decision (recorded with the `opacity-skeleton` token) so that a module looks the same in both themes. On dark glass the shape reads lighter than the glass.',
+      'Its colour is the surface’s muted text, ghosted (`--fader-opacity-skeleton`), not an inset glass tint, so that a module holding one looks the same in both themes. On dark glass the shape reads lighter than the glass.',
       'There is no `lines` prop, `render` prop or wrapper that swaps the content in: compose skeletons as above.',
     ],
   },
@@ -1657,12 +1658,12 @@ export const components: ComponentDoc[] = [
     ],
     accessibility: [
       <>
-        It is a <code>status</code> region whose text is <code>label</code>, hidden visually.
+        It is a <code>status</code> region whose text is <code>label</code> (“Loading” by default), hidden visually.
       </>,
       <>
         Screen readers do not reliably read a live region that appears already filled, so also set <code>aria-busy</code> on the region that is loading.
       </>,
-      'Under reduced motion the ring stays still.',
+      'Under reduced motion the ring stays still. In forced colours the dots take the system text colour, and the lit one the highlight colour.',
     ],
   },
   {
@@ -1687,7 +1688,7 @@ export const components: ComponentDoc[] = [
       'It has no text of its own: name it by wrapping it in a `Label`, or with a `Field.Label`.',
       'On is shown by the cap’s position as well as the fill, so the state is not carried by colour. The light is decoration.',
     ],
-    notes: ['For a setting that only applies when a form is submitted, use `Checkbox`.'],
+    notes: ['For a setting that only applies when a form is submitted, use `Checkbox`. For a metal toggle lever on a hardware panel, use `LeverSwitch`.'],
   },
   {
     slug: 'table',
@@ -1725,7 +1726,7 @@ export const components: ComponentDoc[] = [
       'A maximum block size on the container makes the rows scroll too, but there is no sticky header: the caption and the header row scroll away with the rows.',
       'Use `align="end"` on the header and the cells of a column of numbers; figures are tabular, so digits line up.',
       'The table is its own glass surface: put it on the page or in a module, not inside a glass card.',
-      'In a right-to-left page, wrap the table in Base UI’s `DirectionProvider`, as for `ScrollArea`, so the scrolling and the fade follow.',
+      'In a right-to-left page, wrap the table in `DirectionProvider`, as for `ScrollArea`, so the scrolling and the fade follow.',
     ],
   },
   {
@@ -1828,7 +1829,7 @@ export const components: ComponentDoc[] = [
       'Swiping is never the only way to dismiss: the close button, Escape and the timeout do the same. Under reduced motion toasts appear, move and disappear at once.',
     ],
     notes: [
-      'Render one `Toast.Root` per toast of `Toast.useManager().toasts`, with the toast and its id as `key`. Without children, `Toast.Title` and `Toast.Description` show the toast’s `title` and `description`, and render nothing when there is none.',
+      'Render one `Toast.Root` per toast of `Toast.useManager().toasts`, with the toast as `toast` and its id as `key`. Without children, `Toast.Title` and `Toast.Description` show the toast’s `title` and `description`, and render nothing when there is none.',
       'A toast leaves after `timeout` ms (5000 by default, set on the provider or per toast). The provider shows `limit` toasts at once (3); older ones hide until there is room.',
       'A toast is swiped away towards the edge its stack sits against, or towards the side it is aligned to; `swipeDirection` on `Toast.Root` changes that.',
       '`priority: \'high\'` makes Base UI announce a toast at once, as an alert; it has no look of its own. Base UI also hides a high-priority toast from assistive technology until focus is in the stack, which accessibility checkers report while it is focusable: use it only for what cannot wait.',
@@ -1872,7 +1873,7 @@ export const components: ComponentDoc[] = [
       { id: 'toggle-group/multiple', title: 'Multiple', description: 'With `multiple`, several toggles can be on.' },
       { id: 'toggle-group/controlled', title: 'Controlled', description: 'Use `value` with `onValueChange`, or `defaultValue`. The value is the list of the values that are on.' },
       { id: 'toggle-group/sizes', title: 'Sizes', description: 'Set the size on each `Toggle`; the bed adds the same padding around every size.' },
-      { id: 'toggle-group/vertical', title: 'Vertical', description: 'In a column, the toggles take the width of the widest one; the up and down arrows move between them.' },
+      { id: 'toggle-group/vertical', title: 'Vertical', description: '`orientation="vertical"` stacks the toggles in a column, each as wide as the widest one; the up and down arrows move between them.' },
       { id: 'toggle-group/disabled', title: 'Disabled', description: '`disabled` on the group, or on one `Toggle`.' },
     ],
     accessibility: [
@@ -1920,6 +1921,7 @@ export const components: ComponentDoc[] = [
       '`Tooltip.Trigger` has no style of its own: render a `Button` or another control through it.',
       'In a right-to-left app, wrap the positioner in `DirectionProvider` so that `inline-start`, `inline-end`, `start` and `end` follow the reading direction.',
       'There are no detached triggers (`createHandle`), popup moving between triggers or cursor-tracking styles.',
+      'For a preview of what a link leads to, use `HoverCard`; for content the user acts on, use `Popover`.',
     ],
   },
   {
