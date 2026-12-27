@@ -78,9 +78,6 @@
   flex: 1;
   padding-block-end: var(--fader-space-6);
 }
-.sx-root .sx-main:focus-visible {
-  outline: none;
-}
 .sx-root .sx-hero {
   padding-block: var(--fader-space-6) var(--fader-space-5);
 }
@@ -359,7 +356,7 @@
   font-weight: var(--fader-font-weight-title);
   line-height: 1.3;
 }
-.sx-root .sx-summary-title:focus-visible {
+.sx-root .sx-focus-heading:focus-visible {
   border-radius: var(--fader-radius-control);
   outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
   outline-offset: var(--fader-focus-gap);
@@ -558,14 +555,7 @@
 
 /* Loading: skeleton cards in the shape of the real ones. */
 .sx-root .sx-card-skeleton {
-  display: grid;
-  gap: var(--fader-space-2);
-  align-content: start;
-  padding: calc(var(--fader-radius-panel) - var(--fader-radius-control));
-  border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
-  border-radius: var(--fader-radius-panel);
-  outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
-  background: var(--fader-color-glass-surface);
+  justify-content: flex-start;
 }
 .sx-root .sx-skel-title {
   inline-size: 55%;
@@ -680,5 +670,13 @@
   }
   .sx-root .sx-empty {
     padding: var(--fader-space-5);
+  }
+}
+
+/* The page's own transitions stop under reduced motion, as the components' do. */
+@media (prefers-reduced-motion: reduce) {
+  .sx-root .sx-clear,
+  .sx-root .sx-wave svg {
+    transition: none;
   }
 }

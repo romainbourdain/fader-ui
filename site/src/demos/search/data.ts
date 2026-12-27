@@ -28,7 +28,7 @@ export const typeLabels: Record<SoundType, string> = {
   kit: 'Kit',
 };
 
-/** Each type's accent: the badge, the waveform and the stripe on its card. The badge always says the type in words. */
+/** Each type's accent: its badge and its waveform. The badge always says the type in words. */
 export const typeTones: Record<SoundType, 'teal' | 'coral' | 'lilac' | 'orange'> = {
   loop: 'teal',
   'one-shot': 'coral',

@@ -13,8 +13,6 @@ export interface Criteria {
   tempo: [number, number];
   key: string;
   onlyFavourites: boolean;
-  /** The favourites when the search ran: un-favouriting a sound does not pull it out from under the pointer. */
-  favourites: ReadonlySet<string>;
   sort: Sort;
 }
 
@@ -47,22 +45,26 @@ export function tempoNarrowed(tempo: readonly [number, number]): boolean {
 }
 
 /** Every filter but the sound type, so the type checkboxes can show how many sounds each would give. */
-function matchesExceptType(sound: Sound, criteria: Criteria, words: string[]): boolean {
+function matchesExceptType(sound: Sound, criteria: Criteria, favourites: ReadonlySet<string>, words: string[]): boolean {
   const text = haystack(sound);
   if (!words.every((word) => text.includes(word))) return false;
   if (criteria.characters.length > 0 && !criteria.characters.every((c) => sound.tags.includes(c))) return false;
   if (tempoNarrowed(criteria.tempo) && (sound.bpm === undefined || sound.bpm < criteria.tempo[0] || sound.bpm > criteria.tempo[1])) return false;
   if (criteria.key !== ANY_KEY && sound.key !== criteria.key) return false;
-  if (criteria.onlyFavourites && !criteria.favourites.has(sound.id)) return false;
+  if (criteria.onlyFavourites && !favourites.has(sound.id)) return false;
   return true;
 }
 
-export function search(sounds: readonly Sound[], criteria: Criteria): { results: Sound[]; typeCounts: Record<SoundType, number> } {
+/**
+ * The sounds that match, sorted, and how many each type would give. `favourites` is the set as it was when the
+ * search ran, so un-starring a sound with "Only favourites" on does not pull it out from under the pointer.
+ */
+export function search(sounds: readonly Sound[], criteria: Criteria, favourites: ReadonlySet<string>): { results: Sound[]; typeCounts: Record<SoundType, number> } {
   const words = terms(criteria.query);
   const typeCounts: Record<SoundType, number> = { loop: 0, 'one-shot': 0, preset: 0, kit: 0 };
   const results: Sound[] = [];
   for (const sound of sounds) {
-    if (!matchesExceptType(sound, criteria, words)) continue;
+    if (!matchesExceptType(sound, criteria, favourites, words)) continue;
     typeCounts[sound.type] += 1;
     if (criteria.types.length === 0 || criteria.types.includes(sound.type)) results.push(sound);
   }

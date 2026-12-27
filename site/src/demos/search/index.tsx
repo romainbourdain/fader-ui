@@ -105,6 +105,13 @@ function Waveform({ sound, playing, bars = 48 }: { sound: Sound; playing: boolea
 /** The tempo range. It moves freely while dragged and searches once it is let go (or on each arrow key press). */
 function TempoSlider({ tempo, onTempo }: { tempo: [number, number]; onTempo: (tempo: [number, number]) => void }) {
   const [draft, setDraft] = useState(tempo);
+  // A chip or "Clear filters" changes the tempo from outside: take it over. Remounting the slider instead would
+  // drop the keyboard focus, since every arrow key press commits a value.
+  const [committed, setCommitted] = useState(tempo);
+  if (committed !== tempo) {
+    setCommitted(tempo);
+    setDraft(tempo);
+  }
   const pair = (value: number | readonly number[]): [number, number] => (Array.isArray(value) ? [value[0] ?? TEMPO_MIN, value[1] ?? TEMPO_MAX] : tempo);
   return (
     <Slider.Root
@@ -187,7 +194,7 @@ function Filters(props: FiltersProps) {
 
       <Separator className="sx-rule" />
 
-      <TempoSlider key={props.tempo.join('-')} tempo={props.tempo} onTempo={props.onTempo} />
+      <TempoSlider tempo={props.tempo} onTempo={props.onTempo} />
       <p className="sx-hint">Narrowing the tempo hides sounds that have none, such as presets.</p>
 
       <Separator className="sx-rule" />
@@ -288,7 +295,7 @@ function ResultCard({
 
 function SkeletonCard() {
   return (
-    <div className="sx-card sx-card-skeleton">
+    <Card.Root className="sx-card-skeleton">
       <Skeleton className="sx-skel-title" />
       <Skeleton className="sx-skel-line" />
       <Skeleton shape="block" className="sx-skel-wave" />
@@ -297,7 +304,7 @@ function SkeletonCard() {
         <Skeleton className="sx-skel-tag" />
         <Skeleton className="sx-skel-tag" />
       </div>
-    </div>
+    </Card.Root>
   );
 }
 
@@ -405,20 +412,25 @@ export default function SearchDemo() {
   const [searching, setSearching] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
+  /** Set by "Find similar": the card that opened the drawer is replaced by the new results, so focus goes to the search field. */
+  const focusSearchOnClose = useRef(false);
   const resultsRef = useRef<HTMLElement>(null);
 
-  // The favourites as they were when "Only favourites" was turned on: un-starring a sound leaves it in place until the next search.
-  const [favouritesForSearch, setFavouritesForSearch] = useState<ReadonlySet<string>>(defaultFavourites);
   const criteria = useMemo<Criteria>(
-    () => ({ query: query.trim(), types, characters: chars, tempo, key: musicalKey, onlyFavourites, favourites: favouritesForSearch, sort }),
-    [query, types, chars, tempo, musicalKey, onlyFavourites, favouritesForSearch, sort],
+    () => ({ query: query.trim(), types, characters: chars, tempo, key: musicalKey, onlyFavourites, sort }),
+    [query, types, chars, tempo, musicalKey, onlyFavourites, sort],
   );
-  const [applied, setApplied] = useState<Criteria>(criteria);
+  // A search reads the favourites as they are when it runs; starring or un-starring a sound does not run one.
+  const favouritesRef = useRef(favourites);
+  useEffect(() => {
+    favouritesRef.current = favourites;
+  }, [favourites]);
+  const [applied, setApplied] = useState<{ criteria: Criteria; favourites: ReadonlySet<string> }>({ criteria, favourites });
 
   // Typing waits for a pause; the other filters search at once. Each search takes a pretend round trip,
   // during which the results show skeletons. One status message is announced when the results arrive.
   useEffect(() => {
-    if (criteria === applied) {
+    if (criteria === applied.criteria) {
       const reset = setTimeout(() => setSearching(false), 0);
       return () => clearTimeout(reset);
     }
@@ -427,8 +439,9 @@ export default function SearchDemo() {
       () => {
         setSearching(true);
         arrive = setTimeout(() => {
-          const { results } = search(sounds, criteria);
-          setApplied(criteria);
+          const snapshot = favouritesRef.current;
+          const { results } = search(sounds, criteria, snapshot);
+          setApplied({ criteria, favourites: snapshot });
           setVisible(PAGE);
           setSearching(false);
           setAnnouncement(
@@ -438,7 +451,7 @@ export default function SearchDemo() {
           );
         }, LATENCY);
       },
-      criteria.query !== applied.query ? TYPING_PAUSE : 0,
+      criteria.query !== applied.criteria.query ? TYPING_PAUSE : 0,
     );
     return () => {
       clearTimeout(start);
@@ -446,8 +459,9 @@ export default function SearchDemo() {
     };
   }, [criteria, applied]);
 
-  const { results, typeCounts } = useMemo(() => search(sounds, applied), [applied]);
-  const words = useMemo(() => terms(applied.query), [applied.query]);
+  const { results, typeCounts } = useMemo(() => search(sounds, applied.criteria, applied.favourites), [applied]);
+  const appliedQuery = applied.criteria.query;
+  const words = useMemo(() => terms(appliedQuery), [appliedQuery]);
   const shown = results.slice(0, visible);
 
   // `/` jumps to the search field from anywhere except another field, and not while a drawer holds the focus.
@@ -482,6 +496,11 @@ export default function SearchDemo() {
     setTempo([TEMPO_MIN, TEMPO_MAX]);
     setMusicalKey(ANY_KEY);
     setOnlyFavourites(false);
+  };
+  // Clearing removes the button that was pressed (it only shows while a filter is on): focus moves to a heading nearby.
+  const clearFiltersFrom = (heading: 'sx-filters-title' | 'sx-results-title') => {
+    clearFilters();
+    requestAnimationFrame(() => document.getElementById(heading)?.focus());
   };
   const clearAll = () => {
     clearFilters();
@@ -540,10 +559,7 @@ export default function SearchDemo() {
     musicalKey,
     onKey: setMusicalKey,
     onlyFavourites,
-    onOnlyFavourites: (on) => {
-      setOnlyFavourites(on);
-      if (on) setFavouritesForSearch(favourites);
-    },
+    onOnlyFavourites: setOnlyFavourites,
     favouriteCount: favourites.size,
   };
 
@@ -635,10 +651,10 @@ export default function SearchDemo() {
           <aside className="sx-aside" aria-labelledby="sx-filters-title">
             <Card.Root className="sx-panel">
               <Card.Header>
-                <Card.Title render={<h2 id="sx-filters-title" />}>Filters</Card.Title>
+                <Card.Title render={<h2 id="sx-filters-title" tabIndex={-1} className="sx-focus-heading" />}>Filters</Card.Title>
                 {chips.length > 0 ? (
                   <Card.Aside>
-                    <Button size="sm" variant="ghost" onClick={clearFilters}>
+                    <Button size="sm" variant="ghost" onClick={() => clearFiltersFrom('sx-filters-title')}>
                       Reset
                     </Button>
                   </Card.Aside>
@@ -661,7 +677,7 @@ export default function SearchDemo() {
             <div className="sx-toolbar">
               <Card.Root variant="module" tone="ink" className="sx-readout">
                 <DotMatrix text={readout} tone="yellow" decorative />
-                <span className="sx-readout-leds">
+                <span className="sx-readout-leds" aria-hidden="true">
                   <span className="sx-readout-led">
                     <Led lit={searching} tone="warning" />
                     Busy
@@ -673,18 +689,18 @@ export default function SearchDemo() {
                 </span>
               </Card.Root>
               <div className="sx-summary">
-                <h2 id="sx-results-title" className="sx-summary-title" tabIndex={-1}>
+                <h2 id="sx-results-title" className="sx-summary-title sx-focus-heading" tabIndex={-1}>
                   {searching ? 'Searching…' : summary}
                 </h2>
                 <p className="sx-summary-note">
-                  {applied.query ? (
+                  {appliedQuery ? (
                     <>
-                      for “<span className="sx-summary-query">{applied.query}</span>”
+                      for “<span className="sx-summary-query">{appliedQuery}</span>”
                     </>
                   ) : null}
-                  {applied.query && chips.length > 0 ? ', ' : null}
+                  {appliedQuery && chips.length > 0 ? ', ' : null}
                   {chips.length > 0 ? `${plural(chips.length, 'filter', 'filters')} on` : null}
-                  {!applied.query && chips.length === 0 ? 'in the whole library' : null}
+                  {!appliedQuery && chips.length === 0 ? 'in the whole library' : null}
                 </p>
               </div>
               <div className="sx-tools">
@@ -701,7 +717,7 @@ export default function SearchDemo() {
                       <Drawer.Description>Results update as you change a filter.</Drawer.Description>
                       <Filters {...filterProps} />
                       <Drawer.Actions>
-                        <Button onClick={clearFilters} disabled={chips.length === 0}>
+                        <Button onClick={clearFilters}>
                           Reset
                         </Button>
                         <Drawer.Close render={<Button variant="primary" />}>{searching ? 'Show results' : `Show ${summary.toLowerCase()}`}</Drawer.Close>
@@ -758,7 +774,7 @@ export default function SearchDemo() {
                     </li>
                   ))}
                 </ul>
-                <Button size="sm" variant="ghost" onClick={clearFilters}>
+                <Button size="sm" variant="ghost" onClick={() => clearFiltersFrom('sx-results-title')}>
                   Clear filters
                 </Button>
               </div>
@@ -776,7 +792,7 @@ export default function SearchDemo() {
                   <DotMatrix text="?" tone="lilac" columns={13} rows={11} align="center" decorative />
                 </div>
                 <Card.Header>
-                  <Card.Title render={<h3 />}>Nothing matches{applied.query ? ` “${applied.query}”` : ' these filters'}</Card.Title>
+                  <Card.Title render={<h3 />}>Nothing matches{appliedQuery ? ` “${appliedQuery}”` : ' these filters'}</Card.Title>
                   <Card.Description>
                     {chips.length > 0 ? 'Some filters may be too narrow. Remove one, or try one of these words:' : 'Check the spelling, use fewer words, or try one of these:'}
                   </Card.Description>
@@ -840,7 +856,15 @@ export default function SearchDemo() {
         </div>
       </footer>
 
-      <Drawer.Root swipeDirection="right" open={detailsOpen} onOpenChange={setDetailsOpen} onOpenChangeComplete={(open) => !open && setSelected(null)}>
+      <Drawer.Root swipeDirection="right" open={detailsOpen} onOpenChange={setDetailsOpen} onOpenChangeComplete={(open) => {
+          if (open) return;
+          setSelected(null);
+          if (focusSearchOnClose.current) {
+            focusSearchOnClose.current = false;
+            searchRef.current?.focus();
+          }
+        }}
+      >
         <Drawer.Portal>
           <Drawer.Backdrop />
           <Drawer.Popup className="sx-root sx-details">
@@ -852,6 +876,7 @@ export default function SearchDemo() {
                 playing={playingId === selected.id}
                 onPlay={(on) => play(selected.id, on)}
                 onSearchTag={(tag) => {
+                  focusSearchOnClose.current = true;
                   setDetailsOpen(false);
                   setQuery(tag);
                 }}
