@@ -996,7 +996,7 @@ export const components: ComponentDoc[] = [
       {
         id: 'level-meter/zones',
         title: 'Zones',
-        description: 'With `warning` and `danger`, the segments light green below `warning` (instead of the plain yellow), amber from it and red from `danger`; a wider gap separates the zones, and the value text adds “high” or “too high” (`zoneLabels` changes the words).',
+        description: 'With `warning` and `danger`, the segments light green below the first threshold (instead of the plain yellow), amber from `warning` and red from `danger`; a wider gap separates the zones, and the value text adds “high” or “too high” (`zoneLabels` changes the words).',
       },
       {
         id: 'level-meter/peak',
@@ -1503,7 +1503,7 @@ export const components: ComponentDoc[] = [
         id: 'rotary-selector/invalid',
         title: 'Invalid, in a field',
         description:
-          'Inside `Field`, the field’s label names the group, and the collar gains `LeverSwitch`’s two-tone danger edge when the field is invalid: a pale line inside and a deep red outside, so one of them stands out on any surface.',
+          'Inside `Field`, the field’s label names the group. When the field is invalid (or with `aria-invalid`), the collar gains `LeverSwitch`’s two-tone danger edge: a pale line inside and a deep red outside, so one of them stands out on any surface.',
       },
     ],
     accessibility: [
