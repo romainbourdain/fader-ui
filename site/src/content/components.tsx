@@ -61,7 +61,7 @@ export const components: ComponentDoc[] = [
       'Each tone has its own icon shape. Say the status in the title too (“Recording stopped”).',
     ],
     notes: [
-      'It is not a dialog and does not go away by itself. There is no close button: put a `Button` in `Alert.Actions` when the person can dismiss it. Toasts are not part of the library yet.',
+      'It is not a dialog and does not go away by itself. There is no close button: put a `Button` in `Alert.Actions` when the person can dismiss it. For a short message that goes away by itself, use `Toast`.',
       'There are no accent tones (teal, coral…): an alert reports a status, and coral must never read as danger.',
       'Inside a glass card, the alert keeps its own glass, a step more opaque. Do not put it on a module: glass inside a module is not supported.',
       'Pass `render={<h2 />}` to `Alert.Title` when the message starts a section.',
@@ -212,6 +212,7 @@ export const components: ComponentDoc[] = [
       'Modules are never interactive: inside one, `Card.Link` is a plain link.',
       'Keep accent modules to about one in three, and avoid placing two side by side.',
       'Use `focusRing="inset"` for interactive cards packed closer than the ring’s width.',
+      'A glass card can hold one more glass card, drawn a step lighter; deeper nesting is not supported. A module inside a module is not a pattern: group modules in a `Rack`, side by side in a `Rack.Row`. For one channel of a mixing desk, use `ChannelStrip`, a module that lays out its instruments.',
     ],
   },
   {
@@ -289,7 +290,7 @@ export const components: ComponentDoc[] = [
       <>
         It has <code>role=&quot;checkbox&quot;</code> and <code>aria-checked</code> (<code>mixed</code> when indeterminate). <Kbd>Space</Kbd> toggles it.
       </>,
-      'It has no text of its own: name it by wrapping it in a `Label`, or with a Base UI field label.',
+      'It has no text of its own: name it by wrapping it in a `Label`, or in a `Field.Label` inside a `Field.Root`, as in the invalid example.',
       'The state is shown by a mark (a check or a dash), not by colour alone.',
     ],
   },
@@ -360,6 +361,7 @@ export const components: ComponentDoc[] = [
       'Pass `items` to `Combobox.Root` so the list filters as you type and `Combobox.Empty` knows when nothing matches. Always include a `Combobox.Empty`: without it, a search with no match leaves an empty strip of glass open. Items shaped `{ value, label }` show their label in the field; for other objects, pass `itemToStringLabel`.',
       '`Combobox.Popup` holds Base UI’s portal, positioner and popup, and takes the positioner’s placement props (`side`, `align`, `sideOffset`…) and the portal’s `container`. The list opens below the field, at least as wide as it.',
       '`multiple` is passed to Base UI, but there are no chips: the chosen items show only as checks in the list. Async loading, a status line, virtualised lists, inline autocomplete styling and an input inside the popup are not covered.',
+      'In a right-to-left app, wrap it in `DirectionProvider` so that `inline-start` and `inline-end` sides and `start` and `end` alignment follow the reading direction.',
       'For a short fixed list without typing, use `Select`.',
     ],
   },
