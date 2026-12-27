@@ -23,6 +23,7 @@ const modules = import.meta.glob<{ default: ComponentType; meta: DemoMeta }>('./
 export const demos: DemoDoc[] = Object.entries(modules)
   .map(([file, mod]) => {
     const slug = file.split('/')[1] ?? file;
+    if (!mod.meta || typeof mod.default !== 'function') throw new Error(`site/src/demos/${slug}/index.tsx must export the page as default and \`meta\`.`);
     return { ...mod.meta, slug, path: `/demo/${slug}`, Page: mod.default };
   })
   .sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || a.title.localeCompare(b.title));

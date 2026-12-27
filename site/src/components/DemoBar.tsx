@@ -9,22 +9,24 @@ import { useTheme } from '../lib/theme.ts';
 export function DemoBar({ current }: { current: DemoDoc }) {
   const [theme, setTheme] = useTheme();
   return (
-    <nav className="docs-demo-bar" aria-label="Demos">
-      <Link to={homePath} className="docs-demo-back">
-        ← Docs
-      </Link>
-      <ul>
-        {demos.map((d) => (
-          <li key={d.slug}>
-            <Link to={d.path} aria-current={d.slug === current.slug ? 'page' : undefined}>
-              {d.title}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="docs-demo-bar">
+      <nav aria-label="Demos" className="docs-demo-nav">
+        <Link to={homePath} className="docs-demo-back">
+          <span aria-hidden="true">← </span>Docs
+        </Link>
+        <ul>
+          {demos.map((d) => (
+            <li key={d.slug}>
+              <Link to={d.path} aria-current={d.slug === current.slug ? 'page' : undefined}>
+                {d.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <Toggle size="sm" pressed={theme === 'dark'} onPressedChange={(on) => setTheme(on ? 'dark' : 'light')}>
         Dark
       </Toggle>
-    </nav>
+    </div>
   );
 }
