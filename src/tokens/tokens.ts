@@ -288,6 +288,16 @@ export const base = {
   'duration-detent': '120ms',
   // A gauge's needle swinging to a new value, whatever the distance (gauge spec, *Motion*).
   'duration-needle': '250ms',
+  // Activity lights (led-activity spec, *Modes*): one blink cycle (on, then off), one pulse cycle (full, low,
+  // full) and one chase step (the running light moving on by one light). A burst runs whole cycles (whole passes
+  // for a chase, at least one) within duration-led-burst, then the light holds steady lit. Every burst stays
+  // under 5 s (WCAG 2.2.2) and every mode under three flashes a second per light (WCAG 2.3.1): a blink flashes
+  // once a second, a pulse never goes dark, and a chase lights each light once a pass, a pass of at least three
+  // steps. src/components/Led/activity.test.ts guards both limits, which the components compute from these.
+  'duration-led-blink': '1s',
+  'duration-led-pulse': '2s',
+  'duration-led-chase-step': '200ms',
+  'duration-led-burst': '4s',
   // Quick, with a slight overshoot on the way back up.
   'easing-press': 'cubic-bezier(0.3, 1.25, 0.5, 1)',
   'easing-out': 'cubic-bezier(0, 0, 0.58, 1)',
@@ -300,6 +310,8 @@ export const base = {
   // An instant change at the end of the transition's duration: a pad's legend turns back to cream partway
   // through the afterglow (pad spec, *Motion*).
   'easing-swap': 'steps(1, jump-end)',
+  // A pulsing light's swell and settle (led-activity spec, *Pulse*): slow and symmetric, no hold at either end.
+  'easing-led-pulse': 'cubic-bezier(0.37, 0, 0.63, 1)',
 
   'opacity-disabled': '0.55',
   // How much of its surface's muted text colour a skeleton takes: the shape is that text, ghosted.
@@ -359,6 +371,11 @@ export const base = {
   'led-round-size': '0.6875em',
   'led-pill-inline-size': '1.5em',
   'led-pill-block-size': '0.375em',
+  // LedChase (led-activity spec, *LedChase*): its lights sit about one round light's width apart.
+  'led-row-gap': '0.6875em',
+  // How much of a lit light's core and halo remains at the bottom of a pulse (led-activity spec, *Pulse*). The
+  // lens keeps its full light colour, so the low point stays 3:1 above the unlit lens (scripts/contrast.ts).
+  'led-pulse-low': '35%',
   // Pad (pad spec, *Size*): sized from the surrounding text, like Led. The face is about four body text
   // heights on each side and never under 24 by 24 px; the well's gap and the wall are each a twelfth of
   // it (in the component). The legend is bold at caption size, as a ratio of the text around the pad.

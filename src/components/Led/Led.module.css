@@ -70,6 +70,26 @@
     transition-duration: var(--fader-duration-light-on);
   }
 
+  /*
+   * Pulse (led-activity spec, *Pulse*): the core dims and the halo draws in towards the socket, then both
+   * come back, with the same slow ease each way. The lens keeps its full light colour, so the light never
+   * looks unlit. Led sets the attribute only while the light is lit and its burst runs, never under
+   * reduced motion; the media query keeps it still even then.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .root[data-pulsing] {
+      animation: pulse var(--fader-duration-led-pulse) var(--fader-easing-led-pulse) infinite;
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      --_led-core: color-mix(in srgb, var(--fader-color-light-core) var(--fader-led-pulse-low), transparent);
+
+      color: color-mix(in srgb, var(--_light) var(--fader-led-pulse-low), transparent);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .root {
       transition: none;
