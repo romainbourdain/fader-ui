@@ -212,7 +212,7 @@ export const components: ComponentDoc[] = [
       'Modules are never interactive: inside one, `Card.Link` is a plain link.',
       'Keep accent modules to about one in three, and avoid placing two side by side.',
       'Use `focusRing="inset"` for interactive cards packed closer than the ring’s width.',
-      'A glass card can hold one more glass card, drawn a step lighter; deeper nesting is not supported. A module inside a module is not a pattern: set modules side by side in a `Rack`. For one channel of a mixing desk, use `ChannelStrip`, a module that lays out its instruments.',
+      'A glass card can hold one more glass card, drawn a step lighter; deeper nesting is not supported. A module inside a module is not a pattern: group modules in a `Rack`, side by side in a `Rack.Row`. For one channel of a mixing desk, use `ChannelStrip`, a module that lays out its instruments.',
     ],
   },
   {
