@@ -717,7 +717,7 @@ export default function SearchDemo() {
                       <Drawer.Description>Results update as you change a filter.</Drawer.Description>
                       <Filters {...filterProps} />
                       <Drawer.Actions>
-                        <Button onClick={clearFilters}>
+                        <Button onClick={() => chips.length > 0 && clearFilters()}>
                           Reset
                         </Button>
                         <Drawer.Close render={<Button variant="primary" />}>{searching ? 'Show results' : `Show ${summary.toLowerCase()}`}</Drawer.Close>
