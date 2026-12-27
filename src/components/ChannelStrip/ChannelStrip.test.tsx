@@ -33,6 +33,25 @@ describe('ChannelStrip', () => {
     expect(screen.getByRole('group', { name: 'Bass' }).getAttribute('aria-labelledby')).toBe('bass-name');
   });
 
+  // Invariant: a consumer's own aria-label or aria-labelledby on the Root names the strip instead of the
+  // Name. Breaks if the strip always points aria-labelledby at its Name (which wins over aria-label in
+  // the name computation); no story names a strip itself, and axe accepts either name.
+  it("lets the consumer's own name take precedence", () => {
+    render(
+      <>
+        <ChannelStrip.Root aria-label="Channel 1, vocals">
+          <ChannelStrip.Name>Vocals</ChannelStrip.Name>
+        </ChannelStrip.Root>
+        <span id="own">Bass bus</span>
+        <ChannelStrip.Root aria-labelledby="own">
+          <ChannelStrip.Name>Bass</ChannelStrip.Name>
+        </ChannelStrip.Root>
+      </>,
+    );
+    expect(screen.getByRole('group', { name: 'Channel 1, vocals' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Bass bus' })).toBeTruthy();
+  });
+
   // Invariant: the server HTML already names the strip by its Name, before any effect runs. Breaks if
   // the id is only linked by layout effects (they do not run on the server); stories only see the
   // hydrated page.

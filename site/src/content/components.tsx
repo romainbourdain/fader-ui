@@ -267,6 +267,7 @@ export const components: ComponentDoc[] = [
       'The documented order is Knobs, Keys, Lights, Level, Name; the strip never reorders sections. Every section but the Name is optional.',
       'Put the fader first in the Level section and the meters after it. The meters are lifted so that the fader’s minimum and each meter’s lowest segment sit on one line; this holds for a meter with no visible label or readout.',
       'The Name always takes two lines’ height, so names of one or two lines keep the faders of a row aligned; a longer name wraps between words. Keep names short.',
+      'A name on label tape takes two of the tape’s own lines, which are taller than text lines: in one row, use plain names or taped names for every strip, not a mix, or the faders will not line up.',
       'There are no horizontal strips, two-column knob layouts, compact mode, selected channel or keyboard model across channels.',
     ],
   },

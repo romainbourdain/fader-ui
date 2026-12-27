@@ -2,7 +2,8 @@
   /*
    * The strip is a Card module (its material, panel, padding and text roles come from Card). On top of
    * it: as wide as its widest section (at least about 6x the body text), never stretched or shrunk in a
-   * row layout (Rack.Row gives other modules an equal share), and sections a padding apart. The
+   * row layout (Rack.Row gives other modules an equal share), and sections a module's padding (the
+   * well inset, as Card pads a module) apart. The
    * selector carries Card's data-variant so it outranks Card's own `.root` rule whichever stylesheet
    * comes first.
    */
@@ -10,7 +11,7 @@
     --_strip-leading: 1.5;
 
     flex: none;
-    gap: var(--_pad);
+    gap: var(--fader-well-inset);
     inline-size: max-content;
     min-inline-size: calc(6 * var(--fader-font-size-body));
     line-height: var(--_strip-leading);
@@ -35,7 +36,7 @@
   .section ~ .section::before {
     content: '';
     position: absolute;
-    inset-block-start: calc(-1 * var(--_pad) / 2 - var(--fader-border-width-hairline));
+    inset-block-start: calc(-1 * var(--fader-well-inset) / 2 - var(--fader-border-width-hairline));
     inset-inline: 0;
     box-sizing: border-box;
     block-size: calc(2 * var(--fader-border-width-hairline));

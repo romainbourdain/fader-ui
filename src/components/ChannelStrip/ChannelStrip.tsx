@@ -31,6 +31,11 @@ export interface ChannelStripRootProps extends Omit<CardRootProps, 'variant' | '
    * `coral`, `orange`, `lilac`). Without it, the theme's neutral. The instruments keep their own looks.
    */
   tone?: CardTone;
+  /**
+   * The element to render instead of a `div`. The strip stays a group named by its `ChannelStrip.Name`
+   * whatever the element.
+   */
+  render?: useRender.RenderProp;
 }
 
 /**
