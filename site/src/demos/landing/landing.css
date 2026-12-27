@@ -1,0 +1,850 @@
+/*
+ * The landing demo (`#/demo/landing`). Every rule is scoped under `.lp-root`, and every colour, shadow,
+ * font, radius and duration is a fader-ui token. Rules only lay components out (size, gap, placement);
+ * the components keep their own look.
+ */
+
+.lp-root {
+  --_page: 76rem;
+  --_gutter: clamp(var(--fader-space-4), 4vw, var(--fader-space-6));
+  --_section: clamp(calc(var(--fader-space-6) * 2), 8vw, calc(var(--fader-space-6) * 3.5));
+  --_header: 4rem;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  color: var(--fader-color-text);
+  font-family: var(--fader-font-family-sans);
+}
+
+/* Soft coloured light behind the hero, so the glass above it has something to frost. */
+.lp-root::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: -1;
+  block-size: 64rem;
+  background:
+    radial-gradient(42rem 30rem at 82% 18%, color-mix(in oklab, var(--fader-color-teal-face) 38%, transparent), transparent 70%),
+    radial-gradient(36rem 26rem at 8% 6%, color-mix(in oklab, var(--fader-color-lilac-face) 34%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 52% 62%, color-mix(in oklab, var(--fader-color-coral-face) 22%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.lp-root .lp-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lp-root .lp-icon {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+
+/* Muted text follows the surface it sits on: a module sets its own muted shade. */
+.lp-root .lp-caption {
+  color: var(--fader-color-text-muted-current);
+  font-size: var(--fader-font-size-caption);
+}
+
+.lp-root .lp-muted {
+  margin: 0;
+  color: var(--fader-color-text-muted-current);
+}
+
+/* A Button rendered as a link keeps the browser's underline; a button-shaped link needs none. */
+.lp-root .lp-link-button {
+  text-decoration: none;
+}
+
+.lp-root .lp-center {
+  margin: 0;
+  text-align: center;
+}
+
+/* ---------- Header ---------- */
+
+.lp-root .lp-header {
+  position: sticky;
+  inset-block-start: var(--docs-demo-bar-size);
+  z-index: 10;
+  border-block-end: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
+  background: var(--fader-color-glass-surface);
+  backdrop-filter: blur(var(--fader-blur-glass-surface));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lp-root .lp-header {
+    background: var(--fader-color-glass-surface-opaque);
+    backdrop-filter: none;
+  }
+}
+
+.lp-root .lp-header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--fader-space-5);
+  box-sizing: border-box;
+  max-inline-size: var(--_page);
+  min-block-size: var(--_header);
+  margin-inline: auto;
+  padding-inline: var(--_gutter);
+}
+
+.lp-root .lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+  color: var(--fader-color-text);
+  font-size: var(--fader-font-size-title);
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-display);
+  text-decoration: none;
+  border-radius: var(--fader-radius-control);
+}
+
+.lp-root .lp-brand:focus-visible,
+.lp-root .lp-footer a:focus-visible {
+  outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+  outline-offset: var(--fader-focus-gap);
+  box-shadow: var(--fader-shadow-focus-edge);
+}
+
+.lp-root .lp-mark {
+  inline-size: 1.6em;
+  block-size: 1.6em;
+  color: var(--fader-color-text-teal);
+}
+
+.lp-root .lp-nav {
+  margin-inline: auto;
+}
+
+.lp-root .lp-header-cta {
+  flex: none;
+}
+
+/* ---------- Type ---------- */
+
+.lp-root .lp-h1 {
+  margin: 0;
+  font-size: clamp(calc(var(--fader-font-size-display) * 0.85), 6.6vw, calc(var(--fader-font-size-display) * 1.8));
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-display);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.lp-root .lp-h2 {
+  margin: 0;
+  font-size: clamp(calc(var(--fader-font-size-display) * 0.66), 3.6vw, var(--fader-font-size-display));
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-display);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.lp-root .lp-h3 {
+  margin: 0;
+  font-size: calc(var(--fader-font-size-title) * 1.2);
+  font-weight: var(--fader-font-weight-title);
+  letter-spacing: var(--fader-letter-spacing-display);
+}
+
+.lp-root .lp-eyebrow {
+  margin: 0;
+  color: var(--fader-color-text-lilac);
+  font-size: var(--fader-font-size-caption);
+  font-weight: var(--fader-font-weight-legend);
+  letter-spacing: var(--fader-letter-spacing-large);
+}
+
+.lp-root .lp-lead {
+  max-inline-size: 38rem;
+  margin: 0;
+  color: var(--fader-color-text-muted);
+  font-size: calc(var(--fader-font-size-body) * 1.15);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ---------- Layout ---------- */
+
+.lp-root .lp-main {
+  box-sizing: border-box;
+  max-inline-size: var(--_page);
+  margin-inline: auto;
+  padding-inline: var(--_gutter);
+  outline: none;
+}
+
+/* A jump to a section lands with its heading just under the sticky header, not a whole section gap below it. */
+.lp-root .lp-section {
+  scroll-margin-block-start: calc(var(--_header) - var(--_section) + var(--fader-space-4));
+  padding-block: var(--_section) 0;
+}
+
+.lp-root .lp-section-head {
+  display: grid;
+  gap: var(--fader-space-3);
+  justify-items: center;
+  margin-block-end: calc(var(--fader-space-6) * 1.5);
+  text-align: center;
+}
+
+/* ---------- Hero ---------- */
+
+.lp-root .lp-hero {
+  display: grid;
+  gap: calc(var(--fader-space-6) * 2);
+  justify-items: center;
+  padding-block: calc(var(--fader-space-6) * 3) var(--fader-space-6);
+  text-align: center;
+}
+
+.lp-root .lp-hero-copy {
+  display: grid;
+  gap: var(--fader-space-5);
+  justify-items: center;
+  max-inline-size: 56rem;
+}
+
+.lp-root .lp-hero-badge {
+  gap: var(--fader-space-2);
+}
+
+.lp-root .lp-hero-sub {
+  max-inline-size: 40rem;
+  margin: 0;
+  color: var(--fader-color-text-muted);
+  font-size: calc(var(--fader-font-size-body) * 1.25);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.lp-root .lp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-3);
+  justify-content: center;
+  margin-block-start: var(--fader-space-2);
+}
+
+.lp-root .lp-hero-note {
+  margin: 0;
+}
+
+.lp-root .lp-hero-stage {
+  display: grid;
+  gap: var(--fader-space-4);
+  inline-size: 100%;
+  max-inline-size: 60rem;
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.lp-root .lp-hero-hint {
+  margin: 0;
+  text-align: center;
+}
+
+/* The hero's rack: the display and pad modules take the larger share of their rows. */
+.lp-root .lp-panel {
+  inline-size: 100%;
+}
+
+.lp-root .lp-panel-wide {
+  flex-grow: 1.8;
+}
+
+.lp-root .lp-panel-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lp-root .lp-panel-tempo {
+  display: flex;
+  gap: var(--fader-space-2);
+  align-items: end;
+}
+
+.lp-root .lp-panel-tubes {
+  font-size: 1.75rem;
+}
+
+.lp-root .lp-panel-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-4);
+  align-items: center;
+  justify-content: space-around;
+}
+
+.lp-root .lp-panel-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-2);
+  justify-content: center;
+}
+
+/* Wide enough for both keys side by side; narrower racks give it a row of its own. */
+.lp-root .lp-panel-transport-card {
+  flex-basis: 19rem;
+}
+
+/* Four pads to a row, or two when the module is too narrow for four at a legible size. */
+.lp-root .lp-panel-pads-body {
+  container-type: inline-size;
+}
+
+/* Room for four pads in a row beside the output module, as soon as the rack is wide enough. */
+.lp-root .lp-panel-pads-card {
+  flex-basis: 24rem;
+}
+
+.lp-root .lp-panel-pads {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: var(--fader-space-3);
+  place-content: center space-between;
+
+  /* A pad's legend sits at the bottom of its own box: a stretched pad would push it off the face. */
+  align-items: start;
+}
+
+@container (width < 21.5rem) {
+  .lp-root .lp-panel-pads {
+    grid-template-columns: repeat(2, max-content);
+    justify-content: space-around;
+  }
+}
+
+.lp-root .lp-panel-output {
+  display: flex;
+  gap: var(--fader-space-5);
+  align-items: end;
+  justify-content: center;
+}
+
+/* ---------- Features ---------- */
+
+.lp-root .lp-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fader-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-root .lp-features > li {
+  display: grid;
+}
+
+@media (width >= 40rem) {
+  .lp-root .lp-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp-root .lp-feature-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (width >= 64rem) {
+  .lp-root .lp-features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lp-root .lp-feature {
+  block-size: 100%;
+}
+
+@media (width >= 40rem) {
+  .lp-root .lp-feature {
+    min-block-size: 15rem;
+  }
+}
+
+.lp-root .lp-feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--fader-space-5);
+  font-size: var(--fader-font-size-caption);
+}
+
+.lp-root .lp-feature-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--fader-radius-control);
+  box-shadow: var(--fader-shadow-sunken);
+  font-size: var(--fader-font-size-title);
+}
+
+.lp-root .lp-feature-content {
+  display: grid;
+  gap: var(--fader-space-5);
+  align-content: space-between;
+  block-size: 100%;
+}
+
+.lp-root .lp-poly {
+  display: grid;
+  overflow: hidden;
+  gap: var(--fader-space-2);
+  justify-content: start;
+}
+
+.lp-root .lp-poly-row {
+  display: flex;
+  gap: var(--fader-space-2);
+}
+
+.lp-root .lp-feature-readout {
+  display: flex;
+  gap: var(--fader-space-3);
+  align-items: end;
+}
+
+.lp-root .lp-feature-tubes {
+  font-size: 1.5rem;
+}
+
+.lp-root .lp-feature-body {
+  max-inline-size: 30rem;
+  margin: 0;
+  color: var(--fader-color-text-muted-current);
+}
+
+/* ---------- Try it ---------- */
+
+.lp-root .lp-tabs [role='tabpanel'] {
+  padding-block-start: var(--fader-space-6);
+}
+
+.lp-root .lp-mode {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--fader-space-6) * 1.25);
+  align-items: center;
+}
+
+@media (width >= 60rem) {
+  .lp-root .lp-mode {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
+.lp-root .lp-mode-text {
+  display: grid;
+  gap: var(--fader-space-4);
+}
+
+.lp-root .lp-mode-stage {
+  display: grid;
+  justify-items: center;
+  min-inline-size: 0;
+}
+
+.lp-root .lp-ticks {
+  display: grid;
+  gap: var(--fader-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-root .lp-ticks li,
+.lp-root .lp-plan-features li {
+  display: flex;
+  gap: var(--fader-space-2);
+  align-items: start;
+}
+
+.lp-root .lp-ticks .lp-icon,
+.lp-root .lp-plan-features [data-included] .lp-icon {
+  color: var(--fader-color-text-teal);
+}
+
+.lp-root .lp-sequence {
+  display: grid;
+  gap: var(--fader-space-5);
+  justify-items: center;
+}
+
+.lp-root .lp-sequence-head {
+  display: flex;
+  gap: var(--fader-space-4);
+  align-items: center;
+}
+
+.lp-root .lp-sequence-steps {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--fader-space-3);
+}
+
+@media (width >= 40rem) {
+  .lp-root .lp-sequence-steps {
+    grid-template-columns: repeat(4, max-content);
+  }
+}
+
+.lp-root .lp-sequence-count {
+  margin: 0;
+}
+
+.lp-root .lp-perform {
+  display: grid;
+  gap: var(--fader-space-5);
+  justify-items: center;
+  max-inline-size: 100%;
+}
+
+.lp-root .lp-perform-screen {
+  max-inline-size: 100%;
+}
+
+.lp-root .lp-perform-knobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-5);
+  justify-content: center;
+}
+
+.lp-root .lp-mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-3);
+  justify-content: center;
+}
+
+.lp-root .lp-mix-keys {
+  display: flex;
+  gap: var(--fader-space-2);
+}
+
+/* ---------- Specs ---------- */
+
+.lp-root .lp-specs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fader-space-5);
+  align-items: stretch;
+}
+
+@media (width >= 60rem) {
+  .lp-root .lp-specs {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+.lp-root .lp-specs-table {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.lp-root .lp-specs-gauges .lp-gauges {
+  flex: 1;
+  align-content: center;
+  align-items: center;
+}
+
+.lp-root .lp-specs-voices {
+  justify-content: center;
+}
+
+.lp-root .lp-gauges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-5);
+  justify-content: space-around;
+}
+
+/* ---------- Voices ---------- */
+
+.lp-root .lp-quotes,
+.lp-root .lp-plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fader-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-root .lp-quotes > li,
+.lp-root .lp-plans > li {
+  display: grid;
+}
+
+@media (width >= 56rem) {
+  .lp-root .lp-quotes,
+  .lp-root .lp-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lp-root .lp-quote-body {
+  flex: 1;
+}
+
+.lp-root .lp-quote-foot {
+  justify-content: flex-start;
+}
+
+.lp-root .lp-quote-text {
+  margin: 0;
+  font-size: calc(var(--fader-font-size-body) * 1.1);
+  line-height: 1.55;
+}
+
+.lp-root .lp-quote-text p {
+  margin: 0;
+}
+
+.lp-root .lp-quote-text p::before {
+  content: open-quote;
+}
+
+.lp-root .lp-quote-text p::after {
+  content: close-quote;
+}
+
+.lp-root .lp-quote-who {
+  display: flex;
+  margin: 0;
+  gap: var(--fader-space-3);
+  align-items: center;
+}
+
+.lp-root .lp-quote-who > span {
+  display: grid;
+}
+
+/* ---------- Pricing ---------- */
+
+.lp-root .lp-billing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-3);
+  align-items: center;
+  justify-content: center;
+  margin-block-end: var(--fader-space-6);
+}
+
+.lp-root .lp-plans {
+  align-items: stretch;
+  margin-block-end: var(--fader-space-5);
+}
+
+.lp-root .lp-plan {
+  block-size: 100%;
+}
+
+.lp-root .lp-plan-body {
+  display: grid;
+  gap: var(--fader-space-5);
+  align-content: start;
+  flex: 1;
+}
+
+.lp-root .lp-price {
+  display: flex;
+  gap: var(--fader-space-2);
+  align-items: baseline;
+  margin: 0;
+}
+
+.lp-root .lp-price-amount {
+  font-size: calc(var(--fader-font-size-display) * 0.9);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-display);
+  line-height: 1;
+}
+
+.lp-root .lp-plan-features {
+  display: grid;
+  gap: var(--fader-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-root .lp-plan-features li:not([data-included]) {
+  color: var(--fader-color-text-muted-current);
+}
+
+.lp-root .lp-plan-cta {
+  inline-size: 100%;
+}
+
+/* ---------- FAQ ---------- */
+
+@media (width >= 60rem) {
+  .lp-root .lp-faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: calc(var(--fader-space-6) * 1.5);
+    align-items: start;
+  }
+
+  .lp-root .lp-faq .lp-section-head {
+    justify-items: start;
+    text-align: start;
+  }
+}
+
+.lp-root .lp-faq-answer {
+  margin: 0;
+  color: var(--fader-color-text-muted);
+}
+
+/* ---------- Newsletter ---------- */
+
+.lp-root .lp-newsletter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fader-space-6);
+  align-items: center;
+  padding: clamp(var(--fader-space-5), 5vw, calc(var(--fader-space-6) * 2));
+}
+
+@media (width >= 60rem) {
+  .lp-root .lp-newsletter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.lp-root .lp-newsletter-copy {
+  display: grid;
+  gap: var(--fader-space-3);
+}
+
+.lp-root .lp-newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-3);
+  align-items: start;
+}
+
+.lp-root .lp-newsletter-field {
+  flex: 1 1 16rem;
+}
+
+/* Lines the button up with the input under the field's label. */
+.lp-root .lp-newsletter-submit {
+  margin-block-start: calc(var(--fader-font-size-body) * 1.6 + var(--fader-space-1));
+}
+
+/* ---------- Footer ---------- */
+
+.lp-root .lp-footer {
+  box-sizing: border-box;
+  max-inline-size: var(--_page);
+  margin-inline: auto;
+  margin-block-start: var(--_section);
+  padding: var(--fader-space-6) var(--_gutter) var(--fader-space-6);
+}
+
+.lp-root .lp-footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fader-space-6);
+  margin-block-end: var(--fader-space-6);
+}
+
+@media (width >= 48rem) {
+  .lp-root .lp-footer-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+}
+
+.lp-root .lp-footer-brand {
+  display: grid;
+  gap: var(--fader-space-3);
+  align-content: start;
+  justify-items: start;
+}
+
+.lp-root .lp-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--fader-space-5);
+}
+
+.lp-root .lp-footer-title {
+  margin: 0 0 var(--fader-space-3);
+  font-size: var(--fader-font-size-body);
+  font-weight: var(--fader-font-weight-title);
+}
+
+.lp-root .lp-footer-nav ul {
+  display: grid;
+  gap: var(--fader-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-root .lp-footer-nav a {
+  color: var(--fader-color-text-muted);
+  text-underline-offset: 0.2em;
+  border-radius: var(--fader-radius-check);
+}
+
+.lp-root .lp-footer-nav a:hover {
+  color: var(--fader-color-text);
+}
+
+.lp-root .lp-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-3) var(--fader-space-6);
+  justify-content: space-between;
+  padding-block-start: var(--fader-space-5);
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+
+.lp-root .lp-footer-bottom p {
+  max-inline-size: 44rem;
+  margin: 0;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (width < 52rem) {
+  .lp-root {
+    --_header: 6.5rem;
+  }
+
+  .lp-root .lp-header-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    justify-content: space-between;
+  }
+
+  /* The menu moves to its own row under the brand and the call to action, and scrolls sideways if it must. */
+  .lp-root .lp-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-inline: 0;
+    padding-block-end: var(--fader-space-2);
+    overflow-x: auto;
+  }
+}
