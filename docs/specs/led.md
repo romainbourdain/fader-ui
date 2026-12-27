@@ -52,7 +52,7 @@ There is no Base UI part for a status light; this is a custom, presentational co
 - **Colour change while lit. Decision:** a cross-fade with the light-on timing, so the light does not go dark between two colours.
 - **Reduced motion:** the light switches on and off instantly, with no fade.
 
-**Decision:** no blinking or pulsing mode (see *Out of scope*).
+**Decision:** steady by default. Blinking, pulsing and a chase row are specified in [led-activity.md](led-activity.md) (the `activity` prop and `LedChase`), which replaces the earlier "no blinking or pulsing mode".
 
 ## Visual description
 
@@ -90,7 +90,7 @@ The socket keeps both its edges and the lens is opaque, so the light never shows
 
 ## Out of scope
 
-- **Blinking, pulsing or "activity" animation.** A consumer can toggle `lit` themselves; a built-in mode would need flash-rate rules (WCAG 2.3.1) and a reduced-motion design of its own. It can be a later gap.
+- **Blinking, pulsing or "activity" animation** in this spec: they are specified in [led-activity.md](led-activity.md), with their flash-rate (WCAG 2.3.1), duration (WCAG 2.2.2) and reduced-motion rules.
 - **Light bars and segment rows** that show an amount: that is `LevelMeter`.
 - **Custom colours** beyond on, success, warning and danger: theming belongs to gap F2.
 - **A status-row component** grouping several lights with a shared label.

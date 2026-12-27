@@ -126,12 +126,17 @@
     --fader-duration-flip: 140ms;
     --fader-duration-detent: 120ms;
     --fader-duration-needle: 250ms;
+    --fader-duration-led-blink: 1s;
+    --fader-duration-led-pulse: 2s;
+    --fader-duration-led-chase-step: 200ms;
+    --fader-duration-led-burst: 4s;
     --fader-easing-press: cubic-bezier(0.3, 1.25, 0.5, 1);
     --fader-easing-out: cubic-bezier(0, 0, 0.58, 1);
     --fader-easing-flap-fall: cubic-bezier(0.5, 0, 1, 0.6);
     --fader-easing-flap-land: cubic-bezier(0.2, 1.4, 0.55, 1);
     --fader-easing-flip: cubic-bezier(0.6, 0, 0.35, 1.3);
     --fader-easing-swap: steps(1, jump-end);
+    --fader-easing-led-pulse: cubic-bezier(0.37, 0, 0.63, 1);
     --fader-opacity-disabled: 0.55;
     --fader-opacity-skeleton: 0.2;
     --fader-color-skeleton-sweep: rgb(255 255 255 / 50%);
@@ -165,6 +170,8 @@
     --fader-led-round-size: 0.6875em;
     --fader-led-pill-inline-size: 1.5em;
     --fader-led-pill-block-size: 0.375em;
+    --fader-led-row-gap: 0.6875em;
+    --fader-led-pulse-low: 35%;
     --fader-pad-face-size: 4em;
     --fader-pad-face-min-size: 1.5rem;
     --fader-pad-legend-font-size: 0.8125em;

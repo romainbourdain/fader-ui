@@ -22,4 +22,3 @@ Every component below also needs F5: it is built on the visual-language tokens a
 
 | # | Id | Component | P | Size | Base UI | Needs | Notes |
 |---:|---|---|---:|---|---|---|---|
-| 80 | `led-activity` | LedChase | 4 | M | custom | `led` | Activity lights: blink and pulse as an `activity` prop of `Led`, and `LedChase`, a row of lights a running light crosses. Bursts under 5 s by default (WCAG 2.2.2), under three flashes a second (2.3.1), steady under reduced motion ([spec](specs/led-activity.md)). |

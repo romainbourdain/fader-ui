@@ -927,6 +927,17 @@ export const components: ComponentDoc[] = [
       { id: 'led/with-label', title: 'With a label', description: 'A label makes the light meaningful: say what it means and its state, and update it when the light changes.' },
       { id: 'led/in-text', title: 'In text' },
       { id: 'led/sizes', title: 'Sizes', description: 'It is sized from the surrounding text: set `font-size` to resize it.' },
+      {
+        id: 'led/activity',
+        title: 'Activity',
+        description:
+          '`activity="blink"` turns a lit light on and off once a second; `activity="pulse"` makes it swell and settle every two seconds without ever looking unlit. Each runs as a burst of about four seconds, then the light holds steady lit. A burst starts when the light turns on or the activity changes; to play it again for the same state, remount the light (a new `key`).',
+      },
+      {
+        id: 'led/continuous',
+        title: 'Continuous',
+        description: '`continuous` runs the activity until you remove it. Then you must let the user stop it: here, a button next to the light.',
+      },
     ],
     accessibility: [
       'Without `label`, the light is decorative and hidden from assistive technology.',
@@ -934,6 +945,41 @@ export const components: ComponentDoc[] = [
         With <code>label</code>, it is an image named by that text. Write the meaning and the state (&ldquo;Recording: on&rdquo;) and update it when <code>lit</code> or <code>tone</code> changes.
       </>,
       'A lit light also glows, so the state is not carried by colour alone.',
+      'An activity is never announced and never changes the name. Name the state it stands for (“Recording armed”), not the motion, and give that state in words too: the motion stops after a burst and under reduced motion, where the light is steadily lit.',
+      <>
+        With <code>continuous</code>, you MUST let the user pause, stop or hide the activity (WCAG 2.2.2): render a control that removes <code>activity</code>, or remove it yourself within five seconds. Restarting bursts back to back counts as continuous.
+      </>,
+      'Every activity stays under three flashes a second (WCAG 2.3.1). If you blink a steady light yourself by toggling `lit` (with network traffic, for example), hold each on or off state long enough that it changes at most three times a second.',
+    ],
+    notes: ['Keep activity for a state that deserves attention for a moment: a steady light carries the same information more calmly. Show at most one or two activity lights on a screen at a time.'],
+  },
+  {
+    slug: 'led-chase',
+    name: 'LedChase',
+    folder: 'LedChase',
+    description: 'A row of status lights that one running light crosses again and again, like the scanning row on a piece of test equipment.',
+    hero: { id: 'led-chase/default', title: 'Default' },
+    usage: 'led-chase/usage',
+    examples: [
+      { id: 'led-chase/tones', title: 'Tones', description: '`tone` lights every light of the row in the same colour; `lit={false}` leaves every light dark.', stack: true },
+      { id: 'led-chase/counts', title: 'Counts', description: '`count` sets the number of lights, from 3 to 12 (5 by default). `shape="pill"` draws pill lights.', stack: true },
+      {
+        id: 'led-chase/continuous',
+        title: 'Continuous',
+        description: '`continuous` keeps the chase running until `lit` turns false. Then you must let the user stop it: here, a button next to the row.',
+      },
+    ],
+    accessibility: [
+      'Without `label`, the row is decorative and hidden from assistive technology; give the state in visible text next to it.',
+      'With `label`, the row is one image named by that text, its lights hidden. Name the state the chase stands for (“Searching for devices”), not the motion, and update it when that state changes. It is never announced.',
+      'By default the chase is a burst of whole passes, about four seconds, then every light holds steady lit; under reduced motion a lit row is steady from the start. Each light comes on at most about 1.7 times a second (WCAG 2.3.1).',
+      <>
+        With <code>continuous</code>, you MUST let the user pause, stop or hide the chase (WCAG 2.2.2): render a control that turns it off, or turn it off yourself within five seconds.
+      </>,
+    ],
+    notes: [
+      'The running light goes from the inline start to the end, so it runs from right to left in a right-to-left layout. To play a burst again for the same state, remount the row (a new `key`).',
+      'Show at most one or two activity lights on a screen at a time.',
     ],
   },
   {

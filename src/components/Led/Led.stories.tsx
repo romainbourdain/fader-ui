@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { Button } from '../Button';
 import { Led } from './Led';
 
 const text = { margin: 0, color: 'var(--fader-color-text)', fontFamily: 'var(--fader-font-family-sans)' } as const;
@@ -33,6 +35,7 @@ const meta = {
   argTypes: {
     tone: { control: 'inline-radio', options: tones },
     shape: { control: 'inline-radio', options: ['round', 'pill'] },
+    activity: { control: 'inline-radio', options: [undefined, 'blink', 'pulse'] },
   },
 } satisfies Meta<typeof Led>;
 
@@ -125,4 +128,48 @@ export const OnSurfaces: Story = {
       </div>
     </div>
   ),
+};
+
+/**
+ * Activity: a blink and a pulse, each a burst of about four seconds that then holds steady lit; Replay
+ * remounts them to play the burst again. The state is also in words. Visual tests run with reduced motion,
+ * so their baselines show the steady lit lights; the motion is checked by hand.
+ */
+export const Activity: Story = {
+  render: function Render() {
+    const [take, setTake] = useState(0);
+    return (
+      <div style={{ ...row, gap: '1.5rem' }}>
+        <span key={`blink-${take}`} style={{ ...row, gap: '0.5rem' }}>
+          <Led tone="danger" lit activity="blink" />
+          <span style={text}>Armed</span>
+        </span>
+        <span key={`pulse-${take}`} style={{ ...row, gap: '0.5rem' }}>
+          <Led lit activity="pulse" label="Input 2: listening" />
+          <span style={text}>Input 2</span>
+        </span>
+        <Button size="sm" onClick={() => setTake((n) => n + 1)}>
+          Replay
+        </Button>
+      </div>
+    );
+  },
+};
+
+/** A continuous activity comes with a control that stops it (WCAG 2.2.2): here, a button next to the light. */
+export const Continuous: Story = {
+  render: function Render() {
+    const [blinking, setBlinking] = useState(true);
+    return (
+      <div style={{ ...row, gap: '1.5rem' }}>
+        <span style={{ ...row, gap: '0.5rem' }}>
+          <Led tone="warning" lit activity={blinking ? 'blink' : undefined} continuous />
+          <span style={text}>Searching</span>
+        </span>
+        <Button size="sm" onClick={() => setBlinking((on) => !on)}>
+          {blinking ? 'Stop blinking' : 'Blink'}
+        </Button>
+      </div>
+    );
+  },
 };

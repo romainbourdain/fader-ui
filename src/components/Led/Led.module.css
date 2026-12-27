@@ -70,8 +70,30 @@
     transition-duration: var(--fader-duration-light-on);
   }
 
+  /*
+   * Pulse (led-activity spec, *Pulse*): Led's clock sets the target every half cycle. Towards `low` the core
+   * dims and the halo draws in towards the socket; towards `high` both come back, with the same slow ease
+   * each way. The lens keeps its full light colour (and its light-on fade), so the light never looks unlit.
+   * These are transitions, so stopping early fades back to full with the light-on timing, and a tone change
+   * cross-fades.
+   */
+  .root[data-lit][data-pulse] {
+    transition:
+      background-color var(--fader-duration-light-on) var(--fader-easing-out),
+      box-shadow var(--fader-duration-light-on) var(--fader-easing-out),
+      color calc(var(--fader-duration-led-pulse) / 2) var(--fader-easing-led-pulse),
+      --_led-core calc(var(--fader-duration-led-pulse) / 2) var(--fader-easing-led-pulse);
+  }
+
+  .root[data-lit][data-pulse='low'] {
+    --_led-core: color-mix(in srgb, var(--fader-color-light-core) var(--fader-led-pulse-low), transparent);
+
+    color: color-mix(in srgb, var(--_light) var(--fader-led-pulse-low), transparent);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .root {
+    .root,
+    .root[data-lit][data-pulse] {
       transition: none;
     }
   }

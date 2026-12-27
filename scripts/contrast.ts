@@ -215,6 +215,16 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     const ratio = contrast(parseColor(tokens[`color-light-${light}`] ?? ''), highlightedLens);
     pairs.push({ group: 'Lights', theme, label: `light-${light} against the unlit lens's highlight`, ratio, min: 3 });
   }
+  // A pulsing Led at its low point (led-activity spec, *Pulse*): the core keeps led-pulse-low of its strength
+  // over the full light colour. That dimmest core still differs from the unlit lens and its highlight by 3:1,
+  // so a pulsing light never reads as off. (The halo only dims, so it never comes closer to text than lit.)
+  const core = parseColor(tokens['color-light-core'] ?? '');
+  const lowCore = { ...core, a: core.a * (Number.parseFloat(base['led-pulse-low']) / 100) };
+  for (const light of ['on', 'success', 'warning', 'danger']) {
+    const low = over(lowCore, parseColor(tokens[`color-light-${light}`] ?? ''));
+    const ratio = Math.min(contrast(low, parseColor(tokens['color-lens'] ?? '')), contrast(low, highlightedLens));
+    pairs.push({ group: 'Lights', theme, label: `light-${light} at the bottom of a pulse against the unlit lens and its highlight`, ratio, min: 3 });
+  }
   for (const pixel of ['yellow', 'orange', 'lilac']) {
     add('Lights', `light-pixel-${pixel} on display glass`, [`color-light-pixel-${pixel}`], ['color-display-glass'], 4.5);
   }

@@ -29,6 +29,7 @@ export * from './components/Keycap';
 export * from './components/Knob';
 export * from './components/Label';
 export * from './components/Led';
+export * from './components/LedChase';
 export * from './components/LevelMeter';
 export * from './components/LeverSwitch';
 export * from './components/Menubar';

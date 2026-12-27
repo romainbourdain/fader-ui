@@ -1,0 +1,12 @@
+@layer fader.components {
+  /*
+   * The row draws nothing itself: its lights sit side by side, about one light's width apart, from the
+   * inline start, so a right-to-left layout runs the light from right to left. Sized from the text.
+   */
+  .root {
+    display: inline-flex;
+    gap: var(--fader-led-row-gap);
+    align-items: center;
+    vertical-align: middle;
+  }
+}
