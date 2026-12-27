@@ -118,9 +118,9 @@ function SettingsPage() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 's') {
-        // Inside an open dialog the page behind is inert: leave the key alone.
-        if (event.target instanceof Element && event.target.closest('[role="dialog"], [role="alertdialog"]')) return;
+        // The browser's own "Save page" never opens here; inside an open dialog the page behind is inert, so nothing saves.
         event.preventDefault();
+        if (event.target instanceof Element && event.target.closest('[role="dialog"], [role="alertdialog"]')) return;
         onSaveKey();
       }
     };
