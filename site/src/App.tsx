@@ -1,9 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { DemoBar } from './components/DemoBar.tsx';
 import { Header } from './components/Header.tsx';
 import { Sidebar } from './components/Sidebar.tsx';
 import { Toc } from './components/Toc.tsx';
 import { components } from './content/components.tsx';
 import { flatNav, homePath } from './content/nav.ts';
+import { demos } from './demos/registry.ts';
 import { ComponentPage } from './pages/ComponentPage.tsx';
 import { Link, useRoute, useScrollOnNavigate } from './lib/router.tsx';
 
@@ -31,24 +33,40 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   useScrollOnNavigate(route);
 
-  const title = flatNav.find((item) => item.path === route.path)?.title;
+  const demo = demos.find((d) => d.path === route.path);
+  const title = demo ? `${demo.title} demo` : flatNav.find((item) => item.path === route.path)?.title;
   useEffect(() => {
     document.title = title ? `${title} – Design system` : 'Design system';
   }, [title]);
 
+  // The router reads every hash as a page address, so the skip link moves focus itself instead of navigating to `#main`.
+  const skip = (
+    <a
+      className="docs-skip"
+      href="#main"
+      onClick={(event) => {
+        event.preventDefault();
+        document.getElementById('main')?.focus();
+      }}
+    >
+      Skip to content
+    </a>
+  );
+
+  // A demo is a whole page of its own: full width, under the demo bar, with its own landmarks and `main`.
+  if (demo) {
+    return (
+      <>
+        {skip}
+        <DemoBar current={demo} />
+        <demo.Page />
+      </>
+    );
+  }
+
   return (
     <>
-      {/* The router reads every hash as a page address, so the skip link moves focus itself instead of navigating to `#main`. */}
-      <a
-        className="docs-skip"
-        href="#main"
-        onClick={(event) => {
-          event.preventDefault();
-          document.getElementById('main')?.focus();
-        }}
-      >
-        Skip to content
-      </a>
+      {skip}
       <Header menuOpen={menuOpen} onMenu={() => setMenuOpen((open) => !open)} />
       <div className="docs-layout" onClick={(event) => event.target instanceof Element && event.target.closest('#docs-sidebar a') && setMenuOpen(false)}>
         <Sidebar open={menuOpen} />

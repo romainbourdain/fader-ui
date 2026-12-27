@@ -1,3 +1,4 @@
+import { demos } from '../demos/registry.ts';
 import { components } from './components.tsx';
 
 export interface NavItem {
@@ -11,7 +12,9 @@ export interface NavGroup {
 
 const items: NavItem[] = [...components].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ title: c.name, path: `/components/${c.slug}` }));
 
-export const nav: NavGroup[] = [{ title: 'Components', items }];
+const demoItems: NavItem[] = demos.map((d) => ({ title: d.title, path: d.path }));
+
+export const nav: NavGroup[] = [{ title: 'Components', items }, ...(demoItems.length > 0 ? [{ title: 'Demos', items: demoItems }] : [])];
 
 export const flatNav = items;
 

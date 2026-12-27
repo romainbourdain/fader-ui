@@ -6,6 +6,7 @@ import type { PropsGroup } from '../plugins/props.ts';
 import { App } from './App.tsx';
 import { components } from './content/components.tsx';
 import { flatNav } from './content/nav.ts';
+import { demos } from './demos/registry.ts';
 import { exampleIds } from './lib/examples.ts';
 
 // Names the library exports that are components (`Button`, `Slider`), not helpers (`tokenVar`).
@@ -96,6 +97,18 @@ describe('every page renders', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Skip to content' }));
     expect(window.location.hash).toBe('#/components/button');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Button');
+    expect(document.activeElement).toBe(screen.getByRole('main'));
+  });
+
+  // Invariant: every demo renders from its route as a whole page: one h1, no docs sidebar, and a main the skip link focuses.
+  // Breaking change: a demo that throws, a demo whose main lacks `id="main"` or `tabIndex={-1}`, or a route that falls back to the docs layout.
+  // Only this test: nothing else renders the demos.
+  it.each(demos.map((d) => [d.title, d.path] as const))('demo %s', (_title, path) => {
+    window.location.hash = `#${path}`;
+    render(<App />);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(document.getElementById('docs-sidebar')).toBeNull();
+    fireEvent.click(screen.getByRole('link', { name: 'Skip to content' }));
     expect(document.activeElement).toBe(screen.getByRole('main'));
   });
 });

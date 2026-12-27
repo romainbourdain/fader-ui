@@ -119,6 +119,7 @@
 .docs-sidebar a:focus-visible,
 .docs-toc a:focus-visible,
 .docs-pager a:focus-visible,
+.docs-demo-bar a:focus-visible,
 .docs-skip:focus-visible,
 .docs-code pre:focus-visible,
 .docs-table-wrap:focus-visible,
@@ -141,7 +142,7 @@ main:focus-visible {
   margin-inline: auto;
   padding-inline: 1rem;
 }
-main {
+.docs-layout > main {
   min-inline-size: 0;
   padding-block: 2.5rem 5rem;
 }
@@ -461,7 +462,73 @@ main {
   .docs-prose h1:not(.docs-preview-stage *) {
     font-size: 2.25rem;
   }
-  main {
+  .docs-layout > main {
     padding-block-start: 1.5rem;
   }
+}
+
+/* The thin bar above a demo page (`#/demo/<slug>`); the page below it is the demo's own. */
+/* Its height is fixed, so a demo can sit its own sticky header under it (`inset-block-start: var(--docs-demo-bar-size)`). */
+:root {
+  --docs-demo-bar-size: 2.75rem;
+}
+html:has(.docs-demo-bar) {
+  scroll-padding-block-start: calc(var(--docs-demo-bar-size) + 1rem);
+}
+.docs-demo-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-sizing: border-box;
+  block-size: var(--docs-demo-bar-size);
+  padding-inline: 1rem;
+  white-space: nowrap;
+  border-block-end: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
+  background: var(--fader-color-glass-surface);
+  backdrop-filter: blur(var(--fader-blur-glass-surface));
+  font-size: 0.875rem;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .docs-demo-bar {
+    background: var(--fader-color-glass-surface-opaque);
+    backdrop-filter: none;
+  }
+}
+/* On a narrow screen the demo links scroll sideways instead of making the bar taller. */
+.docs-demo-bar ul {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: 0.25rem;
+  padding-inline: 0.25rem;
+  overflow-x: auto;
+  list-style: none;
+}
+.docs-demo-bar a {
+  color: var(--fader-color-text-muted);
+  text-decoration: none;
+  border-radius: var(--fader-radius-control);
+}
+.docs-demo-bar a:hover {
+  color: var(--fader-color-text);
+}
+.docs-demo-bar a[aria-current='page'] {
+  color: var(--fader-color-text);
+  font-weight: var(--fader-font-weight-control-selected);
+}
+.docs-demo-bar .docs-demo-back {
+  color: var(--fader-color-text);
+  font-weight: var(--fader-font-weight-legend);
+}
+.docs-demo-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1;
+  min-inline-size: 0;
 }

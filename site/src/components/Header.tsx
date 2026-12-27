@@ -1,4 +1,5 @@
 import { Button, Led, Toggle } from 'fader-ui';
+import { demos } from '../demos/registry.ts';
 import { Link } from '../lib/router.tsx';
 import { useTheme } from '../lib/theme.ts';
 
@@ -17,6 +18,11 @@ export function Header({ menuOpen, onMenu }: { menuOpen: boolean; onMenu: () => 
           Design system
         </Link>
         <div className="docs-header-actions">
+          {demos[0] ? (
+            <Button size="sm" variant="ghost" render={<Link to={demos[0].path} />} nativeButton={false}>
+              Demos
+            </Button>
+          ) : null}
           <Button size="sm" variant="ghost" render={<a href={REPO_URL} target="_blank" rel="noreferrer" />} nativeButton={false}>
             GitHub
           </Button>
