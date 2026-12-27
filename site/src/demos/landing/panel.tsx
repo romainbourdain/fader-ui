@@ -21,15 +21,17 @@ const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.
 function useStrikeMeter() {
   const [level, setLevel] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
-  useEffect(() => () => clearInterval(timer.current), []);
-  const strike = (value: number) => {
+  const hold = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const stop = () => {
     clearInterval(timer.current);
+    clearTimeout(hold.current);
+  };
+  useEffect(() => stop, []);
+  const strike = (value: number) => {
+    stop();
     setLevel(value);
     if (reducedMotion()) {
-      timer.current = setInterval(() => {
-        setLevel(0);
-        clearInterval(timer.current);
-      }, 500);
+      hold.current = setTimeout(() => setLevel(0), 500);
       return;
     }
     timer.current = setInterval(() => {
@@ -43,7 +45,7 @@ function useStrikeMeter() {
   return [level, strike] as const;
 }
 
-/** The hero's instrument: a small rack of Tidepool modules that respond like the app does. */
+/** The hero's instrument: a small rack of Mossbeat modules that respond like the app does. */
 export function HeroPanel() {
   const [tempo, setTempo] = useState(112);
   const [playing, setPlaying] = useState(false);
@@ -52,7 +54,8 @@ export function HeroPanel() {
   const [master, setMaster] = useState(80);
   const [level, strike] = useStrikeMeter();
 
-  const status = armed ? 'Recording' : playing ? 'Playing' : 'Stopped';
+  // Rec arms the take; it records only while the pattern plays.
+  const status = armed && playing ? 'Recording' : armed ? 'Armed' : playing ? 'Playing' : 'Stopped';
 
   return (
     <Rack.Root className="lp-panel">

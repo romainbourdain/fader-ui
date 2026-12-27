@@ -2,9 +2,9 @@ import { Button, ChannelStrip, DotMatrix, Fader, Keycap, Knob, LedChase, LevelMe
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { icons } from './icons.tsx';
 
-function Mode({ title, children, aside }: { title: string; children: ReactNode; aside: ReactNode }) {
+function Mode({ title, children, aside, stacked }: { title: string; children: ReactNode; aside: ReactNode; stacked?: boolean }) {
   return (
-    <div className="lp-mode">
+    <div className={stacked ? 'lp-mode lp-mode-stacked' : 'lp-mode'}>
       <div className="lp-mode-text">
         <h3 className="lp-h3">{title}</h3>
         {children}
@@ -95,9 +95,6 @@ function Perform() {
       aside={
         <div className="lp-perform">
           <DotMatrix text={`${macro.short} ${String(values[last]).padStart(3, ' ')}`} size={wide ? 'large' : 'medium'} columns={42} rows={11} decorative className="lp-perform-screen" />
-          <p className="lp-sr-only" aria-live="polite">
-            {macro.name} {values[last]}
-          </p>
           <div className="lp-perform-knobs">
             {macros.map((m, i) => (
               <Knob.Root
@@ -131,48 +128,65 @@ function Perform() {
 }
 
 const channels = [
-  { name: 'Drums', level: 78, fader: 72, tone: undefined },
-  { name: 'Bass', level: 64, fader: 60, tone: 'teal' },
-  { name: 'Chords', level: 42, fader: 48, tone: undefined },
+  { name: 'Drums', signal: 1, fader: 72, tone: undefined },
+  { name: 'Bass', signal: 0.95, fader: 60, tone: 'teal' },
+  { name: 'Chords', signal: 0.8, fader: 48, tone: undefined },
 ] as const;
 
-/** Three channel strips: gain, pan, mute and solo, a fader and a meter each. */
+/**
+ * Three channel strips: pan, mute and solo, a fader and a meter each. Each meter shows its channel's
+ * fader level, silent when the channel is muted or another channel is soloed.
+ */
 function Mix() {
+  const [levels, setLevels] = useState<number[]>(channels.map((ch) => ch.fader));
+  const [muted, setMuted] = useState<boolean[]>(channels.map(() => false));
+  const [soloed, setSoloed] = useState<boolean[]>(channels.map(() => false));
+  const anySolo = soloed.some(Boolean);
+  const set = (list: boolean[], i: number, on: boolean) => list.map((v, j) => (j === i ? on : v));
   return (
     <Mode
       title="Mix"
+      stacked
       aside={
         <div className="lp-mix">
-          {channels.map((ch) => (
-            <ChannelStrip.Root key={ch.name} {...(ch.tone && { tone: ch.tone })} className="lp-mix-strip">
-              <ChannelStrip.Knobs>
-                <Knob.Root size="sm" defaultValue={50}>
-                  <Knob.Dial />
-                  <Knob.Label>Pan</Knob.Label>
-                </Knob.Root>
-              </ChannelStrip.Knobs>
-              <ChannelStrip.Keys>
-                <div className="lp-mix-keys">
-                  <Keycap aria-label={`Mute ${ch.name}`}>M</Keycap>
-                  <Keycap aria-label={`Solo ${ch.name}`}>S</Keycap>
-                </div>
-              </ChannelStrip.Keys>
-              <ChannelStrip.Level>
-                <Fader.Root size="sm" defaultValue={ch.fader}>
-                  <Fader.Control>
-                    <Fader.Scale />
-                    <Fader.Track>
-                      <Fader.Indicator />
-                      <Fader.Thumb />
-                    </Fader.Track>
-                  </Fader.Control>
-                  <Fader.Label>Level</Fader.Label>
-                </Fader.Root>
-                <LevelMeter value={ch.level} segments={14} warning={70} danger={90} aria-label={`${ch.name} output`} />
-              </ChannelStrip.Level>
-              <ChannelStrip.Name>{ch.name}</ChannelStrip.Name>
-            </ChannelStrip.Root>
-          ))}
+          {channels.map((ch, i) => {
+            const audible = !muted[i] && (!anySolo || soloed[i]);
+            const meter = audible ? Math.round((levels[i] ?? 0) * ch.signal) : 0;
+            return (
+              <ChannelStrip.Root key={ch.name} {...(ch.tone && { tone: ch.tone })} className="lp-mix-strip">
+                <ChannelStrip.Knobs>
+                  <Knob.Root size="sm" defaultValue={50}>
+                    <Knob.Dial />
+                    <Knob.Label>Pan</Knob.Label>
+                  </Knob.Root>
+                </ChannelStrip.Knobs>
+                <ChannelStrip.Keys>
+                  <div className="lp-mix-keys">
+                    <Keycap aria-label={`Mute ${ch.name}`} pressed={muted[i] ?? false} onPressedChange={(on) => setMuted((list) => set(list, i, on))}>
+                      M
+                    </Keycap>
+                    <Keycap aria-label={`Solo ${ch.name}`} pressed={soloed[i] ?? false} onPressedChange={(on) => setSoloed((list) => set(list, i, on))}>
+                      S
+                    </Keycap>
+                  </div>
+                </ChannelStrip.Keys>
+                <ChannelStrip.Level>
+                  <Fader.Root size="sm" value={levels[i] ?? 0} onValueChange={(v) => setLevels((list) => list.map((l, j) => (j === i ? v : l)))}>
+                    <Fader.Control>
+                      <Fader.Scale />
+                      <Fader.Track>
+                        <Fader.Indicator />
+                        <Fader.Thumb />
+                      </Fader.Track>
+                    </Fader.Control>
+                    <Fader.Label>Level</Fader.Label>
+                  </Fader.Root>
+                  <LevelMeter value={meter} segments={14} warning={70} danger={90} aria-label={`${ch.name} output`} />
+                </ChannelStrip.Level>
+                <ChannelStrip.Name>{ch.name}</ChannelStrip.Name>
+              </ChannelStrip.Root>
+            );
+          })}
         </div>
       }
     >

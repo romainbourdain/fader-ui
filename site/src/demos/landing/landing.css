@@ -446,6 +446,15 @@
   .lp-root .lp-mode {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
+
+  /* Three channel strips need the whole width: the text goes above them. */
+  .lp-root .lp-mode-stacked {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-root .lp-mode-stacked .lp-mode-text {
+    max-inline-size: 40rem;
+  }
 }
 
 .lp-root .lp-mode-text {
@@ -843,8 +852,10 @@
   .lp-root .lp-nav {
     order: 3;
     flex-basis: 100%;
-    margin-inline: 0;
-    padding-block-end: var(--fader-space-2);
+    margin-inline: calc(-1 * var(--fader-space-1));
+
+    /* Room inside the scroller for the items' focus ring, which it would otherwise clip. */
+    padding: var(--fader-space-1) var(--fader-space-1) var(--fader-space-2);
     overflow-x: auto;
   }
 }

@@ -10,7 +10,7 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
-/** The Tidepool mark: three ripples around a dot, a pool seen from above. */
+/** The Mossbeat mark: three rings around a dot, a speaker cone seen from the front. */
 export function Mark() {
   return (
     <svg className="lp-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">

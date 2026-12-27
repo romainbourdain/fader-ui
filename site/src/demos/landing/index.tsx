@@ -8,7 +8,6 @@ import {
   Field,
   Gauge,
   Input,
-  Kbd,
   Led,
   LevelMeter,
   NavigationMenu,
@@ -19,8 +18,8 @@ import {
   ToggleGroup,
   TubeDigits,
 } from 'fader-ui';
-import { useState, type FormEvent, type ReactNode } from 'react';
-import { hrefFor } from '../../lib/router.tsx';
+import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { hrefFor, scrollToAnchor } from '../../lib/router.tsx';
 import type { DemoMeta } from '../registry.ts';
 import { icons, Mark } from './icons.tsx';
 import { HeroPanel } from './panel.tsx';
@@ -29,12 +28,22 @@ import './landing.css';
 
 export const meta: DemoMeta = {
   title: 'Landing',
-  description: 'The marketing page of Tidepool, a made-up desktop groovebox: a playable hero panel, features, modes, pricing and FAQ.',
+  description: 'The marketing page of Mossbeat, a made-up desktop groovebox: a playable hero panel, features, modes, pricing and FAQ.',
   order: 2,
 };
 
 const page = '/demo/landing';
 const to = (section: string) => hrefFor(page, section);
+/**
+ * A link to a section of this page. Following the link of the section already in the URL fires no
+ * hashchange, so the router would not scroll: the click scrolls by hand then.
+ */
+const jump = (section: string) => ({
+  href: to(section),
+  onClick: () => {
+    if (window.location.hash === to(section)) scrollToAnchor(section);
+  },
+});
 
 function Section({ id, eyebrow, title, lead, children, className }: { id: string; eyebrow: string; title: string; lead?: ReactNode; children: ReactNode; className?: string }) {
   return (
@@ -57,35 +66,35 @@ function SiteHeader() {
       <div className="lp-header-inner">
         <a className="lp-brand" href={hrefFor(page)}>
           <Mark />
-          <span>Tidepool</span>
+          <span>Mossbeat</span>
         </a>
         <NavigationMenu.Root aria-label="Main" className="lp-nav">
           <NavigationMenu.List>
             <NavigationMenu.Item>
               <NavigationMenu.Trigger>Product</NavigationMenu.Trigger>
               <NavigationMenu.Content>
-                <NavigationMenu.Link href={to('features')} description="What sits on the panel, and why.">
+                <NavigationMenu.Link {...jump('features')} description="What sits on the panel, and why.">
                   Features
                 </NavigationMenu.Link>
-                <NavigationMenu.Link href={to('try')} description="Sequence, perform and mix, right on this page.">
+                <NavigationMenu.Link {...jump('try')} description="Sequence, perform and mix, right on this page.">
                   Try it
                 </NavigationMenu.Link>
-                <NavigationMenu.Link href={to('specs')} description="Formats, limits and system needs.">
+                <NavigationMenu.Link {...jump('specs')} description="Formats, limits and system needs.">
                   Specifications
                 </NavigationMenu.Link>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
             <NavigationMenu.Item>
-              <NavigationMenu.Link href={to('pricing')}>Pricing</NavigationMenu.Link>
+              <NavigationMenu.Link {...jump('pricing')}>Pricing</NavigationMenu.Link>
             </NavigationMenu.Item>
             <NavigationMenu.Item>
-              <NavigationMenu.Link href={to('faq')}>Questions</NavigationMenu.Link>
+              <NavigationMenu.Link {...jump('faq')}>Questions</NavigationMenu.Link>
             </NavigationMenu.Item>
           </NavigationMenu.List>
           <NavigationMenu.Popup />
         </NavigationMenu.Root>
-        <Button size="sm" variant="primary" render={<a href={to('pricing')} />} nativeButton={false} className="lp-header-cta lp-link-button">
-          Get Tidepool
+        <Button size="sm" variant="primary" render={<a {...jump('pricing')} />} nativeButton={false} className="lp-header-cta lp-link-button">
+          Get Mossbeat
         </Button>
       </div>
     </header>
@@ -103,13 +112,13 @@ function Hero() {
         <h1 id="hero-title" className="lp-h1">
           A whole studio on one warm panel.
         </h1>
-        <p className="lp-hero-sub">Tidepool is a desktop groovebox. Drums, bass and chords on eight tracks, played from pads and keys, mixed on faders that feel like the real thing.</p>
+        <p className="lp-hero-sub">Mossbeat is a desktop groovebox. Drums, bass and chords on eight tracks, played from pads and keys, mixed on faders that feel like the real thing.</p>
         <div className="lp-hero-ctas">
-          <Button size="lg" variant="primary" render={<a href={to('pricing')} />} nativeButton={false} className="lp-link-button">
+          <Button size="lg" variant="primary" render={<a {...jump('pricing')} />} nativeButton={false} className="lp-link-button">
             {icons.download}
-            Download free
+            Get started free
           </Button>
-          <Button size="lg" variant="secondary" render={<a href={to('try')} />} nativeButton={false} className="lp-link-button">
+          <Button size="lg" variant="secondary" render={<a {...jump('try')} />} nativeButton={false} className="lp-link-button">
             {icons.play}
             Try it in the page
           </Button>
@@ -117,10 +126,10 @@ function Hero() {
         <p className="lp-caption lp-hero-note">macOS, Windows and Linux. The free plan never expires.</p>
       </div>
       <div className="lp-hero-stage">
-        <h2 className="lp-sr-only">The T-8 panel</h2>
+        <h2 className="lp-sr-only">The Mossbeat panel</h2>
         <HeroPanel />
         <p className="lp-caption lp-hero-hint">
-          This panel is live: strike a pad, turn the tempo knob, press <Kbd>Play</Kbd>.
+          This panel is live: strike a pad, turn the tempo knob, press <strong>Play</strong>.
         </p>
       </div>
     </section>
@@ -199,7 +208,7 @@ function Specs() {
       <div className="lp-specs">
         <div className="lp-specs-table">
           <Table.Root>
-            <Table.Caption>Tidepool 2 at a glance</Table.Caption>
+            <Table.Caption>Mossbeat 2 at a glance</Table.Caption>
             <Table.Header>
               <Table.Row>
                 <Table.Head>Part</Table.Head>
@@ -368,7 +377,7 @@ function Pricing() {
                   <Button
                     variant={popular ? 'primary' : 'secondary'}
                     className="lp-plan-cta"
-                    onClick={() => add({ title: 'This is a demo page', description: `Tidepool is made up, so the ${plan.name} plan cannot be bought or downloaded.` })}
+                    onClick={() => add({ title: 'This is a demo page', description: `Mossbeat is made up, so the ${plan.name} plan cannot be bought or downloaded.` })}
                   >
                     {plan.cta}
                   </Button>
@@ -384,7 +393,7 @@ function Pricing() {
 }
 
 const faqs = [
-  { q: 'Do I need a controller or an audio interface?', a: 'No. Tidepool plays through your computer’s speakers or headphones, and your keyboard works as a set of pads. Plug in a MIDI controller whenever you want real keys and knobs.' },
+  { q: 'Do I need a controller or an audio interface?', a: 'No. Mossbeat plays through your computer’s speakers or headphones, and your keyboard works as a set of pads. Plug in a MIDI controller whenever you want real keys and knobs.' },
   { q: 'Can I use my own samples?', a: 'Yes, on Studio and Workshop. Drag a WAV, AIFF or FLAC file onto a pad and it is trimmed, named and ready to sequence.' },
   { q: 'What happens to my projects if I stop paying?', a: 'They stay yours and keep opening. Tracks beyond the free plan’s four become read-only until you upgrade again; nothing is deleted.' },
   { q: 'Does it work offline?', a: 'Completely. The app never needs a connection to make sound; it checks your licence once a month when it can.' },
@@ -420,12 +429,19 @@ function Newsletter() {
   const { add } = Toast.useManager();
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | undefined>();
+  const input = useRef<HTMLInputElement>(null);
+
+  // An invalid address moves focus back to the field, so its error (linked to it) is read out.
+  const fail = (message: string) => {
+    setError(message);
+    input.current?.focus();
+  };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const value = email.trim();
-    if (!value) return setError('Enter your email address.');
-    if (!emailPattern.test(value)) return setError('Enter an email address like name@example.com.');
+    if (!value) return fail('Enter your email address.');
+    if (!emailPattern.test(value)) return fail('Enter an email address like name@example.com.');
     setError(undefined);
     setEmail('');
     add({ type: 'success', title: 'You are on the list', description: `This is a demo: nothing was sent to ${value}.` });
@@ -445,6 +461,7 @@ function Newsletter() {
           <Field.Root invalid={error !== undefined} className="lp-newsletter-field">
             <Field.Label>Email address</Field.Label>
             <Input
+              ref={input}
               type="email"
               autoComplete="email"
               placeholder="name@example.com"
@@ -488,7 +505,7 @@ function SiteFooter() {
         <div className="lp-footer-brand">
           <a className="lp-brand" href={hrefFor(page)}>
             <Mark />
-            <span>Tidepool</span>
+            <span>Mossbeat</span>
           </a>
           <p className="lp-muted">A groovebox for the desk you already have.</p>
         </div>
@@ -499,7 +516,7 @@ function SiteFooter() {
               <ul>
                 {col.links.map(([label, id]) => (
                   <li key={id}>
-                    <a href={to(id)}>{label}</a>
+                    <a {...jump(id)}>{label}</a>
                   </li>
                 ))}
               </ul>
@@ -509,7 +526,7 @@ function SiteFooter() {
       </div>
       <Separator />
       <div className="lp-footer-bottom">
-        <p>Demo page. Tidepool, its workshop, prices and people are made up to show the design system; nothing here is a real product.</p>
+        <p>Demo page. Mossbeat, its workshop, prices and people are made up to show the design system; nothing here is a real product.</p>
         <p>Built with fader-ui.</p>
       </div>
     </footer>
@@ -524,7 +541,7 @@ export default function LandingDemo() {
         <main id="main" tabIndex={-1} className="lp-main">
           <Hero />
           <Features />
-          <Section id="try" eyebrow="Try it" title="Three ways to play" lead="Switch modes and play: these are the same controls the app uses.">
+          <Section id="try" eyebrow="Try it" title="Three ways to play" lead="Switch modes and play: each panel behaves as it does in the app, minus the sound.">
             <Card.Root className="lp-try-card">
               <Card.Body>
                 <TryIt />
