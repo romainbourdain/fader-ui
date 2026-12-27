@@ -851,7 +851,7 @@
   /* The menu moves to its own row under the brand and the call to action, and scrolls sideways if it must. */
   .lp-root .lp-nav {
     order: 3;
-    flex-basis: 100%;
+    flex-basis: calc(100% + 2 * var(--fader-space-1));
     margin-inline: calc(-1 * var(--fader-space-1));
 
     /* Room inside the scroller for the items' focus ring, which it would otherwise clip. */

@@ -38,12 +38,15 @@ const to = (section: string) => hrefFor(page, section);
  * A link to a section of this page. Following the link of the section already in the URL fires no
  * hashchange, so the router would not scroll: the click scrolls by hand then.
  */
-const jump = (section: string) => ({
-  href: to(section),
-  onClick: () => {
-    if (window.location.hash === to(section)) scrollToAnchor(section);
-  },
-});
+const jump = (section?: string) => {
+  const href = section ? to(section) : hrefFor(page);
+  return {
+    href,
+    onClick: () => {
+      if (window.location.hash === href) scrollToAnchor(section);
+    },
+  };
+};
 
 function Section({ id, eyebrow, title, lead, children, className }: { id: string; eyebrow: string; title: string; lead?: ReactNode; children: ReactNode; className?: string }) {
   return (
@@ -64,7 +67,7 @@ function SiteHeader() {
   return (
     <header className="lp-header">
       <div className="lp-header-inner">
-        <a className="lp-brand" href={hrefFor(page)}>
+        <a className="lp-brand" {...jump()}>
           <Mark />
           <span>Mossbeat</span>
         </a>
@@ -115,7 +118,6 @@ function Hero() {
         <p className="lp-hero-sub">Mossbeat is a desktop groovebox. Drums, bass and chords on eight tracks, played from pads and keys, mixed on faders that feel like the real thing.</p>
         <div className="lp-hero-ctas">
           <Button size="lg" variant="primary" render={<a {...jump('pricing')} />} nativeButton={false} className="lp-link-button">
-            {icons.download}
             Get started free
           </Button>
           <Button size="lg" variant="secondary" render={<a {...jump('try')} />} nativeButton={false} className="lp-link-button">
@@ -429,11 +431,14 @@ function Newsletter() {
   const { add } = Toast.useManager();
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | undefined>();
+  const [attempt, setAttempt] = useState(0);
   const input = useRef<HTMLInputElement>(null);
 
-  // An invalid address moves focus back to the field, so its error (linked to it) is read out.
+  // An invalid address puts focus back in the field and says the error in a live region: the field's
+  // own error is not announced when it appears, and Enter in the field leaves focus where it was.
   const fail = (message: string) => {
     setError(message);
+    setAttempt((n) => n + 1);
     input.current?.focus();
   };
 
@@ -476,6 +481,10 @@ function Newsletter() {
           <Button type="submit" variant="primary" className="lp-newsletter-submit">
             Subscribe
           </Button>
+          <p className="lp-sr-only" role="status">
+            {/* A new node per attempt, so the same message is announced again on a second try. */}
+            {error ? <span key={attempt}>{error}</span> : null}
+          </p>
         </form>
       </Card.Root>
     </section>
@@ -503,7 +512,7 @@ function SiteFooter() {
     <footer className="lp-footer">
       <div className="lp-footer-top">
         <div className="lp-footer-brand">
-          <a className="lp-brand" href={hrefFor(page)}>
+          <a className="lp-brand" {...jump()}>
             <Mark />
             <span>Mossbeat</span>
           </a>

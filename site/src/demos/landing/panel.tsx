@@ -103,7 +103,7 @@ export function HeroPanel() {
         <Card.Root variant="module" className="lp-panel-wide lp-panel-pads-card">
           <Card.Header>
             <Card.Title>Pads</Card.Title>
-            <Card.Description>Strike one to hear it.</Card.Description>
+            <Card.Description>Strike one to light it.</Card.Description>
           </Card.Header>
           <Card.Body className="lp-panel-pads-body">
             <div className="lp-panel-pads">
