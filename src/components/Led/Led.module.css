@@ -71,27 +71,29 @@
   }
 
   /*
-   * Pulse (led-activity spec, *Pulse*): the core dims and the halo draws in towards the socket, then both
-   * come back, with the same slow ease each way. The lens keeps its full light colour, so the light never
-   * looks unlit. Led sets the attribute only while the light is lit and its burst runs, never under
-   * reduced motion; the media query keeps it still even then.
+   * Pulse (led-activity spec, *Pulse*): Led's clock sets the target every half cycle. Towards `low` the core
+   * dims and the halo draws in towards the socket; towards `high` both come back, with the same slow ease
+   * each way. The lens keeps its full light colour (and its light-on fade), so the light never looks unlit.
+   * These are transitions, so stopping early fades back to full with the light-on timing, and a tone change
+   * cross-fades.
    */
-  @media (prefers-reduced-motion: no-preference) {
-    .root[data-pulsing] {
-      animation: pulse var(--fader-duration-led-pulse) var(--fader-easing-led-pulse) infinite;
-    }
+  .root[data-lit][data-pulse] {
+    transition:
+      background-color var(--fader-duration-light-on) var(--fader-easing-out),
+      box-shadow var(--fader-duration-light-on) var(--fader-easing-out),
+      color calc(var(--fader-duration-led-pulse) / 2) var(--fader-easing-led-pulse),
+      --_led-core calc(var(--fader-duration-led-pulse) / 2) var(--fader-easing-led-pulse);
   }
 
-  @keyframes pulse {
-    50% {
-      --_led-core: color-mix(in srgb, var(--fader-color-light-core) var(--fader-led-pulse-low), transparent);
+  .root[data-lit][data-pulse='low'] {
+    --_led-core: color-mix(in srgb, var(--fader-color-light-core) var(--fader-led-pulse-low), transparent);
 
-      color: color-mix(in srgb, var(--_light) var(--fader-led-pulse-low), transparent);
-    }
+    color: color-mix(in srgb, var(--_light) var(--fader-led-pulse-low), transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .root {
+    .root,
+    .root[data-lit][data-pulse] {
       transition: none;
     }
   }

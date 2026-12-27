@@ -13,6 +13,7 @@ const BLINK = ms(base['duration-led-blink']);
 const PULSE = ms(base['duration-led-pulse']);
 const STEP = ms(base['duration-led-chase-step']);
 const BURST = ms(base['duration-led-burst']);
+const LIGHT_ON = ms(base['duration-light-on']);
 
 /** The fewest and most lights a chase row holds (led-activity spec, *LedChase*). */
 export const CHASE_MIN = 3;
@@ -20,19 +21,23 @@ export const CHASE_MAX = 12;
 
 /**
  * One activity's timing: the clock ticks every `step` ms, a cycle is `stepsPerCycle` ticks, and a burst
- * runs `burstCycles` whole cycles.
+ * runs `burstCycles` whole cycles. With a `lead`, tick 0 lasts `lead` ms and the cycles start at tick 1.
  */
 export interface ActivityTiming {
   step: number;
   stepsPerCycle: number;
   burstCycles: number;
+  lead?: number;
 }
 
 /** Blink: the light is lit for half a cycle, then dark for the other half. A burst is whole cycles. */
 export const blinkTiming: ActivityTiming = { step: BLINK / 2, stepsPerCycle: 2, burstCycles: Math.floor(BURST / BLINK) };
 
-/** Pulse: CSS draws the swell; the clock only ends the burst, on a whole cycle (at full brightness). */
-export const pulseTiming: ActivityTiming = { step: PULSE / 2, stepsPerCycle: 2, burstCycles: Math.floor(BURST / PULSE) };
+/**
+ * Pulse: the light fades down for half a cycle, then back up for the other half. A burst is whole cycles,
+ * after a lead as long as the light-on fade, so a light that turns on pulsing first reaches full brightness.
+ */
+export const pulseTiming: ActivityTiming = { step: PULSE / 2, stepsPerCycle: 2, burstCycles: Math.floor(BURST / PULSE), lead: LIGHT_ON };
 
 /** Chase: one tick per light; a cycle is one pass along the row, and a burst at least one pass. */
 export function chaseTiming(count: number): ActivityTiming {
@@ -77,21 +82,27 @@ export function useActivityClock(run: string | null, timing: ActivityTiming, con
   const current = clock.run === run ? clock : { run, tick: 0, done: false };
   if (current !== clock) setClock(current);
 
-  const { step, stepsPerCycle, burstCycles } = timing;
+  const { step, stepsPerCycle, burstCycles, lead = 0 } = timing;
+  const first = lead > 0 ? 1 : 0;
   const burstTicks = stepsPerCycle * burstCycles;
   const stopped = run === null || current.done;
+  const tick = current.tick;
   useEffect(() => {
     if (stopped) return undefined;
-    const id = setInterval(() => {
-      setClock((c) => {
-        if (c.run !== run || c.done) return c;
-        const tick = c.tick + 1;
-        // A burst ends on a whole cycle, so a blink ends lit, a pulse at full and a chase after its last light.
-        return { run, tick, done: !continuous && tick >= burstTicks && tick % stepsPerCycle === 0 };
-      });
-    }, step);
-    return () => clearInterval(id);
-  }, [run, stopped, step, stepsPerCycle, burstTicks, continuous]);
+    const id = setTimeout(
+      () => {
+        setClock((c) => {
+          if (c.run !== run || c.done || c.tick !== tick) return c;
+          const next = tick + 1;
+          const cycled = next - first;
+          // A burst ends on a whole cycle, so a blink ends lit, a pulse at full and a chase after its last light.
+          return { run, tick: next, done: !continuous && cycled >= burstTicks && cycled % stepsPerCycle === 0 };
+        });
+      },
+      tick === 0 && lead > 0 ? lead : step,
+    );
+    return () => clearTimeout(id);
+  }, [run, stopped, tick, step, lead, first, stepsPerCycle, burstTicks, continuous]);
 
-  return stopped ? null : current.tick;
+  return stopped ? null : tick;
 }

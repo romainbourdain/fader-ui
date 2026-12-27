@@ -16,6 +16,15 @@ interface Sample {
   active: boolean;
 }
 
+/** Advances fake time in 50 ms steps, letting React render between them (the clock schedules each tick after the last). */
+function advance(duration: number) {
+  for (let time = 0; time < duration; time += 50) {
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+  }
+}
+
 /** Advances fake time in 50 ms steps for `duration` ms, recording which lights are lit and whether the root moves. */
 function record(root: HTMLElement, duration: number): Sample[] {
   const lights = root.childElementCount > 0 ? Array.from(root.children) : [root];
@@ -70,16 +79,19 @@ describe('activity lights', () => {
     expect(samples.filter((s) => s.time >= (stop ?? 0)).every((s) => s.lit[0] && !s.active)).toBe(true);
   });
 
-  // Invariant: a pulse never looks unlit, and its burst stops by itself within five seconds. Breaks if
-  // the pulse is drawn as a blink, or its burst never stops.
-  it('pulses without going dark, then holds lit within five seconds', () => {
+  // Invariant: a pulse starts at full brightness (no low target before the light-on lead), never looks
+  // unlit, and its burst stops by itself within five seconds, at full. Breaks if the lead is dropped (a light
+  // mounted pulsing would start at its low point), the pulse is drawn as a blink, or its burst never stops.
+  it('pulses from full without going dark, then holds lit within five seconds', () => {
     render(<Led lit activity="pulse" data-testid="led" />);
     const led = screen.getByTestId('led');
-    expect(led).toHaveAttribute('data-pulsing');
+    expect(led).not.toHaveAttribute('data-pulse');
+    advance(200);
+    expect(led).toHaveAttribute('data-pulse', 'low');
     const samples = record(led, 8000);
     expect(samples.every((s) => s.lit[0])).toBe(true);
     expect(stoppedAt(samples)).toBeLessThan(5000);
-    expect(led).not.toHaveAttribute('data-pulsing');
+    expect(led).not.toHaveAttribute('data-pulse');
   });
 
   // Invariant: for every row length (3 to 12, and counts outside that clamped to it), no light of a chase
@@ -114,9 +126,7 @@ describe('activity lights', () => {
         <LedChase lit continuous data-testid="chase" />
       </>,
     );
-    act(() => {
-      vi.advanceTimersByTime(20000);
-    });
+    advance(20000);
     expect(screen.getByTestId('led')).toHaveAttribute('data-active');
     expect(screen.getByTestId('chase')).toHaveAttribute('data-active');
     rerender(
@@ -136,13 +146,9 @@ describe('activity lights', () => {
   it('restarts a burst when the light turns on again, not on a change of tone', () => {
     const { rerender } = render(<Led lit activity="blink" data-testid="led" />);
     const led = screen.getByTestId('led');
-    act(() => {
-      vi.advanceTimersByTime(3000);
-    });
+    advance(3000);
     rerender(<Led lit activity="blink" tone="danger" data-testid="led" />);
-    act(() => {
-      vi.advanceTimersByTime(1500);
-    });
+    advance(1500);
     expect(led).not.toHaveAttribute('data-active');
     rerender(<Led activity="blink" tone="danger" data-testid="led" />);
     rerender(<Led lit activity="blink" tone="danger" data-testid="led" />);
@@ -165,6 +171,6 @@ describe('activity lights', () => {
       const samples = record(screen.getByTestId(id), 3000);
       expect(samples.every((s) => !s.active && s.lit.every(Boolean)), id).toBe(true);
     }
-    expect(screen.getByTestId('pulse')).not.toHaveAttribute('data-pulsing');
+    expect(screen.getByTestId('pulse')).not.toHaveAttribute('data-pulse');
   });
 });

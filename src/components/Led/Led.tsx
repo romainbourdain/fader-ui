@@ -45,15 +45,17 @@ export function Led({ lit = false, tone = 'on', shape = 'round', activity, conti
   const run = lit && activity && !reducedMotion ? `${activity}${continuous ? ' continuous' : ''}` : null;
   const tick = useActivityClock(run, activity === 'pulse' ? pulseTiming : blinkTiming, continuous);
   const moving = tick !== null;
-  // A blink is dark on every odd tick; it starts lit and a burst ends lit.
+  // A blink is dark on every odd tick; it starts lit and a burst ends lit. A pulse holds full for its lead
+  // (tick 0), then fades down on every odd tick and back up on every even one, so a burst ends at full.
   const dark = moving && activity === 'blink' && tick % 2 === 1;
+  const pulse = moving && activity === 'pulse' && tick > 0 ? (tick % 2 === 1 ? 'low' : 'high') : undefined;
   return (
     <LedLight
       {...props}
       tone={tone}
       shape={shape}
       lit={lit && !dark}
-      pulsing={moving && activity === 'pulse'}
+      pulse={pulse}
       data-activity={activity}
       data-active={moving ? '' : undefined}
     />

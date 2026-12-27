@@ -293,7 +293,7 @@ export const base = {
   // for a chase, at least one) within duration-led-burst, then the light holds steady lit. Every burst stays
   // under 5 s (WCAG 2.2.2) and every mode under three flashes a second per light (WCAG 2.3.1): a blink flashes
   // once a second, a pulse never goes dark, and a chase lights each light once a pass, a pass of at least three
-  // steps. src/components/Led/activity.test.ts guards both limits, which the components compute from these.
+  // steps. src/components/Led/activity.test.tsx guards both limits, which the components compute from these.
   'duration-led-blink': '1s',
   'duration-led-pulse': '2s',
   'duration-led-chase-step': '200ms',
