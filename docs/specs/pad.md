@@ -1,6 +1,6 @@
 # Pad spec
 
-> Status: draft · Source: written from the operator's brief of 2026-12-21 ("a square backlit pad that lights when struck, momentary or latching, like a sampler pad; a grid of pads is out of scope"), with no reference observed. It applies the shared language of [visual-language.md](visual-language.md) and reuses parts and vocabulary from the [keycap](keycap.md), [LED](led.md) and [switch](switch.md) specs. Almost everything here is therefore a fader-ui choice; the main ones are marked **Decision**. · Gap: `pad`
+> Status: draft · Source: written from the operator's brief of 2026-12-21 ("a square backlit pad that lights when struck, momentary or latching, like a sampler pad; a grid of pads is out of scope"), with no reference observed. It applies the shared language of [visual-language.md](visual-language.md) and reuses parts and vocabulary from the [keycap](keycap.md), [LED](led.md) and [switch](switch.md) specs. Almost everything here is therefore a fader-ui choice; the main ones are marked **Decision**. Amended 2026-12-28 from [visual-refresh.md](visual-refresh.md); the amended statement is marked *visual-refresh*. · Gap: `pad`
 
 Register: **instrument** ([visual-language.md](visual-language.md), *Two registers*). Materials, light, elevation, well interior, shared states, focus and motion come from that spec.
 
@@ -43,7 +43,7 @@ The well, wall and face are decorative. The pad's name comes from the legend (or
 
 - **Light colours. Decision:** the pad's light uses the shared light colours of visual-language *Light colours*: the **on** light (default, the pale warm yellow-white), or the display pixels' **orange** or **lilac**, through a `tone` prop typed `'on' | 'orange' | 'lilac'`, default `'on'`, rendered as `data-tone`. Status colours (success, warning, danger) are not offered, because a pad does not report a status. The unlit face is the same dark material for every tone: colour only exists while lit, as for `Led`.
 - **Size. Decision:** one size, sized from the text around it, as `Led` is. The face is about 4 times the body text height on each side; the well adds a gap of about a twelfth of the face's side all round. Consumers resize a pad by setting its font size. The face is never under 24 by 24 px.
-- **Wall. Decision:** the *raised high* wall of large instruments (about a twelfth of the face's side), as a keycap's.
+- **Wall. Decision:** the *raised high* wall of large instruments (about a twelfth of the face's side). *visual-refresh*: it was "as a keycap's"; the keycap now has a taller wall of its own (the *key wall*), and the pad does not follow it: a pad is a low, soft part in a well, and it keeps this wall.
 - **No legend:** a pad may have no visible text (a pad in a row of numbered pads still needs a name, see *Accessibility*).
 
 ## Interaction and keyboard

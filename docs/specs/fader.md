@@ -1,6 +1,6 @@
 # Fader spec
 
-> Status: draft · Source: no fader appears in the references. This spec applies the shared language of [visual-language.md](visual-language.md) (itself drawn from the operator's reference screenshot of 2026-12-18 and the public reference website), and the operator's direction of 2026-12-20 that Slider and Progress reuse the fader's parts. Almost everything here is therefore a fader-ui choice; the main ones are marked **Decision**. · Gap: `fader`
+> Status: draft · Source: no fader appears in the references. This spec applies the shared language of [visual-language.md](visual-language.md) (itself drawn from the operator's reference screenshot of 2026-12-18 and the public reference website), and the operator's direction of 2026-12-20 that Slider and Progress reuse the fader's parts. Almost everything here is therefore a fader-ui choice; the main ones are marked **Decision**. Amended 2026-12-28 from [visual-refresh.md](visual-refresh.md) and the operator's decisions of that day; the amended statements are marked *visual-refresh*. · Gap: `fader`
 
 Register: **instrument** ([visual-language.md](visual-language.md), *Two registers*). Materials, light, elevation, well interior, fills, shared states, focus and motion come from that spec. This spec also defines the **groove**, **fill** and **cap** that `Slider` and `Progress` reuse (see *Parts reused by Slider and Progress*); they have no spec of their own.
 
@@ -15,7 +15,7 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 1. **Scale**: ticks and end marks printed straight onto whatever the fader sits on (see *Scale*).
 2. **Groove**: a long *sunken deep* slot (visual-language lists fader grooves at that level) with full pill ends, a dark interior (*Well interior*) and an edge line (see *Visual description*).
 3. **Fill**: an accent material inside the groove (visual-language *Fills*), chosen with the fill tone below, from the minimum end (bottom) to the cap's index line (visual-language *Fills*).
-4. **Cap**: a *raised high* matte plastic block across the groove, with the fader-cap radius (visual language, *Shape*). Its **wall** shows as a band below the face; its **face** has a shallow dish across the middle.
+4. **Cap**: a *raised high* matte plastic block across the groove, with the fader-cap radius (visual language, *Shape*). Its **wall** shows as a band below the face (the raised-high wall, which does not change; the taller *key wall* is for keycaps only; *visual-refresh*); its **face** has a shallow dish across the middle.
 5. **Index line**: a thin printed line across the cap face, in the dish. It marks the value against the scale.
 6. **Label** and **readout** (optional): the name (Base UI `Slider.Label`) and the value text (`Slider.Value`, see *Value text*), caption size, tabular figures, below the fader (channel-strip style).
 
@@ -43,7 +43,7 @@ From back to front. Only the Base UI range input is exposed to assistive technol
 | Scale | inline-start side, or none | none | none |
 | Base UI part | `slider`, vertical | `slider`, horizontal | `progress` (Root, Track, Indicator, Label, Value) |
 
-**Fill tone (Decision, operator, 2026-12-21):** Fader, Slider and Progress each take `tone` (`'teal' | 'coral' | 'orange' | 'lilac'`, default `'teal'`) on their root. It sets the fill's accent material only; the cap keeps the one cream tone of *Cap tone*.
+**Fill tone (Decision, operator, 2026-12-21):** Fader, Slider and Progress each take `tone` (`'teal' | 'coral' | 'orange' | 'lilac'`) on their root. The default was `'teal'`; that part is **superseded (operator, 2026-12-28, *visual-refresh*)**: the default is `'orange'`, the default accent. It sets the fill's accent material only; the cap keeps the one cream tone of *Cap tone*.
 
 A range Slider gives each thumb its own accessible name through the Thumb's `getAriaLabel` ("Minimum price", "Maximum price").
 
@@ -57,7 +57,7 @@ Shared states apply, with these specifics:
 - **Focus visible**: the two-tone ring (visual-language *Focus*) is a rounded rectangle drawn **outside the whole control**: groove, cap travel, scale and end marks. It does not move with the cap and never has to fit between parts.
 - **Disabled**: shared fade (cap, fill and scale together); no drag or keys.
 - **Sizes** (**Decision**): small and medium (default). Medium cap: about 2.5× body text across the groove and 1.5× along it (about 5 : 3); small is about two thirds of that. The length is the consumer's choice; the default travel is about 12× body text, the minimum about 6×.
-- **Cap tone** (**Decision**): one, a pale cream cap with a dark outline and an ink index line, in both themes. This departs on purpose from visual-language's rule that neutral instruments default to ink in the dark theme: an ink cap would fall below 3:1 against the dark groove under it and against dark surfaces. See *Accessibility*.
+- **Cap tone** (**Decision**): one, a pale cream cap with a dark outline and an ink index line, in both themes. It was a deliberate departure from the rule that neutral instruments defaulted to ink in the dark theme; that rule is gone (*visual-refresh*: neutral instruments are cream in both themes), so the cap is no longer an exception. The reason stands: an ink cap would fall below 3:1 against the dark groove under it and against dark surfaces. See *Accessibility*.
 
 ## Interaction and keyboard
 

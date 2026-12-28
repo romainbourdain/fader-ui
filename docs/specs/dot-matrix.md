@@ -1,12 +1,14 @@
 # Dot matrix spec
 
-> Status: draft · Source: operator's reference screenshot (2026-12-20) and the public reference website listed in [clean-room.md](../standards/clean-room.md), viewed 2026-12-20 (its interactive machine: a square pixel screen showing an animated face), described in our own words. Statements marked **Decision** are fader-ui choices the reference does not show. · Gap: `dot-matrix`
+> Status: draft · Source: operator's reference screenshot (2026-12-20) and the public reference website listed in [clean-room.md](../standards/clean-room.md), viewed 2026-12-20 (its interactive machine: a square pixel screen showing an animated face), described in our own words. Statements marked **Decision** are fader-ui choices the reference does not show. Amended 2026-12-28 from [visual-refresh.md](visual-refresh.md) (the same public reference, viewed 2026-12-28, and the operator's decisions of that day); the amended statements are marked *visual-refresh*. · Gap: `dot-matrix`
 
 Register: **instrument** (operator decision, 2026-12-20). It follows [visual-language.md](visual-language.md): *Dark glass*, *Light*, *Display pixels* (under *Light colours*), *Typography* (dot-matrix glyphs) and *Motion*.
 
 ## Purpose
 
 A small pixel screen behind dark glass that shows a short text, a symbol or a piece of pixel art, still or animated: a status word, a counter, a mascot's face, a tiny chart. It gives a panel personality and a readout. It is not for body text or essential long content (that stays real text), not for a time on flaps (`FlipClock`), and not for a measured level (`LevelMeter`).
+
+**Use** (*visual-refresh*). A dot matrix shows something that is not already printed next to it: it never repeats a count, a title or a status that sits in text beside it. In a showcase device it is the device's face: a large grid at the *large* pixel size, showing a bitmap or frames, in a module that it fills (visual-language *Scale and fill*). Nothing in the component changes for this: the thick bezel, the reflection band, bitmaps and frames are specified below.
 
 ## Anatomy
 

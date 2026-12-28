@@ -1,6 +1,6 @@
 # Level meter spec
 
-> Status: draft · Source: operator's reference screenshot (2026-12-20) and the public reference website listed in [clean-room.md](../standards/clean-room.md), viewed 2026-12-20 (its interactive machine: a perforated voice grille whose holes light with the voice level), described in our own words. Statements marked **Decision** are fader-ui choices the reference does not show. · Gap: `level-meter`
+> Status: draft · Source: operator's reference screenshot (2026-12-20) and the public reference website listed in [clean-room.md](../standards/clean-room.md), viewed 2026-12-20 (its interactive machine: a perforated voice grille whose holes light with the voice level), described in our own words. Statements marked **Decision** are fader-ui choices the reference does not show. Amended 2026-12-28 from [visual-refresh.md](visual-refresh.md) (the default neutral material no longer follows the theme); the amended statement is marked *visual-refresh*. · Gap: `level-meter`
 
 Register: **instrument** (operator decision, 2026-12-20). It follows [visual-language.md](visual-language.md): *Dark glass*, *Light*, *Light colours* and *Motion*.
 
@@ -25,7 +25,7 @@ Bar, from back to front:
 
 Grille, from back to front:
 
-1. **Plaque**: a round plate of material with holes cut through it, with a panel rim and a short shadow. **Decision:** it is the theme's neutral material (cream in the light theme, ink in the dark theme).
+1. **Plaque**: a round plate of material with holes cut through it, with a panel rim and a short shadow. **Decision:** it is the default neutral material: cream in both themes (*visual-refresh*, following **Decision (operator, 2026-12-28)**; before: the theme's neutral, cream in the light theme and ink in the dark theme).
 2. **Holes**: small round recesses on a regular grid, clipped to the plaque's outline. Unlit, dark, with a shadow under the top inner edge. Lit, they glow from behind, with a short halo on the plaque around them.
 
 The bezel, window, segments, plaque and holes are decorative (`aria-hidden`); the meaning is carried by the meter's role and value (see *Accessibility*).
