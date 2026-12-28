@@ -28,25 +28,27 @@ Plain CSS: CSS Modules per component, design tokens as CSS custom properties, ca
 
 [`docs/specs/visual-language.md`](../specs/visual-language.md) defines how fader-ui looks and moves: two registers (instruments and glass), materials, light, elevation, colour roles, shape, typography and motion. `src/tokens/tokens.ts` holds its values by role. Read the spec before styling a component, and use the tokens of the role you need; these rules say how to draw them in CSS.
 
-**Instruments** (Keycap, Knob, Fader, Slider, Progress, Switch, Led, Level meter, Flip clock, Dot matrix, Kbd, Card `module`):
+**Instruments** (Keycap and its key bed, Knob, Fader, Slider, Progress, Switch, Led, Level meter, Flip clock, Dot matrix, Kbd, Card `module`, Lever switch, Rotary selector, Pad, Gauge, Tube digits, Photo, Embossed label, Rack, Channel strip):
 
-- A material is chosen with `data-tone` and mapped to private roles at the top of the rule: `--_face`, `--_face-top`, `--_wall`, `--_rim`, `--_text` from `--fader-color-<material>-<role>`. An instrument whose tone is not set uses the theme's neutral, `--fader-color-neutral-*` (cream in light, ink in dark).
-- A face is `linear-gradient(180deg, var(--_face-top), var(--_face))`; its rim is a hairline top border in `--_rim`, which follows the rounded corners.
+- A material is chosen with `data-tone` and mapped to private roles at the top of the rule: `--_face`, `--_face-top`, `--_wall`, `--_rim`, `--_text` from `--fader-color-<material>-<role>`. An instrument whose tone is not set uses the neutral default, `--fader-color-neutral-*`, which is cream in both themes; ink is chosen with `data-tone`.
+- A matte plastic or paper face is `linear-gradient(180deg, var(--_face-top), var(--_face))` under the grain, `--fader-texture-grain`: one token, fixed (never random at runtime, never animated), and absent from glass, display glass, metal and the flat colour card. Its rim is a hairline top border in `--_rim`, which follows the rounded corners. A module panel also has a lower lip in `--_wall`, `--fader-depth-panel-lip` thick, which follows the bottom corners. A keycap's face has the dish line, and its wall the sheen.
 - A raised control is a face plus a wall, both on pseudo-elements (wall `::before` at `--fader-z-control-wall`, face `::after` at `--fader-z-control-face`), and the root's own background and `box-shadow` stay empty (the focus edge uses the root's `box-shadow`). The wall sits inside the root's box, below the face, so the focus ring goes round both. A transformed root is a stacking context, so its background would paint *under* negative z-index children and the wall would cover the face (this happened in the Keycap pilot; the visual tests caught it).
-- The wall height is `--fader-depth-raised-high` or `--fader-depth-raised-low`. Pressed travels `depth × --fader-depth-press-travel`, latched `depth × --fader-depth-latch-travel`, with the level's `-pressed` and `-latched` shadows. Going down uses `--fader-easing-out`; the springy `--fader-easing-press` is on the rest state, so it only plays on the way back up.
+- The wall height is `--fader-depth-raised-high`, `--fader-depth-raised-low` or the key wall, `--fader-depth-key-wall`. Keycap alone reads the key wall; `--fader-depth-raised-high` stays for the fader cap, the pad and the channel strip. What follows applies to all three depths. Pressed travels `depth × --fader-depth-press-travel`, latched `depth × --fader-depth-latch-travel`, with the level's `-pressed` and `-latched` shadows. Going down uses `--fader-easing-out`; the springy `--fader-easing-press` is on the rest state, so it only plays on the way back up.
 - A lit light sets both `color` and `background-color` to its `--fader-color-light-*` token and uses `box-shadow: var(--fader-shadow-glow)`; unlit, it is `--fader-color-lens` with `--fader-shadow-lens`. The two shadow lists line up, so the halo fades with `--fader-duration-light-on` and `--fader-duration-light-off`. The lens always has a `--fader-color-lens-rim` line, which keeps a light at 3:1 on pale faces.
 - Wells and tracks are `--fader-color-well` with `--fader-shadow-sunken` or `-sunken-deep`, and a `--fader-color-well-edge` line so their boundary reaches 3:1 on any face.
 
-**Glass** (every other component):
+**Glass** (every other component; the flat colour card, Card `flat`, is in neither list):
 
 - A glass part is a tint (`--fader-color-glass-surface`, `-inset`, `-raised`, `-floating`) over `backdrop-filter: blur(var(--fader-blur-glass-surface))` (floating: `--fader-blur-glass-floating`), with a hairline rim in `--fader-color-glass-rim` (a border) and, outside it, `--fader-color-glass-outline` (an `outline`, which the focus ring replaces while focused). No wall, bevel or gloss; only floating glass casts `--fader-shadow-floating`.
 - Under `@media (prefers-reduced-transparency: reduce)`, under `@supports not (backdrop-filter: blur(0))` and in forced colours, a tint becomes its `-opaque` token and the blur is removed. The scrim keeps its colour and loses its blur.
-- Hue on glass is a tinted plate (`--fader-color-plate-*` with its `-text`), never a material face.
+- Hue on glass is a tinted plate (`--fader-color-plate-*` with its `-text`), never a material face. The flat colour card is neither glass nor a material face: it is one flat colour role per accent, `--fader-color-flat-<accent>`, with its `-text` and `-text-muted` roles, and it has no gradient, rim, wall, lip, grain, shadow or blur.
+- A link has the text colour of where it sits and an underline. It never takes an accent text shade.
 
 **Shared:**
 
 - `box-shadow` takes exactly one token (stylelint rejects a list of tokens or a composed shadow). When a part needs another line, draw it with a border or an outline.
-- Radii come from the role: `--fader-radius-key`, `-fader-cap`, `-kbd`, `-control`, `-check`, `-panel`, `-pill`. Nested corners stay concentric.
+- Radii come from the role: `--fader-radius-key`, `-fader-cap`, `-kbd`, `-control`, `-inner`, `-check`, `-panel`, `-card`, `-pill`. `-control` is for fields only. `-inner` is for small shapes inside a surface that are not fields. `-card` is for glass and flat cards, dialogs and drawers. `-panel` is for modules, the rack tray and the smaller glass surfaces. Nested corners stay concentric. A surface's padding is a value of its own, not `-panel` minus `-control`.
+- Type follows the role. The mono family, `--fader-font-family-mono`, is used by the label role only (visual-language *Typography*). A title on glass takes `--fader-font-weight-title-glass`. Selection does not change `font-weight`.
 - Motion uses the duration of its row in the spec (`--fader-duration-press`, `-hover`, `-enter` …) and is removed under `prefers-reduced-motion`.
 
 ## Layers
