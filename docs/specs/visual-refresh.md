@@ -1,6 +1,6 @@
 # Visual refresh spec
 
-> Status: accepted (operator, 2026-12-28: the direction as a whole and the decisions listed under *Decisions*; the choices listed under *Choices made by the Observer* are fader-ui choices the operator has not been asked about) · Source: the public reference website listed in [clean-room.md](../standards/clean-room.md), viewed 2026-12-28 at a wide desktop, a laptop and a phone width (its home page from top to bottom, its hover, press and focus states, and its pricing, teams, news and marketplace pages; it has a dark page only), compared side by side with our documentation site and the five demo pages (portfolio, login, search, settings, landing; PRs #119 to #123, not merged yet) in both themes at the same three widths. Described in our own words; proportions are approximate. · Gap: none yet (operator request, 2026-12-28); see *Order of work*.
+> Status: accepted (operator, 2026-12-28: the direction as a whole and decisions 1 to 5 and 7 under *Decisions*; decision 6 and the choices listed under *Choices made by the Observer* are fader-ui choices the operator has not been asked about) · Source: the public reference website listed in [clean-room.md](../standards/clean-room.md), viewed 2026-12-28 at a wide desktop, a laptop and a phone width (its home page from top to bottom, its hover, press and focus states, and its pricing, teams, news and marketplace pages; it has a dark page only), compared side by side with our documentation site and the five demo pages (portfolio, login, search, settings, landing; PRs #119 to #123, not merged yet) in both themes at the same three widths. Described in our own words; proportions are approximate. · Gap: none yet (operator request, 2026-12-28); see *Order of work*.
 
 ## Purpose
 
@@ -17,15 +17,15 @@ Until the rules PR is merged, the standards win for code (`AGENTS.md`, rule 1), 
 
 ## Decisions
 
-The operator's answers of 2026-12-28. Each is recorded where it lands, with the same wording.
+The operator's answers of 2026-12-28 (1 to 5, and 7), and one default the orchestrator took without asking (6). Each is recorded where it lands, with the same wording.
 
 1. **Decision (operator, 2026-12-28): accents.** Orange is the default accent and lilac the second. A view shows at most two accent materials. Teal and coral stay available as materials but are kept out of showcase compositions. This supersedes the decision of 2026-12-21 that teal is the default; that sentence is marked superseded in the visual language (*Materials*), and so are the teal defaults in the [switch](switch.md) and [fader](fader.md) specs.
 2. **Decision (operator, 2026-12-28): a dark knob finish** beside aluminium. In the [knob spec](knob.md), *Finish*.
 3. **Decision (operator, 2026-12-28): a key bed**, a shared well that keys sit in edge to edge. It is part of the keycap family, specified in the [keycap spec](keycap.md) (*Key bed*), and not a catalogue item of its own.
 4. **Decision (operator, 2026-12-28): a flat colour card**, a new surface for text: a flat saturated pastel, near-black text, no bevel. It is a variant of Card, in the [card spec](card.md) (*Flat*), with the visual language's new *Flat colour* roles.
-5. **Decision (operator, 2026-12-28): corner brackets on a selected row**, as an additional selection cue that never replaces the existing non-colour cue. In the visual language, *Shared states*.
-6. **Decision (2026-12-28; not put to the operator, so the conservative choice was taken):** the active segment of a segmented control is a raised glass pill with its 3:1 edge, and the contrast neutral stays reserved for the primary action and checked boxes; the mono face is the system monospaced stack, and no font is bundled.
-7. **Decision (operator, 2026-12-28): the reversals are accepted as a whole.** Cream is the default neutral material in both themes; both canvases are neutral; pages paint no ambient glows; headings are lighter; keycaps are near-square with a taller wall. The operator also accepted that every component's visual baseline will change.
+5. **Decision (operator, 2026-12-28): corner brackets on a selected row**, as an additional selection cue that never replaces the existing non-colour cue. In the visual language, *Option rows*, which also specifies the row that carries them.
+6. **Decision (2026-12-28; the orchestrator's conservative default, not an operator answer):** the active segment of a segmented control is a raised glass pill with its 3:1 edge, and the contrast neutral stays reserved for the primary action and checked boxes; the mono face is the system monospaced stack, and no font is bundled.
+7. **Decision (operator, 2026-12-28): the reversals are accepted as a whole.** Cream is the default neutral material in both themes; both canvases are neutral; pages paint no ambient glows; headings are lighter; keycaps are near-square with a taller wall. (That a page may still have one light event is not part of this decision; it is listed below.) The operator also accepted that every component's visual baseline will change.
 
 ### Choices made by the Observer
 
@@ -34,16 +34,18 @@ These were needed to make the specs agree with each other once the decisions abo
 - The keycap's taller wall is a depth role of its own, the **key wall**. The raised-high wall of fader caps and pads does not change, and a pad does not follow the key (visual language, *Elevation levels*; [pad](pad.md), [fader](fader.md)).
 - Radii: the panel radius does not change and stays on modules and on the smaller glass surfaces; a larger **card radius** goes to glass and flat cards, dialogs and drawers; the control radius grows for fields only; what borrowed the control radius keeps its size under an **inner radius** (visual language, *Shape*).
 - A glass or flat card's padding is about one and a half times the body text size and no longer computed from the radii; a module's padding does not change ([card](card.md)).
-- A title on glass is medium weight; selection never changes a label's weight (visual language, *Typography*, *Shared states*).
+- A title on glass is medium weight, and so are a table's header row and an avatar's initials. On glass, selection never changes a label's weight; a legend printed on an instrument is not concerned, so the rotary selector keeps its semibold selected legend (visual language, *Typography*, *Shared states*; [rotary selector](rotary-selector.md)).
 - Tabs lose their bed and plate; in a vertical list the underline becomes a bar along the leading edge (visual language, *Catalogue mapping*).
 - Links take no hue; a badge takes an accent hue only when the hue says something (visual language, *Accent text*, *Catalogue mapping*, *Accessibility*).
 - What a *view* is and what counts towards its two accents; a flat colour card counts (visual language, *Proportions*).
-- The grain's one bound and how contrast is measured on it (visual language, *Grain*).
-- *Housing* is a rule of composition, and only the keycap lacks a recess of its own (visual language, *Two registers*).
+- The grain's closed list (the faces of module panels and keycaps, and nothing else: no small part, no printed dial, no paper), its one bound, and how contrast is measured on it (visual language, *Grain*).
+- A page may have one light event behind its main object. The operator decided against ambient glows; this allowance is our reading of the reference (visual language, *Backdrop*).
+- *Housing* is a rule of composition, and only the keycap lacks a recess of its own. A bank of keys that touch shares a bed; keys spaced apart on a module, as in a channel strip, stand on the panel (visual language, *Two registers*; [channel strip](channel-strip.md)).
 - The mono *label* role is limited to counters, indices, and units and short notes printed on hardware (visual language, *Typography*).
 - No ambient movement: only a display's own content moves (visual language, *Motion*).
-- A rack without ears has no rails ([rack](rack.md)). The switch keeps its recess and its two lines ([switch](switch.md)).
-- The flat card's details: four hues, orange by default, text only, never nested ([card](card.md)). The key bed's details ([keycap](keycap.md)). The dark knob finish keeps aluminium as the default and carries an edge line; the knob gains a large size ([knob](knob.md)). The keycap gains a large size ([keycap](keycap.md)).
+- A rack without ears has no rails; the rack has a gutter of its own; a `Rack.Cell` gives a module a share of its row and stacks modules inside a row ([rack](rack.md)). The switch keeps its recess and its two lines ([switch](switch.md)).
+- The option row that carries the corner brackets: one radio or one checkbox as a whole row, with its states (visual language, *Option rows*).
+- The flat card's details: four hues, orange by default, a hover step, text only, never nested ([card](card.md)). The key bed's details, its `columns` included ([keycap](keycap.md)). The dark knob finish keeps aluminium as the default and carries an edge line; the knob gains a large size ([knob](knob.md)). The keycap gains a large size ([keycap](keycap.md)).
 - The gauge's dial and the level meter's plaque follow the neutral default and become cream in both themes ([gauge](gauge.md), [level meter](level-meter.md)).
 
 ## The diagnosis in one paragraph
@@ -127,7 +129,7 @@ The ten that change the most, across all levels: **S1** neutral stage and pale m
 **S2 · Grain and thickness**
 - *Reference.* Every moulded face has a fine grain; every panel has a lit top edge and a visible lower lip; keys have a tall wall with a sheen.
 - *Ours.* Faces are smooth two-stop gradients. A `module` Card draws its rim and its bevel as one hairline each over a soft shadow, so it reads as a tinted rectangle. There is no grain token and no lip token.
-- *Direction.* Add a grain for matte plastic and paper, and a panel lip in the wall shade with a constant thickness (about a third to a half of the body size). The grain is generated, fixed (the same on every render, so visual baselines are stable) and bounded: no speck differs from the face under it by more than a contrast ratio of about 1.1 : 1, and text is measured against the worst speck. See visual-language *Grain*.
+- *Direction.* Add a grain on two faces only, the face of a module panel and the face of a keycap, and a panel lip in the wall shade with a constant thickness (about a third to a half of the body size). Small parts (switch and fader caps, slider thumbs, `Kbd`, pads), the gauge's dial, the level meter's plaque and paper carry no grain: at their size it would read as dirt, and each would add contrast pairs. The grain is generated, fixed (the same on every render, so visual baselines are stable) and bounded: no speck differs from the face under it by more than a contrast ratio of about 1.1 : 1, a ceiling, and text is measured against the worst speck. See visual-language *Grain*.
 
 **S3 · The control fills its module**
 - *Reference.* Knob about half the module's width, keys edge to edge in their bed, clock tiles across the whole module.
@@ -147,7 +149,9 @@ The ten that change the most, across all levels: **S1** neutral stage and pale m
 | Panel title on a module | semibold | unchanged |
 | Title on glass (card, dialog, drawer, popover, toast, alert) | semibold | medium, same size |
 | Control label | medium | unchanged |
-| Selected control | heavier than semibold | no weight change: selection is carried by its plate, edge, underline or mark |
+| Selected control on glass (Tabs, Toggle) | heavier than semibold | no weight change: selection is carried by its plate, edge, underline or mark |
+| Selected legend on an instrument (Rotary selector) | heavier than semibold | unchanged: a legend printed on hardware, second cue after the pointer's angle |
+| Table header row, Avatar initials | semibold (they read the title weight) | medium, the control weight |
 | Label (new) | none | the system mono stack, uppercase, about 0.7× body, 4.5:1; see below |
 
 - *The mono label role has a function, not a mood.* Monospace on headings and labels, used for a technical feel, is a commonly cited sign of a machine-made page. The role is kept only where fixed-width characters help: a counter or an index (*n* / *total*, a step number, a version), and, on hardware, a unit or a short footer note whose figures must line up (the caption role stays the default there). It never sets a heading, a title, an eyebrow, body text, a tag or a badge, the label of a button or a field, navigation, or a key's legend. The reference also sets its tags in mono; we do not take that. No font is bundled.
@@ -160,7 +164,7 @@ The ten that change the most, across all levels: **S1** neutral stage and pale m
 **S6 · No ambient glows**
 - *Reference.* A flat canvas and one light event.
 - *Ours.* Every demo paints large blurred accent glows on the canvas (three on most pages), in both themes, following the earlier *Backdrop* decision of the visual language ("so the glass has something to frost"). This is the single strongest *generated-page* signal on our pages.
-- *Direction* (**Decision (operator, 2026-12-28)**). Remove them. Glass on a plain canvas is a calm tint. A page may have one light event, in one hue, placed behind its main object.
+- *Direction* (**Decision (operator, 2026-12-28)**). Remove them. Glass on a plain canvas is a calm tint. A page may have one light event, in one hue, placed behind its main object: that allowance is the Observer's reading of the reference, not part of the operator's decision.
 
 **S7 · Two shapes**
 - *Reference.* Pills and one large rounded rectangle.
@@ -169,11 +173,11 @@ The ten that change the most, across all levels: **S1** neutral stage and pale m
 
 | Part | Today | Direction |
 |---|---|---|
-| Fields (Input, Textarea, Select and Combobox triggers, Native select, OTP cells) | control radius, about a fifth of a control's height | control radius, raised to about a third: a soft lozenge |
+| Fields (Input, Textarea, Select and Combobox triggers, Native select, OTP cells), and the new option row | control radius, about a fifth of a control's height | control radius, raised to about a third: a soft lozenge. There is no pill field |
 | Toggle group bed and its active segment | control radius | full pills |
 | Tabs | a bed and a plate at the control radius | no bed and no plate (C6) |
 | Small inner shapes: a highlighted row's plate, a selected table row, a skeleton block, the inner plate of an alert or a toast, a scroll area, the focus rectangle of a fader, lever switch or rotary selector | control radius | a new **inner radius** that keeps today's size, or the concentric radius where nested: they must not grow with the fields |
-| Glass card, flat colour card, dialog, drawer | panel radius | a new **card radius**, nearly twice the body size, with a concentric inner frame |
+| Glass card, flat colour card, dialog, drawer | panel radius | a new **card radius**, nearly twice the body size; a frame or a nested card at the inset takes the inner radius |
 | Module panel, rack tray | panel radius | panel radius, unchanged |
 | Popover, menus, select and combobox lists, hover card, tooltip, toast, alert, table container | panel radius | panel radius, unchanged: at their height the card radius would turn them into pills |
 | Keycap, fader cap, Kbd, checkbox | their own radii | unchanged |
@@ -197,7 +201,7 @@ The ten that change the most, across all levels: **S1** neutral stage and pale m
 **S11 · Density**
 - *Reference.* Generous chrome (card padding about 2× body, sections far apart, narrow text columns) around a dense device.
 - *Ours.* The reverse. A glass card's padding is three quarters of the body size, the same as a module's, so text cards feel cramped; and the devices are loose (a gutter of three quarters of the body size, half-empty modules).
-- *Direction.* Chrome opens up: a glass or flat card's padding goes to about one and a half times the body size; on a page, sections are separated by at least about eight times the body size, and a text column stays under about 65 characters. The device tightens: a gutter of about half the body size in a rack, the same for the tray's padding, and modules sized to their instruments (S3).
+- *Direction.* Chrome opens up: a glass or flat card's padding goes to about one and a half times the body size; on a page, sections are separated by at least about eight times the body size, and a text column stays under about 65 characters. The device tightens: a rack gutter of its own, about half the body size, the same for the tray's padding, and modules sized to their instruments (S3). The shared gutter keeps its size where a channel strip reads it.
 
 ### Components
 
@@ -242,7 +246,7 @@ The ten that change the most, across all levels: **S1** neutral stage and pale m
 **C9 · Rack**
 - *Reference.* A plain tray: one hairline rim, padding equal to a tiny gutter, almost no ornament.
 - *Ours.* The rack spec already makes the tray's padding equal to the gutter and makes the ears a prop. The real differences are three: the gutter itself is larger (three quarters of the body size); a rack without ears still draws rails, a band of chassis round the tray, so the tray has a double edge; and `ears` is on by default, with screws in a pale metal that is the loudest mark on a dark chassis.
-- *Direction.* A gutter of about half the body size in a rack. Without ears, no rails: the tray with its rim is the whole chassis. Screws no louder than the nearest control. A showcase device passes `ears={false}`; whether the default changes is *Still open*. Amended in [rack.md](rack.md). For phone widths see P6.
+- *Direction.* A rack gutter of its own, about half the body size. Without ears, no rails: the tray with its rim is the whole chassis. Screws no louder than the nearest control. A new part, `Rack.Cell`, gives a module a share of its row and stacks modules inside a row, so that a device can be a mosaic. A showcase device passes `ears={false}`; whether the default changes is *Still open*. Amended in [rack.md](rack.md). For phone widths see P6.
 
 **C10 · Fader, Level meter, Flip clock, LED**
 - The fader and the meter have no counterpart on the reference; they follow S2 and S3 (they are thin and small in a large panel today), and the fader's fill is orange by default. The flip clock and the LED are close to the reference: use them larger (the flip clock is sized with its font size), change nothing else. The level meter's plaque and the gauge's dial follow the neutral default and become cream in both themes.
@@ -293,7 +297,7 @@ These are the patterns that make a page read as generated. They are forbidden on
 **P6 · Phone width**
 - *Reference.* The device regroups into a narrower mosaic that keeps unequal cells; the header shrinks to a mark, two controls and a menu button.
 - *Ours.* Racks stack one module per row and keys stack vertically, so the device becomes a long column of half-empty panels.
-- *Direction.* The rack spec's reflow rules stand: a module is never narrower than about 12× the body size, rows wrap in source order, nothing scrolls sideways, and the page reflows at a 320 CSS px viewport. So a rack at least about 25× the body size wide keeps two modules side by side, with unequal shares where the design asks for it; a narrower rack, as on a 320 px wide phone, has one module per line. What removes the "long column of half-empty panels" there is S3, not a mosaic: each module is only as tall as its instrument needs, a bank of keys wraps inside its bed, and the consumer chooses a smaller instrument size for the width. Instruments never scale by themselves.
+- *Direction.* The rack spec's reflow rules stand: a module is never narrower than about 12× the body size, rows wrap in source order, nothing scrolls sideways, and the page reflows at a 320 CSS px viewport. So a rack at least about 25× the body size wide keeps two modules side by side, with unequal shares through `Rack.Cell` where the design asks for it; a narrower rack, as on a 320 px wide phone, has one module per line. What removes the "long column of half-empty panels" there is S3, not a mosaic: each module is only as tall as its instrument needs, a bank of keys wraps inside its bed, and the consumer chooses a smaller instrument size for the width. Instruments never scale by themselves.
 
 ### Demos
 
@@ -312,17 +316,17 @@ Each list names what was seen on the page and where to take it. The system and c
 #### Search
 
 - *Seen.* Mostly glass, which suits a search page. An extra-bold heading; an outlined search field; a filter card; a results toolbar where a dot-matrix module repeats the count printed in text beside it; an even grid of result cards (right for results), each with a heart toggle, a waveform well, several tinted badges and a button with an LED.
-- *Direction.* Decide whether this page has a device at all. If it does, make it one search console (the query's readout and its state) at the top, not a strip in a toolbar; if it does not, remove the dot matrix. Neutral tags, one waveform colour, a hue only as a small type mark with a key. A large filled pill for the search field.
+- *Direction.* Decide whether this page has a device at all. If it does, make it one search console (the query's readout and its state) at the top, not a strip in a toolbar; if it does not, remove the dot matrix. Neutral tags, one waveform colour, a hue only as a small type mark with a key. A large, filled search field at the control radius, a soft lozenge like every field (S7): `Input` has no pill shape and gets none.
 
 #### Settings
 
 - *Seen.* A glass app, which is right. An extra-bold title; a vertical tab list with plate and underline; outlined fields; an *Audio* section with two real instruments (a rotary selector for the buffer, a fader and a knob for the output check); an *Appearance* section where the accent picker is four small module faces used as radio cards; a pill save bar.
-- *Direction.* Keep the page as glass and keep hardware to the *Audio* section, as one module whose instruments fill the face. The accent picker shows small swatches of material, not four slabs (a picker's swatches do not count towards the view's two accents). Its options are a natural place for option rows with corner brackets. Navigation takes one selection cue, the leading-edge bar. A quieter title.
+- *Direction.* Keep the page as glass and keep hardware to the *Audio* section, as one module whose instruments fill the face. The accent picker shows small swatches of material, not four slabs (a picker's swatches do not count towards the view's two accents). Its options are a natural place for option rows, with their corner brackets (visual-language *Option rows*). Navigation takes one selection cue, the leading-edge bar. A quieter title.
 
 #### Landing
 
 - *Seen.* The standard marketing skeleton: bar and navigation, centred hero with a tinted tag, a device (a rack with ears and four sparse modules that is live: good), then features, a tabbed try-it, specifications, quotes, pricing, questions, newsletter, footer, each introduced by the same eyebrow and heading. Feature cards are module panels with boxed icons, label-tape tags and paragraphs. At least seven kinds of instrument appear outside the device.
-- *Direction.* This page is the closest counterpart of the reference and should follow *Page composition* most strictly, P0 first. One device, about two thirds of the viewport, a tight mosaic of full modules in orange and lilac on cream and charcoal, with a line of text under it that says what the last action did. The try-it section merges into the device or goes. Each remaining section gets its own layout; hardware does not come back after the device. Quotes and prices are glass, and at most one of those sections is an even grid. A flat colour card, if the page has one, is in orange or lilac, so that it stays within the view's two accents.
+- *Direction.* This page is the closest counterpart of the reference and should follow *Page composition* most strictly, P0 first. One device, about two thirds of the viewport, a tight mosaic of full modules in orange and lilac on cream and charcoal, with a line of text under it that says what the last action did. These are ideas, not a layout to trace: which modules the device has, how many, in what order and what they do are our own choices, made from our own instruments, and the page's sections and their order are ours too. The try-it section merges into the device or goes. Each remaining section gets its own layout; hardware does not come back after the device. Quotes and prices are glass, and at most one of those sections is an even grid. A flat colour card, if the page has one, is in orange or lilac, so that it stays within the view's two accents.
 
 #### Documentation site
 
@@ -333,27 +337,29 @@ Each list names what was seen on the page and where to take it. The system and c
 
 These edits are made in [visual-language.md](visual-language.md) in the same PR. Each changed statement is marked there with *visual-refresh*; a mark on a paragraph covers the bullets under it.
 
-1. **Status line.** Notes the amendment and the operator's acceptance of 2026-12-28, and points here.
-2. **Principles.** Principle 6: "faces are smooth and matte" becomes matte with a fine grain. The introduction names the flat colour card as the one surface outside both registers.
+1. **Status line.** Notes the amendment and the operator's decisions of 2026-12-28, and points here.
+2. **Principles.** Principle 6: "faces are smooth and matte" becomes matte, with a fine grain on the two large moulded faces. The introduction names the flat colour card as the one surface outside both registers.
 3. **Space and depth.** A keycap needs a module or a key bed. The chassis' padding equals the gutter. The panel is a slab with a lit top edge and a lower lip, whose shadow is almost absent inside a chassis; the *Panel* elevation row replaces "a slightly darker bottom bevel" with a visible lip of constant thickness. *Raised high* now has two walls: the **key wall** for keycaps, about a sixth of the key's height (the earlier single wall, about a twelfth, made keys read as tiles), and the unchanged raised-high wall for fader caps and pads. *Raised low* is restated against the raised-high wall, as before; its height does not change.
-4. **Materials.** Matte plastic gains the grain, and a keycap's wall one sheen. A *Grain* paragraph defines it: where it is, that it is generated and fixed, its one bound, how contrast is measured on it. *Ornament and iconography* adds generated noise to the ways a material may be drawn.
+4. **Materials.** Matte plastic gains a grain on module panels and keycaps only, and a keycap's wall one sheen. A *Grain* paragraph defines it: the closed list of faces that carry it, that it is generated and fixed, its one bound (a ceiling), how contrast is measured on it. *Ornament and iconography* adds generated noise to the ways a material may be drawn.
 5. **Colour roles, materials table.** Cream is the neutral default in both themes. Ink is a nearly neutral charcoal and no longer the dark theme's default. Orange is the default accent, lilac the second and no longer the colour of links; teal and coral are kept out of showcase compositions.
 6. **The operator's decision on the four accents (2026-12-21).** Its sentence on teal as the default is marked superseded and the decision of 2026-12-28 is recorded after it; "the theme's neutral" becomes cream in both themes.
 7. **Colour roles, proportions.** Two modules of the same accent never touch (it was "not side by side unless it is deliberate"). At most two accents per view, with the definition of a view and of what counts. Accent faces are clean, with a short gradient. The default material of neutral instruments no longer follows the theme; *Themes* is updated to match.
 8. **Surroundings.** The canvas is neutral in both themes, not warm. Key beds take the dark well interior, not "a shade darker than their panel".
-9. **Flat colour** (new subsection). The flat roles of the four accents, for the flat colour card only.
-10. **Accent text and Accessibility, *Links*.** Links take no hue: the text colour of where they sit, and an underline.
-11. **Fills.** Orange by default, not teal.
-12. **Shared states.** A tab has no plate: its cue is the underline. Selection never changes a label's weight. A new paragraph, *Corner brackets on a selected option*: where they apply, what they are, and that they never stand alone.
-13. **Shape.** The key radius is one value for both key sizes. The control radius goes from about a fifth to about a third of a medium control's height, for fields only; segmented beds and their active segment become pills; an inner radius keeps the old size for what borrowed the control radius; a card radius is added for glass and flat cards, dialogs and drawers, and the panel radius stays on modules and on the smaller glass surfaces. The gutter in a chassis is given a size. The keycap's proportions are corrected (near-square footprint, face about 1.2 : 1). A *Scale and fill* rule is added, measured along the instrument's main axis.
-14. **Typography.** Two families (the sans, and the system mono stack for the label role). Size and tone carry the hierarchy. *Display* is split into page headings (regular to medium, larger) and panel words (heavy). A title on glass is medium. A *Label* role is added, with the places where it may and may not appear. Sentence case keeps applying to the sans.
-15. **Ornament.** Adds the contrast limit for ornaments, and that showcase compositions leave rack ears off.
-16. **Motion.** A display may show content that moves by itself where its spec allows it, and nothing else moves unasked; anything that moves for more than five seconds needs a pause control, which the app draws; under reduced motion such a display shows a still frame.
-17. **Two registers.** The key bed joins the keycap in the instrument list. *Housing* is added as a rule of composition, with the list of instruments that carry their own recess. *What a module carries* is added (no paragraphs on a material face). The flat colour card is named as the one surface outside both registers.
-18. **Glass register.** The glass tints are as neutral as the canvas, not warm. *Backdrop* is reversed: the canvas is flat, apps do not scatter glows, a page may have one light event. *Out of scope* is updated to match.
-19. **Catalogue mapping.** Card gains `flat`. The row for Toggle, Toggle group and Tabs is split: toggles sit on a pill bed with a raised glass pill (which does not take the contrast neutral); tabs are text with an underline, with no bed and no plate, and (**Decision**) a bar along the leading edge in a vertical list. Slider and Progress fill with orange by default. Badge: neutral by default, a hue only when it says something. A note says the key bed has its operator decision and its spec.
-20. **Accessibility.** Text on a grained face is measured at the worst speck.
-21. **For the tokens PR.** Lists the new roles (see *Order of work*, step 1).
+9. **Tinted plates.** "A weight change" is no longer one of the cues that come with a plate.
+10. **Flat colour** (new subsection). The flat roles of the four accents, with a hover step, for the flat colour card only.
+11. **Accent text and Accessibility, *Links*.** Links take no hue: the text colour of where they sit, and an underline, which may show on hover and focus only in a list made only of links.
+12. **Light colours and Fills.** Fills are orange by default, not teal. The warning amber must stay apart from the orange material, as the danger red already had to.
+13. **Focus.** The ring is also checked against every flat colour.
+14. **Shared states.** A tab has no plate: its cue is the underline. On glass, selection never changes a label's weight; a legend printed on an instrument is not concerned. A new subsection, *Option rows*: one radio or one checkbox as a whole row, its anatomy and states, and the corner brackets of its selected state, which never stand alone.
+15. **Shape.** The key radius is one value for both key sizes. The control radius goes from about a fifth to about a third of a medium control's height, for fields and option rows only; segmented beds and their active segment become pills; an inner radius keeps the old size for what borrowed the control radius, and for a frame at a card's inset; a card radius is added for glass and flat cards, dialogs and drawers, and the panel radius stays on modules and on the smaller glass surfaces. The gutter in a chassis is given a size and becomes a role of its own. The keycap's proportions are corrected (near-square footprint, face about 1.2 : 1). A *Scale and fill* rule is added, measured along the main axis, for one instrument or for a group.
+16. **Typography.** Two families (the sans, and the system mono stack for the label role). Size and tone carry the hierarchy. *Display* is split into page headings (regular to medium, larger) and panel words (heavy). A title on glass is medium, and so are a table's header row and an avatar's initials. A *Label* role is added, with the places where it may and may not appear. Sentence case keeps applying to the sans.
+17. **Ornament.** Adds the contrast limit for ornaments, and that showcase compositions leave rack ears off.
+18. **Motion.** A display may show content that moves by itself where its spec allows it, and nothing else moves unasked; anything that moves for more than five seconds needs a pause control, which the app draws; under reduced motion such a display shows a still frame.
+19. **Two registers.** The key bed joins the keycap in the instrument list. *Housing* is added as a rule of composition, with the list of instruments that carry their own recess, and with the difference between a bank of keys that touch (one bed) and keys spaced apart on a module (the panel). *What a module carries* is added (no paragraphs on a material face). The flat colour card is named as the one surface outside both registers.
+20. **Glass register.** The glass tints are as neutral as the canvas, not warm. *Backdrop* is reversed: the canvas is flat and apps do not scatter glows (the operator's decision); a page may have one light event (the Observer's choice). *Out of scope* is updated to match.
+21. **Catalogue mapping.** Card gains `flat`. The row for Toggle, Toggle group and Tabs is split: toggles sit on a pill bed with a raised glass pill (which does not take the contrast neutral); tabs are text with an underline, with no bed and no plate, and (**Decision**) a bar along the leading edge in a vertical list, which the row tells apart from the keyboard highlight's marker. Checkbox and Radio can be presented as option rows. Slider and Progress fill with orange by default. Badge: neutral by default, a hue only when it says something. A note says the key bed has its operator decision and its spec.
+22. **Accessibility.** Text on a grained face is measured at the worst speck. The focus ring is checked against the flat colours.
+23. **For the tokens PR.** Lists the new roles, with the names the rules PR proposes, and corrects "control (glass fields and beds)".
 
 ## Component specs amended
 
@@ -361,74 +367,88 @@ Edited in the same PR, surgically; each changed statement is marked *visual-refr
 
 | Spec | What changed |
 |---|---|
-| [keycap.md](keycap.md) | default material cream in both themes; near-square footprint, face about 1.2 : 1; the key wall, about a sixth, with a sheen; dished face; glyph size; a large size (`size`); focus ring round the footprint; a new *Key bed* section; contrast at the worst speck |
-| [card.md](card.md) | three variants; the new *Flat* variant (surface, hues, text, contents, rationing, nesting, links, contrast); module: grain and lower lip, default cream in both themes, body holds instruments only, accents per view; radius per variant; padding no longer computed from the control radius for glass; title weight on glass; glass on a plain canvas as the normal case |
+| [keycap.md](keycap.md) | default material cream in both themes; near-square footprint, face about 1.2 : 1; the key wall, about a sixth, with a sheen; dished face; glyph size; a large size (`size`); focus ring round the footprint; a new *Key bed* section (what it is, `columns`, its radius, states, accessibility, when there is no bed); contrast at the worst speck |
+| [card.md](card.md) | three variants; the new *Flat* variant (surface, hues, text, contents, rationing, nesting, links, hover, contrast at rest and on hover); module: grain and lower lip, default cream in both themes, body holds instruments only, accents per view; radius per variant; padding no longer computed from the control radius for glass; title weight on glass; glass on a plain canvas as the normal case |
 | [knob.md](knob.md) | a large size; a second finish, dark, with its edge line and its contrast reasoning (the earlier "one finish" decision is superseded); the collar as the knob's own recess |
+| [rotary-selector.md](rotary-selector.md) | its semibold selected legend is kept, as a legend printed on an instrument; the knob's dark finish is not offered |
+| [lever-switch.md](lever-switch.md) | the reason for its single finish no longer cites a knob without a dark finish |
+| [photo.md](photo.md) | the paper carries no grain |
 | [dot-matrix.md](dot-matrix.md) | a *Use* rule: the device's face, never a repeat of adjacent text |
-| [switch.md](switch.md) | fill orange by default (the teal default of the 2026-12-21 decision is superseded); the edge line takes the quietest tone that passes; why the recess stays and the collar is not taken |
-| [rack.md](rack.md) | without ears, no rails; the gutter's size in a rack; quiet screws; what a 320 px viewport gets; a pointer to the open `ears` default and to the mosaic work items |
-| [gauge.md](gauge.md) | the dial is cream in both themes; the ink dial and its pairs no longer apply |
-| [level-meter.md](level-meter.md) | the plaque is cream in both themes |
-| [channel-strip.md](channel-strip.md) | the default tone is cream in both themes ("the theme's neutral" in the 2026-12-21 decision is superseded) |
-| [fader.md](fader.md) | fill orange by default (the teal default is superseded); the cap keeps the raised-high wall; the cream cap is no longer a departure from a rule |
+| [switch.md](switch.md) | fill orange by default (the teal default of the 2026-12-21 decision is superseded); the edge line takes the quietest tone that passes; why the recess stays and the collar is not taken; the cap carries no grain |
+| [rack.md](rack.md) | without ears, no rails; a rack gutter of its own; quiet screws; a new part, `Rack.Cell`, for shares and stacks; what a 320 px viewport gets; a pointer to the open `ears` default |
+| [gauge.md](gauge.md) | the dial is cream in both themes and carries no grain; the ink dial, its needle role and its pairs no longer apply |
+| [level-meter.md](level-meter.md) | the plaque is cream in both themes and carries no grain |
+| [channel-strip.md](channel-strip.md) | the default tone is cream in both themes ("the theme's neutral" in the 2026-12-21 decision is superseded); its keys stand on the panel, with no key bed; its panel carries the grain, so contrast is measured at the worst speck |
+| [fader.md](fader.md) | fill orange by default (the teal default is superseded); the cap keeps the raised-high wall and carries no grain; the cream cap is no longer a departure from a rule |
 | [embossed-label.md](embossed-label.md) | the rule its ink default departs from is restated; ink is no longer the dark theme's default module |
 | [pad.md](pad.md) | the pad keeps its wall and does not follow the key wall |
 
-Not edited, after reading them: [flip-clock.md](flip-clock.md) (one material, sized with its font size), [led.md](led.md), [led-activity.md](led-activity.md), [lever-switch.md](lever-switch.md), [rotary-selector.md](rotary-selector.md) (it keeps the aluminium cap), [tube-digits.md](tube-digits.md) and [photo.md](photo.md): none restates a rule that changed. Tabs, Toggle group, Input, Badge, Accordion, Radio group, Checkbox and Kbd have no spec of their own; they follow the visual language as corrected (Kbd reads the neutral default and becomes cream in both themes).
+Not edited, after reading them and searching them for the rules that changed (the default neutral, the default accent, the walls, the radii, weight as a cue, grain, finishes, glows): [flip-clock.md](flip-clock.md) (one material, sized with its font size), [led.md](led.md), [led-activity.md](led-activity.md) and [tube-digits.md](tube-digits.md). Tabs, Toggle group, Input, Badge, Accordion, Radio group, Checkbox, Table, Avatar and Kbd have no spec of their own; they follow the visual language as corrected (Kbd reads the neutral default, becomes cream in both themes and carries no grain; Radio group and Checkbox gain the option row of *Option rows*).
 
 ## Standards to amend
 
-An Observer does not edit a standard. These sentences now disagree with the specs; a rules PR (`rules/visual-refresh`) changes them, and it is step 0 of the *Order of work*. Line numbers are those of `main` at `47d5e05`.
+An Observer does not edit a standard. These sentences now disagree with the specs; a rules PR changes them (drafted as #125), and it is step 0 of the *Order of work*. Line numbers are those of `main` at `47d5e05`. Token names are those the rules PR proposes.
 
 ### `docs/standards/styling.md`
 
-1. **Line 31**, the list of instruments: "**Instruments** (Keycap, Knob, Fader, Slider, Progress, Switch, Led, Level meter, Flip clock, Dot matrix, Kbd, Card `module`)". → Add the key bed, and bring the list in line with the visual language's *Two registers* (it already lacks the instruments added on 2026-12-21). Say that the flat colour card belongs to neither list.
-2. **Line 33**: "An instrument whose tone is not set uses the theme's neutral, `--fader-color-neutral-*` (cream in light, ink in dark)." → An instrument whose tone is not set uses the neutral default, `--fader-color-neutral-*`, which is cream in both themes; ink is chosen with `data-tone`.
-3. **Line 34**: "A face is `linear-gradient(180deg, var(--_face-top), var(--_face))`; its rim is a hairline top border in `--_rim`, which follows the rounded corners." → A matte plastic or paper face is that gradient under the grain (one token; fixed, never random at runtime, never animated; absent from glass, display glass, metal and the flat colour card). Its rim is unchanged. A module panel also has a lower lip in `--_wall`, of the lip thickness token, that follows the bottom corners. A keycap's face has the dish line, and its wall the sheen.
-4. **Line 36**: "The wall height is `--fader-depth-raised-high` or `--fader-depth-raised-low`." → Add a third depth, the key wall, read by Keycap only; `--fader-depth-raised-high` stays for the fader cap, the pad and the channel strip. The rest of the bullet (press and latch travel, easings) applies to all three.
-5. **Line 44**: "Hue on glass is a tinted plate (`--fader-color-plate-*` with its `-text`), never a material face." → Unchanged, plus one sentence: the flat colour card is neither glass nor a material face; it is one flat colour role per accent with its text roles, with no gradient, rim, wall, lip, grain, shadow or blur.
-6. **Line 49**: "Radii come from the role: `--fader-radius-key`, `-fader-cap`, `-kbd`, `-control`, `-check`, `-panel`, `-pill`. Nested corners stay concentric." → Add the card radius (glass and flat cards, dialogs, drawers) and the inner radius (small shapes inside a surface that are not fields). Say that `-control` is for fields only, that `-panel` is for modules, the rack tray and the smaller glass surfaces, and that a surface's padding is a value of its own, not `-panel` minus `-control`.
-7. **A new bullet under *Shared*** → Typography by role: the mono family token is used by the label role only; a title on glass takes the glass title weight; selection does not change `font-weight`.
-8. **A new bullet under *Glass*** → A link has the text colour of where it sits and an underline; no accent text shade on links.
+1. **Line 11**, the kinds of raw value `tokens.ts` holds ("colours, lengths, shadows, fonts, durations, easings, z-indexes") → add textures: an image generated in code in `tokens.ts`, never a bitmap file. `--fader-texture-grain` is the only one.
+2. **Line 29**, "two registers (instruments and glass)" → two registers, and one surface outside both, the flat colour card.
+3. **Line 31**, the list of instruments: "**Instruments** (Keycap, Knob, Fader, Slider, Progress, Switch, Led, Level meter, Flip clock, Dot matrix, Kbd, Card `module`)". → Add the key bed, and bring the list in line with the visual language's *Two registers* (it already lacks the instruments added on 2026-12-21). Say that the flat colour card belongs to neither list.
+4. **Line 33**: "An instrument whose tone is not set uses the theme's neutral, `--fader-color-neutral-*` (cream in light, ink in dark)." → An instrument whose tone is not set uses the neutral default, `--fader-color-neutral-*`, which is cream in both themes; ink is chosen with `data-tone`.
+5. **Line 34**: "A face is `linear-gradient(180deg, var(--_face-top), var(--_face))`; its rim is a hairline top border in `--_rim`, which follows the rounded corners." → Unchanged for every face, plus:
+   - The face of a Card `module` panel and the face of a keycap, and no other face, carry `--fader-texture-grain` over that gradient. The token is the pattern itself: one fixed generated image with its strength built in (at most about 1.1 : 1 from the face under it), the same on every render, never random at runtime, never animated, removed in forced colours.
+   - A module panel also has a lower lip in `--_wall`, `--fader-depth-panel-lip` thick, that follows the bottom corners. A keycap's face has a dish line just inside its edge, and its wall one sheen.
+   - How the grain, the lip, the dish line and the sheen are drawn is for the rules PR to choose, within lines 35 and 48, which do not change: the root's own background and `box-shadow` stay empty, and a `box-shadow` takes one token. So they are layers of the face and wall pseudo-elements, borders, or further pseudo-elements, and never a second shadow.
+6. **Line 36**: "The wall height is `--fader-depth-raised-high` or `--fader-depth-raised-low`." → Add a third depth, `--fader-depth-key-wall`, read by Keycap only; `--fader-depth-raised-high` stays for the fader cap, the pad and the channel strip. The rest of the bullet (press and latch travel, easings) applies to all three.
+7. **Line 44**: "Hue on glass is a tinted plate (`--fader-color-plate-*` with its `-text`), never a material face." → Unchanged, plus one sentence: the flat colour card is neither glass nor a material face; it is `--fader-color-flat-<accent>` with its `-hover`, `-text` and `-text-muted`, with no gradient, rim, wall, lip, grain, shadow or blur.
+8. **Line 49**: "Radii come from the role: `--fader-radius-key`, `-fader-cap`, `-kbd`, `-control`, `-check`, `-panel`, `-pill`. Nested corners stay concentric." → Add `-card` (glass and flat cards, dialogs, drawers) and `-inner` (small shapes inside a surface that are not fields, and a frame at a card's inset). Say that `-control` is for fields and option rows only; that `-panel` is for modules and the smaller glass surfaces; that the rack tray's radius stays derived (the panel radius plus the tray's padding); and that a surface's padding is a value of its own, not `-panel` minus `-control`.
+9. **A new bullet under *Shared*** → Typography by role: `--fader-font-family-mono` is used by the label role only; a title on glass takes `--fader-font-weight-title-glass`; on glass, selection does not change `font-weight`; a selected legend printed on an instrument may (the rotary selector's).
+10. **A new bullet under *Glass*** → A link has the text colour of where it sits and an underline, and no accent text shade. In a list made only of links (a navigation bar, a footer column) the underline may show on hover and on focus only.
 
-Checked, no change needed: line 48 (`box-shadow` takes exactly one token: the lip, the dish line and the grain are drawn without a second shadow) and line 50 (motion is removed under `prefers-reduced-motion`: a display that moves by itself then shows a still frame, which is what the sentence says).
+Checked, no change needed: line 35 and line 48 (see 5) and line 50 (motion is removed under `prefers-reduced-motion`: a display that moves by itself then shows a still frame, which is what the sentence says).
 
 ### `docs/standards/accessibility.md`
 
-1. ***Visual* 1**: "Check against the darkest and lightest point of gradient faces, and check translucent glass over the worst backdrop…" → Add: on a grained face, check against the lightest and the darkest speck at those points; the grain stays within a contrast ratio of about 1.1 : 1 of the face under it.
-2. ***Visual* 3**: "State is never shown by colour alone: a pressed key also sits lower, a lit LED also glows, a checked switch also moves." → Unchanged, plus: a link is identified by its underline, not by a hue; corner brackets on a selected option are an addition and never the only cue.
-3. ***Checks***, the sentence on `bun run contrast`: "a PR that adds a colour role a component relies on adds its pair there." → Add: pairs on a grained face are computed at the grain's extremes; the flat colours and the dark knob finish add their pairs.
+1. ***Visual* 1**: "Check against the darkest and lightest point of gradient faces, and check translucent glass over the worst backdrop…" → Add: on the two grained faces (a module panel, a keycap), check against the lightest and the darkest speck at those points; a speck is at most about 1.1 : 1 from the face under it.
+2. ***Visual* 2**: the ring reaches 3:1 "against any material, glass tint or canvas" → against any material, glass tint, flat colour or canvas.
+3. ***Visual* 3**: "State is never shown by colour alone: a pressed key also sits lower, a lit LED also glows, a checked switch also moves." → Unchanged, plus: a link is identified by its underline, not by a hue; the corner brackets of a selected option row are an addition and never the only cue.
+4. ***Checks***, the sentence on `bun run contrast`: "a PR that adds a colour role a component relies on adds its pair there." → Add: pairs on a grained face are computed at the grain's extremes; the flat colours, at rest and on hover, and the dark knob finish add their pairs.
 
 No change is needed in `components.md`, `clean-room.md` (the mono face is a system stack, so no RFC), `testing.md` or `pull-requests.md`.
 
 ## API additions
 
-What the components need and do not have today. These are work items: each is built in its own PR, after its spec says how (the spec is named). Nothing in this PR changes code.
+What the components need and do not have today. These are work items: each is built in its own PR, from the spec named. Nothing in this PR changes code.
 
 | # | Component | Addition | Specified in |
 |---|---|---|---|
 | 1 | Keycap | `size`: `'md'` (default) or `'lg'` | [keycap.md](keycap.md), *Sizes* |
-| 2 | Keycap family | a key bed: a second small component (proposed name `KeyBed`) that takes keys as children, with `className` and `render` | [keycap.md](keycap.md), *Key bed* |
+| 2 | Keycap family | a key bed: a second small component (proposed name `KeyBed`) that takes keys as children, with `columns`, `className` and `render` | [keycap.md](keycap.md), *Key bed* |
 | 3 | Knob | `size` gains `'lg'` | [knob.md](knob.md), *Sizes* |
 | 4 | Knob | `finish`: `'aluminium'` (default) or `'dark'` | [knob.md](knob.md), *Finish* |
 | 5 | Card | `variant` gains `'flat'`; `tone` on a flat card is one of the four accents; `Card.Link` works on a flat card | [card.md](card.md), *Flat* |
-| 6 | Rack | a share per module in a row, and a stack of modules inside a row (one tall module beside two stacked ones), keeping source order | **not specified yet**: needs a `spec(rack)` PR first |
-| 7 | Radio group, Checkbox | an option-row presentation (label, description and mark as one row or tile with its own edge), whose selected look includes the corner brackets | **not specified yet**: the brackets are in the visual language, the row has no spec |
+| 6 | Rack | a new part, `Rack.Cell`, with `span`: a share of the row's width, and a stack of modules inside a row | [rack.md](rack.md), *Shares and stacks* |
+| 7 | Radio group, Checkbox | an option row (proposed name `OptionRow`): one radio or one checkbox as a whole row with a title and a description, whose selected look includes the corner brackets | [visual-language.md](visual-language.md), *Option rows* |
 
 Changes of default or of look, with no new prop, that consumers will see (each needs a fragment in `changes/unreleased/`):
 
 - Keycap, Card `module`, ChannelStrip, the Gauge's dial, the LevelMeter's plaque and Kbd without a tone are cream in both themes.
 - Switch, Fader, Slider and Progress fill with orange by default (`tone` default `'teal'` → `'orange'`).
-- Keycap is near-square with a taller wall; a Card module has grain and a lip; glass cards have a larger radius and more padding.
+- Keycap is near-square with a taller wall, a dished face and a grained face.
+- A Card module, and so a ChannelStrip, has a grained face and a lower lip. No other component gains a grain.
+- Glass cards, dialogs and drawers have a larger radius; glass cards have more padding; their titles, and those of popovers, toasts and alerts, are medium weight, as are a table's header row and an avatar's initials.
+- Fields are rounder (a soft lozenge).
 - Tabs have no bed and no plate; a Toggle group's bed and segment are pills; neither changes weight when selected.
-- A Rack with `ears={false}` draws no rails.
-- New public tokens (step 1 of the *Order of work*).
+- Links have no hue.
+- A Rack has a tighter gutter, and with `ears={false}` it draws no rails.
+- New public tokens (*Order of work*, steps 1 to 4).
 
 Checked and **not** needed, although an earlier draft or the review suggested them:
 
 - **Accordion without a surface.** The component already draws bare rows with hairlines and no surface of its own (`src/components/Accordion/Accordion.module.css`: the root has no background, border or radius). The card around it comes from the demos.
-- **A narrow layout for Rack.** The rack spec already wraps rows and drops the ears by its own width. P6 needs no prop, only item 6 above for unequal shares.
+- **A narrow layout for Rack.** The rack spec already wraps rows and drops the ears by its own width.
 - **Sizes for Flip clock and Dot matrix.** The flip clock is sized with its font size; the dot matrix has two pixel sizes and a free grid.
+- **A pill shape for Input.** Every field takes the control radius (S7); the search demo follows.
 
 ## What to keep
 
@@ -453,38 +473,43 @@ Where we do not follow the reference:
 - **Control boundaries.** Its fields and cards rely on edges well under 3:1. Ours keep 3:1 (S8 softens the look inside that limit; C5 keeps the switch's two lines for the same reason).
 - **Muted text.** Its secondary grey is used at small sizes; ours stays at 4.5:1, including the mono label role, which is never smaller than about 0.7× the body size.
 - **Uppercase.** Only the label role, for at most about three words; screen readers get the text in its normal case.
-- **Grain** relaxes no ratio: text and boundaries are measured against the worst speck at each end of the face, and no speck is further than about 1.1 : 1 from the face under it. The pattern is fixed, so a measurement and a screenshot can be repeated.
+- **Grain** relaxes no ratio. Only module panels and keycaps carry it; there, text and boundaries are measured against the worst speck at each end of the face, and no speck is further than a ceiling of about 1.1 : 1 from the face under it. The pattern is fixed, so a measurement and a screenshot can be repeated.
 - **Links** carry an underline, since they no longer carry a hue.
 - **Movement** longer than five seconds has a visible pause control (WCAG 2.2.2) and stops under reduced motion.
 - **Selection** never rests on a tint alone. Corner brackets are an addition to a mark and a 3:1 edge; the reference's own selected rows carry a mark too.
 - **Focus.** The reference shows a pale ring around the whole key, wall included; ours is two-tone and stays so. With a taller wall, the ring surrounds the footprint, and in a key bed it is drawn above the neighbouring keys.
 - **Dark knob finish.** It would vanish on dark surfaces, so it carries a pale edge line at 3:1; aluminium stays the default.
-- **Flat colour card.** Text and muted text at 4.5:1 on each of the four colours; text only, so no control has to be tuned for a pastel.
-- **Orange as the default fill** sits closer to the warning light than teal did. The visual language already requires the warning amber and the danger red to stay clearly apart from the orange material; the tokens PR measures those pairs again with orange as the default.
+- **Flat colour card.** Text and muted text at 4.5:1 on each of the four colours, at rest and on the hover step; text only, so no control has to be tuned for a pastel. The focus ring is checked against the flat colours.
+- **Option rows.** The control's filled mark and the row's 3:1 edge are the cues; the plate and the corner brackets are additions. Keyboard, roles and names are Base UI's.
+- **Orange as the default fill** sits closer to the warning colours than teal did. The visual language required only the danger red to stay apart from the orange material; it now requires it of the warning amber too (*Light colours*). The colour step of the *Order of work* checks, in both themes:
+  - *with a ratio* (`bun run contrast`): the orange fill against its track (3:1); the cream cap's rim against the orange fill (3:1, switch spec); ink text and muted text on the orange face at both ends of its gradient and at the worst speck (4.5:1);
+  - *for hue, with no ratio*, because the contrast script measures luminance and not hue: the warning light, the warning text shade and the warning plate, and the danger ones likewise, each beside the orange face at both ends of its gradient. The PR states the hue difference of each pair and shows the pairs side by side in a story, in both themes, which becomes a visual baseline. "Apart" means that the two are told apart in that story at a glance and that the PR's reviewer agrees; no ratio is required, because a status always comes with a text or an icon and never rests on its colour.
 
 ## Still open
 
-1. **The default of `ears` on Rack.** It is `true`, as the operator's brief of 2026-12-21 asked for a frame with rack ears and screws. This spec only says that a showcase device passes `ears={false}`. Whether the default should become `false` is the operator's call.
-2. **Rack shares and stacks** (*API additions*, 6) and **option rows** (*API additions*, 7) need a spec before they are built. Until then a mosaic uses `className`, and corner brackets have nowhere to appear.
+1. **The default of `ears` on Rack.** It is `true`, as the operator's brief of 2026-12-21 asked for a frame with rack ears and screws. This spec only says that a showcase device passes `ears={false}`. Whether the default should become `false` is the operator's call. Nothing in the order of work waits for it.
 
 ## Order of work
 
-Not a ranking of `docs/gaps.md` (that is a `docs:` PR of its own). By dependency, then impact:
+Not a ranking of `docs/gaps.md` (that is a `docs:` PR of its own). Each step is one coherent PR, or a few of the same kind, and each includes the stylesheet edits its tokens force, so that nothing is left half moved. Every step from 1 on changes visual baselines.
 
-0. **Rules PR** (`rules/visual-refresh`): amend `styling.md` and `accessibility.md` as listed under *Standards to amend*. Nothing below merges before it, because code follows the standards.
-1. **Tokens**: neutral canvases and glass tints, cream as the default neutral, true charcoal ink, cleaner accents and orange as the default, the flat colours, type weights and the mono label role, the card and inner radii and the surface paddings, the key wall, the grain and the lip (S1, S2, S4, S5, S7, S11). Every baseline changes here, and the contrast script gains the new pairs.
-2. **Card** (`module`: lip and grain; `flat`) and **Keycap** (wall, dish, `size`) with the key bed (C1, C2, P4).
-3. **Knob** (`lg`, dark finish), fill defaults on Switch, Fader, Slider and Progress, **Rack** without rails (S3, C3, C5, C9, C10).
-4. **Glass controls**: fields, tabs, toggle group, badge, titles, links (S7, S8, C6 to C8).
-5. Spec PRs for the two open API items (Rack shares and stacks; option rows), then their code.
-6. The landing demo rebuilt on *Page composition*; then login, portfolio, settings, search; then the documentation home page.
+0. **Rules** (drafted as #125): amend `styling.md` and `accessibility.md` as listed under *Standards to amend*. Nothing below merges before it, because code follows the standards.
+1. **Colour.** Tokens: neutral canvases and glass tints, cream as the default neutral, a true charcoal ink, cleaner accents. Code that goes with them: the `tone` default of Switch, Fader, Slider and Progress becomes `'orange'`; links lose their hue. The contrast script gains the pairs named under *Accessibility* (the orange checks included), and a story shows the orange and status pairs side by side. This step changes every baseline (S1, S5, S6 on the library's side, C5, C10).
+2. **Shape.** Tokens: the card radius, the inner radius, the raised control radius, the rack gutter, and paddings of their own for Card, Alert, Toast and Table. In the same PR, mechanically: every stylesheet that borrows the control radius today moves to the inner radius (about fifteen read it), fields keep the control radius, cards, dialogs and drawers move to the card radius, and the Toggle group's bed and segment become pills. Rack reads its own gutter and, without ears, draws no rails (S7, S11, C9 in part).
+3. **Type.** Tokens: the page display weight, the glass title weight, the mono family and the label role. In the same PR: titles on glass (Card, Dialog, Drawer, Popover, Toast, Alert), the Table header row and the Avatar initials take their new weights; Tabs and Toggle stop reading the selected weight, which the Rotary selector keeps (S4).
+4. **Material.** Tokens: the grain, the panel lip, the key wall, the flat colours. Card (`module`: grain and lip; the `flat` variant) and Keycap (key wall, dish, sheen, grain, `size`) with the key bed (S2, C1, C2, P4).
+5. **Instruments.** Knob (`lg`, the dark finish); `Rack.Cell`; quiet screws (S3, C3, C9).
+6. **Glass controls.** Fields (the quietest edge that passes), Tabs (no bed, no plate, the leading-edge bar), Badge, and the option row with its corner brackets (S8, C6 to C8).
+7. **Pages.** The landing demo rebuilt on *Page composition*; then login, portfolio, settings, search; then the documentation home page.
+
+Steps 1 to 3 do not depend on each other and can be done in any order; 4 to 6 need 1 to 3; 7 needs all of them.
 
 ## Out of scope
 
 - Values. Every colour, size and duration is chosen in `src/tokens/tokens.ts` by an Implementer, checked for contrast in both themes.
 - New instruments beyond the key bed: a grille over a knob, a cable, a paper strip are seen on the reference and not planned.
-- A dark finish for the rotary selector, which keeps the aluminium cap.
-- A grid of flat colour cards in which each has a different hue, ambient movement, a light whose hue shifts, mono tags, a raised collar on the switch: seen on the reference and deliberately not taken (S5, S10, S4, C5).
+- A dark finish for the rotary selector and for the lever switch, which keep their aluminium.
+- A grid of flat colour cards in which each has a different hue, ambient movement, a light whose hue shifts, mono tags, a raised collar on the switch, a grain on paper, a pill-shaped field: seen on the reference and deliberately not taken (S5, S10, S4, C5, S2, S7).
 - The reference's illustrations, characters, brand glyphs and wording; its layout as such. The composition section gives ideas, not a layout to trace.
 - Sound.
 

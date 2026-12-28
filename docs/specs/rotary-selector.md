@@ -1,6 +1,6 @@
 # Rotary selector spec
 
-> Status: draft · Source: written from the operator's brief of 2026-12-21 ("a rotary switch that clicks between labelled positions, such as off, low, mid, high; one choice among a few; it reuses the Knob's cap and tick scale"), with no reference observed. It applies the shared language of [visual-language.md](visual-language.md) and reuses the cap, collar, pointer and scale of the [knob spec](knob.md). Almost everything here is therefore a fader-ui choice; the main ones are marked **Decision**. · Gap: `rotary-selector`
+> Status: draft · Source: written from the operator's brief of 2026-12-21 ("a rotary switch that clicks between labelled positions, such as off, low, mid, high; one choice among a few; it reuses the Knob's cap and tick scale"), with no reference observed. It applies the shared language of [visual-language.md](visual-language.md) and reuses the cap, collar, pointer and scale of the [knob spec](knob.md). Almost everything here is therefore a fader-ui choice; the main ones are marked **Decision**. Amended 2026-12-28 from [visual-refresh.md](visual-refresh.md); the amended statements are marked *visual-refresh*. · Gap: `rotary-selector`
 
 Register: **instrument** ([visual-language.md](visual-language.md), *Two registers*). Materials, light, elevation, shared states, focus and motion come from that spec; the cap and its scale come from the knob spec.
 
@@ -19,7 +19,7 @@ From back to front. Only the Base UI radio group and its radios are exposed to a
 1. **Scale**: the knob's tick ring, printed straight onto whatever the selector sits on, with **one major tick per position** and nothing else: no minor ticks and no "−" / "+" end marks (**Decision**: the positions have names, so there is no amount to mark).
 2. **Legends**: one short text per position, printed just outside the outer end of its tick, caption size. Each legend is the visible content of its position's radio, so it is that position's name (see *Accessibility*), and together with its tick it is the position's hit area.
 3. **Collar**: the knob's collar, a shallow round well with the dark *Well interior*.
-4. **Cap**: the knob's *raised high* aluminium cap: knurled skirt, brushed face.
+4. **Cap**: the knob's *raised high* aluminium cap: knurled skirt, brushed face. The knob's dark finish is not offered here (*visual-refresh*).
 5. **Pointer**: the knob's pointer line on the face. It points at the selected position's tick.
 6. **Label** (optional): the group's visible name, caption size, centred below the dial, as the knob's label. It labels the radio group.
 
@@ -38,7 +38,7 @@ There is no readout: the selected legend is the readout.
 
 Shared states apply, with these specifics:
 
-- **Selected:** the pointer points at the position's tick, and its legend is printed in the surface's **text** role at semibold weight; the other legends use the **muted text** role at regular weight. **Decision:** the cap does not latch lower; its angle replaces the shared instrument *On* latch, as the switch's slide does.
+- **Selected:** the pointer points at the position's tick, and its legend is printed in the surface's **text** role at semibold weight; the other legends use the **muted text** role at regular weight. (*visual-refresh*: the visual language now says that selection never changes a label's weight on glass. A legend printed on an instrument is not concerned, and this one keeps its semibold and the weight token it reads.) **Decision:** the cap does not latch lower; its angle replaces the shared instrument *On* latch, as the switch's slide does.
 - **Always one position. Decision:** a rotary switch is always in some position, so the selector always has a value: when neither `value` nor `defaultValue` is given, the first enabled position is selected. There is no empty state.
 - **Hover** (pointer only): over the cap, the face's highlight strengthens slightly, as on the knob. Over a legend or its tick, that legend takes the text role (without the weight), as a preview of where a click will turn the cap. **Decision:** there is no preview where a click does nothing: over a disabled position, or when the selector is disabled or read-only.
 - **Turning** (dragging the cap, see *Interaction and keyboard*): as the knob's dragging state: the cap settles about a third of its wall and its shadow tightens; grabbing cursor; the root carries a `data-dragging` attribute.
