@@ -1,6 +1,6 @@
 @layer fader.components {
   /*
-   * A miniature keycap, raised low: the neutral material's face lit from above, a rim on the top
+   * A miniature keycap, raised low: the default neutral material's face (cream in both themes) lit from above, a rim on the top
    * edge, a thin wall below (the bottom border, so the one box-shadow stays the drop shadow).
    */
   .root {

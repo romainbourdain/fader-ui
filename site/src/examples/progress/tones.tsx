@@ -1,6 +1,6 @@
 import { Progress } from 'fader-ui';
 
-const tones = ['teal', 'coral', 'orange', 'lilac'] as const;
+const tones = ['orange', 'lilac', 'teal', 'coral'] as const;
 
 export default function ProgressTones() {
   return (

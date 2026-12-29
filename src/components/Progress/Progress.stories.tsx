@@ -41,14 +41,14 @@ export const FormattedValue: Story = {
   render: () => <Example label="Uploading files" value={3} max={8} formatValue={(v) => `${v} of 8`} />,
 };
 
-/** The fill in each accent material; teal is the default. */
+/** The fill in each accent material; orange is the default. */
 export const Tones: Story = {
   render: () => (
     <div style={stack}>
-      <Example label="Teal" value={60} />
-      <Example label="Coral" tone="coral" value={60} />
-      <Example label="Orange" tone="orange" value={60} />
+      <Example label="Orange" value={60} />
       <Example label="Lilac" tone="lilac" value={60} />
+      <Example label="Teal" tone="teal" value={60} />
+      <Example label="Coral" tone="coral" value={60} />
     </div>
   ),
 };
@@ -78,7 +78,8 @@ export const Indeterminate: Story = {
 
 /**
  * The same bar on a glass card and on module cards; only the text follows the text roles each card
- * provides. The teal and coral modules carry a fill of their own accent (the dark groove keeps it visible).
+ * provides. The fill is the default orange, except on the teal and coral modules, which carry a fill of
+ * their own accent (the dark groove keeps it visible).
  */
 export const Surfaces: Story = {
   decorators: [(Story) => <div style={{ inlineSize: '40rem' }}>{Story()}</div>],
@@ -96,8 +97,8 @@ export const Surfaces: Story = {
         <Card.Root key={tone} variant="module" tone={tone}>
           <Card.Body>
             <div style={stack}>
-              <Example label={tone[0]?.toUpperCase() + tone.slice(1)} value={60} tone={tone === 'coral' ? 'coral' : 'teal'} />
-              <Example label="Syncing" value={null} tone={tone === 'coral' ? 'coral' : 'teal'} />
+              <Example label={tone[0]?.toUpperCase() + tone.slice(1)} value={60} tone={tone === 'teal' || tone === 'coral' ? tone : 'orange'} />
+              <Example label="Syncing" value={null} tone={tone === 'teal' || tone === 'coral' ? tone : 'orange'} />
             </div>
           </Card.Body>
         </Card.Root>

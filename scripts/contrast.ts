@@ -1,7 +1,9 @@
 /**
- * Contrast pairs required by docs/specs/visual-language.md, computed from src/tokens/tokens.ts.
+ * Contrast pairs required by docs/specs/visual-language.md (as amended by visual-refresh.md), computed
+ * from src/tokens/tokens.ts.
  *
- *   bun scripts/contrast.ts   print every pair with its ratio and minimum
+ *   bun scripts/contrast.ts   print every pair with its ratio and minimum, then the hue distances of
+ *                             the status colours from the orange face (a record, with no minimum)
  *
  * scripts/contrast.test.ts fails when one drops below its minimum. axe cannot measure gradient
  * faces or translucent glass, so these numbers are the record the spec asks PRs to give.
@@ -73,6 +75,11 @@ export interface Pair {
 }
 
 const materials = ['cream', 'ink', 'orange', 'lilac', 'teal', 'coral'] as const;
+/**
+ * Every material face a part can sit on or print on: the six families and the default neutral, which is
+ * cream in both themes (visual-refresh, decision 7) but has its own tokens, so it is checked by name.
+ */
+const faced = [...materials, 'neutral'] as const;
 /** The accent materials: each can fill a track (slider, switch, progress). */
 const accents = ['orange', 'lilac', 'teal', 'coral'] as const;
 const glassTints = ['surface', 'inset', 'raised', 'raised-hover', 'floating'] as const;
@@ -94,11 +101,11 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   const add = (group: string, label: string, tones: string[], surfaces: string[], min: number) =>
     pairs.push({ group, theme, label, ratio: worst(tokens, tones, surfaces), min });
 
-  const faces = materials.flatMap((m) => [`color-${m}-face`, `color-${m}-face-top`]);
+  const faces = faced.flatMap((m) => [`color-${m}-face`, `color-${m}-face-top`]);
   const glass = glassTints.map((t) => `color-glass-${t}`);
   const chrome = ['color-canvas', 'color-chassis', ...glass];
 
-  for (const m of materials) {
+  for (const m of faced) {
     for (const role of ['text', 'text-muted']) {
       add('Text on materials', `${m} ${role} on face and face-top`, [`color-${m}-${role}`], [`color-${m}-face`, `color-${m}-face-top`], 4.5);
     }
@@ -153,6 +160,25 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     ratio: worst({ ...base, ...tokens }, ['color-danger-edge-deep', 'color-text-danger-on-dark'], [...chrome, ...faces]),
     min: 3,
   });
+  // A switch that is invalid (switch spec, *Accessibility*: the invalid edge at 3:1 against the surface, on
+  // pale and dark faces). Its bezel takes the same two-tone edge, outside its dark rim: the pale danger
+  // shade and, round it, the deep red. Cream is the default module in both themes, so the theme's own
+  // danger text shade alone would fall to about 1.6:1 on a cream module in the dark theme.
+  pairs.push({
+    group: 'Switch',
+    theme,
+    label: 'invalid edge (danger-edge-deep or text-danger-on-dark) on canvases, materials and glass',
+    ratio: worst({ ...base, ...tokens }, ['color-danger-edge-deep', 'color-text-danger-on-dark'], [...chrome, ...faces]),
+    min: 3,
+  });
+  // The pale line is what tells the two-tone edge from the bezel's own dark rim, which it touches.
+  pairs.push({
+    group: 'Switch',
+    theme,
+    label: 'invalid edge: its pale line (text-danger-on-dark) against the dark rim (lens-rim) and the deep red',
+    ratio: worst({ ...base, ...tokens }, ['color-text-danger-on-dark'], ['color-lens-rim', 'color-danger-edge-deep']),
+    min: 3,
+  });
   // Pad (pad spec, *Accessibility*). Unlit, the face is the smoked lens; its brightest point is the top
   // under its highlight, brighter still on hover (a second highlight layer). Lit, it is the light, at its
   // dimmest in the corners under the falloff. The legend is cream unlit and ink lit (the cream
@@ -193,6 +219,9 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   // the fill's top edge. Cream on a pale accent can fall under 3:1, so the cap's dark outline carries it (switch spec).
   for (const accent of accents) {
     add('Fills', `cap outline or cream cap face on the ${accent} fill (switch on)`, ['color-cap-outline', 'color-cream-face'], [`color-${accent}-face`, `color-${accent}-face-top`, `color-${accent}-wall`], 3);
+    // The cap's dark rim alone against the fill itself, at both ends of its gradient (switch spec, *Cap versus
+    // the accent fill*): the cream face cannot be counted on there, on orange, the default fill, included.
+    add('Fills', `cap outline (the cap's rim) alone on the ${accent} fill's face and face-top`, ['color-cap-outline'], [`color-${accent}-face`, `color-${accent}-face-top`], 3);
   }
   // A checked checkbox (and radio) is the contrast fill: its fill is its boundary.
   for (const step of ['', '-hover', '-pressed']) {
@@ -271,7 +300,7 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   }
   // Embossed label (embossed-label spec, *Depth* and *Tape against its surface*): the tape always carries the
   // pale well edge, so one of the two (the edge line or the deep tape itself) reaches 3:1 on whatever the label
-  // sits on, the default ink tape on the dark theme's ink module included.
+  // sits on, an ink tape on an ink module included.
   for (const tone of labelTapes) {
     pairs.push({
       group: 'Embossed label',
@@ -281,24 +310,26 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
       min: 3,
     });
   }
-  // Gauge (gauge spec, *Accessibility*). Its dial is the theme's neutral (cream in light, ink in dark) on
-  // every surface, and everything printed on it, and the needle above it, lies under the clear cover
-  // glass. Each pair is measured at both ends of the dial's gradient, plain and under the glass's
-  // highlight at full strength (its brightest point), which lies over the part and the dial alike.
+  // Gauge (gauge spec, *Accessibility*). Its dial is the default neutral, cream in both themes, on every
+  // surface, and everything printed on it, and the needle above it, lies under the clear cover glass. Each
+  // pair is measured at both ends of the dial's gradient, plain and under the glass's highlight at full
+  // strength (its brightest point), which lies over the part and the dial alike.
+  const all: Tokens = { ...base, ...tokens };
   const glazed = (part: string, dial: string) =>
-    contrast(over(parseColor(tokens['color-cover-glass-highlight'] ?? ''), parseColor(tokens[part] ?? '')), over(parseColor(tokens['color-cover-glass-highlight'] ?? ''), parseColor(tokens[dial] ?? '')));
+    contrast(over(parseColor(tokens['color-cover-glass-highlight'] ?? ''), parseColor(all[part] ?? '')), over(parseColor(tokens['color-cover-glass-highlight'] ?? ''), parseColor(tokens[dial] ?? '')));
   const gauge = (label: string, part: string, min: number) => {
-    add('Gauge', `${label} on the dial (neutral face and face-top)`, [part], ['color-neutral-face', 'color-neutral-face-top'], min);
+    pairs.push({ group: 'Gauge', theme, label: `${label} on the dial (neutral face and face-top)`, ratio: worst(all, [part], ['color-neutral-face', 'color-neutral-face-top']), min });
     const ratio = Math.min(glazed(part, 'color-neutral-face'), glazed(part, 'color-neutral-face-top'));
     pairs.push({ group: 'Gauge', theme, label: `${label} on the dial, both under the cover glass highlight`, ratio, min });
   };
   // Majors are printed in the same ink as the numbers, so the 4.5:1 text pair covers their 3:1.
   gauge('neutral-text (numbers, unit, major ticks)', 'color-neutral-text', 4.5);
   gauge('neutral-text-muted (minor ticks)', 'color-neutral-text-muted', 3);
-  // The needle: the orange wall on the cream dial, the orange face on the ink dial (single-tone, so the tip counts too).
-  gauge('gauge-needle (orange)', 'color-gauge-needle', 3);
-  gauge('text-warning (warning band)', 'color-text-warning', 3);
-  gauge('text-danger (danger band)', 'color-text-danger', 3);
+  // The needle: the orange wall, single-tone, so the tip counts too (the orange face would fall under 3:1 on cream).
+  gauge('gauge-needle (orange wall)', 'color-gauge-needle', 3);
+  // The zone bands are printed on the cream dial in the status shades for pale backgrounds, in both themes.
+  gauge('text-warning-on-light (warning band)', 'color-text-warning-on-light', 3);
+  gauge('text-danger-on-light (danger band)', 'color-text-danger-on-light', 3);
   // Tube digits (tube-digits spec, *Accessibility*). The numeral's orange wire (its pale core only adds
   // contrast) reaches 4.5:1 against the well seen through the glass, at its worst: the lit glass's warm
   // tint at full strength, with the mesh over it. The decimal dot, the same light, reaches 3:1 there.
@@ -374,6 +405,54 @@ export function opaqueFallbacks(): { theme: string; tint: string; expected: Rgba
   );
 }
 
+/** A colour in OKLab (Björn Ottosson's matrices): lightness, the two opponent axes, and its hue in degrees. */
+function oklab(colour: Rgba): { l: number; a: number; b: number; hue: number } {
+  const [r, g, b] = [channel(colour.r), channel(colour.g), channel(colour.b)];
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return { l: 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, a: A, b: B, hue: ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360 };
+}
+
+export interface HueDistance {
+  theme: 'light' | 'dark';
+  role: string;
+  against: string;
+  /** The smaller angle between the two OKLCH hues, in degrees. */
+  hue: number;
+  /** The distance between the two colours in OKLab, times 100: about 2 is a just noticeable difference. */
+  distance: number;
+}
+
+/**
+ * How far the warning and danger roles are from the orange face, the default fill (visual-refresh spec,
+ * *Accessibility*): the light, the chrome text shade and the tinted plate (over its theme's canvas), each
+ * against both ends of the orange gradient. A record for the PR that changes one of these colours, with
+ * no minimum: contrast measures luminance and not hue, a status always comes with a text or an icon, and
+ * the Switch story *OrangeBesideStatusColours* shows the same pairs side by side.
+ */
+export function hueDistances(): HueDistance[] {
+  return (
+    [
+      ['light', light],
+      ['dark', dark],
+    ] as const
+  ).flatMap(([theme, tokens]) => {
+    const canvas = parseColor(tokens['color-canvas']);
+    const roles = (['warning', 'danger'] as const).flatMap((status) => [`light-${status}`, `text-${status}`, `plate-${status}`] as const);
+    return roles.flatMap((role) =>
+      (['face-top', 'face'] as const).map((end) => {
+        const a = oklab(over(parseColor(tokens[`color-${role}`]), canvas));
+        const b = oklab(parseColor(tokens[`color-orange-${end}`]));
+        const turn = Math.abs(a.hue - b.hue);
+        return { theme, role, against: `orange ${end}`, hue: Math.min(turn, 360 - turn), distance: 100 * Math.hypot(a.l - b.l, a.a - b.a, a.b - b.b) };
+      }),
+    );
+  });
+}
+
 if (import.meta.main) {
   const hex = ({ r, g, b }: Rgba) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
   console.log('| Group | Theme | Pair | Lowest ratio | Min |\n|---|---|---|---:|---:|');
@@ -381,6 +460,8 @@ if (import.meta.main) {
     const flag = p.ratio < p.min ? ' FAIL' : '';
     console.log(`| ${p.group} | ${p.theme} | ${p.label} | ${p.ratio.toFixed(2)}${flag} | ${p.min} |`);
   }
+  console.log('\nStatus colours against the orange face (a record, no minimum):\n\n| Theme | Role | Against | Hue apart (OKLCH) | Distance (OKLab × 100) |\n|---|---|---|---:|---:|');
+  for (const d of hueDistances()) console.log(`| ${d.theme} | ${d.role} | ${d.against} | ${d.hue.toFixed(0)}° | ${d.distance.toFixed(0)} |`);
   console.log('\nOpaque fallbacks (tint over canvas):');
   for (const f of opaqueFallbacks()) console.log(`  ${f.theme} ${f.tint}: expected ${hex(f.expected)}, token ${hex(f.actual)}`);
 }

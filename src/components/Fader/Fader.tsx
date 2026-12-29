@@ -31,7 +31,7 @@ export interface FaderRootProps
   size?: 'sm' | 'md';
   /**
    * The accent material of the fill, from the minimum to the cap's index line. The cap stays cream.
-   * @default 'teal'
+   * @default 'orange'
    */
   tone?: FaderTone;
   /** Extra class names, appended after the component's own class. */
@@ -45,7 +45,7 @@ export interface FaderRootProps
  * `--fader-fader-travel` token (12x the body text by default, never under `--fader-fader-travel-min`);
  * override it on the root or an ancestor.
  */
-function Root({ formatValue, size = 'md', tone = 'teal', className, ...props }: FaderRootProps) {
+function Root({ formatValue, size = 'md', tone = 'orange', className, ...props }: FaderRootProps) {
   return (
     <FormatContext value={formatValue}>
       <BaseSlider.Root

@@ -63,14 +63,14 @@ export const Range: Story = {
   ),
 };
 
-/** The fill in each accent material; teal is the default. */
+/** The fill in each accent material; orange is the default. */
 export const Tones: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
-      <Example label="Teal" defaultValue={60} />
-      <Example label="Coral" tone="coral" defaultValue={60} />
-      <Example label="Orange" tone="orange" defaultValue={60} />
+      <Example label="Orange" defaultValue={60} />
       <Example label="Lilac" tone="lilac" defaultValue={60} />
+      <Example label="Teal" tone="teal" defaultValue={60} />
+      <Example label="Coral" tone="coral" defaultValue={60} />
     </div>
   ),
 };

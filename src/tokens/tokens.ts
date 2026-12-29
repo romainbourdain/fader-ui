@@ -4,70 +4,78 @@
  * `bun run tokens` writes src/styles/tokens.css from this file; CI fails when the CSS is stale.
  * Component CSS may only reference these through var(--fader-<name>) (enforced by stylelint).
  *
- * The values implement docs/specs/visual-language.md (*For the tokens PR*). They are fader-ui's
- * own picks, not measured from any other product. `bun run contrast` prints every contrast pair
+ * The values implement docs/specs/visual-language.md (*For the tokens PR*) as amended by
+ * docs/specs/visual-refresh.md (step 1 of its *Order of work*, colour). They are fader-ui's own
+ * picks, not measured from any other product. `bun run contrast` prints every contrast pair
  * the spec requires, and scripts/contrast.test.ts fails when a value drops below its minimum.
  */
 
 const palette = {
   white: '#ffffff',
 
+  // Cream: a warm off-white plastic, the default neutral material in both themes.
   cream50: '#fdfbf6',
   cream100: '#f6f1e6',
   cream150: '#ede7d9',
-  cream200: '#e6dfcf',
-  cream250: '#dad2bf',
   cream400: '#aba18b',
   cream450: '#a29781',
 
-  stone400: '#b3aa98',
-  stone450: '#a39b8c',
-  stone600: '#6f6758',
+  // Greys of the stage (canvas, chassis, glass edges, chrome text): no hue, so that the materials carry all the
+  // colour (visual-refresh S1).
+  grey50: '#f4f4f3',
+  grey150: '#e5e5e3',
+  grey250: '#d5d5d3',
+  grey350: '#bcbbb8',
+  grey450: '#9a9998',
+  grey500: '#82817f',
+  grey600: '#6a6968',
 
-  ink400: '#5b5650',
-  ink450: '#4f4a44',
-  ink500: '#47423d',
-  ink600: '#36322e',
-  ink700: '#262321',
-  ink800: '#1b1917',
-  ink850: '#161412',
-  ink900: '#121110',
-  ink950: '#0b0a09',
+  // Ink: a charcoal with at most a trace of warmth, close to black (visual-refresh S1: not a brown-grey).
+  ink400: '#575655',
+  ink450: '#4b4a49',
+  ink500: '#333231',
+  ink600: '#272626',
+  ink700: '#232322',
+  ink800: '#1a1919',
+  ink850: '#151414',
+  ink900: '#111110',
+  ink925: '#0e0e0d',
+  ink950: '#0a0a0a',
 
-  orange300: '#f9a273',
-  orange350: '#f5945f',
-  orange400: '#f2864a',
-  orange450: '#ec7838',
-  orange650: '#9c4018',
-  orange700: '#a9461a',
+  // Accents: clean and saturated, each face close to its lit end so the top does not wash out (visual-refresh S5).
+  orange300: '#ff853f',
+  orange350: '#fc7f3a',
+  orange400: '#ff7026',
+  orange450: '#f96c22',
+  orange650: '#a83e0c',
+  orange700: '#b1430e',
   orange800: '#8c3712',
   orange950: '#331708',
 
-  lilac200: '#e3cef8',
-  lilac250: '#dac3f5',
-  lilac300: '#d2b4f1',
-  lilac350: '#c9a8ed',
-  lilac400: '#bb93e8',
-  lilac600: '#8a5fc4',
-  lilac650: '#7f55b8',
+  lilac200: '#d6bcfa',
+  lilac250: '#cdb0f6',
+  lilac300: '#c7a6f7',
+  lilac350: '#bd9af2',
+  lilac600: '#8456c9',
+  lilac650: '#7a4ec0',
   lilac800: '#5b3a92',
   lilac900: '#3f2a5c',
 
-  teal200: '#a6d2ca',
-  teal250: '#98c8bf',
-  teal300: '#86bfb5',
-  teal350: '#7cb3a9',
-  teal600: '#4f877d',
-  teal650: '#487d73',
+  teal200: '#8ad5c8',
+  teal250: '#7ccabd',
+  teal300: '#6fc7b8',
+  teal350: '#62bbac',
+  teal600: '#2f8577',
+  teal650: '#2a7a6d',
   teal800: '#1e5a51',
   teal950: '#163a34',
 
-  coral200: '#f6beb5',
-  coral250: '#f0b1a7',
-  coral300: '#f0a398',
-  coral350: '#e8968a',
-  coral600: '#b5675c',
-  coral650: '#a95e53',
+  coral200: '#fba898',
+  coral250: '#f8a392',
+  coral300: '#f88f7e',
+  coral350: '#f38b79',
+  coral600: '#c2594a',
+  coral650: '#b55042',
   coral800: '#9a3a2e',
   coral950: '#4a1f1a',
 
@@ -433,7 +441,7 @@ export const base = {
   // each is deep enough that the pale letters reach 4.5:1 at the sheen, and that the tape reaches 3:1 on the
   // mid-tone faces (orange) where the pale well edge does not. The coral tape is darker and duller than its
   // wall: apart in hue from the orange tape (yellower) and in chroma from the danger reds (far more saturated).
-  'color-label-tape-ink': '#1d1a18',
+  'color-label-tape-ink': '#1b1b1a',
   'color-label-tape-teal': '#184c43',
   'color-label-tape-coral': '#723830',
   'color-label-tape-orange': '#773302',
@@ -492,16 +500,17 @@ function material<N extends string>(name: N, values: Material): Record<`color-${
 }
 
 // Materials are objects: they keep their identity in both themes (visual-language *Colour roles*),
-// slightly toned down in the dark theme to avoid glare. Ink is the same in both.
+// slightly toned down in the dark theme to avoid glare. Ink is the same in both: a true charcoal, close to
+// black and nearly neutral, which separates from the dark canvas by its lit top end and its rim.
 const ink: Material = {
   face: palette.ink600,
   'face-top': palette.ink500,
-  wall: palette.ink850,
-  rim: 'rgb(255 248 235 / 20%)',
+  wall: palette.ink925,
+  rim: 'rgb(255 255 255 / 20%)',
   text: palette.cream50,
-  'text-muted': '#c4bcab',
+  'text-muted': '#c2bfb8',
 };
-const inkDark: Material = { ...ink, rim: 'rgb(255 248 235 / 14%)' };
+const inkDark: Material = { ...ink, rim: 'rgb(255 255 255 / 16%)' };
 
 const cream: Material = {
   face: palette.cream100,
@@ -523,7 +532,7 @@ const orange: Material = {
   face: palette.orange400,
   'face-top': palette.orange300,
   wall: palette.orange700,
-  rim: 'rgb(255 232 214 / 75%)',
+  rim: 'rgb(255 226 204 / 75%)',
   text: palette.ink900,
   'text-muted': palette.orange950,
 };
@@ -532,7 +541,7 @@ const orangeDark: Material = {
   face: palette.orange450,
   'face-top': palette.orange350,
   wall: palette.orange650,
-  rim: 'rgb(255 232 214 / 50%)',
+  rim: 'rgb(255 226 204 / 50%)',
 };
 
 const lilac: Material = {
@@ -583,7 +592,7 @@ const coralDark: Material = {
   rim: 'rgb(255 255 255 / 50%)',
 };
 
-/** Light theme: cream hardware and milky glass on a warm pale canvas. */
+/** Light theme: cream hardware and milky glass on a pale neutral canvas. */
 export const light = {
   ...material('cream', cream),
   ...material('ink', ink),
@@ -591,43 +600,45 @@ export const light = {
   ...material('lilac', lilac),
   ...material('teal', teal),
   ...material('coral', coral),
-  // The default material of neutral instruments: cream in the light theme.
+  // The default material of neutral instruments: cream in both themes (Decision, operator, 2026-12-28).
   ...material('neutral', cream),
 
   // The scheme the browser draws native parts in (date and number pickers, autofill, scrollbars).
   'scheme': 'light',
 
   // Surroundings.
-  'color-canvas': palette.cream200,
-  'color-chassis': palette.cream250,
-  'color-chassis-rim': palette.cream100,
+  // A pale stone with no hue, a little darker than a cream panel, so that cream reads as a material.
+  'color-canvas': palette.grey150,
+  'color-chassis': palette.grey250,
+  'color-chassis-rim': palette.grey50,
   'color-well': palette.ink700,
   // The rails and ears of a rack (rack spec): flush chassis, lit by a faint lighter top edge.
   'color-chassis-edge': 'rgb(255 255 255 / 70%)',
   // An engraved line on flush chassis or a module face (visual-language *Flush*): a dark line with a
   // faint light line beside it. Translucent, so it reads on any surface; decorative, so no contrast pair.
-  'color-engraved-dark': 'rgb(60 44 28 / 45%)',
+  'color-engraved-dark': 'rgb(40 40 38 / 45%)',
   'color-engraved-light': 'rgb(255 255 255 / 45%)',
   // The dark interior of a screw's slot in a rack ear, like a well interior (rack spec, *Screws*).
   'color-slot': palette.ink700,
-  // Pale line around wells, tracks and sockets: 3:1 against dark faces (ink, dark glass).
-  'color-well-edge': palette.stone400,
+  // Pale line around wells, tracks and sockets: the quietest grey that still reaches 3:1 against the dark
+  // faces of its theme (here ink; switch spec, *Edge line*), so the fill and the cap are seen before it.
+  'color-well-edge': palette.grey500,
   // The thin dark outline of a fader cap or slider thumb (cream in both themes): 3:1 against pale surfaces.
   'color-cap-outline': palette.ink800,
   'color-display-glass': palette.ink950,
-  'color-display-cell': '#1e1c1a',
+  'color-display-cell': '#1c1c1b',
   // The soft reflection band across the upper part of a display's glass (visual-language *Materials*).
   'color-display-reflection': 'rgb(255 255 255 / 6%)',
-  'color-scrim': 'rgb(38 32 26 / 40%)',
+  'color-scrim': 'rgb(24 24 23 / 40%)',
   // Clear glass (visual-language *Materials*, tube-digits spec): the tube envelope adds no tint of its own,
   // only a faint edge, a brighter rim at the dome and a soft highlight band; the socket is a dark base with
   // a faint highlight along its top edge, and the mesh a grid just lighter than the well. Lit, a warm tint
   // reaches the inner side of the glass. Decorative, except that the numeral keeps 4.5:1 through them.
-  'color-clear-glass-edge': 'rgb(255 248 235 / 14%)',
-  'color-clear-glass-rim': 'rgb(255 248 235 / 34%)',
+  'color-clear-glass-edge': 'rgb(255 255 255 / 14%)',
+  'color-clear-glass-rim': 'rgb(255 255 255 / 34%)',
   'color-clear-glass-highlight': 'rgb(255 255 255 / 20%)',
   'color-tube-socket': palette.ink800,
-  'color-tube-socket-rim': 'rgb(255 248 235 / 26%)',
+  'color-tube-socket-rim': 'rgb(255 255 255 / 26%)',
   'color-tube-mesh': 'rgb(255 240 220 / 9%)',
   'color-tube-glass-tint': 'rgb(255 157 92 / 14%)',
   // The pale, almost yellow-white core along a lit numeral's orange wire (tube-digits spec, *Data model*).
@@ -650,32 +661,32 @@ export const light = {
   // over any backdrop; `-opaque` is the same tint over the canvas, for reduced transparency.
   // Decision (PR #17, 2026-12-20): raised sits above floating so a highlighted menu row stays a
   // step up. A raised control's hover is its own step above raised, defined by the Button PR.
-  'color-glass-surface': 'rgb(250 247 240 / 86%)',
-  'color-glass-inset': 'rgb(237 232 221 / 90%)',
-  'color-glass-floating': 'rgb(253 251 247 / 90%)',
+  'color-glass-surface': 'rgb(250 250 249 / 86%)',
+  'color-glass-inset': 'rgb(237 237 235 / 90%)',
+  'color-glass-floating': 'rgb(253 253 252 / 90%)',
   'color-glass-raised': 'rgb(255 255 255 / 88%)',
-  'color-glass-surface-opaque': '#f7f4eb',
-  'color-glass-inset-opaque': '#ece7dc',
-  'color-glass-floating-opaque': '#fbf8f3',
-  'color-glass-raised-opaque': '#fcfbf9',
+  'color-glass-surface-opaque': '#f7f7f6',
+  'color-glass-inset-opaque': '#ececea',
+  'color-glass-floating-opaque': '#fbfbfa',
+  'color-glass-raised-opaque': '#fcfcfc',
   // Hover on a raised control: one step above raised.
   'color-glass-raised-hover': 'rgb(255 255 255 / 96%)',
-  'color-glass-raised-hover-opaque': '#fefefd',
+  'color-glass-raised-hover-opaque': '#fefefe',
   'color-glass-rim': 'rgb(255 255 255 / 80%)',
-  'color-glass-outline': 'rgb(60 48 36 / 14%)',
-  'color-glass-separator': 'rgb(60 48 36 / 16%)',
-  'color-glass-field-edge': palette.stone600,
+  'color-glass-outline': 'rgb(40 40 38 / 14%)',
+  'color-glass-separator': 'rgb(40 40 38 / 16%)',
+  'color-glass-field-edge': palette.grey600,
   // A scroll area's thumb: 3:1 against the canvas and every glass tint at rest, and the muted text
   // tone (stronger) while the pointer is on its scrollbar or drags it.
-  'color-scroll-thumb': palette.stone600,
+  'color-scroll-thumb': palette.grey600,
   'color-scroll-thumb-active': palette.ink450,
 
   // The primary action's solid fill (and a checked checkbox or radio).
   'color-contrast-fill': palette.ink800,
   'color-contrast-text': palette.cream50,
   // Hover and pressed move the fill towards the canvas.
-  'color-contrast-fill-hover': '#2e2b28',
-  'color-contrast-fill-pressed': '#3d3935',
+  'color-contrast-fill-hover': '#2c2b2a',
+  'color-contrast-fill-pressed': '#3a3938',
 
   // Tinted plates: glass with a little colour, text in that colour's shade.
   'color-plate-lilac': 'rgb(236 224 250 / 92%)',
@@ -705,14 +716,14 @@ export const light = {
   'color-light-success': palette.green400,
   'color-light-warning': palette.amber500,
   'color-light-danger': palette.red400,
-  'color-lens': '#33302c',
+  'color-lens': '#302f2e',
   // Dark perimeter so a light keeps 3:1 against pale faces (WCAG 1.4.11).
   'color-lens-rim': palette.ink800,
   // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
   'color-lens-highlight': 'rgb(255 255 255 / 8%)',
   'color-light-core': 'rgb(255 255 255 / 60%)',
   // A pad's smoked face on hover (pad spec, *States*): its top rim strengthens (at rest it is the ink rim).
-  'color-pad-rim-hover': 'rgb(255 248 235 / 36%)',
+  'color-pad-rim-hover': 'rgb(255 255 255 / 36%)',
 
   // The knob's aluminium cap (knob spec, *Finish*): an object, the same in both themes except its
   // brushed highlight, which dims slightly in the dark theme. The pointer is ink on the face.
@@ -727,7 +738,7 @@ export const light = {
   'color-aluminium-pointer': palette.ink800,
 
   // A gauge (gauge spec): the needle is the orange material, single-tone, in the role that reaches 3:1
-  // on the theme's dial: the orange wall on the cream dial, the orange face on the ink dial. The clear
+  // on the dial, which is cream in both themes: the orange wall (the face would fall under 3:1). The clear
   // cover glass adds no tint: a soft highlight across its upper part and a faint rim just inside the bezel.
   'color-gauge-needle': orange.wall,
   'color-cover-glass-highlight': 'rgb(255 255 255 / 22%)',
@@ -739,11 +750,11 @@ export const light = {
   // soft and straight down, a little longer under the bottom corners (the corner shadow).
   'color-paper-face': '#f9f7f1',
   'color-paper-blank': '#e8e4da',
-  'color-paper-edge': 'rgb(60 48 36 / 22%)',
-  'color-paper-window-edge': 'rgb(40 30 20 / 30%)',
+  'color-paper-edge': 'rgb(40 40 38 / 22%)',
+  'color-paper-window-edge': 'rgb(24 24 23 / 30%)',
   'color-tape': 'rgb(226 214 176 / 60%)',
-  'shadow-paper': '0 0.125rem 0.375rem rgb(40 30 20 / 20%), 0 0.0625rem 0.125rem rgb(40 30 20 / 16%)',
-  'shadow-paper-corner': '0 0.375rem 0.5rem rgb(40 30 20 / 26%)',
+  'shadow-paper': '0 0.125rem 0.375rem rgb(24 24 23 / 20%), 0 0.0625rem 0.125rem rgb(24 24 23 / 16%)',
+  'shadow-paper-corner': '0 0.375rem 0.5rem rgb(24 24 23 / 26%)',
 
   // Focus: a deep violet ring with a thin pale edge outside it.
   'color-focus': palette.lilac800,
@@ -753,17 +764,17 @@ export const light = {
   'shadow-sunken-deep':
     'inset 0 0.25rem 0.5rem rgb(0 0 0 / 50%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 55%), 0 0.0625rem 0 rgb(255 255 255 / 60%)',
   'shadow-sunken': 'inset 0 0.125rem 0.25rem rgb(0 0 0 / 38%)',
-  'shadow-raised-low': '0 0.125rem 0.25rem rgb(40 30 20 / 30%), 0 0.0625rem 0.0625rem rgb(40 30 20 / 22%)',
-  'shadow-raised-low-pressed': '0 0.0625rem 0.0625rem rgb(40 30 20 / 24%)',
-  'shadow-raised-low-latched': '0 0.0625rem 0.125rem rgb(40 30 20 / 26%)',
-  'shadow-raised-high': '0 0.75rem 1.25rem -0.5rem rgb(40 30 20 / 35%), 0 0.125rem 0.25rem rgb(40 30 20 / 18%)',
-  'shadow-raised-high-pressed': '0 0.25rem 0.5rem -0.25rem rgb(40 30 20 / 30%)',
-  'shadow-raised-high-latched': '0 0.5rem 0.875rem -0.375rem rgb(40 30 20 / 32%), 0 0.0625rem 0.1875rem rgb(40 30 20 / 16%)',
-  'shadow-panel': '0 0.375rem 0.75rem -0.25rem rgb(40 30 20 / 28%), 0 0.0625rem 0.125rem rgb(40 30 20 / 14%)',
+  'shadow-raised-low': '0 0.125rem 0.25rem rgb(24 24 23 / 30%), 0 0.0625rem 0.0625rem rgb(24 24 23 / 22%)',
+  'shadow-raised-low-pressed': '0 0.0625rem 0.0625rem rgb(24 24 23 / 24%)',
+  'shadow-raised-low-latched': '0 0.0625rem 0.125rem rgb(24 24 23 / 26%)',
+  'shadow-raised-high': '0 0.75rem 1.25rem -0.5rem rgb(24 24 23 / 35%), 0 0.125rem 0.25rem rgb(24 24 23 / 18%)',
+  'shadow-raised-high-pressed': '0 0.25rem 0.5rem -0.25rem rgb(24 24 23 / 30%)',
+  'shadow-raised-high-latched': '0 0.5rem 0.875rem -0.375rem rgb(24 24 23 / 32%), 0 0.0625rem 0.1875rem rgb(24 24 23 / 16%)',
+  'shadow-panel': '0 0.375rem 0.75rem -0.25rem rgb(24 24 23 / 28%), 0 0.0625rem 0.125rem rgb(24 24 23 / 14%)',
   // A rack's tray, a shallow recess in the chassis (rack spec, *Tray*): a soft shadow under its top inner
   // edge and a faint highlight on its bottom lip.
-  'shadow-chassis-tray': 'inset 0 0.25rem 0.375rem -0.125rem rgb(40 30 20 / 32%), inset 0 -0.0625rem 0 rgb(255 255 255 / 60%)',
-  'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(40 30 20 / 28%)',
+  'shadow-chassis-tray': 'inset 0 0.25rem 0.375rem -0.125rem rgb(24 24 23 / 32%), inset 0 -0.0625rem 0 rgb(255 255 255 / 60%)',
+  'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(24 24 23 / 28%)',
   // The halo of a lit element, in its own colour: set `color` to the light, then use this shadow.
   // It starts with an empty inset so it lines up with shadow-lens and the halo fades, not snaps.
   'shadow-glow':
@@ -789,13 +800,13 @@ export const light = {
     '0 0 0.25em currentcolor, 0 0 0.75em color-mix(in srgb, currentcolor 55%, transparent)',
   // The short shadow of a lever switch's lever, straight down (lever-switch spec, *Depth*). A filter
   // function, so it follows the lever's outline; it tightens while the lever is pressed.
-  'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(40 30 20 / 40%))',
-  'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 35%))',
+  'drop-shadow-lever': 'drop-shadow(0 0.125rem 0.0625rem rgb(24 24 23 / 40%))',
+  'drop-shadow-lever-pressed': 'drop-shadow(0 0.0625rem 0.0625rem rgb(24 24 23 / 35%))',
   // The very short, tight contact shadow under a strip of label tape (embossed-label spec, *Depth*): it lies
   // flat, so only its thinness shows.
-  'shadow-label-tape': '0 0.0625rem 0.0625rem rgb(40 30 20 / 35%)',
+  'shadow-label-tape': '0 0.0625rem 0.0625rem rgb(24 24 23 / 35%)',
   // A gauge's needle floating just above its dial: a short, soft shadow straight down (gauge spec, *Light*).
-  'drop-shadow-gauge-needle': 'drop-shadow(0 0.0625rem 0.0625rem rgb(40 30 20 / 30%))',
+  'drop-shadow-gauge-needle': 'drop-shadow(0 0.0625rem 0.0625rem rgb(24 24 23 / 30%))',
   // The focus ring's second tone: fills the gap and a hairline outside the ring (the ring itself
   // is the outline). Its spread is computed from the ring's tokens where the theme is declared, so
   // they move together when overridden there; an override of focus-gap or border-width-focus
@@ -812,24 +823,27 @@ export const dark = {
   ...material('lilac', lilacDark),
   ...material('teal', tealDark),
   ...material('coral', coralDark),
-  // The default material of neutral instruments: ink in the dark theme.
-  ...material('neutral', inkDark),
+  // The default material of neutral instruments: cream, as in the light theme (ink is chosen with a tone).
+  ...material('neutral', creamDark),
 
   'scheme': 'dark',
 
-  'color-canvas': '#141210',
+  // A near-black with no hue: the objects on it carry all the colour.
+  'color-canvas': '#121212',
   'color-chassis': palette.ink950,
-  'color-chassis-rim': '#2a2724',
+  'color-chassis-rim': '#282828',
   'color-well': palette.ink800,
-  'color-chassis-edge': 'rgb(255 248 235 / 9%)',
+  'color-chassis-edge': 'rgb(255 255 255 / 9%)',
   'color-engraved-dark': 'rgb(0 0 0 / 70%)',
-  'color-engraved-light': 'rgb(255 248 235 / 8%)',
+  'color-engraved-light': 'rgb(255 255 255 / 8%)',
   'color-slot': palette.ink800,
-  'color-well-edge': palette.stone400,
+  // The quietest grey that still reaches 3:1 against this theme's dark faces (the lightest is raised glass
+  // under the pointer over a white backdrop).
+  'color-well-edge': palette.grey450,
   // The thin dark outline of a fader cap or slider thumb (cream in both themes): 3:1 against pale surfaces.
   'color-cap-outline': palette.ink800,
   'color-display-glass': palette.ink950,
-  'color-display-cell': '#1e1c1a',
+  'color-display-cell': '#1c1c1b',
   // The soft reflection band across the upper part of a display's glass (visual-language *Materials*).
   'color-display-reflection': 'rgb(255 255 255 / 6%)',
   'color-scrim': 'rgb(0 0 0 / 55%)',
@@ -837,18 +851,18 @@ export const dark = {
   // only a faint edge, a brighter rim at the dome and a soft highlight band; the socket is a dark base with
   // a faint highlight along its top edge, and the mesh a grid just lighter than the well. Lit, a warm tint
   // reaches the inner side of the glass. Decorative, except that the numeral keeps 4.5:1 through them.
-  'color-clear-glass-edge': 'rgb(255 248 235 / 12%)',
-  'color-clear-glass-rim': 'rgb(255 248 235 / 30%)',
+  'color-clear-glass-edge': 'rgb(255 255 255 / 12%)',
+  'color-clear-glass-rim': 'rgb(255 255 255 / 30%)',
   'color-clear-glass-highlight': 'rgb(255 255 255 / 16%)',
   'color-tube-socket': palette.ink800,
-  'color-tube-socket-rim': 'rgb(255 248 235 / 22%)',
+  'color-tube-socket-rim': 'rgb(255 255 255 / 22%)',
   'color-tube-mesh': 'rgb(255 240 220 / 9%)',
   'color-tube-glass-tint': 'rgb(255 157 92 / 20%)',
   // The pale, almost yellow-white core along a lit numeral's orange wire (tube-digits spec, *Data model*).
   'color-light-pixel-orange-core': '#ffedd6',
 
-  'color-text': palette.cream100,
-  'color-text-muted': '#c2baa9',
+  'color-text': '#f4f3f1',
+  'color-text-muted': palette.grey350,
   'color-text-muted-current': 'var(--fader-color-text-muted)',
   'color-text-lilac': base['color-text-lilac-on-dark'],
   'color-text-orange': base['color-text-orange-on-dark'],
@@ -859,22 +873,22 @@ export const dark = {
   'color-text-danger': base['color-text-danger-on-dark'],
 
   // Smoked tints, lighter as they rise.
-  'color-glass-surface': 'rgb(30 28 26 / 88%)',
-  'color-glass-inset': 'rgb(14 13 12 / 88%)',
-  'color-glass-floating': 'rgb(40 37 34 / 92%)',
-  'color-glass-raised': 'rgb(54 50 46 / 94%)',
-  'color-glass-surface-opaque': '#1d1b19',
-  'color-glass-inset-opaque': '#0f0e0c',
-  'color-glass-floating-opaque': '#262321',
-  'color-glass-raised-opaque': '#34302c',
-  'color-glass-raised-hover': 'rgb(68 63 58 / 95%)',
-  'color-glass-raised-hover-opaque': '#423d38',
-  'color-glass-rim': 'rgb(255 248 235 / 12%)',
+  'color-glass-surface': 'rgb(29 29 29 / 88%)',
+  'color-glass-inset': 'rgb(13 13 13 / 88%)',
+  'color-glass-floating': 'rgb(38 38 38 / 92%)',
+  'color-glass-raised': 'rgb(51 51 51 / 94%)',
+  'color-glass-surface-opaque': '#1c1c1c',
+  'color-glass-inset-opaque': '#0e0e0e',
+  'color-glass-floating-opaque': '#242424',
+  'color-glass-raised-opaque': '#313131',
+  'color-glass-raised-hover': 'rgb(64 64 64 / 95%)',
+  'color-glass-raised-hover-opaque': '#3e3e3e',
+  'color-glass-rim': 'rgb(255 255 255 / 12%)',
   'color-glass-outline': 'rgb(0 0 0 / 0%)',
-  'color-glass-separator': 'rgb(255 248 235 / 12%)',
-  'color-glass-field-edge': '#9b9384',
-  'color-scroll-thumb': palette.stone450,
-  'color-scroll-thumb-active': '#c2baa9',
+  'color-glass-separator': 'rgb(255 255 255 / 12%)',
+  'color-glass-field-edge': '#949391',
+  'color-scroll-thumb': palette.grey450,
+  'color-scroll-thumb-active': palette.grey350,
 
   'color-contrast-fill': palette.cream100,
   'color-contrast-text': palette.ink800,
@@ -905,12 +919,12 @@ export const dark = {
   'color-light-success': palette.green400,
   'color-light-warning': palette.amber500,
   'color-light-danger': palette.red400,
-  'color-lens': '#1f1d1b',
+  'color-lens': '#1d1d1c',
   'color-lens-rim': palette.ink800,
   // The domed lens's soft highlight (upper part, both states), and the paler core of a lit light.
   'color-lens-highlight': 'rgb(255 255 255 / 8%)',
   'color-light-core': 'rgb(255 255 255 / 60%)',
-  'color-pad-rim-hover': 'rgb(255 248 235 / 28%)',
+  'color-pad-rim-hover': 'rgb(255 255 255 / 28%)',
 
   // The knob's aluminium cap: as in the light theme, with a dimmer brushed highlight.
   'color-aluminium-face': '#c4c8cb',
@@ -923,8 +937,8 @@ export const dark = {
   'color-aluminium-highlight-hover': 'rgb(255 255 255 / 65%)',
   'color-aluminium-pointer': palette.ink800,
 
-  // A gauge: the orange face on the ink dial; the cover glass highlight is dimmer in the dark theme.
-  'color-gauge-needle': orangeDark.face,
+  // A gauge: the orange wall on the cream dial, as in the light theme; the cover glass highlight is dimmer.
+  'color-gauge-needle': orangeDark.wall,
   'color-cover-glass-highlight': 'rgb(255 255 255 / 6%)',
   'color-cover-glass-rim': 'rgb(255 255 255 / 22%)',
 
@@ -932,7 +946,7 @@ export const dark = {
   'color-paper-face': '#e4e0d6',
   'color-paper-blank': '#cfcabe',
   'color-paper-edge': 'rgb(0 0 0 / 35%)',
-  'color-paper-window-edge': 'rgb(40 30 20 / 34%)',
+  'color-paper-window-edge': 'rgb(24 24 23 / 34%)',
   'color-tape': 'rgb(214 204 172 / 55%)',
   'shadow-paper': '0 0.125rem 0.25rem rgb(0 0 0 / 55%), 0 0.0625rem 0.0625rem rgb(0 0 0 / 45%)',
   'shadow-paper-corner': '0 0.25rem 0.375rem rgb(0 0 0 / 60%)',
@@ -942,7 +956,7 @@ export const dark = {
   'color-focus-edge': palette.ink900,
 
   'shadow-sunken-deep':
-    'inset 0 0.25rem 0.5rem rgb(0 0 0 / 70%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0.0625rem 0 rgb(255 248 235 / 14%)',
+    'inset 0 0.25rem 0.5rem rgb(0 0 0 / 70%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 70%), 0 0.0625rem 0 rgb(255 255 255 / 14%)',
   'shadow-sunken': 'inset 0 0.125rem 0.25rem rgb(0 0 0 / 55%)',
   'shadow-raised-low': '0 0.125rem 0.25rem rgb(0 0 0 / 55%), 0 0.0625rem 0.0625rem rgb(0 0 0 / 40%)',
   'shadow-raised-low-pressed': '0 0.0625rem 0.0625rem rgb(0 0 0 / 45%)',
@@ -951,7 +965,7 @@ export const dark = {
   'shadow-raised-high-pressed': '0 0.25rem 0.5rem -0.25rem rgb(0 0 0 / 60%)',
   'shadow-raised-high-latched': '0 0.5rem 1rem -0.375rem rgb(0 0 0 / 65%), 0 0.0625rem 0.1875rem rgb(0 0 0 / 45%)',
   'shadow-panel': '0 0.375rem 0.875rem -0.25rem rgb(0 0 0 / 60%), 0 0.0625rem 0.125rem rgb(0 0 0 / 40%)',
-  'shadow-chassis-tray': 'inset 0 0.25rem 0.375rem -0.125rem rgb(0 0 0 / 70%), inset 0 -0.0625rem 0 rgb(255 248 235 / 7%)',
+  'shadow-chassis-tray': 'inset 0 0.25rem 0.375rem -0.125rem rgb(0 0 0 / 70%), inset 0 -0.0625rem 0 rgb(255 255 255 / 7%)',
   'shadow-floating': '0 1.5rem 3rem -0.75rem rgb(0 0 0 / 65%)',
   'shadow-glow':
     'inset 0 0 0 transparent, 0 0 0.25rem currentcolor, 0 0 0.875rem color-mix(in srgb, currentcolor 65%, transparent)',

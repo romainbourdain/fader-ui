@@ -188,7 +188,7 @@ export const components: ComponentDoc[] = [
         id: 'card/module-tones',
         title: 'Module tones',
         description:
-          'A neutral (`cream`, `ink`) or an accent (`teal`, `coral`, `orange`, `lilac`); an explicit tone is the same in both themes. Without `tone`, a module takes the theme’s neutral: cream in light, ink in dark. This sheet puts the accents side by side only to compare them.',
+          'A neutral (`cream`, `ink`) or an accent (`teal`, `coral`, `orange`, `lilac`); every tone is the same in both themes. Without `tone`, a module is cream, the default neutral, in both themes; pick `ink` for a dark module. This sheet puts the accents side by side only to compare them: a view keeps to two accents at most.',
       },
       { id: 'card/module-in-glass', title: 'Module in glass', description: 'The way to show instruments in an app. The reverse, glass inside a module, is not supported.' },
       {
@@ -234,7 +234,7 @@ export const components: ComponentDoc[] = [
         id: 'channel-strip/tones',
         title: 'Tones',
         description:
-          'The Card module tones; without `tone`, the theme’s neutral. The instruments keep their own looks. This sheet puts the accents side by side only to compare them: a real mixer keeps them to about one strip in three.',
+          'The Card module tones; without `tone`, cream in both themes. The instruments keep their own looks. This sheet puts the accents side by side only to compare them: a real mixer keeps them to about one strip in three.',
       },
       {
         id: 'channel-strip/lights',
@@ -638,7 +638,7 @@ export const components: ComponentDoc[] = [
     examples: [
       { id: 'fader/formatted', title: 'Formatted value', description: '`formatValue` gives the readout and the screen-reader value the same text.' },
       { id: 'fader/bank', title: 'Bank', description: 'Faders side by side make values easy to compare at a glance.' },
-      { id: 'fader/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `teal` (default), `coral`, `orange` or `lilac`. The cap stays cream.' },
+      { id: 'fader/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `orange` (default), `lilac`, `teal` or `coral`. The cap stays cream.' },
       { id: 'fader/sizes', title: 'Sizes', description: '`sm` is about two thirds of `md`. The travel does not change with the size: it is the `--fader-fader-travel` token.' },
       { id: 'fader/scales', title: 'Scales', description: '`majorTicks` (both ends included) and `minorTicks` (between two majors) set the scale. Leave `Fader.Scale` out for a fader without one.' },
       { id: 'fader/without-label', title: 'Without a visible label', description: 'Without `Fader.Label`, name the cap with `aria-label` on `Fader.Thumb`.' },
@@ -741,7 +741,7 @@ export const components: ComponentDoc[] = [
     ],
     notes: [
       'One component, not compound, like `LevelMeter`: the types can require a name, and the label and readout sit in fixed places under the bezel.',
-      'The dial is the theme’s neutral (cream in light, ink in dark) wherever the gauge sits, and never mirrors: clockwise is more, also right to left.',
+      'The dial is cream in both themes, wherever the gauge sits, and never mirrors: clockwise is more, also right to left.',
       'There is no peak detection, smoothing or VU ballistics, no non-linear or centre-zero scale and one needle only. Values and thresholds are clamped to `min`–`max`; a warning at or above danger is ignored with a warning in development.',
     ],
   },
@@ -812,12 +812,12 @@ export const components: ComponentDoc[] = [
         Keyboard focus on the link opens the card after the same delay; <Kbd>Esc</Kbd> closes it, and focus stays on the link.
       </>,
       'The trigger is a link: give it an `href` to the page it previews, and link text that names that page.',
-      'The link is the lilac text shade and underlined, so it is not told apart by colour alone. Under the pointer and while its card is open, the underline thickens.',
+      'The link has the colour of the text around it and an underline, which is what identifies it: it takes no hue. Under the pointer and while its card is open, the underline thickens.',
       'Under reduced motion the card appears and disappears at once.',
     ],
     notes: [
       'The card grows up to `--fader-hover-card-max-inline-size` and never past the room beside the link. Its children sit in an inner box, `fader-hovercard-content`, that stacks them with a small gap: `className` styles the card, not that box. Content taller than the room scrolls under the pointer’s wheel only, so keep previews short.',
-      'Use the link in text on the canvas or on glass: its lilac text shade reaches 4.5:1 there, not on instrument faces such as a module card.',
+      'The link takes the colour of the text around it, so it reads wherever that text does. Keep its underline if you restyle it: nothing else tells it from the text.',
       'In a right-to-left app, wrap the positioner in `DirectionProvider` so that `inline-start`, `inline-end`, `start` and `end` follow the reading direction.',
       'There are no styles for detached triggers (`createHandle`), for the content moving between triggers (Base UI’s `Viewport`), or for a backdrop. For a panel that opens on press and can hold controls, use `Popover`.',
     ],
@@ -867,7 +867,7 @@ export const components: ComponentDoc[] = [
     hero: { id: 'keycap/tones', title: 'Tones' },
     usage: 'keycap/usage',
     examples: [
-      { id: 'keycap/default', title: 'Default', description: 'Without a tone, the key takes the theme’s neutral: cream in light, ink in dark.' },
+      { id: 'keycap/default', title: 'Default', description: 'Without a tone, the key is cream, the default neutral, in both themes.' },
       { id: 'keycap/with-icon', title: 'With an icon' },
       { id: 'keycap/controlled', title: 'Controlled', description: 'Use `pressed` with `onPressedChange`, or `defaultPressed`.' },
       { id: 'keycap/disabled', title: 'Disabled' },
@@ -1395,7 +1395,7 @@ export const components: ComponentDoc[] = [
         title: 'Formatted value',
         description: '`formatValue` gives the readout and the screen-reader value the same text. It gets the value clamped to `min`–`max`, as the fill does.',
       },
-      { id: 'progress/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `teal` (default), `coral`, `orange` or `lilac`.' },
+      { id: 'progress/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `orange` (default), `lilac`, `teal` or `coral`.' },
       {
         id: 'progress/indeterminate',
         title: 'Indeterminate',
@@ -1659,13 +1659,13 @@ export const components: ComponentDoc[] = [
     name: 'Slider',
     folder: 'Slider',
     base: { name: 'Slider', slug: 'slider' },
-    description: 'A horizontal instrument slider: a dark groove, a fill in an accent material (teal by default) and a small cream thumb. One value, or a range with two thumbs.',
+    description: 'A horizontal instrument slider: a dark groove, a fill in an accent material (orange by default) and a small cream thumb. One value, or a range with two thumbs.',
     hero: { id: 'slider/default', title: 'Default' },
     usage: 'slider/usage',
     examples: [
       { id: 'slider/formatted', title: 'Formatted value', description: '`formatValue` gives the readout and the screen-reader value the same text.' },
       { id: 'slider/range', title: 'Range', description: 'Two thumbs. Give each its own name with `getAriaLabel`, since the formatted value no longer says which end it is.' },
-      { id: 'slider/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `teal` (default), `coral`, `orange` or `lilac`. The thumb stays cream.' },
+      { id: 'slider/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `orange` (default), `lilac`, `teal` or `coral`. The thumb stays cream.' },
       { id: 'slider/controlled', title: 'Controlled', description: 'Use `value` with `onValueChange`, or `defaultValue`.' },
       { id: 'slider/disabled', title: 'Disabled' },
     ],
@@ -1708,11 +1708,16 @@ export const components: ComponentDoc[] = [
     hero: { id: 'switch/states', title: 'States' },
     usage: 'switch/usage',
     examples: [
-      { id: 'switch/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `teal` (default), `coral`, `orange` or `lilac`.' },
+      { id: 'switch/tones', title: 'Tones', description: '`tone` picks the fill’s accent material: `orange` (default), `lilac`, `teal` or `coral`.' },
       { id: 'switch/with-light', title: 'With a light', description: '`light` adds a round light beside the track, lit while the switch is on.' },
       { id: 'switch/controlled', title: 'Controlled', description: 'Use `checked` with `onCheckedChange`, or `defaultChecked`.' },
       { id: 'switch/disabled', title: 'Disabled and read-only' },
-      { id: 'switch/invalid', title: 'Invalid, in a field', description: 'Inside `Field`, it follows the field’s invalid state and shows the message.' },
+      {
+        id: 'switch/invalid',
+        title: 'Invalid, in a field',
+        description:
+          'Inside `Field`, it follows the field’s invalid state and shows the message. The bezel gains `LeverSwitch`’s two-tone danger edge: a pale line and a deep red round it, so one of them stands out on every module and on glass.',
+      },
     ],
     accessibility: [
       <>

@@ -2,7 +2,7 @@
   /*
    * The gauge and, under it, its optional label and readout in the caption size, in the colour of the
    * text around it (card spec, *Text roles for contents*). The dial carries its own ink: it is the
-   * theme's neutral wherever the gauge sits.
+   * default neutral, cream in both themes, wherever the gauge sits.
    */
   .root {
     /* The dial's diameter; every drawn part is sized from it (gauge spec, *Proportions*). */
@@ -67,9 +67,9 @@
   }
 
   /*
-   * The dial: a flat printed face in the theme's neutral material, lighter towards the top. The bezel's
-   * inner edge shades its top edge, so it sits a little below the bezel, and the bezel's lighter inner
-   * rim (the outline) sets the ink dial apart from the ink bezel in the dark theme.
+   * The dial: a flat printed face in the default neutral material, cream in both themes, lighter
+   * towards the top. The bezel's inner edge shades its top edge, so it sits a little below the bezel,
+   * inside the bezel's lighter inner rim (the outline).
    */
   .dial {
     position: absolute;
@@ -83,7 +83,10 @@
     color: var(--fader-color-neutral-text);
   }
 
-  /* The printed scale: zone bands, then minor and major ticks, in the dial's own ink. */
+  /*
+   * The printed scale: zone bands, then minor and major ticks, in the dial's own ink. The bands take
+   * the status shades for pale backgrounds in both themes, because the dial is cream in both.
+   */
   .scale {
     position: absolute;
     inset: 0;
@@ -94,10 +97,10 @@
 
   .band {
     fill: none;
-    stroke: var(--fader-color-text-warning);
+    stroke: var(--fader-color-text-warning-on-light);
 
     &[data-zone='danger'] {
-      stroke: var(--fader-color-text-danger);
+      stroke: var(--fader-color-text-danger-on-light);
     }
   }
 

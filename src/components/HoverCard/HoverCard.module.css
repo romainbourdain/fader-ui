@@ -1,12 +1,12 @@
 @layer fader.components {
   /*
-   * The link that opens the card (visual-language *Colour roles*): the lilac text shade and an
-   * underline, so it is never told apart by colour alone. It keeps the surrounding text's size and
-   * weight. Its colour reaches 4.5:1 on the canvas and on glass, not on instrument faces.
+   * The link that opens the card (visual-language *Accessibility*, *Links*): the text colour of where
+   * it sits, and an underline, which is what identifies it. It takes no accent hue and keeps the
+   * surrounding text's size and weight.
    */
   .trigger {
     border-radius: var(--fader-radius-control);
-    color: var(--fader-color-text-lilac);
+    color: inherit;
     text-decoration-line: underline;
     text-decoration-thickness: var(--fader-border-width-hairline);
     text-underline-offset: 0.2em;

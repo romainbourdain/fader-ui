@@ -120,7 +120,7 @@ export const Nested: Story = {
   ),
 };
 
-/** Module: an opaque panel in the theme's neutral material, with a status aside and a name in the footer. */
+/** Module: an opaque panel in the default neutral material (cream in both themes), with a status aside and a name in the footer. */
 export const Module: Story = {
   render: () => (
     <Card.Root variant="module">

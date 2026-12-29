@@ -52,14 +52,14 @@ export const Bank: Story = {
   ),
 };
 
-/** The fill in each accent material; teal is the default. The cap stays cream. */
+/** The fill in each accent material; orange is the default. The cap stays cream. */
 export const Tones: Story = {
   render: () => (
     <div style={row}>
-      <Example label="Teal" defaultValue={60} />
-      <Example label="Coral" tone="coral" defaultValue={60} />
-      <Example label="Orange" tone="orange" defaultValue={60} />
+      <Example label="Orange" defaultValue={60} />
       <Example label="Lilac" tone="lilac" defaultValue={60} />
+      <Example label="Teal" tone="teal" defaultValue={60} />
+      <Example label="Coral" tone="coral" defaultValue={60} />
     </div>
   ),
 };
@@ -118,7 +118,8 @@ export const Focused: Story = {
 
 /**
  * The same fader on a glass card and on module cards; only the scale's ink and the text follow the
- * text roles each card provides. The orange module carries an orange fill (spec: the dark groove keeps it visible).
+ * text roles each card provides. The fill is the default orange on every one, the orange module included
+ * (spec: the dark groove keeps it visible).
  */
 export const Surfaces: Story = {
   render: () => (
@@ -131,7 +132,7 @@ export const Surfaces: Story = {
       {(['cream', 'ink', 'orange', 'lilac'] as const).map((tone) => (
         <Card.Root key={tone} variant="module" tone={tone}>
           <Card.Body>
-            <Example label={tone[0]?.toUpperCase() + tone.slice(1)} defaultValue={70} tone={tone === 'orange' ? 'orange' : 'teal'} />
+            <Example label={tone[0]?.toUpperCase() + tone.slice(1)} defaultValue={70} />
           </Card.Body>
         </Card.Root>
       ))}

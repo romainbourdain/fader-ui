@@ -46,7 +46,7 @@ export const Tones: Story = {
 
 /**
  * Every tape on a module of every tone. On pale faces the deep tape stands out; on ink the pale edge
- * line does, so the default ink tape still reads on the dark theme's default ink module.
+ * line does, so the default ink tape still reads on an ink module.
  */
 export const OnModules: Story = {
   render: () => (

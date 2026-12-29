@@ -9,7 +9,7 @@ export interface KeycapProps extends Omit<ComponentProps<typeof Toggle>, 'classN
   children: ReactNode;
   /**
    * Material of the key cap: a neutral (`cream`, `ink`) or one of the four accents (`teal`, `coral`,
-   * `orange`, `lilac`). Without it, the theme's neutral: cream in the light theme, ink in the dark theme.
+   * `orange`, `lilac`). Without it, the key is cream, the default neutral, in both themes.
    */
   tone?: KeycapTone;
   /** Decorative glyph above the label. Hidden from assistive technology. */

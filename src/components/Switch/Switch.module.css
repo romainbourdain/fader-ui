@@ -4,10 +4,10 @@
    * one. Its own box-shadow stays free for the ring's edge tone.
    */
   .root {
-    /* The fill's accent material (`tone`), read by the track. Teal by default. */
-    --_fill: var(--fader-color-teal-face);
-    --_fill-top: var(--fader-color-teal-face-top);
-    --_fill-wall: var(--fader-color-teal-wall);
+    /* The fill's accent material (`tone`), read by the track. Orange by default. */
+    --_fill: var(--fader-color-orange-face);
+    --_fill-top: var(--fader-color-orange-face-top);
+    --_fill-wall: var(--fader-color-orange-wall);
 
     display: inline-flex;
     flex: none;
@@ -17,16 +17,16 @@
     vertical-align: middle;
     cursor: pointer;
 
+    &[data-tone='teal'] {
+      --_fill: var(--fader-color-teal-face);
+      --_fill-top: var(--fader-color-teal-face-top);
+      --_fill-wall: var(--fader-color-teal-wall);
+    }
+
     &[data-tone='coral'] {
       --_fill: var(--fader-color-coral-face);
       --_fill-top: var(--fader-color-coral-face-top);
       --_fill-wall: var(--fader-color-coral-wall);
-    }
-
-    &[data-tone='orange'] {
-      --_fill: var(--fader-color-orange-face);
-      --_fill-top: var(--fader-color-orange-face-top);
-      --_fill-wall: var(--fader-color-orange-wall);
     }
 
     &[data-tone='lilac'] {
@@ -153,9 +153,26 @@
     cursor: default;
   }
 
-  /* Invalid (a Base UI field, or aria-invalid): the edge line takes the danger text shade; the dark rim stays. */
+  /*
+   * Invalid (a Base UI field, or aria-invalid). A switch cannot know whether it sits on a pale or a
+   * dark face, so it takes the two-tone danger edge (visual-language, *Shared states*): the edge line
+   * turns to the pale danger shade and a deep red line runs round it, so one of the two reaches 3:1 on
+   * any surface. The dark rim stays.
+   */
   .root:is([data-invalid], [aria-invalid='true']) .bezel {
-    --_edge: var(--fader-color-text-danger);
+    --_edge: var(--fader-color-text-danger-on-dark);
+
+    position: relative;
+
+    /* The deep red line: a ring whose border starts where the edge line (the outline) ends. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(-3 * var(--fader-border-width-hairline));
+      border: var(--fader-border-width-hairline) solid var(--fader-color-danger-edge-deep);
+      border-radius: var(--fader-radius-pill);
+      pointer-events: none;
+    }
   }
 
   /* The shared fade; the light dims with the rest but keeps its state readable. */
@@ -207,6 +224,10 @@
 
     .root:is([data-invalid], [aria-invalid='true']) .bezel {
       --_edge: transparent;
+
+      &::after {
+        display: none;
+      }
     }
 
     .root[data-disabled] {
