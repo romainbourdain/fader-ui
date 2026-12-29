@@ -51,9 +51,10 @@ export interface CardRootProps extends Omit<ComponentProps<'div'>, 'className'> 
   variant?: CardVariant;
   /**
    * Material of a module (ignored on glass, which has no tones): a neutral (`cream`, `ink`) or an
-   * accent (`teal`, `coral`, `orange`, `lilac`). An explicit tone is the same in both themes. Without
-   * it, the theme's neutral: cream in the light theme, ink in the dark theme. Keep accents to about
-   * one module in three, and avoid placing two side by side.
+   * accent (`teal`, `coral`, `orange`, `lilac`). Every tone is the same in both themes. Without
+   * it, a module is cream, the default neutral, in both themes. Keep accents to about one module in
+   * three, never put two modules of the same accent next to each other, and show at most two accents
+   * in a view.
    */
   tone?: CardTone;
   /**

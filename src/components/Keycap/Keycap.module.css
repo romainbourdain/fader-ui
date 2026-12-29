@@ -1,6 +1,6 @@
 @layer fader.components {
   .root {
-    /* Private material roles: the theme's neutral unless a tone is set. */
+    /* Private material roles: the default neutral (cream in both themes) unless a tone is set. */
     --_face: var(--fader-color-neutral-face);
     --_face-top: var(--fader-color-neutral-face-top);
     --_wall: var(--fader-color-neutral-wall);

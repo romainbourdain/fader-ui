@@ -23,7 +23,7 @@ const meta = {
   component: Keycap,
   args: { children: 'Synth' },
   argTypes: {
-    // `neutral` stands for no tone: the theme's neutral material.
+    // `neutral` stands for no tone: the default neutral material, cream in both themes.
     tone: {
       control: 'inline-radio',
       options: ['neutral', 'cream', 'ink', 'teal', 'coral', 'orange', 'lilac'],

@@ -4,10 +4,10 @@
    * one. Its own box-shadow stays free for the ring's edge tone.
    */
   .root {
-    /* The fill's accent material (`tone`), read by the track. Teal by default. */
-    --_fill: var(--fader-color-teal-face);
-    --_fill-top: var(--fader-color-teal-face-top);
-    --_fill-wall: var(--fader-color-teal-wall);
+    /* The fill's accent material (`tone`), read by the track. Orange by default. */
+    --_fill: var(--fader-color-orange-face);
+    --_fill-top: var(--fader-color-orange-face-top);
+    --_fill-wall: var(--fader-color-orange-wall);
 
     display: inline-flex;
     flex: none;
@@ -17,16 +17,16 @@
     vertical-align: middle;
     cursor: pointer;
 
+    &[data-tone='teal'] {
+      --_fill: var(--fader-color-teal-face);
+      --_fill-top: var(--fader-color-teal-face-top);
+      --_fill-wall: var(--fader-color-teal-wall);
+    }
+
     &[data-tone='coral'] {
       --_fill: var(--fader-color-coral-face);
       --_fill-top: var(--fader-color-coral-face-top);
       --_fill-wall: var(--fader-color-coral-wall);
-    }
-
-    &[data-tone='orange'] {
-      --_fill: var(--fader-color-orange-face);
-      --_fill-top: var(--fader-color-orange-face-top);
-      --_fill-wall: var(--fader-color-orange-wall);
     }
 
     &[data-tone='lilac'] {

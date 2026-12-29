@@ -30,7 +30,10 @@ export interface ProgressRootProps extends Omit<ComponentProps<typeof BaseProgre
    * is in progress.
    */
   formatValue?: ProgressFormatValue;
-  /** The accent material of the fill. */
+  /**
+   * The accent material of the fill.
+   * @default 'orange'
+   */
   tone?: ProgressTone;
   /** Extra class names, appended after the component's own class. */
   className?: string;
@@ -41,7 +44,7 @@ export interface ProgressRootProps extends Omit<ComponentProps<typeof BaseProgre
  * accent fill along a dark groove. Built on Base UI's Progress; a `null` value makes it
  * indeterminate.
  */
-function Root({ formatValue, tone = 'teal', className, getAriaValueText, min = 0, max = 100, ...props }: ProgressRootProps) {
+function Root({ formatValue, tone = 'orange', className, getAriaValueText, min = 0, max = 100, ...props }: ProgressRootProps) {
   const indeterminate = props.value == null || !Number.isFinite(props.value);
   const text = formatValue
     ? (value: number | null) => (value == null || !Number.isFinite(value) ? null : formatValue(Math.min(Math.max(value, min), max)))
@@ -116,7 +119,7 @@ function Indicator({ className, ...props }: ProgressIndicatorProps) {
 
 /**
  * A horizontal instrument progress bar, built from the fader's parts: a dark groove with a pale
- * edge line and a fill in one of the accent materials (teal by default). Compose its parts:
+ * edge line and a fill in one of the accent materials (orange by default). Compose its parts:
  * `Progress.Root` > (`Progress.Label`, `Progress.Value`, `Progress.Track` > `Progress.Indicator`).
  */
 export const Progress = { Root, Label, Value, Track, Indicator };

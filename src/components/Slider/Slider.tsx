@@ -19,7 +19,10 @@ export interface SliderRootProps extends Omit<ComponentProps<typeof BaseSlider.R
    * each thumb its own name with `getAriaLabel`, since the formatted text no longer says which end it is.
    */
   formatValue?: SliderFormatValue;
-  /** The accent material of the fill, between the minimum and the thumb (or the two thumbs). */
+  /**
+   * The accent material of the fill, between the minimum and the thumb (or the two thumbs).
+   * @default 'orange'
+   */
   tone?: SliderTone;
   /** Extra class names, appended after the component's own class. */
   className?: string;
@@ -30,7 +33,7 @@ export interface SliderRootProps extends Omit<ComponentProps<typeof BaseSlider.R
  * with two thumbs, by sliding a thumb along a groove. Built on Base UI's Slider; the thumb stays
  * inside the groove at both ends.
  */
-function Root({ formatValue, tone = 'teal', className, ...props }: SliderRootProps) {
+function Root({ formatValue, tone = 'orange', className, ...props }: SliderRootProps) {
   return (
     <FormatContext value={formatValue}>
       <BaseSlider.Root {...props} thumbAlignment="edge" data-tone={tone} className={merge(styles.root, className)} />
@@ -116,7 +119,7 @@ function Thumb({ className, getAriaValueText, ...props }: SliderThumbProps) {
 
 /**
  * A horizontal instrument slider, built from the fader's parts: a dark groove with a pale edge
- * line, a fill in one of the accent materials (teal by default) and a small cream thumb. Compose its parts:
+ * line, a fill in one of the accent materials (orange by default) and a small cream thumb. Compose its parts:
  * `Slider.Root` > (`Slider.Label`, `Slider.Value`, `Slider.Control` > `Slider.Track` > (`Slider.Indicator`, `Slider.Thumb`)).
  */
 export const Slider = { Root, Label, Value, Control, Track, Indicator, Thumb };

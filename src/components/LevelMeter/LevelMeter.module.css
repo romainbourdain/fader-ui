@@ -152,8 +152,8 @@
   }
 
   /*
-   * Grille: a round plaque of the theme's neutral material (cream in the light theme, ink in the
-   * dark theme) with a panel rim and a short shadow, perforated on a square grid clipped to a circle.
+   * Grille: a round plaque of the default neutral material (cream in both themes) with a panel rim
+   * and a short shadow, perforated on a square grid clipped to a circle.
    * The component sets the grid's size (--_holes) and each hole's cell (--_row, --_col).
    */
   .plaque {

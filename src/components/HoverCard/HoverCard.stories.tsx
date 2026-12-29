@@ -139,7 +139,7 @@ export const WithArrow: Story = {
   ),
 };
 
-/** Links at rest, their cards closed: the lilac text shade and a thin underline. */
+/** Links at rest, their cards closed: the colour of the text around them and a thin underline. */
 export const Links: Story = {
   render: () => (
     <Stage style={{ minBlockSize: 0 }}>

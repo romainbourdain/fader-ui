@@ -118,7 +118,7 @@ export const Default: Story = {
 };
 
 /**
- * The strip in every Card tone, the theme's neutral first. A swatch sheet, so the accents sit side by
+ * The strip in every Card tone, cream (the default) first. A swatch sheet, so the accents sit side by
  * side on purpose; a real mixer keeps them to about one strip in three. The instruments keep their looks.
  */
 export const Tones: Story = {
@@ -245,7 +245,7 @@ export const LetterKeys: Story = {
 };
 
 /**
- * Names on label tape (`EmbossedLabel`, default ink tape) for a hand-labelled desk, on the theme's neutral,
+ * Names on label tape (`EmbossedLabel`, default ink tape) for a hand-labelled desk, on the default (cream),
  * cream and ink strips: the tape keeps its edge line on every tone. A name on tape takes two of the tape's
  * own lines, so taped names line up with each other.
  */

@@ -28,7 +28,7 @@ const ChannelStripContext = createContext<ChannelStripContextValue | null>(null)
 export interface ChannelStripRootProps extends Omit<CardRootProps, 'variant' | 'focusRing' | 'role'> {
   /**
    * The panel's material, as on a Card module: a neutral (`cream`, `ink`) or an accent (`teal`,
-   * `coral`, `orange`, `lilac`). Without it, the theme's neutral. The instruments keep their own looks.
+   * `coral`, `orange`, `lilac`). Without it, cream in both themes. The instruments keep their own looks.
    */
   tone?: CardTone;
   /**

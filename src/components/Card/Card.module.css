@@ -66,7 +66,7 @@
     }
 
     /*
-     * Module: an opaque panel in one material, the theme's neutral unless a tone is set. Its wells
+     * Module: an opaque panel in one material, the default neutral (cream) unless a tone is set. Its wells
      * sit at the well inset; a top rim, a darker bottom bevel and the panel shadow.
      */
     &[data-variant='module'] {
