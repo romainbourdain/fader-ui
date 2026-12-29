@@ -1712,7 +1712,12 @@ export const components: ComponentDoc[] = [
       { id: 'switch/with-light', title: 'With a light', description: '`light` adds a round light beside the track, lit while the switch is on.' },
       { id: 'switch/controlled', title: 'Controlled', description: 'Use `checked` with `onCheckedChange`, or `defaultChecked`.' },
       { id: 'switch/disabled', title: 'Disabled and read-only' },
-      { id: 'switch/invalid', title: 'Invalid, in a field', description: 'Inside `Field`, it follows the field’s invalid state and shows the message.' },
+      {
+        id: 'switch/invalid',
+        title: 'Invalid, in a field',
+        description:
+          'Inside `Field`, it follows the field’s invalid state and shows the message. The bezel gains `LeverSwitch`’s two-tone danger edge: a pale line and a deep red round it, so one of them stands out on every module and on glass.',
+      },
     ],
     accessibility: [
       <>

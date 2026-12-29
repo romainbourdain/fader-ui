@@ -234,6 +234,47 @@ export const Invalid: Story = {
   ),
 };
 
+/**
+ * The two-tone danger edge on every material and on glass (the canvas is in the `Invalid` story, with
+ * the field's message): outside the dark rim, a pale danger line and a deep red line round it, so one of
+ * the two stands out from every surface: the deep red on cream, the accents and the light glass, the
+ * pale line on ink and the dark glass. This story shows the edge only: the field's danger icon and
+ * message belong to `Field`.
+ */
+export const InvalidOnSurfaces: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: '0.75rem', inlineSize: '22rem' }}>
+      {(['cream', 'ink', 'orange', 'lilac', 'teal', 'coral'] as const).map((material) => (
+        <div key={material} style={panel(material)}>
+          {material}
+          <span style={{ ...item, gap: '1.5rem' }}>
+            <Field.Root invalid>
+              <Field.Label style={item}>
+                <Switch />
+                Off
+              </Field.Label>
+            </Field.Root>
+            <Field.Root invalid>
+              <Field.Label style={item}>
+                <Switch defaultChecked />
+                On
+              </Field.Label>
+            </Field.Root>
+          </span>
+        </div>
+      ))}
+      <div style={glass}>
+        <Field.Root invalid>
+          <Field.Label render={<Label />} style={item}>
+            <Switch />
+            Share usage data
+          </Field.Label>
+        </Field.Root>
+      </div>
+    </div>
+  ),
+};
+
 /** Settings rows on a glass form: labels and descriptions at the start, switches at the end. */
 export const SettingsOnGlass: Story = {
   render: () => (

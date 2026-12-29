@@ -160,6 +160,25 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     ratio: worst({ ...base, ...tokens }, ['color-danger-edge-deep', 'color-text-danger-on-dark'], [...chrome, ...faces]),
     min: 3,
   });
+  // A switch that is invalid (switch spec, *Accessibility*: the invalid edge at 3:1 against the surface, on
+  // pale and dark faces). Its bezel takes the same two-tone edge, outside its dark rim: the pale danger
+  // shade and, round it, the deep red. Cream is the default module in both themes, so the theme's own
+  // danger text shade alone would fall to about 1.6:1 on a cream module in the dark theme.
+  pairs.push({
+    group: 'Switch',
+    theme,
+    label: 'invalid edge (danger-edge-deep or text-danger-on-dark) on canvases, materials and glass',
+    ratio: worst({ ...base, ...tokens }, ['color-danger-edge-deep', 'color-text-danger-on-dark'], [...chrome, ...faces]),
+    min: 3,
+  });
+  // The pale line is what tells the two-tone edge from the bezel's own dark rim, which it touches.
+  pairs.push({
+    group: 'Switch',
+    theme,
+    label: 'invalid edge: its pale line (text-danger-on-dark) against the dark rim (lens-rim) and the deep red',
+    ratio: worst({ ...base, ...tokens }, ['color-text-danger-on-dark'], ['color-lens-rim', 'color-danger-edge-deep']),
+    min: 3,
+  });
   // Pad (pad spec, *Accessibility*). Unlit, the face is the smoked lens; its brightest point is the top
   // under its highlight, brighter still on hover (a second highlight layer). Lit, it is the light, at its
   // dimmest in the corners under the falloff. The legend is cream unlit and ink lit (the cream
