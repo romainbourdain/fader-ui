@@ -61,7 +61,7 @@
     grid-template-columns: auto var(--_cap-breadth);
     block-size: calc(var(--_travel) + var(--_cap-length));
     margin-block-end: calc(var(--fader-depth-raised-high) + var(--fader-space-3));
-    border-radius: var(--fader-radius-control);
+    border-radius: var(--fader-radius-inner);
     touch-action: none;
     cursor: pointer;
   }

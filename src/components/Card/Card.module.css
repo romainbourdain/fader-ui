@@ -1,11 +1,11 @@
 @layer fader.components {
   .root {
     /*
-     * Padding is concentric with what usually sits at the inset (card spec, *Visual description*):
-     * the panel radius minus the control radius on glass (fields, segmented beds).
+     * A glass card (card spec, *Visual description*): the card radius, and a padding of its own, about
+     * one and a half times the body text size. It is not derived from the radii.
      */
-    --_pad: calc(var(--fader-radius-panel) - var(--fader-radius-control));
-    --_radius: var(--fader-radius-panel);
+    --_pad: var(--fader-card-padding);
+    --_radius: var(--fader-radius-card);
 
     /* Private glass roles: the tint at rest and on hover (interactive cards), and their opaque fallbacks. */
     --_bg: var(--fader-color-glass-surface);
@@ -50,11 +50,12 @@
     transition: background-color var(--fader-duration-hover) var(--fader-easing-out);
 
     /*
-     * Glass in glass: one step lighter, concentric with its parent, and no second blur (blur over
-     * blur turns muddy and is costly). It keeps its rim and its parent's padding.
+     * Glass in glass: one step lighter, and no second blur (blur over blur turns muddy and is costly).
+     * It keeps its rim and its parent's padding. It sits at the parent's inset, which is nearly as large
+     * as the card radius, so it takes the inner radius and not a concentric one, which would be smaller still.
      */
     &[data-nested] {
-      --_radius: calc(var(--fader-radius-panel) - var(--_pad));
+      --_radius: var(--fader-radius-inner);
       --_bg: var(--fader-color-glass-raised);
       --_bg-hover: var(--fader-color-glass-raised-hover);
       --_bg-opaque: var(--fader-color-glass-raised-opaque);
@@ -66,8 +67,8 @@
     }
 
     /*
-     * Module: an opaque panel in one material, the default neutral (cream) unless a tone is set. Its wells
-     * sit at the well inset; a top rim, a darker bottom bevel and the panel shadow.
+     * Module: an opaque panel in one material, the default neutral (cream) unless a tone is set, at the
+     * panel radius. Its wells sit at the well inset; a top rim, a darker bottom bevel and the panel shadow.
      */
     &[data-variant='module'] {
       --_face: var(--fader-color-neutral-face);
@@ -77,6 +78,7 @@
       --_text: var(--fader-color-neutral-text);
       --_text-muted: var(--fader-color-neutral-text-muted);
       --_pad: var(--fader-well-inset);
+      --_radius: var(--fader-radius-panel);
 
       border-color: transparent;
       border-block-start-color: var(--_rim);

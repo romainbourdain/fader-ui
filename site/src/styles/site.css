@@ -102,7 +102,7 @@
   font-weight: var(--fader-font-weight-legend);
   letter-spacing: var(--fader-letter-spacing-large);
   text-decoration: none;
-  border-radius: var(--fader-radius-control);
+  border-radius: var(--fader-radius-inner);
 }
 .docs-header-actions {
   display: flex;
@@ -181,7 +181,7 @@ main:focus-visible {
 .docs-toc a {
   display: block;
   padding: 0.25rem 0.625rem;
-  border-radius: var(--fader-radius-control);
+  border-radius: var(--fader-radius-inner);
   color: var(--fader-color-text-muted);
   text-decoration: none;
 }
@@ -365,7 +365,7 @@ main:focus-visible {
 .docs-table-wrap {
   margin-block-end: 1.5rem;
   border: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
-  border-radius: var(--fader-radius-control);
+  border-radius: var(--fader-radius-inner);
   overflow-x: auto;
   background: var(--fader-color-glass-surface);
 }
@@ -512,7 +512,7 @@ html:has(.docs-demo-bar) {
 .docs-demo-bar a {
   color: var(--fader-color-text-muted);
   text-decoration: none;
-  border-radius: var(--fader-radius-control);
+  border-radius: var(--fader-radius-inner);
 }
 .docs-demo-bar a:hover {
   color: var(--fader-color-text);

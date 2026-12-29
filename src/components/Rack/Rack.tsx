@@ -30,9 +30,10 @@ function Ear({ side }: { side: 'start' | 'end' }) {
 
 export interface RackRootProps extends Omit<ComponentProps<'div'>, 'className'> {
   /**
-   * Draws a rack ear, screwed in, on each side of the frame (default). `false` leaves the tray in its
-   * rails, for a rack in a narrow column or several racks stacked. Below about 20x the body text
-   * size the ears are left out anyway, whatever this prop says; `data-ears` always reflects the prop.
+   * Draws a rack ear, screwed in, on each side of the frame, and the rails round the tray that the ears
+   * attach to (default). `false` leaves the tray alone, with its rim and no rails: for a showcase device,
+   * a rack in a narrow column or several racks stacked. Below about 20x the body text size the ears and
+   * the rails are left out anyway, whatever this prop says; `data-ears` always reflects the prop.
    */
   ears?: boolean;
   /**
@@ -46,7 +47,7 @@ export interface RackRootProps extends Omit<ComponentProps<'div'>, 'className'> 
 
 /**
  * A chassis that holds module panels (`Card variant="module"`) and makes them read as one device: a
- * recessed tray in a frame with a screwed-in rack ear on each side. Modules stack from top to bottom;
+ * recessed tray, in a frame of rails with a screwed-in rack ear on each side unless `ears` is `false`. Modules stack from top to bottom;
  * put some in a `Rack.Row` to set them side by side. It is a plain `div` with no role.
  */
 function RackRoot({ ears = true, render, className, children, ref, ...props }: RackRootProps) {

@@ -36,7 +36,7 @@
     flex: none;
     align-items: center;
     gap: calc(var(--_c) / 2);
-    border-radius: var(--fader-radius-control);
+    border-radius: var(--fader-radius-inner);
     vertical-align: middle;
     cursor: pointer;
 

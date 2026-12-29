@@ -103,7 +103,7 @@ const orangeEnds = {
   flex: 'none',
   inlineSize: '4.5rem',
   blockSize: '4.5rem',
-  borderRadius: 'var(--fader-radius-control)',
+  borderRadius: 'var(--fader-radius-inner)',
   background: 'linear-gradient(180deg, var(--fader-color-orange-face-top) 50%, var(--fader-color-orange-face) 50%)',
 } as const;
 const statusNames = { warning: 'Warning', danger: 'Danger' } as const;

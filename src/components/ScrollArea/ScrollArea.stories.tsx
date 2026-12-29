@@ -42,7 +42,7 @@ function Strip() {
   return (
     <ol style={{ display: 'flex', gap: '0.5rem', margin: 0, padding: '0 0 1rem', listStyle: 'none', whiteSpace: 'nowrap' }}>
       {channels.map((name) => (
-        <li key={name} style={{ padding: '0.5rem 0.75rem', border: '1px solid var(--fader-color-glass-separator)', borderRadius: 'var(--fader-radius-control)' }}>
+        <li key={name} style={{ padding: '0.5rem 0.75rem', border: '1px solid var(--fader-color-glass-separator)', borderRadius: 'var(--fader-radius-inner)' }}>
           {name}
         </li>
       ))}

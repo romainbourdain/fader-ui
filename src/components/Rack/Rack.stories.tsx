@@ -63,7 +63,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Stacked, the default: every module spans the tray, one above another, a gutter apart. The ears sit
+ * Stacked, the default: every module spans the tray, one above another, a rack gutter apart. The ears sit
  * on both sides, two screws each, every slot turned its own fixed way.
  */
 export const Stacked: Story = {
@@ -110,7 +110,7 @@ export const Rows: Story = {
   ),
 };
 
-/** Without ears (`ears={false}`): the tray in its rails, the plain chassis, concentric all round. */
+/** Without ears (`ears={false}`): the tray alone with its rim and no rails round it, the plain chassis. */
 export const WithoutEars: Story = {
   render: () => (
     <Rack.Root ears={false}>
@@ -170,8 +170,8 @@ export const Wrapped: Story = {
 
 /**
  * Narrow: a rack narrower than about 20x the body text size (a phone held upright, a narrow column)
- * leaves its ears and screws out, and the rails close round the tray. The row wraps to one module per
- * line. Nothing scrolls sideways.
+ * leaves its ears, their screws and the rails out, and looks as it does without ears. The row wraps to one
+ * module per line. Nothing scrolls sideways.
  */
 export const Narrow: Story = {
   parameters: { width: '18rem' },

@@ -10,9 +10,11 @@
     --fader-radius-key: 1.125rem;
     --fader-radius-kbd: 0.3125rem;
     --fader-radius-fader-cap: 0.3125rem;
-    --fader-radius-control: 0.5rem;
+    --fader-radius-control: 0.75rem;
+    --fader-radius-inner: 0.5rem;
     --fader-radius-check: 0.25rem;
     --fader-radius-panel: 1.25rem;
+    --fader-radius-card: 1.75rem;
     --fader-radius-pill: 999rem;
     --fader-radius-label-tape: 0.14em;
     --fader-depth-raised-high: 0.5rem;
@@ -22,6 +24,10 @@
     --fader-depth-drag-travel: 0.33;
     --fader-gutter: 0.75rem;
     --fader-well-inset: 0.75rem;
+    --fader-card-padding: 1.5rem;
+    --fader-alert-padding: 0.75rem;
+    --fader-toast-padding: 0.75rem;
+    --fader-table-padding: 0.75rem;
     --fader-scale-glass-press: 0.98;
     --fader-scale-floating-enter: 0.97;
     --fader-color-forced-highlight: Highlight;
@@ -54,6 +60,7 @@
     --fader-label-tape-padding-inline: 0.55em;
     --fader-label-tape-gap: 0.35em;
     --fader-letter-spacing-label-tape: 0.06em;
+    --fader-rack-gutter: 0.5rem;
     --fader-rack-ear-inline-size: 1.5rem;
     --fader-rack-screw-size: 0.625rem;
     --fader-rack-narrow-inline-size: 20rem;

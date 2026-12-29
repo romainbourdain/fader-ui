@@ -1,18 +1,23 @@
 @layer fader.components {
   /*
-   * The frame (rack spec, *Geometry*): rails of even thickness (one gutter) round the tray, and an ear
-   * against each side rail. The tray's radius is the panel radius plus its padding, so it is
+   * The frame (rack spec, *Geometry*). Without ears it is the tray alone: the tray with its rim is the
+   * whole chassis. With ears it has rails of even thickness (one rack gutter) round the tray, and an
+   * ear against each side rail. The tray's radius is the panel radius plus its padding, so it is
    * concentric with the modules; the frame's outer radius is the tray's plus the rail. The whole
    * silhouette is one rounded rectangle: the ears' outer corners take the frame's radius.
    *
-   * The root is a size container, so the ears can drop out below the narrow width, measured on the
-   * rack itself and not on the viewport.
+   * The root is a size container, so the ears and the rails can drop out below the narrow width,
+   * measured on the rack itself and not on the viewport. A container query condition cannot read a
+   * token, so a length is clamped from the token instead: its full size above the threshold, none
+   * below it. `--_above-narrow` is that switch, a huge length above the threshold and a negative one
+   * below; it is resolved where it is used, on the rack's children and on its own pseudo-element.
    */
   .root {
-    --_rail: var(--fader-gutter);
-    --_pad: var(--fader-gutter);
+    --_pad: var(--fader-rack-gutter);
+    --_rail: 0rem;
     --_tray-radius: calc(var(--fader-radius-panel) + var(--_pad));
     --_frame-radius: calc(var(--_tray-radius) + var(--_rail));
+    --_above-narrow: calc((100cqi - var(--fader-rack-narrow-inline-size)) * 1000);
 
     /* A screw head, and the oval slot it sits in: about twice as wide as the screw. */
     --_screw: var(--fader-rack-screw-size);
@@ -20,32 +25,51 @@
     --_slot-block: calc(var(--_screw) * 1.25);
 
     container-type: inline-size;
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     box-sizing: border-box;
-
-    /* Tall enough for both screws of an ear, so they never overlap or leave the rounded corners. */
-    min-block-size: calc(2 * (var(--_frame-radius) * 0.85 + var(--_slot-block) / 2));
-
-    /* Flush chassis, lit by a faint lighter top edge. */
-    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-chassis-edge);
     border-radius: var(--_frame-radius);
-    background-color: var(--fader-color-chassis);
+
+    &[data-ears] {
+      --_rail: var(--fader-rack-gutter);
+
+      /* Tall enough for both screws of an ear, so they never overlap or leave the rounded corners. */
+      min-block-size: calc(2 * (var(--_frame-radius) * 0.85 + var(--_slot-block) / 2));
+    }
+
+    /*
+     * The rails and the ears' face, drawn only with ears: flush chassis behind the tray and the ears, lit
+     * by a faint lighter top edge. Below the narrow width the tray takes the whole frame and covers it,
+     * and its top edge is not drawn, so the rack looks as it does without ears.
+     */
+    &[data-ears]::before {
+      content: '';
+      position: absolute;
+      z-index: var(--fader-z-control-wall);
+      inset: 0;
+      box-sizing: border-box;
+      border-block-start: clamp(0rem, var(--_above-narrow), var(--fader-border-width-hairline)) solid var(--fader-color-chassis-edge);
+      border-radius: inherit;
+      background-color: var(--fader-color-chassis);
+    }
   }
 
   /*
    * The tray, a shade darker than the canvas, edged with the chassis rim and a little recessed. Its
-   * padding equals the gutter (counted from its outer edge), so every module sits the same distance
-   * from its neighbours and from the tray's edge.
+   * padding equals the rack gutter (counted from its outer edge), so every module sits the same
+   * distance from its neighbours and from the tray's edge. The rail is its margin: none without ears,
+   * and none below the narrow width.
    */
   .tray {
     grid-column: 2;
     display: flex;
     flex-direction: column;
-    gap: var(--fader-gutter);
+    gap: var(--fader-rack-gutter);
     box-sizing: border-box;
     min-inline-size: 0;
-    margin: var(--_rail);
+    margin: clamp(0rem, var(--_above-narrow), var(--_rail));
     padding: calc(var(--_pad) - var(--fader-border-width-hairline));
     border: var(--fader-border-width-hairline) solid var(--fader-color-chassis-rim);
     border-radius: var(--_tray-radius);
@@ -56,9 +80,7 @@
   /*
    * An ear: chassis like the rails (the frame's background shows through), the full height of the
    * frame, with a screw near its top and one near its bottom. Below the narrow width (the rack's own
-   * width, the root's container) it is zero wide, so it and its screws are left out and the rails
-   * close round the tray. A container query condition cannot read a token, so the width is clamped
-   * from the token instead: the full ear above the threshold, none below it.
+   * width, the root's container) it is zero wide, so it and its screws are left out with the rails.
    *
    * Its screws are placed out of flow, so the ear adds nothing to the rack's height: the tray sets it.
    * Nothing is clipped at the frame: content wider than its module is not cut off by the rack.
@@ -66,7 +88,7 @@
   .ear {
     position: relative;
     box-sizing: border-box;
-    inline-size: clamp(0rem, (100cqi - var(--fader-rack-narrow-inline-size)) * 1000, var(--fader-rack-ear-inline-size));
+    inline-size: clamp(0rem, var(--_above-narrow), var(--fader-rack-ear-inline-size));
     overflow: hidden;
 
     /*
@@ -170,7 +192,7 @@
   .row {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--fader-gutter);
+    gap: var(--fader-rack-gutter);
     align-items: stretch;
     min-inline-size: 0;
   }
@@ -180,12 +202,13 @@
   }
 
   /*
-   * Forced colours: the shading, the seam, the slots and the screws are not drawn. The frame keeps one
-   * system-colour border round its silhouette and the tray one round its edge (rack spec).
+   * Forced colours: the shading, the seam, the slots and the screws are not drawn. With ears, the frame
+   * keeps one system-colour border round its silhouette, and the tray one round its edge; without ears,
+   * and below the narrow width, the tray's border is the only one (rack spec).
    */
   @media (forced-colors: active) {
-    .root {
-      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-canvas-text);
+    .root[data-ears]::before {
+      border: clamp(0rem, var(--_above-narrow), var(--fader-border-width-hairline)) solid var(--fader-color-forced-canvas-text);
     }
 
     .tray {

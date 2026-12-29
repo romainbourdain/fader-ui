@@ -32,7 +32,7 @@
 
     /* The strip of scrim the drawer always leaves open on its far side. */
     --_margin: var(--fader-drawer-viewport-margin);
-    --_radius: var(--fader-radius-panel);
+    --_radius: var(--fader-radius-card);
     --_padding: var(--fader-space-5);
 
     /* Where the swipe (and a snap point, on a top or bottom drawer) has moved the drawer. */

@@ -35,10 +35,10 @@
       background-clip: padding-box;
     }
 
-    /* An image or a panel: concentric with a card's padding, like the fields the card is sized for. */
+    /* An image or a panel: the inner radius, as a frame at a card's inset takes. */
     &[data-shape='block'] {
       aspect-ratio: 16 / 9;
-      border-radius: var(--fader-radius-control);
+      border-radius: var(--fader-radius-inner);
     }
 
     &[data-shape='circle'] {
