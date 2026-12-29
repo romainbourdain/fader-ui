@@ -1,35 +1,51 @@
 @layer fader.components {
   /*
    * The bed: inset glass (visual language, *Catalogue mapping* and *Glass register*) with the glass rim
-   * and outline. Its corner is the control radius of a segmented bed; the toggles inside take the same
-   * corner minus the bed's rim and padding, so the corners stay concentric.
+   * and outline. In a row it is a full pill, and the toggles inside are pills too (Toggle's own radius),
+   * so the corners are concentric.
    */
   .root {
     /* Named apart from Toggle's own roles: custom properties inherit, and the toggles read theirs. */
     --_bed: var(--fader-color-glass-inset);
     --_bed-pad: var(--fader-space-1);
 
+    /* The height of the toggles it holds (the size is chosen on each Toggle), for the column's corner. */
+    --_bed-item: var(--fader-control-block-size-md);
+
     display: inline-flex;
     gap: var(--fader-space-1);
     box-sizing: border-box;
     padding: var(--_bed-pad);
     border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
-    border-radius: var(--fader-radius-control);
+    border-radius: var(--fader-radius-pill);
     outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
     background-color: var(--_bed);
     backdrop-filter: blur(var(--fader-blur-glass-surface));
 
+    &:has(> [data-size='sm']) {
+      --_bed-item: var(--fader-control-block-size-sm);
+    }
+
+    &:has(> [data-size='lg']) {
+      --_bed-item: var(--fader-control-block-size-lg);
+    }
+
+    /*
+     * In a column the pill radius would round the bed's ends on its whole width and cut into the first
+     * and last toggles. Its corner is a toggle's pill end plus the bed's padding and rim, so it stays
+     * concentric with the toggles: the bed of a single toggle is a pill, a longer one a rounded column.
+     */
     &[data-orientation='vertical'] {
       flex-direction: column;
+      border-radius: calc(var(--_bed-item) / 2 + var(--_bed-pad) + var(--fader-border-width-hairline));
     }
 
     /*
      * The toggles: direct children with `aria-pressed`, which Base UI's Toggle always sets. The attribute
      * also lifts the selector above Toggle's own class, whatever order the two stylesheets load in.
-     * The bed carries the blur, so they do not frost again.
+     * The bed carries the blur, so they do not frost again. They keep Toggle's pill radius.
      */
     & > [aria-pressed] {
-      border-radius: calc(var(--fader-radius-control) - var(--fader-border-width-hairline) - var(--_bed-pad));
       backdrop-filter: none;
     }
 

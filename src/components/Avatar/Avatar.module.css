@@ -25,9 +25,9 @@
     color: var(--_text);
     font-family: var(--fader-font-family-sans);
 
-    /* Initials scale with the circle: two letters fit with room round them. */
+    /* Initials scale with the circle: two letters fit with room round them. They take the control weight. */
     font-size: calc(var(--_size) * 0.4);
-    font-weight: var(--fader-font-weight-title);
+    font-weight: var(--fader-font-weight-control);
     line-height: 1;
     vertical-align: middle;
 

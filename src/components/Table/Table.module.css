@@ -1,10 +1,10 @@
 @layer fader.components {
   /*
    * The table container: a glass surface (visual-language *Glass register*, Surface level). Its
-   * padding makes a row's plate, at the control radius, concentric with the panel radius.
+   * padding is its own; a row's plate, at the inner radius, stays concentric with the panel radius.
    */
   .root {
-    --_pad: calc(var(--fader-radius-panel) - var(--fader-radius-control));
+    --_pad: var(--fader-table-padding);
     --_bg: var(--fader-color-glass-surface);
     --_row-hover: var(--fader-color-glass-raised);
 
@@ -67,12 +67,12 @@
     text-align: start;
   }
 
-  /* The table's name, above it at the start, in the title role. */
+  /* The table's name, above it at the start: a title on glass. */
   .caption {
     caption-side: top;
     padding: 0 0 var(--fader-space-3);
     font-size: var(--fader-font-size-title);
-    font-weight: var(--fader-font-weight-title);
+    font-weight: var(--fader-font-weight-title-glass);
     line-height: 1.3;
     text-align: start;
   }
@@ -163,17 +163,17 @@
     }
 
     /*
-     * Its ends are rounded at the control radius, concentric with the panel. Only on hover: a radius
+     * Its ends are rounded at the inner radius, concentric with the panel. Only on hover: a radius
      * at rest would bend the ends of the separator drawn on the same cells.
      */
     .body > .row:hover > :first-child {
-      border-start-start-radius: var(--fader-radius-control);
-      border-end-start-radius: var(--fader-radius-control);
+      border-start-start-radius: var(--fader-radius-inner);
+      border-end-start-radius: var(--fader-radius-inner);
     }
 
     .body > .row:hover > :last-child {
-      border-start-end-radius: var(--fader-radius-control);
-      border-end-end-radius: var(--fader-radius-control);
+      border-start-end-radius: var(--fader-radius-inner);
+      border-end-end-radius: var(--fader-radius-inner);
     }
   }
 

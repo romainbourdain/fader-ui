@@ -92,7 +92,7 @@ export const WithAside: Story = {
   ),
 };
 
-/** Glass in glass: the inner card is a step lighter and concentric; the field inside keeps its edge. */
+/** Glass in glass: the inner card is a step lighter, at the inner radius; the field inside keeps its edge. */
 export const Nested: Story = {
   render: () => (
     <Card.Root>

@@ -124,7 +124,7 @@ export interface PopoverTitleProps extends Omit<ComponentProps<typeof BasePopove
   className?: string;
 }
 
-/** The popover's heading, in the title weight at body size. It names the popup. Renders an `<h2>`; change the level with `render`. */
+/** The popover's heading, in the glass title weight (medium) at body size. It names the popup. Renders an `<h2>`; change the level with `render`. */
 function Title({ className, ...props }: PopoverTitleProps) {
   return <BasePopover.Title {...props} className={merge(styles.title, className)} />;
 }

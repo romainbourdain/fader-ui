@@ -9,12 +9,12 @@ export interface ToggleGroupProps<Value extends string = string>
 }
 
 /**
- * A row (or column) of `Toggle`s on one inset glass bed, sharing one value: only one is on at a time,
+ * A row (or column) of `Toggle`s on one inset glass pill bed, sharing one value: only one is on at a time,
  * or several with `multiple`. Each `Toggle` needs a `value`; the group's `value`/`defaultValue` is the
  * list of the values that are on. Arrow keys move between the toggles, Home and End go to the ends.
  *
- * Inside the bed, an off toggle drops its own pill, and every toggle takes a corner concentric with the bed;
- * an on toggle keeps its raised plate, its edge and its heavier label. Give the group a name with
+ * Inside the bed, an off toggle drops its own pill and an on toggle keeps its raised pill and its edge; the
+ * bed is a pill in a row and, in a column, a rounded column concentric with the toggles. Give the group a name with
  * `aria-label` or `aria-labelledby`. The size is chosen on each `Toggle`; the bed adds its padding around them.
  */
 export function ToggleGroup<Value extends string = string>({ className, ...props }: ToggleGroupProps<Value>) {

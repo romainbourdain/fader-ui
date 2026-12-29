@@ -78,7 +78,7 @@ export interface AlertTitleProps extends Omit<ComponentProps<'div'>, 'className'
   className?: string;
 }
 
-/** The message in a few words, in semibold body text. Say the status in it ("Recording stopped"). */
+/** The message in a few words, in medium body text. Say the status in it ("Recording stopped"). */
 function AlertTitle({ render, className, ref, ...props }: AlertTitleProps) {
   return useRender({
     render,

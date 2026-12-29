@@ -5,7 +5,7 @@
    * surrounding text's size and weight.
    */
   .trigger {
-    border-radius: var(--fader-radius-control);
+    border-radius: var(--fader-radius-inner);
     color: inherit;
     text-decoration-line: underline;
     text-decoration-thickness: var(--fader-border-width-hairline);

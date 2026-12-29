@@ -1414,11 +1414,11 @@ export const components: ComponentDoc[] = [
     slug: 'rack',
     name: 'Rack',
     folder: 'Rack',
-    description: 'A chassis that holds module panels and makes them read as one device: a recessed tray in a frame with a screwed-in rack ear on each side.',
+    description: 'A chassis that holds module panels and makes them read as one device: a recessed tray, in a frame of rails with a screwed-in rack ear on each side, or alone without ears.',
     hero: { id: 'rack/mixer', title: 'Mixer' },
     usage: 'rack/usage',
     examples: [
-      { id: 'rack/stacked', title: 'Stacked', description: 'Modules placed directly in `Rack.Root` span the tray, one above another, a gutter apart.' },
+      { id: 'rack/stacked', title: 'Stacked', description: 'Modules placed directly in `Rack.Root` span the tray, one above another, a rack gutter apart (`--fader-rack-gutter`, also the tray’s padding).' },
       {
         id: 'rack/rows',
         title: 'Rows',
@@ -1430,11 +1430,11 @@ export const components: ComponentDoc[] = [
         description:
           'Modules keep their own tone in a rack, the same in both themes; the chassis follows the theme. This sheet puts the accents side by side only to compare them: a real rack keeps them to about one module in three. The row wraps where a module would get narrower than about 12× the body text.',
       },
-      { id: 'rack/without-ears', title: 'Without ears', description: '`ears={false}` leaves the tray in its rails: for a rack in a narrow column, or several racks stacked.' },
+      { id: 'rack/without-ears', title: 'Without ears', description: '`ears={false}` leaves the tray alone, with its rim and no rails round it: for a showcase device, a rack in a narrow column, or several racks stacked.' },
       {
         id: 'rack/narrow',
         title: 'Narrow',
-        description: 'Narrower than about 20× the body text, a rack leaves its ears out, measured on its own width, not the viewport’s. `data-ears` still follows the prop.',
+        description: 'Narrower than about 20× the body text, a rack leaves its ears and its rails out and looks as it does without ears. The width is its own, not the viewport’s. `data-ears` still follows the prop.',
       },
     ],
     accessibility: [
@@ -1788,12 +1788,11 @@ export const components: ComponentDoc[] = [
         activates it.
       </>,
       'Name the list with `aria-label` or `aria-labelledby` when the page has more than one.',
-      'The active tab has a raised plate, an underline and a heavier label, so it is not carried by colour. Under reduced motion the plate jumps instead of sliding.',
+      'The active tab has a raised plate and an underline, so it is not carried by colour; its label keeps its weight. Under reduced motion the plate jumps instead of sliding.',
       'A panel can take focus, and shows the focus ring then.',
     ],
     notes: [
       'The list draws the plate and underline itself: there is no indicator part to add.',
-      'The heavier label is a little wider, so activating a tab can nudge the tabs after it.',
       'In a right-to-left page, the arrow keys follow `DirectionProvider`, not a bare `dir` attribute; `DirectionProvider` sets both.',
       'There are no sizes, panel animation or scrolling for a list that overflows.',
     ],
@@ -1895,23 +1894,23 @@ export const components: ComponentDoc[] = [
       <>
         It is a toggle button: <Kbd>Space</Kbd> and <Kbd>Enter</Kbd> switch it, and the state is exposed as <code>aria-pressed</code>.
       </>,
-      'Off is an inset pill; on is a raised plate with a visible edge and a heavier label, so the state is not carried by colour.',
+      'Off is an inset pill; on is a raised plate with a visible edge, so the state is not carried by colour. The label keeps its weight.',
     ],
-    notes: ['The heavier label is a little wider, so turning the toggle on can nudge what follows it in a row.', 'For a hardware key with a light, use `Keycap`.'],
+    notes: ['A toggle keeps its width when it turns on: the label does not change weight.', 'For a hardware key with a light, use `Keycap`.'],
   },
   {
     slug: 'toggle-group',
     name: 'ToggleGroup',
     folder: 'ToggleGroup',
     base: { name: 'Toggle Group', slug: 'toggle-group' },
-    description: 'Toggles on one inset glass bed, sharing one value: one on at a time, or several.',
+    description: 'Toggles on one inset glass pill bed, sharing one value: one on at a time, or several.',
     hero: { id: 'toggle-group/default', title: 'Default' },
     usage: 'toggle-group/usage',
     examples: [
       { id: 'toggle-group/multiple', title: 'Multiple', description: 'With `multiple`, several toggles can be on.' },
       { id: 'toggle-group/controlled', title: 'Controlled', description: 'Use `value` with `onValueChange`, or `defaultValue`. The value is the list of the values that are on.' },
       { id: 'toggle-group/sizes', title: 'Sizes', description: 'Set the size on each `Toggle`; the bed adds the same padding around every size.' },
-      { id: 'toggle-group/vertical', title: 'Vertical', description: '`orientation="vertical"` stacks the toggles in a column, each as wide as the widest one; the up and down arrows move between them.' },
+      { id: 'toggle-group/vertical', title: 'Vertical', description: '`orientation="vertical"` stacks the toggles in a column, each as wide as the widest one, on a bed whose corners follow the toggles’ pill ends; the up and down arrows move between them.' },
       { id: 'toggle-group/disabled', title: 'Disabled', description: '`disabled` on the group, or on one `Toggle`.' },
     ],
     accessibility: [
@@ -1919,7 +1918,7 @@ export const components: ComponentDoc[] = [
       <>
         <Kbd>Tab</Kbd> enters the group, the arrow keys move between the toggles, <Kbd>Home</Kbd> and <Kbd>End</Kbd> go to the ends, and <Kbd>Space</Kbd> or <Kbd>Enter</Kbd> switches the focused one.
       </>,
-      'Each toggle exposes its state as `aria-pressed`. An on toggle has a raised plate, an edge and a heavier label, so the state is not carried by colour.',
+      'Each toggle exposes its state as `aria-pressed`. An on toggle has a raised pill and an edge, so the state is not carried by colour. Its label keeps its weight.',
     ],
     notes: [
       'The items are fader-ui `Toggle`s, each with a `value`.',

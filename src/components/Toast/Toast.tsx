@@ -174,7 +174,7 @@ export interface ToastTitleProps extends Omit<ComponentProps<typeof BaseToast.Ti
 }
 
 /**
- * The toast in a few words, in the title weight at body size; say the status in it ("Export
+ * The toast in a few words, in the glass title weight (medium) at body size; say the status in it ("Export
  * failed"). It names the toast. Without children it shows the toast's `title`, and it renders
  * nothing when there is none. Renders an `<h2>`; change the level with `render`.
  */

@@ -91,7 +91,7 @@ function Profile() {
           <Avatar.Fallback aria-hidden="true">AL</Avatar.Fallback>
         </Avatar.Root>
         <div>
-          <p style={{ margin: 0, fontWeight: 'var(--fader-font-weight-title)' }}>Ada Lindqvist</p>
+          <p style={{ margin: 0, fontWeight: 'var(--fader-font-weight-title-glass)' }}>Ada Lindqvist</p>
           <p style={muted}>@ada · Stockholm</p>
         </div>
       </div>

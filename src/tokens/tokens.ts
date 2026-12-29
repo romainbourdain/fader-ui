@@ -105,11 +105,24 @@ export const base = {
   // of its length along the groove (a third on the small cap). Decision (operator, 2026-12-21, visual-language
   // *Shape*, PR #56): the key radius made the short cap read as a pill.
   'radius-fader-cap': '0.3125rem',
-  'radius-control': '0.5rem',
+  // The radius of a glass field (inputs, text areas, select and combobox triggers, OTP cells) and of an
+  // option row: about a third of a medium control's height (three tenths), so a field reads as a soft lozenge
+  // beside pill buttons (visual-language *Shape*, visual-refresh S7). Nothing else reads it. Not more: a small
+  // field is 2rem tall, and its corner must stay short of a pill's, an OTP cell's short of a circle's.
+  'radius-control': '0.75rem',
+  // Small shapes inside a surface that are not fields (a highlighted row's plate, the icon plate of an alert
+  // or a toast, a skeleton block, a scroll area, a focus rectangle), and a frame or a nested card at a card's
+  // inset: about a fifth of a medium control's height, the size the control radius had before it grew.
+  'radius-inner': '0.5rem',
   // The radius of a checkbox's box. Decision (operator, 2026-12-20, PR #25): the control radius would make the
   // 1.25rem box read as a circle, which is the radio's shape.
   'radius-check': '0.25rem',
+  // Module panels and the smaller glass surfaces (popovers, menus, list popups, hover cards, tooltips, toasts,
+  // alerts, table containers): a little over the body text size.
   'radius-panel': '1.25rem',
+  // Glass and flat cards, dialogs and drawers: nearly twice the body text size, whatever their size, so a
+  // card reads rounder than a slab (visual-language *Shape*).
+  'radius-card': '1.75rem',
   'radius-pill': '999rem',
   // The corners of a strip of label tape (embossed-label spec, *Proportions*): about a tenth of the tape's
   // height, smaller than the kbd radius, so the strip reads as cut tape and not as a key or a pill. In em,
@@ -125,6 +138,14 @@ export const base = {
   'depth-drag-travel': '0.33',
   'gutter': '0.75rem',
   'well-inset': '0.75rem',
+  // A surface's padding is a value of its own, never the panel radius less the control radius (styling
+  // standard, *Shared*). A glass card: about one and a half times the body text size (card spec, *Padding*).
+  // An alert, a toast and a table container keep three quarters of it, which leaves their icon plate or their
+  // row plate, at the inner radius, concentric with the panel radius.
+  'card-padding': '1.5rem',
+  'alert-padding': '0.75rem',
+  'toast-padding': '0.75rem',
+  'table-padding': '0.75rem',
   'scale-glass-press': '0.98',
   'scale-floating-enter': '0.97',
 
@@ -181,9 +202,12 @@ export const base = {
   'label-tape-padding-inline': '0.55em',
   'label-tape-gap': '0.35em',
   'letter-spacing-label-tape': '0.06em',
-  // Rack (rack spec, *Visual description* and *Narrow widths*): an ear is about 1.5x body text wide, a
-  // screw head about 0.6x across. Under the narrow width (about 20x body text, the rack's own width) the
-  // ears and their screws are left out. A module in a Rack.Row never gets narrower than about 12x body text.
+  // Rack (rack spec, *Visual description* and *Narrow widths*): the gutter between modules, rows and wrapped
+  // lines, which is also the tray's padding and the thickness of the rails, is about half the body text size,
+  // a role of its own beside the shared gutter. An ear is about 1.5x body text wide, a screw head about 0.6x
+  // across. Under the narrow width (about 20x body text, the rack's own width) the ears, their screws and the
+  // rails are left out. A module in a Rack.Row never gets narrower than about 12x body text.
+  'rack-gutter': '0.5rem',
   'rack-ear-inline-size': '1.5rem',
   'rack-screw-size': '0.625rem',
   'rack-narrow-inline-size': '20rem',
@@ -260,23 +284,46 @@ export const base = {
   'blur-glass-floating': '2rem',
   'blur-scrim': '0.25rem',
 
-  // Typography roles (visual-language *Typography*); body is the root size.
+  // Typography roles (visual-language *Typography*); body is the root size. Size and tone carry the
+  // hierarchy, not weight: semibold and heavier are kept for what is printed on hardware.
   'font-family-sans': 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif',
+  // The system monospaced stack, for the label role only (no font is bundled).
+  'font-family-mono': 'ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", "Menlo", "Consolas", "Liberation Mono", monospace',
+  // Display on a module panel: brand-sized words, heavy and rare.
   'font-size-display': '3rem',
+  // Display on the canvas or on glass, the page headings: a section heading (3 to 4x body) and a hero (up
+  // to about 6x), in a regular to medium weight with the display tracking and a line height close to 1.
+  'font-size-display-page': '3.5rem',
+  'font-size-display-hero': '5.5rem',
   'font-size-legend': '1.375rem',
   'font-size-title': '1.25rem',
   'font-size-body': '1rem',
   'font-size-caption': '0.8125rem',
+  // The label role: short machine-like annotations where fixed-width characters help (a counter, an index,
+  // a version, and on hardware a unit or a short footer note whose figures line up). Mono, uppercase, open
+  // tracking, at most about three words, at 4.5:1, and never under about 0.7x body. Never a heading, a title,
+  // an eyebrow, body text, a tag or a badge, the label of a button or a field, navigation or a key's legend.
+  'font-size-label': '0.75rem',
   'font-weight-display': '800',
+  // Page headings: medium where the system face has one, regular where it does not (it falls back to 400).
+  'font-weight-display-page': '500',
   'font-weight-legend': '700',
+  // A panel title, on a module.
   'font-weight-title': '600',
+  // A title on glass (a card, a dialog, a drawer, a popover, a toast, an alert, a table's caption): the same
+  // size as a panel title, in a medium weight.
+  'font-weight-title-glass': '500',
   'font-weight-body': '400',
   'font-weight-caption': '400',
   'font-weight-control': '500',
-  // The label of a selected control (an on toggle, an active segment or tab): heavier, as one of its cues.
+  'font-weight-label': '500',
+  // The selected legend printed on an instrument (the rotary selector's), its second cue after the pointer's
+  // angle. On glass, selection never changes a label's weight: Tabs and Toggle do not read this.
   'font-weight-control-selected': '650',
   'letter-spacing-large': '-0.02em',
   'letter-spacing-display': '-0.04em',
+  'letter-spacing-label': '0.08em',
+  'text-transform-label': 'uppercase',
 
   // Motion (visual-language *Motion*).
   'duration-press': '90ms',

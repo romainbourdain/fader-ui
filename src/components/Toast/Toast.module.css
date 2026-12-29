@@ -56,8 +56,8 @@
     --_y: var(--toast-swipe-movement-y);
     --_transform: translateX(var(--_x)) translateY(calc(var(--_y) + var(--_toward) * var(--_shift))) scale(calc(var(--_scale) * var(--_grow)));
 
-    /* The plate sits at the padding inset, concentric with the panel corner (as in Alert). */
-    --_pad: calc(var(--fader-radius-panel) - var(--fader-radius-control));
+    /* The toast's own padding; the plate sits at that inset with the inner radius (as in Alert). */
+    --_pad: var(--fader-toast-padding);
     --_leading: 1.5;
     --_plate-size: calc(var(--fader-font-size-body) * 2);
 
@@ -193,7 +193,7 @@
     inline-size: var(--_plate-size);
     block-size: var(--_plate-size);
     border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
-    border-radius: var(--fader-radius-control);
+    border-radius: var(--fader-radius-inner);
     background-color: var(--_plate);
     color: var(--_plate-text);
 
@@ -221,7 +221,7 @@
   .title {
     margin: 0;
     font-size: inherit;
-    font-weight: var(--fader-font-weight-title);
+    font-weight: var(--fader-font-weight-title-glass);
     line-height: inherit;
   }
 
