@@ -212,8 +212,8 @@ main:focus-visible {
 }
 .docs-prose h1:not(.docs-preview-stage *) {
   margin: 0;
-  font-size: var(--fader-font-size-display);
-  font-weight: var(--fader-font-weight-display);
+  font-size: var(--fader-font-size-display-page);
+  font-weight: var(--fader-font-weight-display-page);
   letter-spacing: var(--fader-letter-spacing-display);
   line-height: 1.1;
 }
@@ -238,13 +238,13 @@ main:focus-visible {
   padding-block-end: 0.5rem;
   border-block-end: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
   font-size: 1.625rem;
-  font-weight: var(--fader-font-weight-legend);
+  font-weight: var(--fader-font-weight-display-page);
   letter-spacing: var(--fader-letter-spacing-large);
 }
 .docs-prose h3:not(.docs-preview-stage *) {
   margin: 2rem 0 0.75rem;
   font-size: var(--fader-font-size-title);
-  font-weight: var(--fader-font-weight-title);
+  font-weight: var(--fader-font-weight-display-page);
 }
 .docs-heading a {
   color: inherit;
@@ -384,7 +384,7 @@ main:focus-visible {
 .docs-table-wrap thead th {
   font-size: var(--fader-font-size-caption);
   color: var(--fader-color-text-muted);
-  font-weight: var(--fader-font-weight-title);
+  font-weight: var(--fader-font-weight-control);
 }
 .docs-table-wrap tbody tr:last-child > * {
   border-block-end: 0;
@@ -419,7 +419,7 @@ main:focus-visible {
   border-radius: var(--fader-radius-panel);
   background: var(--fader-color-glass-surface);
   text-decoration: none;
-  font-weight: var(--fader-font-weight-title);
+  font-weight: var(--fader-font-weight-title-glass);
 }
 .docs-pager a[data-next] {
   text-align: end;

@@ -144,11 +144,6 @@
 }
 
 @layer fader.states {
-  /* Active: a heavier label, on the plate drawn by the indicator. */
-  .tab[data-active] {
-    font-weight: var(--fader-font-weight-control-selected);
-  }
-
   /* Hover lifts an inactive tab one step, to the floating tint, as it does an off toggle in a group. */
   @media (hover: hover) {
     .tab:hover:not([data-active], [data-disabled]) {

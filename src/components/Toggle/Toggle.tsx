@@ -13,11 +13,8 @@ export interface ToggleProps extends Omit<ComponentProps<typeof BaseToggle>, 'cl
 
 /**
  * A glass button that stays on or off, such as a formatting or filter switch in a toolbar.
- * Off, it is an inset glass pill; on, it becomes a raised plate with a visible edge and a heavier label.
- * The state is exposed as `aria-pressed`. For a hardware key, use `Keycap`.
- *
- * Known limit: the heavier label is a little wider, so with a font that has the heavier weight,
- * turning the toggle on widens it and nudges what follows it in a row.
+ * Off, it is an inset glass pill; on, it becomes a raised plate with a visible edge. Its label keeps its
+ * weight, so the toggle keeps its width. The state is exposed as `aria-pressed`. For a hardware key, use `Keycap`.
  */
 export function Toggle({ size = 'md', className, ...props }: ToggleProps) {
   return <BaseToggle {...props} data-size={size} className={className ? `${styles.root} ${className}` : styles.root} />;

@@ -284,23 +284,46 @@ export const base = {
   'blur-glass-floating': '2rem',
   'blur-scrim': '0.25rem',
 
-  // Typography roles (visual-language *Typography*); body is the root size.
+  // Typography roles (visual-language *Typography*); body is the root size. Size and tone carry the
+  // hierarchy, not weight: semibold and heavier are kept for what is printed on hardware.
   'font-family-sans': 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif',
+  // The system monospaced stack, for the label role only (no font is bundled).
+  'font-family-mono': 'ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", "Menlo", "Consolas", "Liberation Mono", monospace',
+  // Display on a module panel: brand-sized words, heavy and rare.
   'font-size-display': '3rem',
+  // Display on the canvas or on glass, the page headings: a section heading (3 to 4x body) and a hero (up
+  // to about 6x), in a regular to medium weight with the display tracking and a line height close to 1.
+  'font-size-display-page': '3.5rem',
+  'font-size-display-hero': '5.5rem',
   'font-size-legend': '1.375rem',
   'font-size-title': '1.25rem',
   'font-size-body': '1rem',
   'font-size-caption': '0.8125rem',
+  // The label role: short machine-like annotations where fixed-width characters help (a counter, an index,
+  // a version, and on hardware a unit or a short footer note whose figures line up). Mono, uppercase, open
+  // tracking, at most about three words, at 4.5:1, and never under about 0.7x body. Never a heading, a title,
+  // an eyebrow, body text, a tag or a badge, the label of a button or a field, navigation or a key's legend.
+  'font-size-label': '0.75rem',
   'font-weight-display': '800',
+  // Page headings: medium where the system face has one, regular where it does not (it falls back to 400).
+  'font-weight-display-page': '500',
   'font-weight-legend': '700',
+  // A panel title, on a module.
   'font-weight-title': '600',
+  // A title on glass (a card, a dialog, a drawer, a popover, a toast, an alert, a table's caption): the same
+  // size as a panel title, in a medium weight.
+  'font-weight-title-glass': '500',
   'font-weight-body': '400',
   'font-weight-caption': '400',
   'font-weight-control': '500',
-  // The label of a selected control (an on toggle, an active segment or tab): heavier, as one of its cues.
+  'font-weight-label': '500',
+  // The selected legend printed on an instrument (the rotary selector's), its second cue after the pointer's
+  // angle. On glass, selection never changes a label's weight: Tabs and Toggle do not read this.
   'font-weight-control-selected': '650',
   'letter-spacing-large': '-0.02em',
   'letter-spacing-display': '-0.04em',
+  'letter-spacing-label': '0.08em',
+  'text-transform-label': 'uppercase',
 
   // Motion (visual-language *Motion*).
   'duration-press': '90ms',

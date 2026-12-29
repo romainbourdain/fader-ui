@@ -54,7 +54,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The first tab active: the raised plate and its underline under its label, which is heavier. */
+/** The first tab active: the raised plate and its underline under its label, which keeps its weight. */
 export const Default: Story = {};
 
 /** A tab further along active: the plate sits under it. */

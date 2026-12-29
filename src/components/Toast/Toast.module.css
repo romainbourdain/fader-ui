@@ -221,7 +221,7 @@
   .title {
     margin: 0;
     font-size: inherit;
-    font-weight: var(--fader-font-weight-title);
+    font-weight: var(--fader-font-weight-title-glass);
     line-height: inherit;
   }
 

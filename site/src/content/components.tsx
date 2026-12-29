@@ -1788,12 +1788,11 @@ export const components: ComponentDoc[] = [
         activates it.
       </>,
       'Name the list with `aria-label` or `aria-labelledby` when the page has more than one.',
-      'The active tab has a raised plate, an underline and a heavier label, so it is not carried by colour. Under reduced motion the plate jumps instead of sliding.',
+      'The active tab has a raised plate and an underline, so it is not carried by colour; its label keeps its weight. Under reduced motion the plate jumps instead of sliding.',
       'A panel can take focus, and shows the focus ring then.',
     ],
     notes: [
       'The list draws the plate and underline itself: there is no indicator part to add.',
-      'The heavier label is a little wider, so activating a tab can nudge the tabs after it.',
       'In a right-to-left page, the arrow keys follow `DirectionProvider`, not a bare `dir` attribute; `DirectionProvider` sets both.',
       'There are no sizes, panel animation or scrolling for a list that overflows.',
     ],
@@ -1895,9 +1894,9 @@ export const components: ComponentDoc[] = [
       <>
         It is a toggle button: <Kbd>Space</Kbd> and <Kbd>Enter</Kbd> switch it, and the state is exposed as <code>aria-pressed</code>.
       </>,
-      'Off is an inset pill; on is a raised plate with a visible edge and a heavier label, so the state is not carried by colour.',
+      'Off is an inset pill; on is a raised plate with a visible edge, so the state is not carried by colour. The label keeps its weight.',
     ],
-    notes: ['The heavier label is a little wider, so turning the toggle on can nudge what follows it in a row.', 'For a hardware key with a light, use `Keycap`.'],
+    notes: ['A toggle keeps its width when it turns on: the label does not change weight.', 'For a hardware key with a light, use `Keycap`.'],
   },
   {
     slug: 'toggle-group',
@@ -1919,7 +1918,7 @@ export const components: ComponentDoc[] = [
       <>
         <Kbd>Tab</Kbd> enters the group, the arrow keys move between the toggles, <Kbd>Home</Kbd> and <Kbd>End</Kbd> go to the ends, and <Kbd>Space</Kbd> or <Kbd>Enter</Kbd> switches the focused one.
       </>,
-      'Each toggle exposes its state as `aria-pressed`. An on toggle has a raised pill, an edge and a heavier label, so the state is not carried by colour.',
+      'Each toggle exposes its state as `aria-pressed`. An on toggle has a raised pill and an edge, so the state is not carried by colour. Its label keeps its weight.',
     ],
     notes: [
       'The items are fader-ui `Toggle`s, each with a `value`.',

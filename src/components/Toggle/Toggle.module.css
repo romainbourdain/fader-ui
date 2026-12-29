@@ -13,7 +13,6 @@
     --_bg-hover-opaque: var(--fader-color-glass-floating-opaque);
     --_bg-pressed-opaque: var(--fader-color-glass-inset-opaque);
     --_edge: transparent;
-    --_weight: var(--fader-font-weight-control);
     --_height: var(--fader-control-block-size-md);
     --_pad: var(--fader-space-4);
 
@@ -31,7 +30,7 @@
     color: var(--fader-color-text);
     font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-body);
-    font-weight: var(--_weight);
+    font-weight: var(--fader-font-weight-control);
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
@@ -67,7 +66,7 @@
     box-shadow: var(--fader-shadow-focus-edge);
   }
 
-  /* On: a raised plate, a 3:1 edge and a heavier label, so the state never rests on the tint alone. */
+  /* On: a raised plate and a 3:1 edge, so the state never rests on the tint alone. The label keeps its weight. */
   .root[data-pressed] {
     --_bg: var(--fader-color-glass-raised);
     --_bg-hover: var(--fader-color-glass-raised-hover);
@@ -76,7 +75,6 @@
     --_bg-hover-opaque: var(--fader-color-glass-raised-hover-opaque);
     --_bg-pressed-opaque: var(--fader-color-glass-floating-opaque);
     --_edge: var(--fader-color-glass-field-edge);
-    --_weight: var(--fader-font-weight-control-selected);
   }
 
   @media (hover: hover) {

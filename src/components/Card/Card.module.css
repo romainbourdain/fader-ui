@@ -18,8 +18,9 @@
     --_text-muted: var(--fader-color-text-muted);
     --fader-color-text-muted-current: var(--_text-muted);
 
-    /* The title's line height; the aside is centred on its first line. */
+    /* The title's line height; the aside is centred on its first line. On glass a title is medium weight. */
     --_title-leading: 1.3;
+    --_title-weight: var(--fader-font-weight-title-glass);
 
     /*
      * Where an interactive card's focus ring box sits, from the card's padding edge (inside the
@@ -79,6 +80,9 @@
       --_text-muted: var(--fader-color-neutral-text-muted);
       --_pad: var(--fader-well-inset);
       --_radius: var(--fader-radius-panel);
+
+      /* A panel title, printed on hardware: semibold. */
+      --_title-weight: var(--fader-font-weight-title);
 
       border-color: transparent;
       border-block-start-color: var(--_rim);
@@ -165,7 +169,7 @@
     grid-column: 1;
     margin: 0;
     font-size: var(--fader-font-size-title);
-    font-weight: var(--fader-font-weight-title);
+    font-weight: var(--_title-weight);
     line-height: var(--_title-leading);
     overflow-wrap: break-word;
   }

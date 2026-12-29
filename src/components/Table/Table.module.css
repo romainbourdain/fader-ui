@@ -67,12 +67,12 @@
     text-align: start;
   }
 
-  /* The table's name, above it at the start, in the title role. */
+  /* The table's name, above it at the start: a title on glass. */
   .caption {
     caption-side: top;
     padding: 0 0 var(--fader-space-3);
     font-size: var(--fader-font-size-title);
-    font-weight: var(--fader-font-weight-title);
+    font-weight: var(--fader-font-weight-title-glass);
     line-height: 1.3;
     text-align: start;
   }

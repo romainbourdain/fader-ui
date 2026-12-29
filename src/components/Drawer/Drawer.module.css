@@ -157,7 +157,7 @@
   .title {
     margin: 0;
     font-size: var(--fader-font-size-title);
-    font-weight: var(--fader-font-weight-title);
+    font-weight: var(--fader-font-weight-title-glass);
     line-height: 1.3;
   }
 
