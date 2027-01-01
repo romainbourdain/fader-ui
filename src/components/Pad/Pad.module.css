@@ -113,7 +113,7 @@
       inset: var(--_wall) 0 0;
       z-index: var(--fader-z-control-wall);
       border-radius: inherit;
-      background-color: var(--fader-color-ink-wall);
+      background-color: var(--fader-color-pad-wall);
       box-shadow: var(--fader-shadow-raised-high);
       transform: translateY(calc(-1 * var(--_press)));
       transition:

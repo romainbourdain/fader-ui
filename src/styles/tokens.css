@@ -206,6 +206,7 @@
     --fader-pad-face-min-size: 1.5rem;
     --fader-pad-legend-font-size: 0.8125em;
     --fader-color-pad-falloff: rgb(0 0 0 / 10%);
+    --fader-color-pad-wall: #0e0e0d;
     --fader-level-meter-segment-thickness: 0.375rem;
     --fader-level-meter-segment-length: 1.125rem;
     --fader-level-meter-gap: 0.1875rem;
@@ -467,9 +468,9 @@
     --fader-color-cream-rim: rgb(255 255 255 / 55%);
     --fader-color-cream-text: #1a1919;
     --fader-color-cream-text-muted: #575655;
-    --fader-color-ink-face: #272626;
-    --fader-color-ink-face-top: #333231;
-    --fader-color-ink-wall: #0e0e0d;
+    --fader-color-ink-face: #353433;
+    --fader-color-ink-face-top: #403f3e;
+    --fader-color-ink-wall: #282827;
     --fader-color-ink-rim: rgb(255 255 255 / 16%);
     --fader-color-ink-text: #fdfbf6;
     --fader-color-ink-text-muted: #c2bfb8;
@@ -658,9 +659,9 @@
       --fader-color-cream-rim: rgb(255 255 255 / 55%);
       --fader-color-cream-text: #1a1919;
       --fader-color-cream-text-muted: #575655;
-      --fader-color-ink-face: #272626;
-      --fader-color-ink-face-top: #333231;
-      --fader-color-ink-wall: #0e0e0d;
+      --fader-color-ink-face: #353433;
+      --fader-color-ink-face-top: #403f3e;
+      --fader-color-ink-wall: #282827;
       --fader-color-ink-rim: rgb(255 255 255 / 16%);
       --fader-color-ink-text: #fdfbf6;
       --fader-color-ink-text-muted: #c2bfb8;

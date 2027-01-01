@@ -33,7 +33,9 @@ const meta = {
 } satisfies Meta<typeof Card.Root>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+// The props are a union on `variant` (a flat card takes an accent only), which `StoryObj<typeof meta>` reads
+// as a required `args`; every story here renders its own cards, so the story type is taken from the component.
+type Story = StoryObj<typeof Card.Root>;
 
 /** Glass, the default: a title, a description, the content and a footer with actions. */
 export const Default: Story = {

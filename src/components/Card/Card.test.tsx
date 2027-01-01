@@ -100,6 +100,7 @@ describe('Card', () => {
           <Card.Description>What changed this week.</Card.Description>
         </Card.Root>
         <Card.Root variant="flat" tone="lilac" data-testid="lilac" />
+        {/* @ts-expect-error a neutral is not a flat colour: the types refuse it, and untyped code falls back to orange */}
         <Card.Root variant="flat" tone="cream" data-testid="neutral" />
         <Card.Root tone="lilac" data-testid="glass" />
       </>,

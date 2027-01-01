@@ -193,7 +193,7 @@ export const components: ComponentDoc[] = [
         id: 'card/module-tones',
         title: 'Module tones',
         description:
-          'A neutral (`cream`, `ink`) or an accent (`teal`, `coral`, `orange`, `lilac`); every tone is the same in both themes. Without `tone`, a module is cream, the default neutral, in both themes; pick `ink` for a dark module. This sheet puts the accents side by side only to compare them: a view keeps to two accents at most.',
+          'A neutral (`cream`, `ink`) or an accent (`teal`, `coral`, `orange`, `lilac`); every tone keeps its identity in both themes (ink is a step lighter in the dark theme, so that it stands off the canvas). Without `tone`, a module is cream, the default neutral, in both themes; pick `ink` for a dark module. This sheet puts the accents side by side only to compare them: a view keeps to two accents at most.',
       },
       { id: 'card/module-in-glass', title: 'Module in glass', description: 'The way to show instruments in an app. The reverse, glass inside a module, is not supported.' },
       {
@@ -228,6 +228,7 @@ export const components: ComponentDoc[] = [
       'An interactive card’s text cannot be selected with the pointer. When people copy from it, use a plain link in the footer instead.',
       'Modules are never interactive: inside one, `Card.Link` is a plain link.',
       'A module’s face has a fine fixed grain and a lower lip in its wall shade. Its body holds instruments, legends and short captions; paragraphs go on glass or on a flat card.',
+      'The grain is an inline `data:` image in the stylesheet. Under a Content Security Policy whose `img-src` does not allow `data:`, it is not drawn and the face is plain; nothing else changes.',
       'A flat card is never nested: it sits on the canvas, beside glass cards, and holds no card, button, field or instrument. Its `tone` is an accent; a neutral one falls back to orange.',
       'Keep accent modules to about one in three, and avoid placing two side by side.',
       'Use `focusRing="inset"` for interactive cards packed closer than the ring’s width.',
@@ -889,7 +890,9 @@ export const components: ComponentDoc[] = [
     usage: 'keycap/usage',
     examples: [
       { id: 'keycap/default', title: 'Default', description: 'Without a tone, the key is cream, the default neutral, in both themes.' },
-      { id: 'keycap/with-icon', title: 'With an icon', description: 'The glyph sits at the top left of the face and the key sizes it: give the icon a `viewBox` and no size of its own.' },
+      { id: 'keycap/with-icon', title: 'With an icon', description:
+          'The glyph sits at the top left of the face and the key sizes it: pass the `svg` itself, with a `viewBox` and no size of its own. Only an `svg` that is the direct child is sized; a glyph inside a wrapper element keeps its own size.',
+      },
       { id: 'keycap/sizes', title: 'Sizes', description: '`md` is the default; `lg` is for a bank of a few keys that lead a panel. The keys of one bed are all of one size.' },
       {
         id: 'keycap/key-bed',
@@ -900,7 +903,8 @@ export const components: ComponentDoc[] = [
       {
         id: 'keycap/key-bed-columns',
         title: 'Key bed in columns',
-        description: '`columns` makes a grid of equal cells, each key as wide as its cell. Without it the keys stand in one row and wrap when they do not fit.',
+        description:
+          '`columns` makes a grid of equal cells, each key as wide as its cell, in a bed as wide as that many square keys. In a container too narrow for them the grid takes as many columns as fit and the keys widen to fill their cells. A cell does not grow with its label: a long label wraps on the face and a word wider than the face breaks, so keep the labels short. Without `columns` the keys stand in one row and wrap when they do not fit.',
       },
       { id: 'keycap/on-module', title: 'On a module', description: 'A single key, or keys spaced apart, stand on a module panel without a bed.' },
       { id: 'keycap/controlled', title: 'Controlled', description: 'Use `pressed` with `onPressedChange`, or `defaultPressed`.' },
@@ -919,6 +923,7 @@ export const components: ComponentDoc[] = [
     notes: [
       '`tone` is one of two neutrals (`cream`, `ink`) or four accents (`teal`, `coral`, `orange`, `lilac`).',
       'A key has no recess of its own: place it in a `KeyBed` or on a module, never bare on glass or on the page.',
+      'The grain on a key’s face is an inline `data:` image in the stylesheet. Under a Content Security Policy whose `img-src` does not allow `data:`, it is not drawn and the face is plain; nothing else changes.',
       '`KeyBed` holds keycaps only and adds no keyboard model or single selection; for one choice among several, use `ToggleGroup`.',
       'For a flat glass on/off button in a toolbar, use `Toggle`; for a square backlit pad that you strike, `Pad`.',
     ],
@@ -1533,7 +1538,7 @@ export const components: ComponentDoc[] = [
         id: 'rack/module-tones',
         title: 'Module tones',
         description:
-          'Modules keep their own tone in a rack, the same in both themes; the chassis follows the theme. This sheet puts the accents side by side only to compare them: a real rack keeps them to about one module in three. The row wraps where a module would get narrower than about 12× the body text.',
+          'Modules keep their own tone in a rack, in both themes; the chassis follows the theme. This sheet puts the accents side by side only to compare them: a real rack keeps them to about one module in three. The row wraps where a module would get narrower than about 12× the body text.',
       },
       { id: 'rack/without-ears', title: 'Without ears', description: '`ears={false}` leaves the tray alone, with its rim and no rails round it: for a showcase device, a rack in a narrow column, or several racks stacked.' },
       {

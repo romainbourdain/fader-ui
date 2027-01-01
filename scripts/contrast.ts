@@ -101,6 +101,9 @@ export interface Pair {
   max?: number;
 }
 
+/** The least a material's wall may differ from its face and from the ground it stands on (see *Lip* below). */
+const LIP_MIN = 1.15;
+
 const materials = ['cream', 'ink', 'orange', 'lilac', 'teal', 'coral'] as const;
 /**
  * Every material face a part can sit on or print on: the six families and the default neutral, which is
@@ -150,6 +153,14 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     for (const role of ['text', 'text-muted']) {
       add('Text on materials', `${m} ${role} on face and face-top, at the grain's extremes`, [`color-${m}-${role}`], [grained(`color-${m}-face`), grained(`color-${m}-face-top`)], 4.5);
     }
+  }
+  // A module's lip and a key's wall are the material's wall colour, seen under its face and against what
+  // the part stands on: the page canvas or a rack's chassis. The lip is an ornament, not a control's
+  // boundary, so it owes no 3:1; the floor only keeps it from vanishing into either neighbour. It is set
+  // above the step between the dark canvas and a glass card on it (1.10), the faintest the chrome relies on.
+  for (const m of faced) {
+    add('Lip', `${m} wall against its face`, [`color-${m}-wall`], [`color-${m}-face`], LIP_MIN);
+    add('Lip', `${m} wall against the canvas and the chassis`, [`color-${m}-wall`], ['color-canvas', 'color-chassis'], LIP_MIN);
   }
   // A key's legend where its face is dished (keycap spec, *Anatomy*): the hollow's shade lies over the face
   // and the grain over both. Measured under the shade at full strength, at both ends of the face, plain and

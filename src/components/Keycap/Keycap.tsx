@@ -17,12 +17,13 @@ export interface KeycapProps extends Omit<ComponentProps<typeof Toggle>, 'classN
   /**
    * The side of the key's footprint, wall included: `md` is about 7 times the body text size, `lg` about 9
    * times, for a key that fills its module. The radius, the wall's share of the height and the light's
-   * proportions are the same at both sizes; a long label widens the key.
+   * proportions are the same at both sizes; a long label widens the key, except in a `KeyBed` with `columns`.
    */
   size?: KeycapSize;
   /**
    * Decorative glyph at the top left of the face, drawn at a quarter of a medium key's width and a third of a
-   * large one's. Pass an inline SVG that uses `currentColor`. Hidden from assistive technology.
+   * large one's. Pass an inline SVG that uses `currentColor`, as the node itself: the key sizes an `svg` that
+   * is its direct child, and a glyph inside a wrapper keeps its own size. Hidden from assistive technology.
    */
   icon?: ReactNode;
   /** Extra class names, appended after the component's own class. A string only (Base UI's state function is not supported). */
@@ -58,8 +59,11 @@ export interface KeyBedProps extends Omit<ComponentProps<'div'>, 'className'> {
   /** The keys: `Keycap`s only, all of one size, in source order. */
   children?: ReactNode;
   /**
-   * A whole number of columns: the keys then stand in a grid of equal cells, each key as wide as its cell.
-   * Without it they stand in one row, and wrap onto a new line of the same bed when they do not fit the width.
+   * A whole number of columns: the keys then stand in a grid of equal cells, each key as wide as its cell,
+   * and the bed is as wide as that many square keys. Where the container is too narrow for them, the grid
+   * takes as many columns as fit and the keys widen to fill their cells. A cell does not grow with its label:
+   * a long label wraps on the face and a word wider than the face breaks, so keep the labels short.
+   * Without it the keys stand in one row, and wrap onto a new line of the same bed when they do not fit the width.
    */
   columns?: number;
   /**

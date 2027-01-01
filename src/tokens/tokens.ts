@@ -34,7 +34,11 @@ const palette = {
   // Ink: a charcoal with at most a trace of warmth, close to black (visual-refresh S1: not a brown-grey).
   ink400: '#575655',
   ink450: '#4b4a49',
+  // The ink material in the dark theme, lifted off the near-black canvas: face-top, face and wall.
+  ink480: '#403f3e',
+  ink490: '#353433',
   ink500: '#333231',
+  ink590: '#282827',
   ink600: '#272626',
   ink700: '#232322',
   ink800: '#1a1919',
@@ -568,6 +572,9 @@ export const base = {
   // The lit face is a little dimmer towards its corners (pad spec, *States*): this shade lies over the
   // light there. One value for every light and both themes; scripts/contrast.ts measures the corner.
   'color-pad-falloff': 'rgb(0 0 0 / 10%)',
+  // A pad's wall: darker than its smoked face in both themes. It was the ink wall until that one became
+  // lighter than a pad's face in the dark theme (see the ink material below); the value has not changed.
+  'color-pad-wall': palette.ink925,
   // Level meter (level-meter spec, *Visual description*). Bar: a segment is about three times as long
   // across the meter as it is thick; segments are separated by about half their thickness, and by about
   // one and a half thicknesses where the zone changes. The window's margin is one gap and the bezel
@@ -698,8 +705,11 @@ function material<N extends string>(name: N, values: Material): Record<`color-${
 }
 
 // Materials are objects: they keep their identity in both themes (visual-language *Colour roles*),
-// slightly toned down in the dark theme to avoid glare. Ink is the same in both: a true charcoal, close to
-// black and nearly neutral, which separates from the dark canvas by its lit top end and its rim.
+// slightly toned down in the dark theme to avoid glare. Ink is a true charcoal, close to black and nearly
+// neutral. In the dark theme it is a step lighter, and its wall sits between its face and the canvas: darker
+// than the face and still lighter than the near-black canvas and the chassis, so that
+// the lower lip of an ink module and the wall of an ink key show there (with the light theme's wall, darker
+// than the dark canvas, the slab ended at its face). scripts/contrast.ts guards that step for every material.
 const ink: Material = {
   face: palette.ink600,
   'face-top': palette.ink500,
@@ -708,7 +718,13 @@ const ink: Material = {
   text: palette.cream50,
   'text-muted': '#c2bfb8',
 };
-const inkDark: Material = { ...ink, rim: 'rgb(255 255 255 / 16%)' };
+const inkDark: Material = {
+  ...ink,
+  face: palette.ink490,
+  'face-top': palette.ink480,
+  wall: palette.ink590,
+  rim: 'rgb(255 255 255 / 16%)',
+};
 
 const cream: Material = {
   face: palette.cream100,

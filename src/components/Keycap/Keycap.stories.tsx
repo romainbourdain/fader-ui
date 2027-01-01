@@ -202,15 +202,51 @@ export const BedOnGlass: Story = {
   ),
 };
 
-/** `columns`: a grid of equal cells, each key as wide as its cell, a long label included. */
+/**
+ * `columns`: a grid of equal cells, each key as wide as its cell. A cell does not grow with its label: a
+ * long label wraps on the face, and a word wider than the face breaks, so labels are kept short.
+ */
 export const BedColumns: Story = {
   render: () => (
     <KeyBed columns={2} role="group" aria-label="Modes">
       <Keycap>Mono</Keycap>
       <Keycap defaultPressed>Stereo</Keycap>
-      <Keycap>Surround sound</Keycap>
+      <Keycap>Side chain</Keycap>
+      <Keycap>Multichannel</Keycap>
+      <Keycap>Solo</Keycap>
       <Keycap disabled>Off</Keycap>
     </KeyBed>
+  ),
+};
+
+/**
+ * `columns` in a container too narrow for them (here 18rem for three columns): the grid takes as many
+ * columns as fit, the keys fill their cells and none sticks out of the bed.
+ */
+export const BedColumnsNarrow: Story = {
+  render: () => (
+    <div style={{ inlineSize: '18rem' }}>
+      <KeyBed columns={3} role="group" aria-label="Sources">
+        <Keycap tone="teal" icon={<Spark />} defaultPressed>
+          Synth
+        </Keycap>
+        <Keycap tone="coral" icon={<Wave />}>
+          Bass
+        </Keycap>
+        <Keycap tone="orange" icon={<Dot />}>
+          Record
+        </Keycap>
+        <Keycap tone="cream" icon={<Wave />}>
+          Drums
+        </Keycap>
+        <Keycap tone="lilac" icon={<Dot />}>
+          Voice
+        </Keycap>
+        <Keycap tone="ink" icon={<Dot />}>
+          Lights
+        </Keycap>
+      </KeyBed>
+    </div>
   ),
 };
 

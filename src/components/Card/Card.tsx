@@ -6,9 +6,9 @@ import styles from './Card.module.css';
 export type CardVariant = 'glass' | 'module' | 'flat';
 export type CardTone = 'cream' | 'ink' | 'teal' | 'coral' | 'orange' | 'lilac';
 /** The hues of a flat colour card: the four accents. */
-export type CardFlatTone = Exclude<CardTone, 'cream' | 'ink'>;
+export type CardFlatTone = 'teal' | 'coral' | 'orange' | 'lilac';
 
-const FLAT_TONES: readonly string[] = ['teal', 'coral', 'orange', 'lilac'] satisfies readonly CardFlatTone[];
+const FLAT_TONES: readonly string[] = ['teal', 'coral', 'orange', 'lilac'] satisfies readonly (CardFlatTone & CardTone)[];
 
 interface CardContextValue {
   variant: CardVariant;
@@ -50,22 +50,35 @@ function nameableFromProps(render: unknown, role: string | undefined): boolean {
 
 type RenderProp = useRender.RenderProp;
 
-export interface CardRootProps extends Omit<ComponentProps<'div'>, 'className'> {
+/** A glass card or a module: a module takes any of the six tones. */
+interface CardRootSurfaceProps {
   /**
    * `glass` (default): the everyday frosted surface. `module`: an opaque hardware panel that hosts
    * instruments. `flat`: one flat colour with near-black text, for a short text that deserves a colour;
    * it holds text and links only, and is never nested.
    */
-  variant?: CardVariant;
+  variant?: 'glass' | 'module';
   /**
    * Ignored on glass, which has no tones. On a module, its material: a neutral (`cream`, `ink`) or an
    * accent (`teal`, `coral`, `orange`, `lilac`); without it, a module is cream, the default neutral. On a
-   * flat card, its hue: one of the four accents, orange without it (a neutral is not a flat colour and
-   * falls back to orange). Every tone is the same in both themes. Keep accents to about one module in
+   * flat card, its hue: one of the four accents only, orange without it (the types refuse a neutral; from
+   * untyped code it falls back to orange). Every tone keeps its identity in both themes; ink is a step
+   * lighter in the dark theme, so that it stands off the canvas. Keep accents to about one module in
    * three, never put two modules or two flat cards of the same accent next to each other, and show at
    * most two accents in a view: a flat card counts as one.
    */
   tone?: CardTone;
+}
+
+/** A flat colour card: its hue is one of the four accents. */
+interface CardRootFlatProps {
+  /** `flat`: one flat colour with near-black text, for a short text that deserves a colour. */
+  variant: 'flat';
+  /** The card's hue: one of the four accents, orange without it. A neutral is not a flat colour. */
+  tone?: CardFlatTone;
+}
+
+interface CardRootOwnProps extends Omit<ComponentProps<'div'>, 'className'> {
   /**
    * The element to render instead of a `div`, such as `<section />` for a major part of a page or
    * `<article />` for a self-contained item in a feed. The card is then named by its Title.
@@ -80,6 +93,12 @@ export interface CardRootProps extends Omit<ComponentProps<'div'>, 'className'> 
   /** Extra class names, appended after the component's own class. */
   className?: string;
 }
+
+/**
+ * The props of `Card.Root`. They are a union on `variant`, so that a flat card's `tone` is checked as one
+ * of the four accents where it is written.
+ */
+export type CardRootProps = (CardRootSurfaceProps | CardRootFlatProps) & CardRootOwnProps;
 
 /**
  * A card groups related content on one surface: a title, the content and an optional footer. It is

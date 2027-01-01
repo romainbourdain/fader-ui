@@ -26,6 +26,12 @@ export interface PropsGroup {
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 
+/** The members of a union of string literals and plain names; any other type is one member, whole. */
+function membersOf(type: string): string[] {
+  const members = type.split(/\s*\|\s*/);
+  return members.every((member) => /^('[^'|]*'|[\w.]+)$/.test(member)) ? members : [type];
+}
+
 /** A part whose props type is an alias of another component's props interface (`AlertDialogPopupProps = DialogPopupProps`). */
 interface AliasedPart {
   label: string;
@@ -176,11 +182,12 @@ function parseComponent(folder: string, file: string): Parsed {
         for (const [name, prop] of props) {
           const requiredEverywhere = all.every((b) => b.props.get(name)?.required && b.props.get(name)?.type !== 'never');
           // The branches' types, joined: `variant: 'bar'` and `variant: 'grille'` read `'bar' | 'grille'`.
+          // A member named by several branches is listed once: `'a' | 'b'` and `'b' | 'c'` read `'a' | 'b' | 'c'`.
           const types = [
             ...new Set(
               all.flatMap((b) => {
                 const type = b.props.get(name)?.type.replace(/\s*\|\s*undefined$/, '');
-                return type && type !== 'never' ? [aliases.get(type) ?? type] : [];
+                return type && type !== 'never' ? membersOf(aliases.get(type) ?? type) : [];
               }),
             ),
           ];

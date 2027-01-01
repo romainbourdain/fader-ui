@@ -210,6 +210,7 @@
    */
   .bed {
     --_gap: var(--fader-key-bed-gap);
+    --_key: var(--fader-key-size-md);
 
     display: inline-flex;
     flex-wrap: wrap;
@@ -227,12 +228,36 @@
     /* Large keys: the gap keeps its share of a key's side. */
     &:has(> .root[data-size='lg']) {
       --_gap: var(--fader-key-bed-gap-lg);
+      --_key: var(--fader-key-size-lg);
     }
 
-    /* A grid of equal cells: every key is as wide as its cell. */
+    /*
+     * A grid of equal cells, every key as wide as its cell. The bed is as wide as that many square keys
+     * (gaps, padding and border included) and never wider than its container; a cell is about as wide as a
+     * key at least, so where that many do not fit the grid takes fewer columns and nothing sticks out.
+     * "About": a cell may be two hairlines narrower than a key. The browser draws the border in whole
+     * device pixels, so the bed's content can be a fraction of a pixel short of its columns (at a root font
+     * size under 16px, for one); without that slack the grid would then lose a column.
+     */
     &[data-columns] {
       display: inline-grid;
-      grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(calc(var(--_key) - 2 * var(--fader-border-width-hairline)), 1fr)
+      );
+      inline-size: calc(
+        var(--_columns) * (var(--_key) + var(--_gap)) + var(--_gap) + 2 * var(--fader-border-width-hairline)
+      );
+
+      /* A key is as wide as its cell and the cell does not grow with it: a long label wraps on the face, and a long word breaks. */
+      & > .root {
+        min-inline-size: 0;
+      }
+
+      & .label {
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+      }
     }
   }
 }
@@ -260,9 +285,8 @@
     }
   }
 
-  /* Travel is rounded to whole hairlines, so the legend and the grain stay sharp on a key that is held down. */
   .root:active:not([data-disabled]) {
-    --_press: round(var(--_depth) * var(--fader-depth-press-travel), var(--fader-border-width-hairline));
+    --_press: calc(var(--_depth) * var(--fader-depth-press-travel));
 
     &::before {
       box-shadow: var(--fader-shadow-raised-high-pressed);
@@ -270,7 +294,7 @@
   }
 
   .root[data-pressed] {
-    --_press: round(var(--_depth) * var(--fader-depth-latch-travel), var(--fader-border-width-hairline));
+    --_press: calc(var(--_depth) * var(--fader-depth-latch-travel));
 
     &::before {
       box-shadow: var(--fader-shadow-raised-high-latched);
@@ -280,6 +304,20 @@
       background-color: var(--fader-color-light-on);
       box-shadow: var(--fader-shadow-glow);
       transition-duration: var(--fader-duration-light-on);
+    }
+  }
+
+  /*
+   * Where round() exists, travel is a whole number of hairlines, so the legend and the grain stay sharp on
+   * a key that is held down. Elsewhere the key still travels, by the plain product above.
+   */
+  @supports (inline-size: round(1rem, 1rem)) {
+    .root:active:not([data-disabled]) {
+      --_press: round(var(--_depth) * var(--fader-depth-press-travel), var(--fader-border-width-hairline));
+    }
+
+    .root[data-pressed] {
+      --_press: round(var(--_depth) * var(--fader-depth-latch-travel), var(--fader-border-width-hairline));
     }
   }
 
@@ -299,7 +337,9 @@
   /*
    * Forced colours: the grain, the dish and the sheen go with the gradients. The face is a button face with
    * a button-text border, the wall a solid band below it, so the pressed and latched positions remain; a
-   * lit light takes the highlight colour. The bed is outlined in the system text colour, with no shading.
+   * lit light takes the highlight colour. The bed is outlined in the system text colour, with no shading:
+   * its colours are system colours, which forcing keeps, so it does not opt out of it (its keys would
+   * inherit that, and their legends would keep the material's ink on the system button face).
    */
   @media (forced-colors: active) {
     .root::before {
@@ -331,7 +371,6 @@
     }
 
     .bed {
-      forced-color-adjust: none;
       border-color: var(--fader-color-forced-canvas-text);
       outline: none;
       background-color: var(--fader-color-forced-canvas);
