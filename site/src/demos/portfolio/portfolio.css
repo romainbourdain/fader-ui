@@ -1,0 +1,546 @@
+/*
+ * The portfolio demo's page layout. Every rule is scoped under `.pf`, except the project details, which
+ * open in a portal outside it and are scoped under `.pf-detail`. Every colour, shadow, font, radius
+ * and duration is a fader-ui token. Components keep their own styles: these rules only place them.
+ */
+
+.pf {
+  --_page: 74rem;
+  --_pad: clamp(1rem, 4vw, 2.5rem);
+  --_section-gap: clamp(4.5rem, 10vw, 8rem);
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100vh;
+  overflow-x: clip;
+}
+
+/* A few large, very blurred accent glows on the canvas, so the glass has something to frost. */
+.pf::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 28rem at 88% 6%, color-mix(in oklab, var(--fader-color-teal-face) 34%, transparent), transparent 70%),
+    radial-gradient(30rem 26rem at 4% 38%, color-mix(in oklab, var(--fader-color-coral-face) 24%, transparent), transparent 70%),
+    radial-gradient(34rem 30rem at 70% 96%, color-mix(in oklab, var(--fader-color-lilac-face) 26%, transparent), transparent 70%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pf::before {
+    display: none;
+  }
+}
+
+.pf .pf-email a,
+.pf .pf-footer a {
+  color: var(--fader-color-text-lilac);
+  text-underline-offset: 0.2em;
+}
+/* Buttons rendered as links keep the browser's underline unless told otherwise. */
+.pf .pf-nav a,
+.pf .pf-actions a {
+  text-decoration: none;
+}
+.pf a:focus-visible {
+  outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+  outline-offset: var(--fader-focus-gap);
+  box-shadow: var(--fader-shadow-focus-edge);
+}
+/* Sections take focus when a section link is followed, so the next Tab continues from there; no ring on the whole section. */
+.pf .pf-main:focus-visible,
+.pf .pf-section:focus-visible {
+  outline: none;
+}
+
+.pf .pf-muted,
+.pf-detail .pf-muted {
+  color: var(--fader-color-text-muted);
+}
+
+/* Header: a glass pill under the demo bar. */
+.pf .pf-header {
+  padding: var(--fader-space-4) var(--_pad) 0;
+}
+.pf .pf-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fader-space-2) var(--fader-space-5);
+  max-inline-size: var(--_page);
+  margin-inline: auto;
+  padding: var(--fader-space-2) var(--fader-space-3) var(--fader-space-2) var(--fader-space-2);
+  border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+  outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+  border-radius: var(--fader-radius-pill);
+  background: var(--fader-color-glass-surface);
+  backdrop-filter: blur(var(--fader-blur-glass-surface));
+}
+/* Without a blur to read through, or when the user asks for less transparency, the bar is opaque. */
+@media (prefers-reduced-transparency: reduce) {
+  .pf .pf-header-bar {
+    background: var(--fader-color-glass-surface-opaque);
+    backdrop-filter: none;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .pf .pf-header-bar {
+    background: var(--fader-color-glass-surface-opaque);
+  }
+}
+@media (forced-colors: active) {
+  .pf .pf-header-bar {
+    background: var(--fader-color-forced-canvas);
+    border-color: var(--fader-color-forced-canvas-text);
+    backdrop-filter: none;
+  }
+}
+.pf .pf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-3);
+  border-radius: var(--fader-radius-pill);
+  color: var(--fader-color-text);
+  font-weight: var(--fader-font-weight-legend);
+  letter-spacing: var(--fader-letter-spacing-large);
+  text-decoration: none;
+}
+.pf .pf-nav {
+  margin-inline-start: auto;
+}
+.pf .pf-nav ul {
+  display: flex;
+  gap: var(--fader-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The section in view: an underline in the text colour, not colour alone. */
+.pf .pf-nav [aria-current='location'] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--fader-border-width-underline);
+  text-underline-offset: 0.35em;
+}
+.pf .pf-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+  font-size: var(--fader-font-size-caption);
+  color: var(--fader-color-text-muted);
+}
+
+.pf .pf-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_section-gap);
+  max-inline-size: var(--_page);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--_pad) var(--_section-gap);
+}
+
+/* Hero */
+.pf .pf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.pf .pf-hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--fader-space-5);
+}
+.pf .pf-roles,
+.pf .pf-tags,
+.pf-detail .pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf .pf-title {
+  margin: 0;
+  font-size: clamp(var(--fader-font-size-display), 8.5vw, calc(var(--fader-font-size-display) * 1.9));
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-display);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.pf .pf-lead {
+  margin: 0;
+  max-inline-size: 34rem;
+  font-size: var(--fader-font-size-legend);
+  line-height: 1.45;
+  color: var(--fader-color-text-muted);
+  text-wrap: pretty;
+}
+.pf .pf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-3);
+  margin: 0;
+  padding: var(--fader-space-2) var(--fader-space-4);
+  border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+  outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+  border-radius: var(--fader-radius-pill);
+  background: var(--fader-color-glass-raised);
+  font-weight: var(--fader-font-weight-control-selected);
+}
+.pf .pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-3);
+}
+
+.pf .pf-unit-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-5);
+}
+.pf .pf-unit-display > :first-child {
+  flex: 1 1 100%;
+}
+.pf .pf-unit-readout {
+  flex: 1 1 10rem;
+  margin: 0;
+  max-inline-size: 16rem;
+  color: var(--fader-color-ink-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+.pf .pf-unit-readout strong {
+  display: block;
+  color: var(--fader-color-ink-text);
+  font-size: var(--fader-font-size-body);
+}
+.pf .pf-counter {
+  font-size: calc(var(--fader-font-size-title) * 1.8);
+}
+
+/* Sections */
+.pf .pf-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.pf .pf-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--fader-space-5);
+}
+.pf .pf-kicker {
+  margin: 0 0 var(--fader-space-2);
+  font-size: var(--fader-font-size-caption);
+  font-weight: var(--fader-font-weight-title);
+  letter-spacing: 0.06em;
+  color: var(--fader-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.pf .pf-section h2 {
+  margin: 0;
+  font-size: clamp(calc(var(--fader-font-size-legend) * 1.3), 4.5vw, calc(var(--fader-font-size-display) * 0.9));
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-display);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.pf .pf-section-lead {
+  margin: var(--fader-space-3) 0 0;
+  max-inline-size: 38rem;
+  color: var(--fader-color-text-muted);
+  text-wrap: pretty;
+}
+
+/* Work */
+.pf .pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf .pf-grid > li {
+  display: grid;
+}
+.pf .pf-project-media {
+  padding: var(--fader-space-3) var(--fader-space-3) 0;
+}
+.pf .pf-project-footer {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fader-space-2);
+  margin-block-start: auto;
+  font-size: var(--fader-font-size-caption);
+}
+
+/* The card's stretched link is a button (it opens the details), so it drops the browser's button look. */
+.pf .pf-project-link {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/*
+ * Project details, in the dialog or the drawer. These open in a portal outside `.pf`, so their rules
+ * are scoped by the `pf-detail` prefix instead.
+ */
+.pf-detail {
+  --fader-dialog-inline-size: 48rem;
+}
+.pf-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: var(--fader-space-5);
+}
+.pf-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-2);
+  font-size: var(--fader-font-size-caption);
+}
+.pf-detail-text h3 {
+  margin: var(--fader-space-4) 0 var(--fader-space-1);
+  font-size: var(--fader-font-size-body);
+  font-weight: var(--fader-font-weight-title);
+}
+.pf-detail-text p {
+  margin: 0;
+}
+.pf-detail .pf-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+@media (max-width: 40rem) {
+  .pf-detail-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-detail-media {
+    max-inline-size: 18rem;
+  }
+}
+
+/* Studio */
+.pf .pf-studio-rack {
+  inline-size: 100%;
+}
+.pf .pf-booking {
+  flex-grow: 2;
+}
+/* On a phone the four channels sit two by two, and the booking module takes the full width below them. */
+@media (max-width: 30rem) {
+  .pf .pf-skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf .pf-skills > * {
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+  .pf .pf-skills > .pf-booking {
+    grid-column: 1 / -1;
+  }
+}
+.pf .pf-booking-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fader-space-4) var(--fader-space-5);
+}
+.pf .pf-booking-body p {
+  flex: 1 1 9rem;
+  margin: 0;
+}
+
+.pf .pf-sketchpad-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--fader-space-5) clamp(1.5rem, 4vw, 3rem);
+}
+.pf .pf-pads {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: var(--fader-space-3);
+}
+.pf .pf-sketchpad-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--fader-space-5);
+}
+@media (max-width: 52rem) {
+  .pf .pf-sketchpad-body {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .pf .pf-pads {
+    grid-template-columns: repeat(4, auto);
+  }
+  .pf .pf-sketchpad-controls {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 26rem) {
+  .pf .pf-pads {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+.pf .pf-process {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf .pf-process > li {
+  display: grid;
+}
+.pf .pf-step-number {
+  display: block;
+  margin-block-end: var(--fader-space-2);
+  font-size: var(--fader-font-size-caption);
+  color: var(--fader-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Experience */
+.pf .pf-experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.pf .pf-role-head {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--fader-space-3);
+  text-align: start;
+}
+.pf .pf-role-years {
+  color: var(--fader-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.pf .pf-role-body {
+  margin: 0 0 var(--fader-space-3);
+  max-inline-size: 36rem;
+}
+.pf .pf-talks h3 {
+  margin: 0 0 var(--fader-space-3);
+  font-size: var(--fader-font-size-title);
+  font-weight: var(--fader-font-weight-title);
+}
+.pf .pf-talk-kind {
+  display: block;
+  font-size: var(--fader-font-size-caption);
+  color: var(--fader-color-text-muted);
+}
+
+/* Contact */
+.pf .pf-contact {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.pf .pf-contact-intro {
+  display: grid;
+  gap: var(--fader-space-5);
+}
+.pf .pf-contact-intro .pf-section-lead {
+  margin: 0;
+}
+.pf .pf-email {
+  display: grid;
+  gap: var(--fader-space-1);
+}
+.pf .pf-email-row {
+  display: flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+  font-size: var(--fader-font-size-title);
+  font-weight: var(--fader-font-weight-title);
+}
+.pf .pf-form {
+  display: grid;
+  gap: var(--fader-space-5);
+}
+.pf .pf-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--fader-space-5);
+}
+.pf .pf-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-2) var(--fader-space-5);
+}
+.pf .pf-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fader-space-3) var(--fader-space-4);
+  font-size: var(--fader-font-size-caption);
+}
+
+/* Footer */
+.pf .pf-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--fader-space-2) var(--fader-space-5);
+  max-inline-size: var(--_page);
+  margin-inline: auto;
+  padding: var(--fader-space-5) var(--_pad) var(--fader-space-6);
+  border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
+  font-size: var(--fader-font-size-caption);
+  color: var(--fader-color-text-muted);
+}
+.pf .pf-footer p {
+  margin: 0;
+}
+
+/* Narrow screens: one column. */
+@media (max-width: 60rem) {
+  .pf .pf-hero,
+  .pf .pf-experience,
+  .pf .pf-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 44rem) {
+  .pf .pf-header-bar {
+    border-radius: var(--fader-radius-panel);
+  }
+  .pf .pf-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-inline-start: 0;
+    overflow-x: auto;
+  }
+  .pf .pf-nav ul {
+    justify-content: space-between;
+  }
+  .pf .pf-nav a {
+    padding-inline: var(--fader-space-2);
+  }
+  .pf .pf-theme {
+    margin-inline-start: auto;
+  }
+}
