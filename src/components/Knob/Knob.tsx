@@ -18,7 +18,9 @@ export type KnobChangeEventDetails = BaseSlider.Root.ChangeEventDetails;
 /** The details given when a change is committed (end of a drag, a key press or an input change). */
 export type KnobCommitEventDetails = BaseSlider.Root.CommitEventDetails;
 
-export type KnobSize = 'sm' | 'md';
+export type KnobSize = 'sm' | 'md' | 'lg';
+/** The cap's metal: pale brushed aluminium with an ink pointer, or a dark, nearly matte metal with a pale pointer. */
+export type KnobFinish = 'aluminium' | 'dark';
 
 /** CSS px of pointer travel (up plus right) that sweeps the whole range, whatever the knob's size. */
 const DRAG_SPAN = 200;
@@ -116,8 +118,18 @@ export interface KnobRootProps
   onValueChange?: (value: number, eventDetails: KnobChangeEventDetails) => void;
   /** Called once when a drag ends, only if it changed the value, and after each key press or input change that did. */
   onValueCommitted?: (value: number, eventDetails: KnobCommitEventDetails) => void;
-  /** `sm`: a cap about 2.5x body text across, with major ticks only. `md` (default): about 5x. */
+  /**
+   * `sm`: a cap about 2.5x body text across, with major ticks only. `md` (default): about 5x. `lg`:
+   * about 7x, for a knob that anchors its module: with its scale it should span about three fifths of
+   * the module's width.
+   */
   size?: KnobSize;
+  /**
+   * The cap's metal. `aluminium` (default): pale brushed metal with an ink pointer, which holds on every
+   * surface. `dark`: a dark, nearly matte metal with a pale pointer, for pale and accent panels, where it
+   * anchors the module; its collar carries a pale edge line, so it also holds on dark surfaces.
+   */
+  finish?: KnobFinish;
   /**
    * Turns the value into text. The dial reads it out (`aria-valuetext`) and `Knob.Value` shows it,
    * so both always say the same. Without it, the formatted number is used.
@@ -141,6 +153,7 @@ function Root({
   max = 100,
   step = 1,
   size = 'md',
+  finish = 'aluminium',
   formatValue,
   className,
   ...props
@@ -170,6 +183,7 @@ function Root({
         onValueChange={change}
         onValueCommitted={onValueCommitted}
         data-size={size}
+        data-finish={finish}
         data-dragging={dragging ? '' : undefined}
         className={merge(styles.root, className)}
       />
@@ -224,9 +238,9 @@ interface Drag {
 }
 
 /**
- * The dial: a tick scale printed round a dark collar, and in it a raised aluminium cap whose pointer
- * shows the value. It hosts Base UI's range input (the focusable slider); give it `aria-label` when
- * the knob has no `Knob.Label`.
+ * The dial: a tick scale printed round a dark collar, and in it a raised metal cap, in the root's
+ * `finish`, whose pointer shows the value. It hosts Base UI's range input (the focusable slider); give
+ * it `aria-label` when the knob has no `Knob.Label`.
  */
 function Dial({ className, style, getAriaValueText, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture, ...props }: KnobDialProps) {
   const { value, min, max, step, formatValue, change, commit, setDragging } = useKnob('Dial');
@@ -312,8 +326,8 @@ function Dial({ className, style, getAriaValueText, onPointerDown, onPointerMove
 }
 
 /**
- * A rotary instrument control: a raised aluminium cap with a pointer, in a dark collar, inside a
- * 270° tick scale. Drag it up or right to turn it up (about 200 px sweeps the range), or use the
- * slider keys. Compose its parts: `Knob.Root` > (`Knob.Dial`, `Knob.Label`, `Knob.Value`).
+ * A rotary instrument control: a raised metal cap with a pointer, aluminium or dark, in a dark collar,
+ * inside a 270° tick scale. Drag it up or right to turn it up (about 200 px sweeps the range), or use
+ * the slider keys. Compose its parts: `Knob.Root` > (`Knob.Dial`, `Knob.Label`, `Knob.Value`).
  */
 export const Knob = { Root, Dial, Label, Value };

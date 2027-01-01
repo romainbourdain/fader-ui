@@ -14,6 +14,8 @@
  *   stack of glass layers is bounded by its top layer alone, so this covers every stack too.
  * - Two-tone parts (the focus ring and its edge, a well's dark interior and its pale edge line)
  *   pass on a surface when either tone reaches the minimum against it.
+ * - An ornament has a ceiling instead of a minimum (`max`): its highest ratio is kept, and it must
+ *   stay at or under the ceiling.
  */
 import { base, dark, light } from '../src/tokens/tokens.ts';
 
@@ -72,6 +74,8 @@ export interface Pair {
   label: string;
   ratio: number;
   min: number;
+  /** A ceiling, for an ornament that must stay quiet: `ratio` is then the highest one found, and `min` is 1. */
+  max?: number;
 }
 
 const materials = ['cream', 'ink', 'orange', 'lilac', 'teal', 'coral'] as const;
@@ -144,6 +148,27 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     const ratio = contrast(parseColor(tokens['color-aluminium-pointer'] ?? ''), lit);
     pairs.push({ group: 'Knob', theme, label: `aluminium pointer on face-top under the ${step} band`, ratio, min: 3 });
   }
+  // The dark finish is the reverse case (knob spec, *Accessibility*): a dark cap in the dark collar. On pale
+  // surfaces the collar reaches 3:1 by itself; on dark ones the pale edge line round the collar does, and that
+  // line stands out from the collar it surrounds. The cream pointer reaches 3:1 at the face's darkest and
+  // brightest points (the highlight band, at rest and on hover).
+  add('Knob', 'dark finish: collar (well) or its edge line (well-edge) on canvases, materials and glass', ['color-well', 'color-well-edge'], [...chrome, ...faces], 3);
+  add('Knob', 'dark finish: edge line (well-edge) against the collar (well)', ['color-well-edge'], ['color-well'], 3);
+  add('Knob', 'dark finish: dark-metal pointer on face and face-top', ['color-dark-metal-pointer'], ['color-dark-metal-face', 'color-dark-metal-face-top'], 3);
+  for (const step of ['highlight', 'highlight-hover']) {
+    const lit = over(parseColor(tokens[`color-dark-metal-${step}`] ?? ''), parseColor(tokens['color-dark-metal-face-top'] ?? ''));
+    const ratio = contrast(parseColor(tokens['color-dark-metal-pointer'] ?? ''), lit);
+    pairs.push({ group: 'Knob', theme, label: `dark finish: dark-metal pointer on face-top under the ${step} band`, ratio, min: 3 });
+  }
+  // A rack ear's screws are ornaments (rack spec, *Screws*; visual-language *Ornament*): never more contrast
+  // against the ear than the nearest control has against its panel. A control keeps at least 3:1, so 3:1 is
+  // the ceiling for the slot and for the screw head, at both ends of its gradient and at its brightest point,
+  // under the highlight. The highest ratio is kept.
+  const ear = parseColor(tokens['color-chassis'] ?? '');
+  const screwTop = parseColor(tokens['color-screw-face-top'] ?? '');
+  const screwPoints = [parseColor(tokens['color-screw-face'] ?? ''), screwTop, over(parseColor(tokens['color-screw-highlight'] ?? ''), screwTop)];
+  pairs.push({ group: 'Rack', theme, label: 'screw head (face, face-top, and under its highlight) against the ear (chassis), a ceiling', ratio: Math.max(...screwPoints.map((c) => contrast(c, ear))), min: 1, max: 3 });
+  pairs.push({ group: 'Rack', theme, label: 'screw slot against the ear (chassis), a ceiling', ratio: contrast(parseColor(tokens['color-slot'] ?? ''), ear), min: 1, max: 3 });
   // A lever switch (lever-switch spec, *Accessibility*). The lever's tip and rod end lie on the surface
   // itself and carry the state: its dark outline or its pale metal (at the rod's darkest edge, the
   // aluminium wall) reaches 3:1 on each surface. The collar or the nut (a shade darker than the lever,
@@ -455,10 +480,10 @@ export function hueDistances(): HueDistance[] {
 
 if (import.meta.main) {
   const hex = ({ r, g, b }: Rgba) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
-  console.log('| Group | Theme | Pair | Lowest ratio | Min |\n|---|---|---|---:|---:|');
+  console.log('| Group | Theme | Pair | Lowest ratio (highest for a ceiling) | Min |\n|---|---|---|---:|---:|');
   for (const p of contrastPairs()) {
-    const flag = p.ratio < p.min ? ' FAIL' : '';
-    console.log(`| ${p.group} | ${p.theme} | ${p.label} | ${p.ratio.toFixed(2)}${flag} | ${p.min} |`);
+    const flag = p.ratio < p.min || (p.max !== undefined && p.ratio > p.max) ? ' FAIL' : '';
+    console.log(`| ${p.group} | ${p.theme} | ${p.label} | ${p.ratio.toFixed(2)}${flag} | ${p.max === undefined ? p.min : `at most ${p.max}`} |`);
   }
   console.log('\nStatus colours against the orange face (a record, no minimum):\n\n| Theme | Role | Against | Hue apart (OKLCH) | Distance (OKLab × 100) |\n|---|---|---|---:|---:|');
   for (const d of hueDistances()) console.log(`| ${d.theme} | ${d.role} | ${d.against} | ${d.hue.toFixed(0)}° | ${d.distance.toFixed(0)} |`);

@@ -1,2 +1,2 @@
 export { Rack } from './Rack';
-export type { RackRootProps, RackRowProps } from './Rack';
+export type { RackCellProps, RackRootProps, RackRowProps } from './Rack';
