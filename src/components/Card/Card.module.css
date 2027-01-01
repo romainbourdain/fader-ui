@@ -69,7 +69,9 @@
 
     /*
      * Module: an opaque panel in one material, the default neutral (cream) unless a tone is set, at the
-     * panel radius. Its wells sit at the well inset; a top rim, a darker bottom bevel and the panel shadow.
+     * panel radius. Its wells sit at the well inset. It is a slab with a visible thickness: the root is the
+     * slab's side, in the wall shade, and the face (::before) ends a lip above its bottom edge, so the lip
+     * follows the bottom corners. The face carries the top rim and the grain; the root the panel shadow.
      */
     &[data-variant='module'] {
       --_face: var(--fader-color-neutral-face);
@@ -84,13 +86,46 @@
       /* A panel title, printed on hardware: semibold. */
       --_title-weight: var(--fader-font-weight-title);
 
+      /* The content keeps the same distance from the face's edge on every side: the lip lies under the padding. */
+      padding-block-end: calc(var(--_pad) + var(--fader-depth-panel-lip));
       border-color: transparent;
-      border-block-start-color: var(--_rim);
-      border-block-end-color: var(--_wall);
       outline: none;
-      background: linear-gradient(180deg, var(--_face-top), var(--_face));
+      background: var(--_wall);
       backdrop-filter: none;
       box-shadow: var(--fader-shadow-panel);
+
+      /* The face, from the root's border edge: lit from above, with a rim on its top edge, under the grain. */
+      &::before {
+        content: '';
+        position: absolute;
+        inset: calc(-1 * var(--fader-border-width-hairline));
+        inset-block-end: calc(var(--fader-depth-panel-lip) - var(--fader-border-width-hairline));
+        z-index: var(--fader-z-control-face);
+        box-sizing: border-box;
+        border-block-start: var(--fader-border-width-hairline) solid var(--_rim);
+        border-radius: inherit;
+        background-color: var(--_face);
+        background-image: var(--fader-texture-grain), linear-gradient(180deg, var(--_face-top), var(--_face));
+      }
+    }
+
+    /*
+     * Flat: one flat colour for a text (card spec, *Flat*), orange unless a tone picks another accent. It is
+     * neither glass nor a material face: no gradient, rim, wall, lip, grain, shadow or blur, and the same in
+     * both themes. It keeps the card radius and padding, and a transparent hairline border that forced
+     * colours draw. Its colour is opaque, so it is its own fallback under reduced transparency.
+     */
+    &[data-variant='flat'] {
+      --_flat: var(--fader-color-flat-orange);
+      --_flat-hover: var(--fader-color-flat-orange-hover);
+      --_bg: var(--_flat);
+      --_bg-hover: var(--_flat-hover);
+      --_bg-opaque: var(--_flat);
+      --_bg-hover-opaque: var(--_flat-hover);
+
+      border-color: transparent;
+      outline: none;
+      backdrop-filter: none;
     }
 
     &[data-tone='cream'] {
@@ -145,6 +180,32 @@
       --_rim: var(--fader-color-lilac-rim);
       --_text: var(--fader-color-lilac-text);
       --_text-muted: var(--fader-color-lilac-text-muted);
+    }
+
+    &[data-variant='flat'][data-tone='orange'] {
+      --_text: var(--fader-color-flat-orange-text);
+      --_text-muted: var(--fader-color-flat-orange-text-muted);
+    }
+
+    &[data-variant='flat'][data-tone='lilac'] {
+      --_flat: var(--fader-color-flat-lilac);
+      --_flat-hover: var(--fader-color-flat-lilac-hover);
+      --_text: var(--fader-color-flat-lilac-text);
+      --_text-muted: var(--fader-color-flat-lilac-text-muted);
+    }
+
+    &[data-variant='flat'][data-tone='teal'] {
+      --_flat: var(--fader-color-flat-teal);
+      --_flat-hover: var(--fader-color-flat-teal-hover);
+      --_text: var(--fader-color-flat-teal-text);
+      --_text-muted: var(--fader-color-flat-teal-text-muted);
+    }
+
+    &[data-variant='flat'][data-tone='coral'] {
+      --_flat: var(--fader-color-flat-coral);
+      --_flat-hover: var(--fader-color-flat-coral-hover);
+      --_text: var(--fader-color-flat-coral-text);
+      --_text-muted: var(--fader-color-flat-coral-text-muted);
     }
 
     /*
@@ -328,7 +389,10 @@
     }
   }
 
-  /* Forced colours keep a fill's transparency: make glass opaque, and give both variants a visible border. */
+  /*
+   * Forced colours keep a fill's transparency: make glass opaque, and give every variant a visible border.
+   * A module loses its face with its gradient, grain and lip: the system surface and the border remain.
+   */
   @media (forced-colors: active) {
     .root {
       --_bg: var(--_bg-opaque);
@@ -336,6 +400,10 @@
 
       border-color: currentcolor;
       backdrop-filter: none;
+    }
+
+    .root[data-variant='module']::before {
+      display: none;
     }
   }
 }

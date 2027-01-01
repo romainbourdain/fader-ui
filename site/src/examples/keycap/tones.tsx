@@ -1,8 +1,8 @@
-import { Keycap } from 'fader-ui';
+import { KeyBed, Keycap } from 'fader-ui';
 
 export default function KeycapTones() {
   return (
-    <>
+    <KeyBed columns={3} role="group" aria-label="Sources">
       <Keycap tone="cream">Drums</Keycap>
       <Keycap tone="ink">Lights</Keycap>
       <Keycap tone="teal" defaultPressed>
@@ -13,6 +13,6 @@ export default function KeycapTones() {
         Synth
       </Keycap>
       <Keycap tone="lilac">Pads</Keycap>
-    </>
+    </KeyBed>
   );
 }

@@ -83,6 +83,39 @@ describe('Card', () => {
     expect(warn).toHaveBeenCalledTimes(1);
   });
 
+  // Invariant: a flat card is a text surface that can open something and always has an accent hue: Card.Link
+  // stretches over it as over glass, and a tone that is not one of the four accents (a neutral) falls back
+  // to orange with a warning (card spec, *Flat*).
+  // Breaking change: `data-tone` passed through as given (a `cream` flat card would take the cream module's
+  // muted text, under 4.5:1 on the orange surface), or the link left plain on a flat card.
+  // Only this test: no story gives a flat card a neutral tone, and a story cannot tell a stretched link from a plain one.
+  it('gives a flat card an accent hue and lets a link stretch over it', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    render(
+      <>
+        <Card.Root variant="flat" data-testid="default">
+          <Card.Title>
+            <Card.Link href="#a">Release notes</Card.Link>
+          </Card.Title>
+          <Card.Description>What changed this week.</Card.Description>
+        </Card.Root>
+        <Card.Root variant="flat" tone="lilac" data-testid="lilac" />
+        <Card.Root variant="flat" tone="cream" data-testid="neutral" />
+        <Card.Root tone="lilac" data-testid="glass" />
+      </>,
+    );
+    expect(screen.getByTestId('default')).toHaveAttribute('data-tone', 'orange');
+    expect(screen.getByTestId('lilac')).toHaveAttribute('data-tone', 'lilac');
+    expect(screen.getByTestId('neutral')).toHaveAttribute('data-tone', 'orange');
+    expect(screen.getByTestId('glass').hasAttribute('data-tone')).toBe(false);
+    expect(warn).toHaveBeenCalledTimes(1);
+
+    const link = screen.getByRole('link', { name: 'Release notes' });
+    expect(screen.getByTestId('default').hasAttribute('data-interactive')).toBe(true);
+    expect(link.hasAttribute('data-stretched')).toBe(true);
+    expect(link).toHaveAccessibleDescription('What changed this week.');
+  });
+
   // Invariant: a consumer's className is added after ours, never instead of it. Breaks with
   // `className ?? styles.root`, or if it is merged with Base UI's mergeProps (consumer's class first);
   // no story passes one.
