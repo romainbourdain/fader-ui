@@ -142,11 +142,6 @@
     font-family: var(--fader-font-family-sans);
     font-size: var(--fader-font-size-body);
   }
-
-  /* Beside a column of tabs, the panel's first line of text sits on the first tab's label. */
-  .root[data-orientation='vertical'] > .panel {
-    padding-block-start: calc((var(--fader-control-block-size-md) - 1lh) / 2);
-  }
 }
 
 @layer fader.states {

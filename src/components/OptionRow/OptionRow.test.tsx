@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Checkbox } from '../Checkbox';
 import { Field } from '../Field';
 import { Radio, RadioGroup } from '../RadioGroup';
@@ -55,6 +55,22 @@ describe('OptionRow', () => {
       </Field.Root>,
     );
     expect(screen.getByRole('checkbox', { name: 'Export the stems' }).getAttribute('aria-disabled')).toBe('true');
+  });
+
+  // Invariant: a row outside a Field.Root fails with a message that names OptionRow, not with Base UI's
+  // "FieldRootContext is missing". Breaks if the check is dropped, or if it moves after the Base UI part
+  // (which throws first); every story and example has a Field.Root, so nothing else sees it.
+  it('says by name that it needs a Field.Root', () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() =>
+      render(
+        <OptionRow.Root>
+          <Checkbox />
+          <OptionRow.Title>Export the stems</OptionRow.Title>
+        </OptionRow.Root>,
+      ),
+    ).toThrow(/OptionRow must be placed inside <Field\.Root>/);
+    logged.mockRestore();
   });
 
   // Invariant: each part keeps its own class before the consumer's. Breaks if className is forwarded as

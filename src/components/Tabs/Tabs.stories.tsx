@@ -22,6 +22,9 @@ const Dot = () => (
 );
 
 const text = { margin: 0 } as const;
+// Beside a column of tabs a panel starts at the top of the list. The stories' own line of text is moved down
+// onto the first tab's label: half of what a tab is taller than a line of text.
+const textBeside = { margin: 0, paddingBlockStart: 'calc((var(--fader-control-block-size-md) - 1lh) / 2)' } as const;
 
 const sections = [
   { value: 'mixer', label: 'Mixer', body: 'Eight channels, two buses and the master.' },
@@ -44,7 +47,7 @@ const meta = {
       </Tabs.List>
       {sections.map((s) => (
         <Tabs.Panel key={s.value} value={s.value}>
-          <p style={text}>{s.body}</p>
+          <p style={args.orientation === 'vertical' ? textBeside : text}>{s.body}</p>
         </Tabs.Panel>
       ))}
     </Tabs.Root>

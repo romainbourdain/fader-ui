@@ -27,10 +27,7 @@ const meta = {
   title: 'Display/Badge',
   component: Badge,
   args: { children: 'Draft' },
-  argTypes: {
-    tone: { control: 'inline-radio', options: ['neutral', 'teal', 'coral', 'orange', 'lilac', 'success', 'warning', 'danger'] },
-    variant: { control: 'inline-radio', options: ['tag', 'counter'] },
-  },
+  argTypes: { tone: { control: 'inline-radio', options: ['neutral', 'teal', 'coral', 'orange', 'lilac', 'success', 'warning', 'danger'] } },
 } satisfies Meta<typeof Badge>;
 
 export default meta;
@@ -78,25 +75,7 @@ export const WithIcon: Story = {
         <Dot />
         Recording
       </Badge>
-    </div>
-  ),
-};
-
-/**
- * Counters, indices and versions in the mono label style: uppercase, open tracking, figures of one width.
- * Beside a tag, which stays in the sans, a counter is as tall.
- */
-export const Counter: Story = {
-  render: () => (
-    <div style={row}>
-      <Badge variant="counter">12</Badge>
-      <Badge variant="counter">3 / 8</Badge>
-      <Badge variant="counter">v2.1</Badge>
-      <Badge variant="counter">Step 2</Badge>
-      <Badge variant="counter" tone="danger">
-        4 errors
-      </Badge>
-      <Badge>Draft</Badge>
+      <Badge>12</Badge>
     </div>
   ),
 };
@@ -113,7 +92,6 @@ export const OnGlass: Story = {
         <Badge tone="success">Synced</Badge>
         <Badge tone="warning">Clipping</Badge>
         <Badge tone="danger">Offline</Badge>
-        <Badge variant="counter">3 / 8</Badge>
       </div>
     </div>
   ),

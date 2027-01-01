@@ -57,6 +57,8 @@ export interface TabsPanelProps extends Omit<ComponentProps<typeof BaseTabs.Pane
 /**
  * The content shown while the tab with the same `value` is active. It has no surface of its own: put
  * the content (a card, a form) inside it. It can take keyboard focus, and shows the focus ring then.
+ * Beside a vertical list it starts at the top of the list, level with the first tab's box: a card lines up
+ * with it as it is, and bare text sits a little above the first tab's label unless you offset it.
  */
 function Panel({ className, ...props }: TabsPanelProps) {
   return <BaseTabs.Panel {...props} className={merge(styles.panel, className)} />;

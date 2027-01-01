@@ -73,24 +73,6 @@
       --_bg-opaque: var(--fader-color-plate-danger);
       --_text: var(--fader-color-plate-danger-text);
     }
-
-    /*
-     * A counter, an index or a version: the mono label role (visual language, *Typography*), the only
-     * reader of the mono family. Uppercase is drawn here, so assistive technology reads the text in its
-     * own case. Figures have one width, so a changing count does not move. The block padding makes up for
-     * the smaller size, so a counter is as tall as a tag; the end padding takes back the tracking after
-     * the last character, so the text stays centred.
-     */
-    &[data-variant='counter'] {
-      padding-block: calc(var(--fader-space-1) + (var(--fader-font-size-caption) - var(--fader-font-size-label)) / 2);
-      padding-inline-end: calc(var(--fader-space-2) - var(--fader-letter-spacing-label));
-      font-family: var(--fader-font-family-mono);
-      font-size: var(--fader-font-size-label);
-      font-weight: var(--fader-font-weight-label);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: var(--fader-letter-spacing-label);
-      text-transform: var(--fader-text-transform-label);
-    }
   }
 }
 

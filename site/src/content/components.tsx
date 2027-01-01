@@ -133,21 +133,14 @@ export const components: ComponentDoc[] = [
         title: 'Accents, with a key',
         description: 'An accent tone is for a hue the page gives a meaning to. Here each bus keeps its colour across the page, and the badges are the key. Never pick an accent to decorate.',
       },
-      {
-        id: 'badge/counter',
-        title: 'Counter',
-        description: '`variant="counter"` sets a count, an index or a version in the mono label style: uppercase, open tracking and figures of one width. A tag stays in the sans.',
-      },
       { id: 'badge/with-icon', title: 'With an icon', description: 'Icons size to the text and are decoration: keep a text label beside them.' },
     ],
     accessibility: [
       'A badge is not interactive and has no role. Put it next to a control, or inside one, rather than making it clickable.',
       'A tone is never the only cue: the text must say what the colour means. A bare count needs nearby text that says what it counts, or say it in the badge ("12 takes").',
-      'A counter is uppercase on screen only: write its text in its normal case, which is what a screen reader reads.',
     ],
     notes: [
       'A badge is neutral by default. Use a status tone (`success`, `warning`, `danger`) to report a status, and an accent tone (`teal`, `coral`, `orange`, `lilac`) only for a hue the page defines, such as a channel or a category with a key. Coral looks close to danger: never use it for a status.',
-      'Keep `variant="counter"` for what fixed-width characters help: a count, `3 / 8`, a step number, a version. At most about three words, and never a tag, a status or a name.',
       'Keep the text short: the pill stays on one line and does not truncate.',
     ],
   },
@@ -1325,7 +1318,7 @@ export const components: ComponentDoc[] = [
     notes: [
       'Put the control first, then the title, then the description. The control is an ordinary `Radio` or `Checkbox` and takes its usual props.',
       'It is for a short list of options that each need a description: a plan among plans, a method among methods. A plain `Radio` or `Checkbox` in a `Label` stays the default.',
-      'It is built on Base UI’s `Field.Item`, and like it must sit in a `Field.Root`: around the `RadioGroup`, where the field also carries the group’s label and its error message, or around each checkbox row. Without one, Base UI’s field parts throw. Each row is its own naming scope, and `disabled` on `OptionRow.Root` disables its control.',
+      'It is built on Base UI’s `Field.Item`, and like it must sit in a `Field.Root`: around the `RadioGroup`, where the field also carries the group’s label and its error message, or around each checkbox row. Without fader-ui’s `Field.Root` around it the row throws, and in development the error says so by name. Each row is its own naming scope, and `disabled` on `OptionRow.Root` disables its control.',
       'An indeterminate checkbox is not checked: its row stays at rest. There are no sizes or variants, no trailing slot, and no brackets on anything else: menu, select and table rows, tabs and segments keep their own cues.',
     ],
   },
@@ -1858,7 +1851,8 @@ export const components: ComponentDoc[] = [
       {
         id: 'tabs/vertical',
         title: 'Vertical',
-        description: '`orientation="vertical"` puts the list beside the panels, and the underline becomes a bar along the active tab’s leading edge; the up and down arrows move between the tabs.',
+        description:
+          '`orientation="vertical"` puts the list beside the panels, and the underline becomes a bar along the active tab’s leading edge; the up and down arrows move between the tabs. A panel starts at the top of the list, so a card lines up with the first tab as it is; the example moves its line of text down onto the first tab’s label.',
       },
       { id: 'tabs/disabled', title: 'Disabled tab', description: 'A disabled tab fades and cannot be activated. It stays focusable, so the arrow keys still stop on it.' },
       { id: 'tabs/in-card', title: 'In a card', description: 'The usual setting. A panel has no surface of its own: put the content, or the tabs, in one.' },

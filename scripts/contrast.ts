@@ -107,6 +107,16 @@ function worst(tokens: Tokens, tones: string[], surfaces: string[]): number {
   return lowest;
 }
 
+/** Lowest ratio of a tone against a stack of glass layers (bottom first), over every backdrop under the stack. */
+function worstOnStack(tokens: Tokens, tone: string, layers: string[]): number {
+  let lowest = Infinity;
+  for (const grey of greys) {
+    const bg = layers.reduce((under, layer) => over(parseColor(tokens[layer] ?? ''), under), grey);
+    lowest = Math.min(lowest, contrast(over(parseColor(tokens[tone] ?? ''), bg), bg));
+  }
+  return lowest;
+}
+
 function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   const pairs: Pair[] = [];
   const add = (group: string, label: string, tones: string[], surfaces: string[], min: number) =>
@@ -130,8 +140,20 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     add('Tinted plates', `plate-${plate}-text on plate-${plate}`, [`color-plate-${plate}-text`], [`color-plate-${plate}`], 4.5);
   }
   add('Focus', 'focus ring or edge on canvases, materials and glass', ['color-focus', 'color-focus-edge'], [...chrome, ...faces], 3);
-  // Inset: an on Toggle's edge sits on a Toggle group's inset bed.
-  add('Edges', 'glass-field-edge on canvas, surface, inset and floating glass', ['color-glass-field-edge'], ['color-canvas', 'color-glass-surface', 'color-glass-inset', 'color-glass-floating'], 3);
+  // The shared edge of fields, checkboxes, radios, an on Toggle and a Kbd, on the canvas and on every glass
+  // tint. Inset: an on Toggle's edge sits on a Toggle group's inset bed. Raised and its hover: a control in
+  // a nested card, in an interactive card under the pointer, or in a hovered option row.
+  add('Edges', 'glass-field-edge on canvas and every glass tint', ['color-glass-field-edge'], ['color-canvas', ...glass], 3);
+  // The raised stacks that exist, by name. Each is bounded by its top layer in the pair above; they are
+  // listed so that the figure of the case is on record.
+  const onStacks = (label: string, stacks: string[][]) =>
+    pairs.push({ group: 'Edges', theme, label, ratio: Math.min(...stacks.map((layers) => worstOnStack(tokens, 'color-glass-field-edge', layers))), min: 3 });
+  onStacks('glass-field-edge in a nested card (raised over surface)', [['color-glass-surface', 'color-glass-raised']]);
+  onStacks('glass-field-edge in a hovered nested card (raised-hover over surface)', [['color-glass-surface', 'color-glass-raised-hover']]);
+  onStacks('glass-field-edge in a hovered option row (raised over surface or floating glass)', [
+    ['color-glass-surface', 'color-glass-raised'],
+    ['color-glass-floating', 'color-glass-raised'],
+  ]);
   // A field's value and its placeholder (muted text at full strength) on its own fill, at rest and on hover.
   for (const role of ['text', 'text-muted']) {
     add('Fields', `${role} on the field fill and its hover`, [`color-${role}`], fieldTints.map((t) => `color-glass-${t}`), 4.5);

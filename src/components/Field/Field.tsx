@@ -1,9 +1,17 @@
 import { Field as BaseField } from '@base-ui/react/field';
+import { createContext } from 'react';
 import type { ComponentProps } from 'react';
 import { Label as LabelText } from '../Label';
 import styles from './Field.module.css';
 
 const merge = (own: string | undefined, className: string | undefined) => (className ? `${own} ${className}` : own);
+
+/**
+ * True inside a fader-ui `Field.Root`. Base UI does not say publicly whether a field is around, and its
+ * field parts throw without one; a fader-ui part built on them (OptionRow) reads this to say so by name.
+ * Not exported from the package.
+ */
+export const FieldPresence = createContext(false);
 
 export interface FieldRootProps extends Omit<ComponentProps<typeof BaseField.Root>, 'className'> {
   /** Extra class names, appended after the component's own class. A string only (Base UI's state function is not supported). */
@@ -17,7 +25,11 @@ export interface FieldRootProps extends Omit<ComponentProps<typeof BaseField.Roo
  * group, the field's label names the group and each option sits in a `Field.Item`.
  */
 function Root({ className, ...props }: FieldRootProps) {
-  return <BaseField.Root {...props} className={merge(styles.root, className)} />;
+  return (
+    <FieldPresence value>
+      <BaseField.Root {...props} className={merge(styles.root, className)} />
+    </FieldPresence>
+  );
 }
 
 export interface FieldLabelProps extends Omit<ComponentProps<typeof BaseField.Label>, 'className' | 'render' | 'nativeLabel'> {

@@ -522,8 +522,8 @@
     --fader-color-glass-inset-opaque: #0e0e0e;
     --fader-color-glass-floating-opaque: #242424;
     --fader-color-glass-raised-opaque: #313131;
-    --fader-color-glass-raised-hover: rgb(64 64 64 / 95%);
-    --fader-color-glass-raised-hover-opaque: #3e3e3e;
+    --fader-color-glass-raised-hover: rgb(61 61 61 / 99%);
+    --fader-color-glass-raised-hover-opaque: #3d3d3d;
     --fader-color-glass-rim: rgb(255 255 255 / 12%);
     --fader-color-glass-outline: rgb(0 0 0 / 0%);
     --fader-color-glass-separator: rgb(255 255 255 / 12%);
@@ -531,7 +531,7 @@
     --fader-color-glass-field-hover: rgb(58 58 58 / 94%);
     --fader-color-glass-field-opaque: #2e2e2e;
     --fader-color-glass-field-hover-opaque: #383838;
-    --fader-color-glass-field-edge: #858483;
+    --fader-color-glass-field-edge: #8c8b8a;
     --fader-color-scroll-thumb: #9a9998;
     --fader-color-scroll-thumb-active: #bcbbb8;
     --fader-color-contrast-fill: #f6f1e6;
@@ -713,8 +713,8 @@
       --fader-color-glass-inset-opaque: #0e0e0e;
       --fader-color-glass-floating-opaque: #242424;
       --fader-color-glass-raised-opaque: #313131;
-      --fader-color-glass-raised-hover: rgb(64 64 64 / 95%);
-      --fader-color-glass-raised-hover-opaque: #3e3e3e;
+      --fader-color-glass-raised-hover: rgb(61 61 61 / 99%);
+      --fader-color-glass-raised-hover-opaque: #3d3d3d;
       --fader-color-glass-rim: rgb(255 255 255 / 12%);
       --fader-color-glass-outline: rgb(0 0 0 / 0%);
       --fader-color-glass-separator: rgb(255 255 255 / 12%);
@@ -722,7 +722,7 @@
       --fader-color-glass-field-hover: rgb(58 58 58 / 94%);
       --fader-color-glass-field-opaque: #2e2e2e;
       --fader-color-glass-field-hover-opaque: #383838;
-      --fader-color-glass-field-edge: #858483;
+      --fader-color-glass-field-edge: #8c8b8a;
       --fader-color-scroll-thumb: #9a9998;
       --fader-color-scroll-thumb-active: #bcbbb8;
       --fader-color-contrast-fill: #f6f1e6;
