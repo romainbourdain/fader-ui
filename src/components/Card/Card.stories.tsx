@@ -33,7 +33,9 @@ const meta = {
 } satisfies Meta<typeof Card.Root>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+// The props are a union on `variant` (a flat card takes an accent only), which `StoryObj<typeof meta>` reads
+// as a required `args`; every story here renders its own cards, so the story type is taken from the component.
+type Story = StoryObj<typeof Card.Root>;
 
 /** Glass, the default: a title, a description, the content and a footer with actions. */
 export const Default: Story = {
@@ -120,7 +122,10 @@ export const Nested: Story = {
   ),
 };
 
-/** Module: an opaque panel in the default neutral material (cream in both themes), with a status aside and a name in the footer. */
+/**
+ * Module: an opaque panel in the default neutral material (cream in both themes): a slab with a lit top
+ * edge, a grained face and a lower lip in the wall shade, with a status aside and a name in the footer.
+ */
 export const Module: Story = {
   render: () => (
     <Card.Root variant="module">
@@ -284,6 +289,79 @@ export const OnBackdrop: Story = {
       </div>
     </div>
   ),
+};
+
+/**
+ * Flat: one flat colour for a short text that deserves it, orange by default. Near-black text, muted text
+ * in a deep shade of the hue, no rim, wall, grain or shadow, and the same in both themes. Text and links only.
+ */
+export const Flat: Story = {
+  render: () => (
+    <Card.Root variant="flat">
+      <Card.Header>
+        <Card.Title>Made to be played</Card.Title>
+        <Card.Description>Every control on the device works, and the screen shows what the last one did.</Card.Description>
+      </Card.Header>
+      <Card.Body>
+        <ul style={{ margin: 0, paddingInlineStart: '1.25rem' }}>
+          <li>Keys that latch</li>
+          <li>A knob with a printed scale</li>
+        </ul>
+      </Card.Body>
+      <Card.Footer>Updated on 2 March</Card.Footer>
+    </Card.Root>
+  ),
+};
+
+const flatTones = ['orange', 'lilac', 'teal', 'coral'] as const satisfies readonly CardTone[];
+
+/**
+ * The four hues of a flat card. A tone sheet, so they sit side by side on purpose: a view keeps to two
+ * accents, a flat card counts as one, and two flat cards of the same hue never touch.
+ */
+export const FlatTones: Story = {
+  parameters: { width: '44rem' },
+  render: () => (
+    <div style={grid(2, 'var(--fader-space-4)')}>
+      {flatTones.map((tone) => (
+        <Card.Root key={tone} variant="flat" tone={tone}>
+          <Card.Header>
+            <Card.Title>{tone[0]?.toUpperCase() + tone.slice(1)}</Card.Title>
+            <Card.Description>Muted text, in a deep shade of the hue.</Card.Description>
+          </Card.Header>
+          <Card.Body>
+            <p style={text}>Body text is near-black on every hue.</p>
+          </Card.Body>
+          <Card.Footer>caption</Card.Footer>
+        </Card.Root>
+      ))}
+    </div>
+  ),
+};
+
+/**
+ * An interactive flat card: `Card.Link` in the title makes the whole card open something. Beside a glass
+ * card, as a flat card sits in a group of cards. With keyboard focus, the two-tone ring goes round the card.
+ */
+export const FlatInteractiveFocused: Story = {
+  parameters: { width: '36rem' },
+  render: () => (
+    <div style={grid(2, 'var(--fader-space-4)')}>
+      <Card.Root variant="flat" tone="lilac" render={<article />}>
+        <Card.Header>
+          <Card.Title>
+            <Card.Link href="#">Release notes</Card.Link>
+          </Card.Title>
+          <Card.Description>What changed this week.</Card.Description>
+        </Card.Header>
+        <Card.Footer>3 / 12</Card.Footer>
+      </Card.Root>
+      <Item title="Harbour" description="Four tracks, 92 BPM." />
+    </div>
+  ),
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector('a')?.focus();
+  },
 };
 
 function Item({

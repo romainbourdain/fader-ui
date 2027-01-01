@@ -2,8 +2,9 @@
  * Contrast pairs required by docs/specs/visual-language.md (as amended by visual-refresh.md), computed
  * from src/tokens/tokens.ts.
  *
- *   bun scripts/contrast.ts   print every pair with its ratio and minimum, then the hue distances of
- *                             the status colours from the orange face (a record, with no minimum)
+ *   bun scripts/contrast.ts   print every pair with its ratio and minimum, the grain's distance from
+ *                             every face with its ceiling, then the hue distances of the status colours
+ *                             from the orange face (a record, with no minimum)
  *
  * scripts/contrast.test.ts fails when one drops below its minimum. axe cannot measure gradient
  * faces or translucent glass, so these numbers are the record the spec asks PRs to give.
@@ -16,8 +17,11 @@
  *   pass on a surface when either tone reaches the minimum against it.
  * - An ornament has a ceiling instead of a minimum (`max`): its highest ratio is kept, and it must
  *   stay at or under the ceiling.
+ * - The two grained faces (a module panel, a keycap) are measured at the grain's extremes: at each end
+ *   of the gradient, the plain face, the face under the darkest speck and the face under the lightest
+ *   speck, and the lowest ratio is kept. The grain itself has a ceiling, not a minimum: `grainBounds`.
  */
-import { base, dark, light } from '../src/tokens/tokens.ts';
+import { base, dark, grain, light } from '../src/tokens/tokens.ts';
 
 export interface Rgba {
   r: number;
@@ -67,8 +71,22 @@ const greys: Rgba[] = Array.from({ length: 256 }, (_, v) => ({ r: v, g: v, b: v,
 
 type Tokens = Record<string, string>;
 
-/** The surfaces a part can sit on, as opaque colours: glass is resolved over every backdrop. */
+/** The strongest dark and the strongest light speck of the grain, as colours laid over a face. */
+const specks = [parseColor(grain.darkest), parseColor(grain.lightest)];
+
+/** A material face as a module panel or a keycap shows it: under the grain. */
+const GRAINED = 'grained:';
+const grained = (name: string) => `${GRAINED}${name}`;
+
+/**
+ * The surfaces a part can sit on, as opaque colours: glass is resolved over every backdrop, and a grained
+ * face is the plain face, the face under the darkest speck and the face under the lightest speck.
+ */
 function backgrounds(tokens: Tokens, name: string): Rgba[] {
+  if (name.startsWith(GRAINED)) {
+    const face = parseColor(tokens[name.slice(GRAINED.length)] ?? '');
+    return [face, ...specks.map((speck) => over(speck, face))];
+  }
   const value = parseColor(tokens[name] ?? '');
   return value.a < 1 ? greys.map((g) => over(value, g)) : [value];
 }
@@ -83,13 +101,16 @@ export interface Pair {
   max?: number;
 }
 
+/** The least a material's wall may differ from its face and from the ground it stands on (see *Lip* below). */
+const LIP_MIN = 1.15;
+
 const materials = ['cream', 'ink', 'orange', 'lilac', 'teal', 'coral'] as const;
 /**
  * Every material face a part can sit on or print on: the six families and the default neutral, which is
  * cream in both themes (visual-refresh, decision 7) but has its own tokens, so it is checked by name.
  */
 const faced = [...materials, 'neutral'] as const;
-/** The accent materials: each can fill a track (slider, switch, progress). */
+/** The accent materials: each can fill a track (slider, switch, progress), and each has a flat colour. */
 const accents = ['orange', 'lilac', 'teal', 'coral'] as const;
 const glassTints = ['surface', 'inset', 'raised', 'raised-hover', 'floating'] as const;
 /** A field's own fill, at rest and under the pointer. Nothing but a field's text sits on it, so it is not a chrome surface. */
@@ -122,15 +143,39 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   const add = (group: string, label: string, tones: string[], surfaces: string[], min: number) =>
     pairs.push({ group, theme, label, ratio: worst(tokens, tones, surfaces), min });
 
-  const faces = faced.flatMap((m) => [`color-${m}-face`, `color-${m}-face-top`]);
+  // A part that sits on a material sits on a module panel, whose face is grained.
+  const faces = faced.flatMap((m) => [grained(`color-${m}-face`), grained(`color-${m}-face-top`)]);
   const glass = glassTints.map((t) => `color-glass-${t}`);
   const chrome = ['color-canvas', 'color-chassis', ...glass];
 
+  // A module's text roles and a key's legend, on the grained face.
   for (const m of faced) {
     for (const role of ['text', 'text-muted']) {
-      add('Text on materials', `${m} ${role} on face and face-top`, [`color-${m}-${role}`], [`color-${m}-face`, `color-${m}-face-top`], 4.5);
+      add('Text on materials', `${m} ${role} on face and face-top, at the grain's extremes`, [`color-${m}-${role}`], [grained(`color-${m}-face`), grained(`color-${m}-face-top`)], 4.5);
     }
   }
+  // A module's lip and a key's wall are the material's wall colour, seen under its face and against what
+  // the part stands on: the page canvas or a rack's chassis. The lip is an ornament, not a control's
+  // boundary, so it owes no 3:1; the floor only keeps it from vanishing into either neighbour. It is set
+  // above the step between the dark canvas and a glass card on it (1.10), the faintest the chrome relies on.
+  for (const m of faced) {
+    add('Lip', `${m} wall against its face`, [`color-${m}-wall`], [`color-${m}-face`], LIP_MIN);
+    add('Lip', `${m} wall against the canvas and the chassis`, [`color-${m}-wall`], ['color-canvas', 'color-chassis'], LIP_MIN);
+  }
+  // A key's legend where its face is dished (keycap spec, *Anatomy*): the hollow's shade lies over the face
+  // and the grain over both. Measured under the shade at full strength, at both ends of the face, plain and
+  // under each of the two strongest specks. The dish's lighter line is a hairline at the face's edge, clear of the legend.
+  const dish = parseColor(base['color-key-dish']);
+  for (const m of faced) {
+    const text = parseColor(tokens[`color-${m}-text`] ?? '');
+    const dished = [`color-${m}-face`, `color-${m}-face-top`].map((face) => over(dish, parseColor(tokens[face] ?? '')));
+    const ratio = Math.min(...dished.flatMap((face) => [face, ...specks.map((speck) => over(speck, face))]).map((face) => contrast(text, face)));
+    pairs.push({ group: 'Keycap', theme, label: `${m} text (legend) on the dished face, at the grain's extremes`, ratio, min: 4.5 });
+  }
+  // A key bed (keycap spec, *Key bed*). Its boundary is the well's: the dark rim or the pale edge line on
+  // every surface, which the *Edges* pair "lens-rim or well-edge" below measures. A focused key's ring
+  // crosses the bed's floor, the well interior: one of its two tones reaches 3:1 there.
+  add('Keycap', "focus ring or edge on a key bed's floor (well)", ['color-focus', 'color-focus-edge'], ['color-well'], 3);
   for (const role of ['text', 'text-muted', 'text-lilac', 'text-orange', 'text-teal', 'text-coral', 'text-success', 'text-warning', 'text-danger']) {
     add('Chrome text', `${role} on canvas, chassis and every glass tint`, [`color-${role}`], chrome, 4.5);
   }
@@ -140,6 +185,15 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
     add('Tinted plates', `plate-${plate}-text on plate-${plate}`, [`color-plate-${plate}-text`], [`color-plate-${plate}`], 4.5);
   }
   add('Focus', 'focus ring or edge on canvases, materials and glass', ['color-focus', 'color-focus-edge'], [...chrome, ...faces], 3);
+  // An interactive flat colour card (card spec, *Contrast on flat cards*): its ring lies on the canvas
+  // around the card, and its edge tone fills the gap against the card's own colour, at rest and on hover.
+  pairs.push({
+    group: 'Focus',
+    theme,
+    label: 'focus ring or edge on the flat colours and their hover',
+    ratio: worst({ ...base, ...tokens }, ['color-focus', 'color-focus-edge'], accents.flatMap((a) => [`color-flat-${a}`, `color-flat-${a}-hover`])),
+    min: 3,
+  });
   // The shared edge of fields, checkboxes, radios, an on Toggle and a Kbd, on the canvas and on every glass
   // tint. Inset: an on Toggle's edge sits on a Toggle group's inset bed. Raised and its hover: a control in
   // a nested card, in an interactive card under the pointer, or in a hovered option row.
@@ -465,11 +519,25 @@ export function contrastPairs(): Pair[] {
       let lowest = Infinity;
       for (const tokens of [light, dark] as Tokens[]) {
         for (const role of ['face', 'face-top']) {
-          const bg = parseColor(tokens[`color-${m}-${role}`] ?? '');
-          lowest = Math.min(lowest, contrast(parseColor(base[name as keyof typeof base]), bg));
+          // A cream or an ink module's face is grained: the plain face and the face under each strongest speck.
+          const face = parseColor(tokens[`color-${m}-${role}`] ?? '');
+          for (const bg of [face, ...specks.map((speck) => over(speck, face))]) {
+            lowest = Math.min(lowest, contrast(parseColor(base[name as keyof typeof base]), bg));
+          }
         }
       }
-      pairs.push({ group: 'Accent text', theme: 'both', label: `text-${shade}-on-${side} on ${m} face and face-top`, ratio: lowest, min: 4.5 });
+      pairs.push({ group: 'Accent text', theme: 'both', label: `text-${shade}-on-${side} on ${m} face and face-top, at the grain's extremes`, ratio: lowest, min: 4.5 });
+    }
+  }
+  // Flat colour (visual-language *Flat colour*): the text and muted text of a flat colour card, on its
+  // colour and on the hover step of an interactive card. Flat, opaque and the same in both themes, so one
+  // measurement each.
+  for (const accent of accents) {
+    for (const role of ['text', 'text-muted'] as const) {
+      for (const step of ['', '-hover'] as const) {
+        const ratio = contrast(parseColor(base[`color-flat-${accent}-${role}`]), parseColor(base[`color-flat-${accent}${step}`]));
+        pairs.push({ group: 'Flat colour', theme: 'both', label: `flat-${accent}-${role} on flat-${accent}${step}`, ratio, min: 4.5 });
+      }
     }
   }
   // Embossed label: the letters are the same pale off-white on every tape, which is the same in both themes.
@@ -482,6 +550,76 @@ export function contrastPairs(): Pair[] {
     pairs.push({ group: 'Embossed label', theme: 'both', label: `label-letter on label-tape-${tone}, plain and under the sheen`, ratio, min: 4.5 });
   }
   return [...pairs, ...themePairs('light', light), ...themePairs('dark', dark)];
+}
+
+/** One speck of the grain image: its cell in the tile, and the colour it lays over the face. */
+export interface Speck {
+  x: number;
+  y: number;
+  colour: Rgba;
+}
+
+/**
+ * The specks the grain token really draws, read back from its image: each `<path>` is one strength, and
+ * its data is a list of one-pixel-high dashes (`M`/`m` moves and `h` runs, as tokens.ts writes them).
+ */
+export function grainSpecks(): Speck[] {
+  const svg = decodeURIComponent(/^url\("data:image\/svg\+xml,(.*)"\)$/.exec(base['texture-grain'])?.[1] ?? '');
+  const found: Speck[] = [];
+  for (const [, stroke, opacity, d] of svg.matchAll(/<path stroke='(#[0-9a-f]{3})' stroke-opacity='([\d.]+)' d='([^']*)'\/>/g)) {
+    const value = Number.parseInt((stroke ?? '').slice(1, 2), 16) * 17;
+    const colour = { r: value, g: value, b: value, a: Number(opacity) };
+    let x = 0;
+    let y = 0;
+    for (const [, command, a, b] of (d ?? '').matchAll(/([Mmh])(-?\d+)(?: (-?\d+))?/g)) {
+      if (command === 'M') [x, y] = [Number(a), Number(b)];
+      else if (command === 'm') [x, y] = [x + Number(a), y + Number(b)];
+      else for (let run = Number(a); run > 0; run--) found.push({ x: x++, y, colour });
+    }
+  }
+  return found;
+}
+
+export interface GrainBound {
+  theme: 'light' | 'dark';
+  label: string;
+  /** The contrast of the strongest speck against the face directly under it, at its worst along the face. */
+  ratio: number;
+  max: number;
+}
+
+/** The grain's one bound (visual-language *Grain*): a ceiling on a speck's contrast with the face under it. */
+export const GRAIN_MAX = 1.1;
+
+/**
+ * How far the strongest dark and the strongest light speck of the grain image stand from the face under
+ * them, on every material in both themes: along the whole gradient of a module panel's face, and along a
+ * key's face under its dish shade. Each must stay at or under `GRAIN_MAX`.
+ */
+export function grainBounds(): GrainBound[] {
+  const drawn = grainSpecks().map((s) => s.colour);
+  const strongest = [0, 255].map((value) => drawn.filter((c) => c.r === value).reduce((a, b) => (b.a > a.a ? b : a), { r: value, g: value, b: value, a: 0 }));
+  const dish = parseColor(base['color-key-dish']);
+  const steps = 16;
+  return (
+    [
+      ['light', light],
+      ['dark', dark],
+    ] as const
+  ).flatMap(([theme, tokens]) =>
+    faced.flatMap((m) => {
+      const top = parseColor(tokens[`color-${m}-face-top`]);
+      const bottom = parseColor(tokens[`color-${m}-face`]);
+      const along = Array.from({ length: steps + 1 }, (_, i) => over({ ...bottom, a: i / steps }, top));
+      const faces = [...along, ...along.map((face) => over(dish, face))];
+      return strongest.map((speck, i) => ({
+        theme,
+        label: `${i === 0 ? 'darkest' : 'lightest'} speck on the ${m} face (panel, and a key's dished face)`,
+        ratio: Math.max(...faces.map((face) => contrast(over(speck, face), face))),
+        max: GRAIN_MAX,
+      }));
+    }),
+  );
 }
 
 /** Each glass tint laid over its theme's canvas, the colour its `-opaque` fallback should have. */
@@ -556,6 +694,8 @@ if (import.meta.main) {
     const flag = p.ratio < p.min || (p.max !== undefined && p.ratio > p.max) ? ' FAIL' : '';
     console.log(`| ${p.group} | ${p.theme} | ${p.label} | ${p.ratio.toFixed(2)}${flag} | ${p.max === undefined ? p.min : `at most ${p.max}`} |`);
   }
+  console.log('\nGrain: the strongest specks against the face under them (a ceiling):\n\n| Theme | Speck | Highest ratio | Max |\n|---|---|---:|---:|');
+  for (const b of grainBounds()) console.log(`| ${b.theme} | ${b.label} | ${b.ratio.toFixed(3)}${b.ratio > b.max ? ' FAIL' : ''} | ${b.max} |`);
   console.log('\nStatus colours against the orange face (a record, no minimum):\n\n| Theme | Role | Against | Hue apart (OKLCH) | Distance (OKLab × 100) |\n|---|---|---|---:|---:|');
   for (const d of hueDistances()) console.log(`| ${d.theme} | ${d.role} | ${d.against} | ${d.hue.toFixed(0)}° | ${d.distance.toFixed(0)} |`);
   console.log('\nOpaque fallbacks (tint over canvas):');

@@ -179,7 +179,7 @@ export const components: ComponentDoc[] = [
     slug: 'card',
     name: 'Card',
     folder: 'Card',
-    description: 'A surface that groups related content: frosted glass by default, or an opaque hardware module that hosts instruments.',
+    description: 'A surface that groups related content: frosted glass by default, an opaque hardware module that hosts instruments, or one flat colour for a short text.',
     hero: { id: 'card/default', title: 'Glass' },
     usage: 'card/usage',
     examples: [
@@ -193,13 +193,25 @@ export const components: ComponentDoc[] = [
         id: 'card/module-tones',
         title: 'Module tones',
         description:
-          'A neutral (`cream`, `ink`) or an accent (`teal`, `coral`, `orange`, `lilac`); every tone is the same in both themes. Without `tone`, a module is cream, the default neutral, in both themes; pick `ink` for a dark module. This sheet puts the accents side by side only to compare them: a view keeps to two accents at most.',
+          'A neutral (`cream`, `ink`) or an accent (`teal`, `coral`, `orange`, `lilac`); every tone keeps its identity in both themes (ink is a step lighter in the dark theme, so that it stands off the canvas). Without `tone`, a module is cream, the default neutral, in both themes; pick `ink` for a dark module. This sheet puts the accents side by side only to compare them: a view keeps to two accents at most.',
       },
       { id: 'card/module-in-glass', title: 'Module in glass', description: 'The way to show instruments in an app. The reverse, glass inside a module, is not supported.' },
       {
+        id: 'card/flat',
+        title: 'Flat',
+        description:
+          '`variant="flat"`: one flat colour for a short text that deserves it, orange by default, with near-black text and no bevel, grain or shadow. It holds text and links only, and a `Card.Link` in the title makes the whole card open something.',
+      },
+      {
+        id: 'card/flat-tones',
+        title: 'Flat tones',
+        description:
+          'A flat card takes one of the four accents (`orange`, `lilac`, `teal`, `coral`) and is the same in both themes; its description and captions use a deep shade of the hue. This sheet puts the four side by side only to compare them: a flat card counts as one of a view’s two accents, and two of the same hue never touch.',
+      },
+      {
         id: 'card/interactive',
         title: 'Interactive',
-        description: 'Put a `Card.Link` in the title to make the whole glass card open something. Other controls in the card stay separate.',
+        description: 'Put a `Card.Link` in the title to make the whole glass or flat card open something. Other controls in the card stay separate.',
       },
     ],
     accessibility: [
@@ -215,6 +227,9 @@ export const components: ComponentDoc[] = [
     notes: [
       'An interactive card’s text cannot be selected with the pointer. When people copy from it, use a plain link in the footer instead.',
       'Modules are never interactive: inside one, `Card.Link` is a plain link.',
+      'A module’s face has a fine fixed grain and a lower lip in its wall shade. Its body holds instruments, legends and short captions; paragraphs go on glass or on a flat card.',
+      'The grain is an inline `data:` image in the stylesheet. Under a Content Security Policy whose `img-src` does not allow `data:`, it is not drawn and the face is plain; nothing else changes.',
+      'A flat card is never nested: it sits on the canvas, beside glass cards, and holds no card, button, field or instrument. Its `tone` is an accent; a neutral one falls back to orange.',
       'Keep accent modules to about one in three, and avoid placing two side by side.',
       'Use `focusRing="inset"` for interactive cards packed closer than the ring’s width.',
       'A glass card can hold one more glass card, drawn a step lighter; deeper nesting is not supported. A module inside a module is not a pattern: group modules in a `Rack`, side by side in a `Rack.Row`. For one channel of a mixing desk, use `ChannelStrip`, a module that lays out its instruments.',
@@ -867,14 +882,31 @@ export const components: ComponentDoc[] = [
   {
     slug: 'keycap',
     name: 'Keycap',
+    alsoExports: ['KeyBed'],
     folder: 'Keycap',
     base: { name: 'Toggle', slug: 'toggle' },
-    description: 'A mechanical key that latches on and off, with a status light that is lit while it is on.',
-    hero: { id: 'keycap/tones', title: 'Tones' },
+    description: 'A mechanical key that latches on and off, with a status light that is lit while it is on, and the key bed that a bank of keys shares.',
+    hero: { id: 'keycap/tones', title: 'Tones', description: 'Every tone, in a `KeyBed` of three columns.' },
     usage: 'keycap/usage',
     examples: [
       { id: 'keycap/default', title: 'Default', description: 'Without a tone, the key is cream, the default neutral, in both themes.' },
-      { id: 'keycap/with-icon', title: 'With an icon' },
+      { id: 'keycap/with-icon', title: 'With an icon', description:
+          'The glyph sits at the top left of the face and the key sizes it: pass the `svg` itself, with a `viewBox` and no size of its own. Only an `svg` that is the direct child is sized; a glyph inside a wrapper element keeps its own size.',
+      },
+      { id: 'keycap/sizes', title: 'Sizes', description: '`md` is the default; `lg` is for a bank of a few keys that lead a panel. The keys of one bed are all of one size.' },
+      {
+        id: 'keycap/key-bed',
+        title: 'Key bed',
+        description:
+          '`KeyBed` is the shallow dark well that keys that touch share. It reads the same on a module and directly on glass. When the keys form a set, give it `role="group"` and a name.',
+      },
+      {
+        id: 'keycap/key-bed-columns',
+        title: 'Key bed in columns',
+        description:
+          '`columns` makes a grid of equal cells, each key as wide as its cell, in a bed as wide as that many square keys. In a container too narrow for them the grid takes as many columns as fit and the keys widen to fill their cells. A cell does not grow with its label: a long label wraps on the face and a word wider than the face breaks, so keep the labels short. Without `columns` the keys stand in one row and wrap when they do not fit.',
+      },
+      { id: 'keycap/on-module', title: 'On a module', description: 'A single key, or keys spaced apart, stand on a module panel without a bed.' },
       { id: 'keycap/controlled', title: 'Controlled', description: 'Use `pressed` with `onPressedChange`, or `defaultPressed`.' },
       { id: 'keycap/disabled', title: 'Disabled' },
     ],
@@ -884,8 +916,17 @@ export const components: ComponentDoc[] = [
       </>,
       'On is shown three ways: the light is lit, the key sits lower, and `aria-pressed` is set.',
       'The label is the accessible name. The icon is hidden from assistive technology.',
+      <>
+        A key bed is a plain <code>div</code> with no role and no name: each key stays a toggle button with its own tab stop. When the keys form a set with a meaning, give the bed <code>role="group"</code> and a name with <code>aria-label</code> or <code>aria-labelledby</code>.
+      </>,
     ],
-    notes: ['`tone` is one of two neutrals (`cream`, `ink`) or four accents (`teal`, `coral`, `orange`, `lilac`).', 'For a flat glass on/off button in a toolbar, use `Toggle`; for a square backlit pad that you strike, `Pad`.'],
+    notes: [
+      '`tone` is one of two neutrals (`cream`, `ink`) or four accents (`teal`, `coral`, `orange`, `lilac`).',
+      'A key has no recess of its own: place it in a `KeyBed` or on a module, never bare on glass or on the page.',
+      'The grain on a key’s face is an inline `data:` image in the stylesheet. Under a Content Security Policy whose `img-src` does not allow `data:`, it is not drawn and the face is plain; nothing else changes.',
+      '`KeyBed` holds keycaps only and adds no keyboard model or single selection; for one choice among several, use `ToggleGroup`.',
+      'For a flat glass on/off button in a toolbar, use `Toggle`; for a square backlit pad that you strike, `Pad`.',
+    ],
   },
   {
     slug: 'knob',
@@ -1497,7 +1538,7 @@ export const components: ComponentDoc[] = [
         id: 'rack/module-tones',
         title: 'Module tones',
         description:
-          'Modules keep their own tone in a rack, the same in both themes; the chassis follows the theme. This sheet puts the accents side by side only to compare them: a real rack keeps them to about one module in three. The row wraps where a module would get narrower than about 12× the body text.',
+          'Modules keep their own tone in a rack, in both themes; the chassis follows the theme. This sheet puts the accents side by side only to compare them: a real rack keeps them to about one module in three. The row wraps where a module would get narrower than about 12× the body text.',
       },
       { id: 'rack/without-ears', title: 'Without ears', description: '`ears={false}` leaves the tray alone, with its rim and no rails round it: for a showcase device, a rack in a narrow column, or several racks stacked.' },
       {

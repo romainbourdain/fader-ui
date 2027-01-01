@@ -55,6 +55,13 @@ describe('the docs cover the library', () => {
     expect(prop('formatValue')?.type).toBe('(value: number) => string');
     expect(table?.props.filter((p) => p.type === 'never')).toEqual([]);
     expect(table?.extendsText).toContain('typeof Meter.Root');
+    // `Card.Root` is a union on `variant`: a tone that two branches name is listed once.
+    const cards: PropsGroup[] = fader['Card'] ?? [];
+    const card = cards.find((group) => group.name === 'Card.Root');
+    const cardProp = (name: string) => card?.props.find((p) => p.name === name);
+    expect(cardProp('variant')).toMatchObject({ type: "'glass' | 'module' | 'flat'", required: false, default: "'glass'" });
+    expect(cardProp('tone')).toMatchObject({ type: "'cream' | 'ink' | 'teal' | 'coral' | 'orange' | 'lilac'", required: false });
+    expect(card?.extendsText).toContain("ComponentProps<'div'>");
   });
 
   // Invariant: no example file is left unused, so the examples folder matches what the pages show.

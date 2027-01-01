@@ -10,9 +10,13 @@ A React component library with a hardware-inspired design system: mechanical key
 
 ```tsx
 import 'fader-ui/styles.css';
-import { Keycap } from 'fader-ui';
+import { KeyBed, Keycap } from 'fader-ui';
 
-<Keycap tone="orange" defaultPressed>Synth</Keycap>;
+<KeyBed>
+  <Keycap tone="orange" defaultPressed>
+    Synth
+  </Keycap>
+</KeyBed>;
 ```
 
 Set `data-theme="light"` or `data-theme="dark"` on any ancestor (otherwise the OS preference applies). Override anything with your own CSS: fader-ui's styles live in `@layer fader.*`, so unlayered CSS wins, and design values (colours, shadows, fonts, spacing, durations, easings, opacity, z-index) are `--fader-*` custom properties.

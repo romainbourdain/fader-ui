@@ -8,6 +8,15 @@
     --_text: var(--fader-color-neutral-text);
     --_press: 0rem;
 
+    /*
+     * Size (keycap spec, *Sizes*): the side of the footprint, wall included; the key wall, about a sixth of
+     * it; the glyph; and how much larger than a medium key's the status light is.
+     */
+    --_size: var(--fader-key-size-md);
+    --_depth: var(--fader-depth-key-wall);
+    --_glyph: var(--fader-key-glyph-size-md);
+    --_light-scale: 1;
+
     position: relative;
     isolation: isolate;
     display: inline-flex;
@@ -16,11 +25,11 @@
     justify-content: flex-end;
     gap: var(--fader-space-2);
     box-sizing: border-box;
-    min-inline-size: var(--fader-key-min-inline-size);
 
-    /* The wall sits inside the box, below the face, so the focus ring goes round it. */
-    block-size: calc(var(--fader-key-block-size) + var(--fader-depth-raised-high));
-    padding: var(--fader-space-3) var(--fader-space-4) calc(var(--fader-space-3) + var(--fader-depth-raised-high));
+    /* A square footprint; a long label widens it. The wall sits inside the box, below the face, so the focus ring goes round it. */
+    min-inline-size: var(--_size);
+    block-size: var(--_size);
+    padding: var(--fader-space-3) var(--fader-space-4) calc(var(--fader-space-3) + var(--_depth));
     border: 0;
     border-radius: var(--fader-radius-key);
     background: none;
@@ -41,24 +50,28 @@
      * wall (::before) below face (::after) below the content.
      */
 
-    /* The wall: the key's side, visible below the face. It stays put while the key goes down. */
+    /*
+     * The wall: the key's side, visible below the face, a darker shade of the cap with one soft sheen where
+     * the moulded side catches the light (a layer of its background). It stays put while the key goes down.
+     */
     &::before {
       content: '';
       position: absolute;
-      inset: var(--fader-depth-raised-high) 0 0;
+      inset: var(--_depth) 0 0;
       z-index: var(--fader-z-control-wall);
       border-radius: inherit;
       background-color: var(--_wall);
+      background-image: linear-gradient(90deg, transparent 6%, var(--fader-color-key-sheen) 30%, transparent 64%);
       box-shadow: var(--fader-shadow-raised-high);
       transform: translateY(calc(-1 * var(--_press)));
       transition: transform var(--fader-duration-press) var(--fader-easing-press);
     }
 
-    /* The face, lit from above: brighter towards the top, with a rim on the top edge. */
+    /* The face, lit from above: brighter towards the top, with a rim on the top edge, under the grain. */
     &::after {
       content: '';
       position: absolute;
-      inset: 0 0 var(--fader-depth-raised-high);
+      inset: 0 0 var(--_depth);
       z-index: var(--fader-z-control-face);
       border-radius: inherit;
       box-sizing: border-box;
@@ -66,7 +79,14 @@
       /* A top border follows the rounded corners and tapers along them, like a lit edge. */
       border-block-start: var(--fader-border-width-hairline) solid var(--_rim);
       background-color: var(--_face);
-      background-image: linear-gradient(180deg, var(--_face-top), var(--_face));
+      background-image: var(--fader-texture-grain), linear-gradient(180deg, var(--_face-top), var(--_face));
+    }
+
+    &[data-size='lg'] {
+      --_size: var(--fader-key-size-lg);
+      --_depth: var(--fader-depth-key-wall-lg);
+      --_glyph: var(--fader-key-glyph-size-lg);
+      --_light-scale: 9 / 7;
     }
 
     &[data-tone='cream'] {
@@ -118,12 +138,37 @@
     }
   }
 
+  /*
+   * The dish (keycap spec, *Anatomy*): the face is hollowed and lit from above, so the hollow is a little
+   * darker under its upper edge, and a soft lighter line runs just inside the face's edge where its lower
+   * slope catches the light: the line fades out towards the top (a mask), so it never reads as a frame. It
+   * lies on the face, under the light, the glyph and the label: those are positioned too and come after
+   * it. Decorative.
+   */
+  .dish {
+    position: absolute;
+    inset: var(--fader-key-dish-inset) var(--fader-key-dish-inset) calc(var(--_depth) + var(--fader-key-dish-inset));
+    border-radius: calc(var(--fader-radius-key) - var(--fader-key-dish-inset));
+    background-image: linear-gradient(180deg, var(--fader-color-key-dish), transparent 60%);
+    pointer-events: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      border: var(--fader-border-width-hairline) solid var(--fader-color-key-dish-line);
+      border-radius: inherit;
+      mask-image: linear-gradient(180deg, transparent 10%, var(--fader-color-mask-opaque) 85%);
+    }
+  }
+
   .led {
     position: absolute;
     inset-block-start: var(--fader-space-3);
     inset-inline-end: var(--fader-space-3);
-    inline-size: var(--fader-led-inline-size);
-    block-size: var(--fader-led-block-size);
+    inline-size: calc(var(--fader-led-inline-size) * var(--_light-scale));
+    block-size: calc(var(--fader-led-block-size) * var(--_light-scale));
     border-radius: var(--fader-radius-pill);
 
     /* The halo (shadow-glow) takes this colour. */
@@ -138,14 +183,82 @@
       box-shadow var(--fader-duration-light-off) var(--fader-easing-out);
   }
 
+  /* The glyph: top left of the face, level with the light; the label stays at the bottom left. */
   .icon {
+    position: relative;
     display: inline-flex;
-    font-size: var(--fader-font-size-legend);
+    margin-block-end: auto;
+    font-size: var(--_glyph);
     line-height: 1;
+
+    & > :where(svg) {
+      inline-size: 1em;
+      block-size: 1em;
+    }
   }
 
   .label {
+    position: relative;
     line-height: 1.1;
+  }
+
+  /*
+   * The key bed (keycap spec, *Key bed*): a shallow well with the dark well interior that a bank of keys
+   * sits in, almost touching. Like a pad's well it has two edges, a dark rim (border) for pale surfaces and
+   * a pale edge line (outline) for dark ones. It is concentric with its keys: its radius is the key radius
+   * plus the gap. It clips nothing, so a key's focus ring and shadow stay whole.
+   */
+  .bed {
+    --_gap: var(--fader-key-bed-gap);
+    --_key: var(--fader-key-size-md);
+
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--_gap);
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding: var(--_gap);
+    border: var(--fader-border-width-hairline) solid var(--fader-color-lens-rim);
+    border-radius: calc(var(--fader-radius-key) + var(--_gap) + var(--fader-border-width-hairline));
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
+    background-color: var(--fader-color-well);
+    box-shadow: var(--fader-shadow-sunken);
+    vertical-align: middle;
+
+    /* Large keys: the gap keeps its share of a key's side. */
+    &:has(> .root[data-size='lg']) {
+      --_gap: var(--fader-key-bed-gap-lg);
+      --_key: var(--fader-key-size-lg);
+    }
+
+    /*
+     * A grid of equal cells, every key as wide as its cell. The bed is as wide as that many square keys
+     * (gaps, padding and border included) and never wider than its container; a cell is about as wide as a
+     * key at least, so where that many do not fit the grid takes fewer columns and nothing sticks out.
+     * "About": a cell may be two hairlines narrower than a key. The browser draws the border in whole
+     * device pixels, so the bed's content can be a fraction of a pixel short of its columns (at a root font
+     * size under 16px, for one); without that slack the grid would then lose a column.
+     */
+    &[data-columns] {
+      display: inline-grid;
+      grid-template-columns: repeat(
+        auto-fill,
+        minmax(calc(var(--_key) - 2 * var(--fader-border-width-hairline)), 1fr)
+      );
+      inline-size: calc(
+        var(--_columns) * (var(--_key) + var(--_gap)) + var(--_gap) + 2 * var(--fader-border-width-hairline)
+      );
+
+      /* A key is as wide as its cell and the cell does not grow with it: a long label wraps on the face, and a long word breaks. */
+      & > .root {
+        min-inline-size: 0;
+      }
+
+      & .label {
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+      }
+    }
   }
 }
 
@@ -155,6 +268,11 @@
     outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
     outline-offset: var(--fader-focus-gap);
     box-shadow: var(--fader-shadow-focus-edge);
+  }
+
+  /* In a bed the gap is narrower than the ring: the focused key is drawn above its neighbours and the bed's edge. */
+  .bed .root:focus-visible {
+    z-index: var(--fader-z-key-focus);
   }
 
   /* Going down is quick and plain; the springy easing-press only plays on the way back up. */
@@ -168,7 +286,7 @@
   }
 
   .root:active:not([data-disabled]) {
-    --_press: calc(var(--fader-depth-raised-high) * var(--fader-depth-press-travel));
+    --_press: calc(var(--_depth) * var(--fader-depth-press-travel));
 
     &::before {
       box-shadow: var(--fader-shadow-raised-high-pressed);
@@ -176,7 +294,7 @@
   }
 
   .root[data-pressed] {
-    --_press: calc(var(--fader-depth-raised-high) * var(--fader-depth-latch-travel));
+    --_press: calc(var(--_depth) * var(--fader-depth-latch-travel));
 
     &::before {
       box-shadow: var(--fader-shadow-raised-high-latched);
@@ -186,6 +304,20 @@
       background-color: var(--fader-color-light-on);
       box-shadow: var(--fader-shadow-glow);
       transition-duration: var(--fader-duration-light-on);
+    }
+  }
+
+  /*
+   * Where round() exists, travel is a whole number of hairlines, so the legend and the grain stay sharp on
+   * a key that is held down. Elsewhere the key still travels, by the plain product above.
+   */
+  @supports (inline-size: round(1rem, 1rem)) {
+    .root:active:not([data-disabled]) {
+      --_press: round(var(--_depth) * var(--fader-depth-press-travel), var(--fader-border-width-hairline));
+    }
+
+    .root[data-pressed] {
+      --_press: round(var(--_depth) * var(--fader-depth-latch-travel), var(--fader-border-width-hairline));
     }
   }
 
@@ -199,6 +331,50 @@
     .root::before,
     .led {
       transition: none;
+    }
+  }
+
+  /*
+   * Forced colours: the grain, the dish and the sheen go with the gradients. The face is a button face with
+   * a button-text border, the wall a solid band below it, so the pressed and latched positions remain; a
+   * lit light takes the highlight colour. The bed is outlined in the system text colour, with no shading:
+   * its colours are system colours, which forcing keeps, so it does not opt out of it (its keys would
+   * inherit that, and their legends would keep the material's ink on the system button face).
+   */
+  @media (forced-colors: active) {
+    .root::before {
+      background-color: var(--fader-color-forced-button-text);
+      background-image: none;
+      box-shadow: none;
+    }
+
+    .root::after {
+      border: var(--fader-border-width-hairline) solid var(--fader-color-forced-button-text);
+      background-color: var(--fader-color-forced-button-face);
+      background-image: none;
+    }
+
+    .dish {
+      display: none;
+    }
+
+    .led {
+      forced-color-adjust: none;
+      outline-color: var(--fader-color-forced-button-text);
+      background-color: var(--fader-color-forced-button-face);
+      box-shadow: none;
+    }
+
+    .root[data-pressed] .led {
+      background-color: var(--fader-color-forced-highlight);
+      box-shadow: none;
+    }
+
+    .bed {
+      border-color: var(--fader-color-forced-canvas-text);
+      outline: none;
+      background-color: var(--fader-color-forced-canvas);
+      box-shadow: none;
     }
   }
 }

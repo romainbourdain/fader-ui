@@ -5,7 +5,7 @@
  * Component CSS may only reference these through var(--fader-<name>) (enforced by stylelint).
  *
  * The values implement docs/specs/visual-language.md (*For the tokens PR*) as amended by
- * docs/specs/visual-refresh.md (step 1 of its *Order of work*, colour). They are fader-ui's own
+ * docs/specs/visual-refresh.md (steps 1 to 4 of its *Order of work*: colour, shape, type and material). They are fader-ui's own
  * picks, not measured from any other product. `bun run contrast` prints every contrast pair
  * the spec requires, and scripts/contrast.test.ts fails when a value drops below its minimum.
  */
@@ -28,13 +28,17 @@ const palette = {
   grey350: '#bcbbb8',
   grey400: '#a8a7a5',
   grey450: '#9a9998',
-  grey500: '#82817f',
+  grey500: '#838280',
   grey600: '#6a6968',
 
   // Ink: a charcoal with at most a trace of warmth, close to black (visual-refresh S1: not a brown-grey).
   ink400: '#575655',
   ink450: '#4b4a49',
+  // The ink material in the dark theme, lifted off the near-black canvas: face-top, face and wall.
+  ink480: '#403f3e',
+  ink490: '#353433',
   ink500: '#333231',
+  ink590: '#282827',
   ink600: '#272626',
   ink700: '#232322',
   ink800: '#1a1919',
@@ -44,6 +48,9 @@ const palette = {
   ink950: '#0a0a0a',
 
   // Accents: clean and saturated, each face close to its lit end so the top does not wash out (visual-refresh S5).
+  // The flat colours: a clean pastel of each accent, and its hover step, for the flat colour card.
+  orange200: '#ffa56e',
+  orange250: '#f99a62',
   orange300: '#ff853f',
   orange350: '#fc7f3a',
   orange400: '#ff7026',
@@ -53,6 +60,8 @@ const palette = {
   orange800: '#8c3712',
   orange950: '#331708',
 
+  lilac150: '#cfb4f9',
+  lilac175: '#c5a8f4',
   lilac200: '#d6bcfa',
   lilac250: '#cdb0f6',
   lilac300: '#c7a6f7',
@@ -60,8 +69,11 @@ const palette = {
   lilac600: '#8456c9',
   lilac650: '#7a4ec0',
   lilac800: '#5b3a92',
+  lilac850: '#56378b',
   lilac900: '#3f2a5c',
 
+  teal150: '#84d6c7',
+  teal175: '#77ccbc',
   teal200: '#8ad5c8',
   teal250: '#7ccabd',
   teal300: '#6fc7b8',
@@ -71,6 +83,8 @@ const palette = {
   teal800: '#1e5a51',
   teal950: '#163a34',
 
+  coral150: '#fca595',
+  coral175: '#f69a89',
   coral200: '#fba898',
   coral250: '#f8a392',
   coral300: '#f88f7e',
@@ -87,6 +101,86 @@ const palette = {
   green400: '#5fd67a',
   red400: '#ff4d5e',
 } as const;
+
+/**
+ * The grain of a moulded face (visual-language *Grain*): a module panel's and a keycap's, and nothing else.
+ * It is drawn here, in code: one square tile of specks, each one CSS pixel, dark or light, at one of a few
+ * strengths. A fixed seed gives the same tile on every build, so the pattern is the same on every render
+ * and visual baselines do not move. Its strength is built in: the strongest dark speck and the strongest
+ * light speck each stay within 1.1:1 of every material face under them, which scripts/contrast.test.ts
+ * guards, and every contrast pair on a grained face is measured at those two specks.
+ */
+const GRAIN_TILE = 64;
+/** Nearly half the cells carry a speck: dense enough to read as a texture, never as dust on the face. */
+const GRAIN_COVERAGE = 0.45;
+/** Speck strengths, as opacities in percent, weakest first. The last of each list is the bound. */
+const grainLevels = { dark: [1.4, 2.8, 4.2], light: [1, 2, 3] } as const;
+
+/** The strongest speck of each kind, as a colour laid over a face: what scripts/contrast.ts measures at. */
+export const grain = {
+  darkest: `rgb(0 0 0 / ${grainLevels.dark[2]}%)`,
+  lightest: `rgb(255 255 255 / ${grainLevels.light[2]}%)`,
+} as const;
+
+/** Mulberry32: a small seeded generator, so the grain needs no randomness at build time or at runtime. */
+function seeded(seed: number): () => number {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** The grain tile as an SVG data URI: one path per strength, each speck a one-pixel dash. No two specks overlap. */
+function grainTexture(): string {
+  const next = seeded(0xfade);
+  // One value per cell: 0 for none, 1 to 3 for a dark speck of that strength, -1 to -3 for a light one.
+  const cells: number[] = [];
+  for (let i = 0; i < GRAIN_TILE * GRAIN_TILE; i++) {
+    const kind = next();
+    const level = 1 + Math.floor(next() * 3);
+    cells.push(kind >= GRAIN_COVERAGE ? 0 : kind < GRAIN_COVERAGE / 2 ? level : -level);
+  }
+  const at = (x: number, y: number) => cells[((y + GRAIN_TILE) % GRAIN_TILE) * GRAIN_TILE + ((x + GRAIN_TILE) % GRAIN_TILE)] ?? 0;
+  // Two of the strongest specks of one kind never touch, across the tile's edges too: a chance cluster of
+  // them would show as a mark that repeats with the tile, and the grain must never read as a pattern.
+  for (let y = 0; y < GRAIN_TILE; y++) {
+    for (let x = 0; x < GRAIN_TILE; x++) {
+      const cell = at(x, y);
+      if (Math.abs(cell) < 3) continue;
+      const touching = [-1, 0, 1].some((dy) => [-1, 0, 1].some((dx) => (dx !== 0 || dy !== 0) && at(x + dx, y + dy) === cell));
+      if (touching) cells[y * GRAIN_TILE + x] = Math.sign(cell) * 2;
+    }
+  }
+  const strengths = [...grainLevels.dark.map((opacity) => ({ colour: '#000', opacity })), ...grainLevels.light.map((opacity) => ({ colour: '#fff', opacity }))];
+  const paths = strengths.map(() => ({ d: '', x: 0, y: 0, run: 0 }));
+  for (let y = 0; y < GRAIN_TILE; y++) {
+    for (let x = 0; x < GRAIN_TILE; x++) {
+      const cell = at(x, y);
+      if (cell === 0) continue;
+      const path = paths[cell > 0 ? cell - 1 : 2 - cell];
+      if (!path) continue;
+      // A speck right after the last one of its strength lengthens that dash; any other starts a new one.
+      if (path.run > 0 && path.y === y && path.x === x) path.run += 1;
+      else {
+        if (path.run > 0) path.d += `h${path.run}`;
+        path.d += path.d === '' ? `M${x} ${y}` : `m${x - path.x} ${y - path.y}`;
+        path.run = 1;
+      }
+      path.x = x + 1;
+      path.y = y;
+    }
+  }
+  // The view box starts half a pixel up, so a dash drawn at a whole y fills exactly that row of pixels.
+  const svg = [
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${GRAIN_TILE}' height='${GRAIN_TILE}' viewBox='0 -.5 ${GRAIN_TILE} ${GRAIN_TILE}' shape-rendering='crispEdges'>`,
+    ...paths.map((path, i) => `<path stroke='${strengths[i]?.colour}' stroke-opacity='${Number(((strengths[i]?.opacity ?? 0) / 100).toFixed(4))}' d='${path.d}h${path.run}'/>`),
+    '</svg>',
+  ].join('');
+  return `url("data:image/svg+xml,${svg.replace(/</g, '%3C').replace(/>/g, '%3E').replace(/#/g, '%23')}")`;
+}
 
 /** Theme-independent tokens. */
 export const base = {
@@ -133,6 +227,14 @@ export const base = {
   // Depth: wall heights of the raised levels, and how far a control travels when pressed or latched.
   'depth-raised-high': '0.5rem',
   'depth-raised-low': '0.125rem',
+  // The key wall, a depth of its own that Keycap alone reads (visual-language *Elevation levels*): about a
+  // sixth of the key's height, wall included, at both key sizes, so that a key reads as a block and its
+  // press and its latch can be seen. A keycap stays at the raised-high level and keeps its shadows.
+  'depth-key-wall': '1.125rem',
+  'depth-key-wall-lg': '1.5rem',
+  // The lower lip of a module panel, in the wall shade: the slab's thickness, the same whatever the panel's
+  // size, between a third and a half of the body text size.
+  'depth-panel-lip': '0.375rem',
   'depth-press-travel': '0.75',
   'depth-latch-travel': '0.5',
   // A fader cap or slider thumb being dragged settles about a third of its wall (fader spec, *Dragging*).
@@ -390,6 +492,8 @@ export const base = {
   // Stacking. Layers inside one control (its own stacking context): wall below face below content.
   'z-control-wall': '-2',
   'z-control-face': '-1',
+  // A key with keyboard focus in a key bed: its ring is wider than the gap, so it is drawn above its neighbours.
+  'z-key-focus': '1',
   // Inside an interactive card (card spec, *Interactive cards*): the link's hit area covers the card's
   // content, and the controls and instrument modules in the card sit above it.
   'z-card-link': '1',
@@ -422,13 +526,33 @@ export const base = {
   // The dark line of a two-tone danger edge (a lever switch's invalid collar, lever-switch spec): a deeper
   // red than the danger text, so that it or the pale danger shade reaches 3:1 on every material,
   // the mid-tone orange, teal and coral faces included, where neither danger text shade does.
-  'color-danger-edge-deep': '#8a1724',
+  'color-danger-edge-deep': '#881724',
 
-  'key-min-inline-size': '7.5rem',
-  'key-block-size': '6rem',
-  // Keycap's own status light, until Keycap moves onto Led (led spec, *Out of scope*).
+  // Keycap (keycap spec, *Sizes* and *Visual description*): the side of a key's footprint, wall included,
+  // about 7x (medium) and 9x (large) the body text size. The footprint is square unless a long label widens
+  // it; the face above the wall is then about 1.2 times as wide as tall.
+  'key-size-md': '7rem',
+  'key-size-lg': '9rem',
+  // Keycap's own status light, until Keycap moves onto Led (led spec, *Out of scope*): about a fifth of a
+  // medium key's width and very thin. A large key scales both with its side (in the component).
   'led-inline-size': '1.375rem',
   'led-block-size': '0.4375rem',
+  // A glyph on a key: about a quarter of a medium face's width, a third of a large one's.
+  'key-glyph-size-md': '1.75rem',
+  'key-glyph-size-lg': '3rem',
+  // The one soft sheen on a key's wall, where the moulded side catches the light: a pale band that fades to
+  // nothing on both sides. One value for every material: it is what shows an ink key's wall on a dark surface.
+  'color-key-sheen': 'rgb(255 255 255 / 22%)',
+  // The dish of a key's face: the hollow is a little darker under its upper edge, and a soft lighter line
+  // runs round it, just inside the face's edge. scripts/contrast.ts measures the legend under the shade.
+  'color-key-dish': 'rgb(0 0 0 / 5%)',
+  'color-key-dish-line': 'rgb(255 255 255 / 30%)',
+  // How far inside the face's edge the dish line runs.
+  'key-dish-inset': '0.3125rem',
+  // Key bed (keycap spec, *Key bed*): the gap between two keys, and between a key and the bed's edge, about
+  // a twentieth of a key's side, for medium and for large keys. The bed's radius is the key radius plus it.
+  'key-bed-gap': '0.375rem',
+  'key-bed-gap-lg': '0.5rem',
   // Led (led spec, *Size*): sized from the surrounding text. Round: about two thirds of the body
   // text across. Pill: about one and a half body text heights long, four times as long as tall.
   'led-round-size': '0.6875em',
@@ -448,6 +572,9 @@ export const base = {
   // The lit face is a little dimmer towards its corners (pad spec, *States*): this shade lies over the
   // light there. One value for every light and both themes; scripts/contrast.ts measures the corner.
   'color-pad-falloff': 'rgb(0 0 0 / 10%)',
+  // A pad's wall: darker than its smoked face in both themes. It was the ink wall until that one became
+  // lighter than a pad's face in the dark theme (see the ink material below); the value has not changed.
+  'color-pad-wall': palette.ink925,
   // Level meter (level-meter spec, *Visual description*). Bar: a segment is about three times as long
   // across the meter as it is thick; segments are separated by about half their thickness, and by about
   // one and a half thicknesses where the zone changes. The window's margin is one gap and the bezel
@@ -497,9 +624,9 @@ export const base = {
   // wall: apart in hue from the orange tape (yellower) and in chroma from the danger reds (far more saturated).
   'color-label-tape-ink': '#1b1b1a',
   'color-label-tape-teal': '#184c43',
-  'color-label-tape-coral': '#723830',
-  'color-label-tape-orange': '#773302',
-  'color-label-tape-lilac': '#553786',
+  'color-label-tape-coral': '#6c352e',
+  'color-label-tape-orange': '#733102',
+  'color-label-tape-lilac': '#523582',
   // The soft band where the light catches the tape's satin surface (its lightest point, where the letters'
   // contrast is measured), and the hairline darker edge along the tape's bottom.
   'color-label-tape-sheen': 'rgb(255 255 255 / 10%)',
@@ -537,6 +664,30 @@ export const base = {
   'color-photo-screen-blank': palette.ink850,
   // A screen switching on: the picture opens from a thin bright line to its full height, once.
   'duration-switch-on': '250ms',
+
+  // Flat colour (visual-language *Flat colour*): the surface of a flat colour card, one clean pastel per
+  // accent family, and nothing else reads it. `-hover` is the colour a small step towards its text tone, for
+  // an interactive card under the pointer; `-text` is near-black and `-text-muted` a deep shade of the
+  // family, both at 4.5:1 on the colour and on its hover step. The same in both themes; no neutral, no status.
+  'color-flat-orange': palette.orange200,
+  'color-flat-orange-hover': palette.orange250,
+  'color-flat-orange-text': palette.ink900,
+  'color-flat-orange-text-muted': '#6b2c08',
+  'color-flat-lilac': palette.lilac150,
+  'color-flat-lilac-hover': palette.lilac175,
+  'color-flat-lilac-text': palette.ink900,
+  'color-flat-lilac-text-muted': '#4b3180',
+  'color-flat-teal': palette.teal150,
+  'color-flat-teal-hover': palette.teal175,
+  'color-flat-teal-text': palette.ink900,
+  'color-flat-teal-text-muted': '#17514a',
+  'color-flat-coral': palette.coral150,
+  'color-flat-coral-hover': palette.coral175,
+  'color-flat-coral-text': palette.ink900,
+  'color-flat-coral-text-muted': '#6c231a',
+
+  // Texture (styling standard, *Tokens*): the grain, the only one. The token is the pattern itself.
+  'texture-grain': grainTexture(),
 } as const;
 
 type ThemeTokens = Record<string, string>;
@@ -554,8 +705,11 @@ function material<N extends string>(name: N, values: Material): Record<`color-${
 }
 
 // Materials are objects: they keep their identity in both themes (visual-language *Colour roles*),
-// slightly toned down in the dark theme to avoid glare. Ink is the same in both: a true charcoal, close to
-// black and nearly neutral, which separates from the dark canvas by its lit top end and its rim.
+// slightly toned down in the dark theme to avoid glare. Ink is a true charcoal, close to black and nearly
+// neutral. In the dark theme it is a step lighter, and its wall sits between its face and the canvas: darker
+// than the face and still lighter than the near-black canvas and the chassis, so that
+// the lower lip of an ink module and the wall of an ink key show there (with the light theme's wall, darker
+// than the dark canvas, the slab ended at its face). scripts/contrast.ts guards that step for every material.
 const ink: Material = {
   face: palette.ink600,
   'face-top': palette.ink500,
@@ -564,7 +718,13 @@ const ink: Material = {
   text: palette.cream50,
   'text-muted': '#c2bfb8',
 };
-const inkDark: Material = { ...ink, rim: 'rgb(255 255 255 / 16%)' };
+const inkDark: Material = {
+  ...ink,
+  face: palette.ink490,
+  'face-top': palette.ink480,
+  wall: palette.ink590,
+  rim: 'rgb(255 255 255 / 16%)',
+};
 
 const cream: Material = {
   face: palette.cream100,
@@ -845,8 +1005,9 @@ export const light = {
   'shadow-paper': '0 0.125rem 0.375rem rgb(24 24 23 / 20%), 0 0.0625rem 0.125rem rgb(24 24 23 / 16%)',
   'shadow-paper-corner': '0 0.375rem 0.5rem rgb(24 24 23 / 26%)',
 
-  // Focus: a deep violet ring with a thin pale edge outside it.
-  'color-focus': palette.lilac800,
+  // Focus: a deep violet ring with a thin pale edge outside it. A shade deeper than the lilac text, so the
+  // ring keeps 3:1 on the orange face under the grain's darkest speck (the edge tone falls short there).
+  'color-focus': palette.lilac850,
   'color-focus-edge': palette.cream50,
 
   // Shadows by elevation level (visual-language *Elevation levels*), one light from above.

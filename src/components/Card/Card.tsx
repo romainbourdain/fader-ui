@@ -3,8 +3,12 @@ import { createContext, isValidElement, useCallback, useContext, useId, useLayou
 import type { ComponentProps, Ref } from 'react';
 import styles from './Card.module.css';
 
-export type CardVariant = 'glass' | 'module';
+export type CardVariant = 'glass' | 'module' | 'flat';
 export type CardTone = 'cream' | 'ink' | 'teal' | 'coral' | 'orange' | 'lilac';
+/** The hues of a flat colour card: the four accents. */
+export type CardFlatTone = 'teal' | 'coral' | 'orange' | 'lilac';
+
+const FLAT_TONES: readonly string[] = ['teal', 'coral', 'orange', 'lilac'] satisfies readonly (CardFlatTone & CardTone)[];
 
 interface CardContextValue {
   variant: CardVariant;
@@ -46,24 +50,42 @@ function nameableFromProps(render: unknown, role: string | undefined): boolean {
 
 type RenderProp = useRender.RenderProp;
 
-export interface CardRootProps extends Omit<ComponentProps<'div'>, 'className'> {
-  /** `glass` (default): the everyday frosted surface. `module`: an opaque hardware panel that hosts instruments. */
-  variant?: CardVariant;
+/** A glass card or a module: a module takes any of the six tones. */
+interface CardRootSurfaceProps {
   /**
-   * Material of a module (ignored on glass, which has no tones): a neutral (`cream`, `ink`) or an
-   * accent (`teal`, `coral`, `orange`, `lilac`). Every tone is the same in both themes. Without
-   * it, a module is cream, the default neutral, in both themes. Keep accents to about one module in
-   * three, never put two modules of the same accent next to each other, and show at most two accents
-   * in a view.
+   * `glass` (default): the everyday frosted surface. `module`: an opaque hardware panel that hosts
+   * instruments. `flat`: one flat colour with near-black text, for a short text that deserves a colour;
+   * it holds text and links only, and is never nested.
+   */
+  variant?: 'glass' | 'module';
+  /**
+   * Ignored on glass, which has no tones. On a module, its material: a neutral (`cream`, `ink`) or an
+   * accent (`teal`, `coral`, `orange`, `lilac`); without it, a module is cream, the default neutral. On a
+   * flat card, its hue: one of the four accents only, orange without it (the types refuse a neutral; from
+   * untyped code it falls back to orange). Every tone keeps its identity in both themes; ink is a step
+   * lighter in the dark theme, so that it stands off the canvas. Keep accents to about one module in
+   * three, never put two modules or two flat cards of the same accent next to each other, and show at
+   * most two accents in a view: a flat card counts as one.
    */
   tone?: CardTone;
+}
+
+/** A flat colour card: its hue is one of the four accents. */
+interface CardRootFlatProps {
+  /** `flat`: one flat colour with near-black text, for a short text that deserves a colour. */
+  variant: 'flat';
+  /** The card's hue: one of the four accents, orange without it. A neutral is not a flat colour. */
+  tone?: CardFlatTone;
+}
+
+interface CardRootOwnProps extends Omit<ComponentProps<'div'>, 'className'> {
   /**
    * The element to render instead of a `div`, such as `<section />` for a major part of a page or
    * `<article />` for a self-contained item in a feed. The card is then named by its Title.
    */
   render?: RenderProp;
   /**
-   * Where the focus ring of an interactive glass card is drawn. `outside` (default) is offset from
+   * Where the focus ring of an interactive glass or flat card is drawn. `outside` (default) is offset from
    * the card's edge; `inset` draws it just inside the edge, for cards that sit closer together than
    * the ring's width or flush with a scroll container's edge, where it would overlap or be clipped.
    */
@@ -73,9 +95,16 @@ export interface CardRootProps extends Omit<ComponentProps<'div'>, 'className'> 
 }
 
 /**
+ * The props of `Card.Root`. They are a union on `variant`, so that a flat card's `tone` is checked as one
+ * of the four accents where it is written.
+ */
+export type CardRootProps = (CardRootSurfaceProps | CardRootFlatProps) & CardRootOwnProps;
+
+/**
  * A card groups related content on one surface: a title, the content and an optional footer. It is
- * frosted glass by default; `variant="module"` makes it an opaque hardware panel for instruments.
- * It is a plain `div`, not a landmark, unless rendered as `section` or `article`.
+ * frosted glass by default; `variant="module"` makes it an opaque hardware panel for instruments, and
+ * `variant="flat"` one flat colour for a text. It is a plain `div`, not a landmark, unless rendered as
+ * `section` or `article`.
  */
 function CardRoot({ variant = 'glass', tone, focusRing = 'outside', render, className, ref, ...props }: CardRootProps) {
   const parent = useContext(CardContext);
@@ -112,6 +141,20 @@ function CardRoot({ variant = 'glass', tone, focusRing = 'outside', render, clas
     if (glassInModule) warn('a glass card inside a module is not supported; subdivide the module with wells instead.');
   }, [glassInModule]);
 
+  // A flat colour card sits on the canvas: it is placed in no card and holds none (card spec, *Nesting*).
+  const flatNested = parent !== null && (variant === 'flat' || parent.variant === 'flat');
+  useLayoutEffect(() => {
+    if (flatNested) warn('a flat card is never nested: it is not placed inside a card or a module, and it holds no card.');
+  }, [flatNested]);
+
+  // A flat card always has a hue: orange, the default accent, unless `tone` names one of the four accents.
+  const flatTone = tone !== undefined && FLAT_TONES.includes(tone) ? tone : 'orange';
+  const flatToneIgnored = variant === 'flat' && tone !== undefined && flatTone !== tone;
+  useLayoutEffect(() => {
+    if (flatToneIgnored) warn('a flat card takes one of the four accents (teal, coral, orange, lilac); it falls back to orange.');
+  }, [flatToneIgnored]);
+  const linked = interactive && variant !== 'module';
+
   // The rendered element is only known once mounted when `render` is a function or a component.
   const role = props.role;
   useLayoutEffect(() => {
@@ -137,10 +180,10 @@ function CardRoot({ variant = 'glass', tone, focusRing = 'outside', render, clas
       'aria-labelledby': nameable && !props['aria-label'] ? titleId : undefined,
       ...props,
       'data-variant': variant,
-      'data-tone': variant === 'module' ? tone : undefined,
+      'data-tone': variant === 'module' ? tone : variant === 'flat' ? flatTone : undefined,
       'data-nested': nested ? '' : undefined,
-      'data-interactive': interactive && variant === 'glass' ? '' : undefined,
-      'data-focus-ring': interactive && variant === 'glass' ? focusRing : undefined,
+      'data-interactive': linked ? '' : undefined,
+      'data-focus-ring': linked ? focusRing : undefined,
       className: join(styles.root, className),
     },
   });
@@ -192,7 +235,7 @@ export interface CardLinkProps extends Omit<ComponentProps<'a'>, 'className'> {
 }
 
 /**
- * Makes a glass card open something: put it inside the Title, around the title text. Its hit area
+ * Makes a glass or flat card open something: put it inside the Title, around the title text. Its hit area
  * covers the whole card, and other controls in the card stay above it. The card's text can then no
  * longer be selected with the pointer, so cards whose text people copy should use a plain link in
  * the footer instead. Inside a module it stays a plain link in the title (modules are never interactive).
@@ -201,7 +244,7 @@ function CardLink({ render, className, ref, ...props }: CardLinkProps) {
   const card = useContext(CardContext);
   const variant = card?.variant;
   const setInteractive = card?.setInteractive;
-  const stretched = variant === 'glass';
+  const stretched = variant === 'glass' || variant === 'flat';
   useLayoutEffect(() => {
     if (variant === 'module') {
       warn('Card.Link is not supported inside a module (modules are never interactive); it renders as a plain link.');
@@ -251,7 +294,10 @@ function CardAside({ className, ...props }: CardPartProps) {
   return <div {...props} className={join(styles.aside, className)} />;
 }
 
-/** The card's content: instruments, text, fields, lists or a nested card. It grows to fill the card. */
+/**
+ * The card's content. On glass: text, fields, lists or a nested card. On a module: instruments, legends
+ * and short captions, never paragraphs. On a flat card: text and links. It grows to fill the card.
+ */
 function CardBody({ className, ...props }: CardPartProps) {
   return <div {...props} className={join(styles.body, className)} />;
 }

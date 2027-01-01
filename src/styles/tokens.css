@@ -19,6 +19,9 @@
     --fader-radius-label-tape: 0.14em;
     --fader-depth-raised-high: 0.5rem;
     --fader-depth-raised-low: 0.125rem;
+    --fader-depth-key-wall: 1.125rem;
+    --fader-depth-key-wall-lg: 1.5rem;
+    --fader-depth-panel-lip: 0.375rem;
     --fader-depth-press-travel: 0.75;
     --fader-depth-latch-travel: 0.5;
     --fader-depth-drag-travel: 0.33;
@@ -160,6 +163,7 @@
     --fader-color-skeleton-sweep: rgb(255 255 255 / 50%);
     --fader-z-control-wall: -2;
     --fader-z-control-face: -1;
+    --fader-z-key-focus: 1;
     --fader-z-card-link: 1;
     --fader-z-card-control: 2;
     --fader-z-photo-shadow: -1;
@@ -180,11 +184,19 @@
     --fader-color-text-warning-on-dark: #f2c25a;
     --fader-color-text-danger-on-light: #a31c2b;
     --fader-color-text-danger-on-dark: #ff9ea6;
-    --fader-color-danger-edge-deep: #8a1724;
-    --fader-key-min-inline-size: 7.5rem;
-    --fader-key-block-size: 6rem;
+    --fader-color-danger-edge-deep: #881724;
+    --fader-key-size-md: 7rem;
+    --fader-key-size-lg: 9rem;
     --fader-led-inline-size: 1.375rem;
     --fader-led-block-size: 0.4375rem;
+    --fader-key-glyph-size-md: 1.75rem;
+    --fader-key-glyph-size-lg: 3rem;
+    --fader-color-key-sheen: rgb(255 255 255 / 22%);
+    --fader-color-key-dish: rgb(0 0 0 / 5%);
+    --fader-color-key-dish-line: rgb(255 255 255 / 30%);
+    --fader-key-dish-inset: 0.3125rem;
+    --fader-key-bed-gap: 0.375rem;
+    --fader-key-bed-gap-lg: 0.5rem;
     --fader-led-round-size: 0.6875em;
     --fader-led-pill-inline-size: 1.5em;
     --fader-led-pill-block-size: 0.375em;
@@ -194,6 +206,7 @@
     --fader-pad-face-min-size: 1.5rem;
     --fader-pad-legend-font-size: 0.8125em;
     --fader-color-pad-falloff: rgb(0 0 0 / 10%);
+    --fader-color-pad-wall: #0e0e0d;
     --fader-level-meter-segment-thickness: 0.375rem;
     --fader-level-meter-segment-length: 1.125rem;
     --fader-level-meter-gap: 0.1875rem;
@@ -218,9 +231,9 @@
     --fader-gauge-needle-width-hub-min: 0.1875rem;
     --fader-color-label-tape-ink: #1b1b1a;
     --fader-color-label-tape-teal: #184c43;
-    --fader-color-label-tape-coral: #723830;
-    --fader-color-label-tape-orange: #773302;
-    --fader-color-label-tape-lilac: #553786;
+    --fader-color-label-tape-coral: #6c352e;
+    --fader-color-label-tape-orange: #733102;
+    --fader-color-label-tape-lilac: #523582;
     --fader-color-label-tape-sheen: rgb(255 255 255 / 10%);
     --fader-color-label-tape-bottom-edge: rgb(0 0 0 / 45%);
     --fader-color-label-letter: #f3efe5;
@@ -238,6 +251,23 @@
     --fader-color-photo-scanline: rgb(0 0 0 / 33%);
     --fader-color-photo-screen-blank: #151414;
     --fader-duration-switch-on: 250ms;
+    --fader-color-flat-orange: #ffa56e;
+    --fader-color-flat-orange-hover: #f99a62;
+    --fader-color-flat-orange-text: #111110;
+    --fader-color-flat-orange-text-muted: #6b2c08;
+    --fader-color-flat-lilac: #cfb4f9;
+    --fader-color-flat-lilac-hover: #c5a8f4;
+    --fader-color-flat-lilac-text: #111110;
+    --fader-color-flat-lilac-text-muted: #4b3180;
+    --fader-color-flat-teal: #84d6c7;
+    --fader-color-flat-teal-hover: #77ccbc;
+    --fader-color-flat-teal-text: #111110;
+    --fader-color-flat-teal-text-muted: #17514a;
+    --fader-color-flat-coral: #fca595;
+    --fader-color-flat-coral-hover: #f69a89;
+    --fader-color-flat-coral-text: #111110;
+    --fader-color-flat-coral-text-muted: #6c231a;
+    --fader-texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 -.5 64 64' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000' stroke-opacity='0.014' d='M35 0h1m22 0h1m-49 1h1m3 0h1m7 0h1m19 0h1m10 0h1m6 0h1m-50 1h1m23 0h1m17 0h1m9 0h1m-62 1h1m29 0h1m3 0h1m9 0h1m4 0h1m-11 1h1m3 0h1m6 0h1m9 0h1m-62 1h1m4 0h1m37 0h1m5 0h1m-50 1h1m1 0h1m6 0h1m7 0h1m13 0h1m12 0h1m9 0h1m7 0h1m-59 1h1m1 0h1m27 0h1m21 0h1m2 0h1m-57 1h1m5 0h1m11 0h1m1 0h1m20 0h1m3 0h1m-41 1h1m26 0h1m7 0h1m4 0h1m-44 1h1m1 0h1m7 0h2m5 0h1m15 0h1m3 0h1m9 0h1m-52 1h1m2 1h1m13 0h1m7 0h1m15 0h1m4 0h2m13 0h1m-61 1h1m6 0h1m1 0h1m8 0h1m18 0h1m-36 1h2m1 0h1m3 0h1m21 0h1m5 0h1m-40 1h1m2 0h1m6 0h1m3 0h1m20 0h3m5 0h1m1 0h1m5 0h1m9 0h1m-48 1h1m2 0h1m22 0h1m6 0h2m9 0h2m-18 1h1m-16 1h1m22 0h1m8 0h1m-61 1h1m11 0h1m10 0h1m14 0h1m11 0h1m-47 1h2m16 0h2m-20 1h1m35 0h1m16 0h1m2 0h1m-60 1h1m5 0h1m5 0h1m1 0h1m7 0h1m18 0h1m1 0h1m-40 1h1m19 0h1m32 0h1m-57 1h1m37 0h1m22 0h1m-62 1h1m37 0h1m10 0h1m4 0h1m-44 1h1m1 0h1m6 0h1m28 0h1m1 0h1m9 0h1m-48 1h1m24 0h1m4 0h1m-40 1h1m1 0h1m6 0h1m2 0h1m2 0h1m2 0h1m5 0h1m8 0h1m-39 1h1m2 0h1m1 0h1m32 0h1m-38 1h1m2 0h1m18 0h4m10 0h1m2 0h1m3 0h1m6 0h1m-49 1h1m22 0h1m5 0h1m12 0h1m11 0h1m-42 1h1m6 0h1m10 0h1m17 0h1m4 0h1m-45 1h1m13 0h1m1 0h1m12 0h1m3 0h2m10 0h1m-44 1h1m4 0h1m16 0h1m18 0h1m-9 1h1m2 0h1m-38 1h1m3 0h1m19 0h1m3 0h1m9 0h1m-43 1h1m12 0h1m5 0h1m-25 1h1m13 0h1m32 0h2m6 0h1m-29 1h1m7 0h1m11 0h1m4 0h1m-47 1h1m-14 1h1m8 0h1m25 0h1m17 0h2m4 0h1m-53 1h1m1 0h1m14 0h1m12 0h1m8 0h2m-47 1h1m21 0h1m6 0h1m11 0h1m8 0h1m-48 2h1m1 0h1m26 0h1m16 0h1m9 0h1m-41 1h1m13 0h1m7 0h1m3 0h1m3 0h1m9 0h1m-59 1h1m4 0h1m18 0h1m3 0h1m27 0h1m-23 1h2m-30 1h1m8 0h1m1 1h1m20 0h1m20 0h1m-54 1h1m4 0h2m7 0h1m3 0h1m2 0h1m7 0h1m3 0h1m-42 1h1m8 0h1m1 0h1m15 0h1m14 0h1m10 0h2m4 0h1m-57 1h1m1 0h1m8 0h1m15 0h1m4 0h1m10 0h2m2 0h1m2 0h1m2 0h2m2 0h1m-11 1h1m4 0h1m-38 1h1m8 0h1m5 0h2m14 0h2m3 0h1m-37 1h1m13 0h1m26 0h1m-29 1h1m6 0h1m8 0h1m4 1h1m6 0h1m-26 1h1m1 0h1m13 0h1m7 0h1m-58 1h1m9 0h1m14 0h1m7 0h2m2 0h1m4 0h1m4 0h1m11 0h1m-26 1h2m11 0h1m1 0h1m5 0h1m-23 1h1m22 0h1m2 0h1m-6 1h1'/%3E%3Cpath stroke='%23000' stroke-opacity='0.028' d='M20 0h1m6 0h1m20 0h1m2 0h1m7 0h1m-55 1h1m18 0h1m24 0h1m9 0h1m1 0h1m-60 1h2m28 0h1m16 0h1m7 0h1m-57 1h1m4 0h1m1 0h1m-1 1h1m5 0h1m11 0h1m7 0h1m3 0h1m-36 1h1m6 0h1m6 0h1m38 0h1m-53 1h1m4 0h1m32 0h1m5 0h1m13 0h1m-25 1h1m3 0h1m3 0h2m3 0h1m10 0h1m-63 1h1m26 0h1m4 0h1m15 0h1m3 0h1m10 0h1m-64 1h1m9 0h1m1 0h1m4 0h1m17 0h1m6 0h1m12 0h1m-37 1h1m30 0h1m4 0h1m-44 1h1m4 0h1m1 0h1m11 0h1m3 0h1m3 0h2m11 0h1m6 0h1m1 0h1m-47 1h1m13 0h2m5 0h1m3 0h2m16 0h1m-42 1h1m13 0h1m5 0h2m11 0h1m-31 1h1m3 0h1m18 0h1m6 0h1m6 0h1m-55 1h1m8 0h1m11 0h1m3 0h1m4 0h1m8 0h1m11 0h2m7 0h1m-63 1h1m12 0h1m40 0h3m3 0h1m-54 1h1m3 0h1m6 0h2m4 0h1m28 0h1m1 0h3m-58 1h2m10 0h1m1 0h1m18 0h1m-19 1h1m4 0h1m37 0h1m-44 1h3m10 0h1m19 0h1m2 0h1m2 0h1m-22 1h2m8 0h1m9 0h1m8 0h1m-64 1h1m1 0h1m21 0h1m28 0h1m-45 1h1m17 0h1m7 0h1m4 0h1m18 0h1m-50 1h1m2 0h1m10 0h1m1 0h1m19 0h1m-30 1h2m7 0h1m25 0h1m-46 1h1m3 0h1m2 0h1m12 0h1m18 0h1m2 0h1m-45 1h1m25 0h1m25 0h1m5 0h1m-62 1h1m25 0h1m7 0h1m15 0h1m6 0h1m-44 1h1m1 0h1m2 0h1m7 0h1m19 0h1m3 0h1m-41 1h1m7 0h1m13 0h1m1 0h1m16 0h1m1 0h1m5 0h1m-55 1h2m4 0h1m9 0h2m15 0h1m4 0h1m7 0h1m-55 1h2m2 0h1m2 0h1m4 0h1m11 0h1m5 0h1m9 0h1m4 0h3m7 0h1m1 0h1m-58 1h1m7 0h1m1 0h1m2 0h1m5 0h1m3 0h2m1 0h1m27 0h1m-55 1h1m7 0h1m15 0h1m3 0h1m15 0h2m10 0h2m5 0h1m-58 1h1m8 0h1m4 0h1m3 0h1m5 0h1m3 0h1m1 0h1m19 0h1m1 0h1m-49 1h1m3 0h1m2 0h1m18 0h1m1 0h1m16 0h1m1 0h1m4 0h1m-61 1h1m1 0h1m5 0h1m2 0h1m21 0h1m27 0h1m-46 1h1m1 0h1m12 0h1m5 0h4m6 0h1m7 0h1m3 0h1m-53 1h1m1 0h1m21 0h1m1 0h1m19 0h2m5 0h1m-56 1h1m26 0h1m2 0h1m-35 1h2m2 0h1m17 0h1m25 0h1m-52 1h1m27 0h1m1 0h1m5 0h1m4 0h1m2 0h1m5 0h2m9 0h1m-49 1h1m30 0h1m13 0h1m-36 1h1m2 0h1m33 0h1m-49 1h1m1 0h2m4 0h1m13 0h1m7 0h1m3 0h1m5 0h1m-45 1h1m2 0h1m15 0h1m10 0h1m5 0h1m-35 1h1m7 0h1m42 0h1m-21 1h1m7 0h1m3 0h1m1 0h1m-38 1h1m8 0h1m8 0h1m2 0h2m12 0h1m-36 1h1m4 0h1m2 0h1m1 0h1m7 0h1m-28 1h1m28 0h1m3 0h2m2 0h1m2 0h1m7 0h1m-42 1h1m1 0h1m5 0h1m23 0h1m7 0h1m-23 1h1m13 0h1m-37 1h1m15 0h1m3 0h1m10 0h1m-42 1h1m6 0h1m20 0h1m10 0h1m17 0h1m-60 1h1m6 0h1m5 0h1m3 0h1m5 0h1m3 0h1m22 0h1m4 0h1m-54 1h2m14 0h1m3 0h1m2 0h2m5 0h2m21 0h1m-56 1h1m7 0h1m2 0h1m1 0h1m19 0h1m-14 1h1m1 0h1m8 0h2m18 0h1m2 0h1m5 0h1m-47 1h1m26 0h1m-2 1h1m8 0h1m9 0h1m-44 1h1m14 0h1m-32 1h1m5 0h2m1 0h1m7 0h1m1 0h1m3 0h1m10 0h2m17 0h1m3 0h1'/%3E%3Cpath stroke='%23000' stroke-opacity='0.042' d='M0 0h1m36 0h1m-21 1h1m26 0h1m5 0h1m6 0h1m-50 1h1m39 0h1m-37 1h1m3 0h1m4 0h1m-20 1h1m36 0h1m7 0h1m5 0h1m-41 1h1m6 1h1m15 0h1m1 0h1m12 0h1m-42 1h1m1 0h1m9 0h1m8 0h1m9 0h1m-35 1h1m26 0h1m19 0h1m7 0h1m-41 1h1m14 0h1m10 0h1m-37 1h1m7 0h1m25 0h1m4 0h1m-18 1h1m-7 1h1m8 0h1m23 0h1m-60 1h1m1 0h1m36 0h1m1 0h1m7 0h1m-41 1h1m19 0h1m13 0h1m17 0h1m-47 1h1m7 1h1m1 0h1m9 0h1m-24 1h1m8 0h1m7 0h1m-12 1h1m4 0h1m1 0h1m28 0h1m1 0h1m-37 1h1m8 1h1m6 0h1m8 0h1m-40 1h1m7 0h1m6 0h1m38 1h1m-42 1h1m22 0h1m5 0h1m1 0h1m-44 1h1m23 0h1m-22 1h1m25 0h1m-20 1h1m9 0h1m3 0h1m-7 1h1m25 0h1m7 0h1m-58 1h1m19 0h1m31 0h1m-37 1h1m29 0h1m3 0h1m4 0h1m-55 1h1m3 0h1m26 0h1m-5 1h1m12 0h1m7 0h1m-49 1h1m3 0h1m5 0h1m21 0h1m22 0h1m1 0h1m-61 1h1m8 0h1m20 0h1m8 0h1m4 0h1m10 0h1m-58 2h1m6 0h1m8 0h1m4 0h1m1 0h1m4 0h1m9 0h1m7 0h1m2 0h1m-17 1h1m19 0h1m2 0h1m1 0h1m1 0h1m-38 1h1m13 0h1m4 0h1m-35 1h1m3 0h1m47 0h1m2 0h1m-61 1h1m11 0h1m2 0h1m30 0h1m7 0h1m-50 1h1m23 0h1m12 0h1m13 0h1m1 0h1m-22 1h1m8 0h1m-49 1h1m1 0h1m4 0h1m8 0h1m2 0h1m1 0h1m22 0h1m6 0h1m-28 1h1m2 0h1m7 0h1m23 0h1m-54 1h1m13 1h1m3 0h1m10 0h1m8 0h1m-31 1h1m27 0h1m-32 1h1m14 0h1m19 0h1m-38 1h1m8 0h1m36 0h1m-54 1h1m2 0h1m35 0h1m-43 1h1m28 0h1m5 0h1m2 0h1m18 0h1m-48 1h1m9 0h1m6 0h1m-26 1h1m1 0h1m39 0h1m-39 1h1m17 0h1m24 0h1m4 0h1m-55 1h1m25 0h1m24 0h1m-49 1h1m10 1h1m5 0h1m3 0h1m14 0h1m8 0h1m-22 1h1m2 0h1m4 0h1m22 0h1m-52 1h1m31 0h1m7 0h1m7 0h1m6 0h1m-40 1h1m7 1h1m5 0h1m16 0h1m-55 1h1m22 0h1m5 0h1m3 0h1m26 0h1m-52 1h1m25 0h1m6 0h1m3 0h1m-42 1h1m14 0h1m6 0h1m4 0h1m25 0h1'/%3E%3Cpath stroke='%23fff' stroke-opacity='0.01' d='M34 0h1m5 0h1m13 0h1m-42 1h1m33 0h1m7 0h1m-47 1h1m5 0h1m7 0h1m1 0h1m19 0h1m-46 1h1m2 0h1m6 0h1m4 0h1m2 0h1m-18 1h1m25 0h1m2 0h1m-16 1h1m3 0h1m9 0h1m25 0h1m7 0h1m-52 1h3m-14 1h1m6 0h1m8 0h1m6 0h1m30 0h1m-40 1h1m41 0h1m2 0h1m-61 1h1m16 0h1m2 0h1m30 0h1m4 0h1m2 0h1m-51 1h1m3 0h2m-12 1h1m4 0h1m17 0h1m8 0h1m13 0h2m5 0h1m4 0h1m-37 1h1m12 0h1m-39 1h1m4 0h1m7 0h1m9 0h1m10 0h1m6 0h1m4 0h1m5 0h1m-54 1h1m18 0h1m12 0h1m3 0h1m9 0h1m5 0h1m-44 1h1m20 0h1m22 0h1m-54 1h1m19 0h1m8 0h1m2 0h1m2 0h1m22 0h1m-54 1h1m22 0h1m4 1h1m8 0h2m8 0h1m-52 1h1m3 0h1m4 0h1m15 0h1m15 0h1m11 0h1m-47 1h1m11 0h1m21 0h1m10 0h1m-2 1h1m-47 1h1m1 0h1m21 0h1m15 0h1m1 0h1m1 0h1m6 0h1m-52 1h1m31 0h1m2 0h1m3 0h1m8 0h1m2 0h1m-57 1h1m1 0h1m8 0h1m5 0h2m33 0h1m-54 1h1m7 0h1m5 0h2m9 0h1m9 0h1m13 0h1m-38 1h1m18 0h1m5 0h1m4 0h1m-24 1h1m29 0h1m1 0h1m3 0h1m-43 1h1m12 0h1m5 0h1m10 0h1m6 0h1m9 0h2m-49 1h1m28 0h1m2 0h1m1 0h1m3 0h1m-50 1h1m13 0h1m13 0h2m4 1h1m19 0h1m-55 1h1m3 0h1m9 0h1m26 0h2m-39 1h1m32 0h1m-34 1h1m9 0h1m15 0h1m5 0h1m8 0h1m2 0h1m2 0h1m-50 1h1m14 0h1m5 0h1m1 0h1m4 0h1m7 0h1m4 0h1m6 0h1m9 0h1m-56 1h1m14 0h2m26 0h1m-43 1h1m25 0h1m21 0h1m2 0h1m-54 1h1m24 0h1m2 0h1m2 0h2m-38 1h1m4 0h1m16 0h1m26 0h1m-40 1h1m35 0h1m10 0h1m-57 1h1m34 0h1m10 0h1m1 0h1m-26 1h1m34 0h1m2 0h1m-58 1h1m4 0h1m10 0h1m1 0h1m9 0h1m5 0h1m13 0h1m-51 1h1m7 0h1m1 0h1m27 0h1m9 0h1m-44 1h1m18 0h1m2 0h1m7 0h1m7 0h1m5 0h1m2 0h1m-56 1h1m14 0h1m12 0h1m19 0h1m4 0h1m2 0h1m-57 1h1m6 0h2m3 0h1m15 0h1m19 0h1m-50 1h1m5 0h1m18 0h1m7 0h1m20 0h1m-46 1h1m9 0h1m8 0h1m4 0h1m1 0h1m1 0h1m8 0h1m13 0h1m-58 1h1m1 0h1m15 0h1m15 0h1m5 0h1m-16 1h1m6 0h2m3 0h1m-29 1h1m16 0h1m8 0h1m18 0h1m-58 1h1m3 0h1m37 0h1m20 0h1m-43 1h1m22 0h1m-39 1h2m44 0h1m10 0h1m-54 1h1m8 0h1m37 0h1m3 0h1m-62 1h1m4 0h1m2 0h1m6 0h1m4 0h1m24 0h1m7 0h1m-52 1h1m1 0h1m12 0h1m3 0h1m10 0h1m5 0h1m-25 1h1m11 0h2m9 0h1m-31 1h1m7 0h1m2 0h1m5 0h1m-16 1h1m24 0h1m-34 1h1m1 0h1m20 0h1m4 0h1m3 0h1m28 0h1m-62 1h1m12 0h1m33 0h1'/%3E%3Cpath stroke='%23fff' stroke-opacity='0.02' d='M2 0h1m4 0h2m1 0h1m12 0h1m6 0h1m11 0h1m6 0h1m6 0h1m-54 1h1m7 0h1m8 0h1m19 0h1m22 0h1m-60 1h1m12 0h2m2 0h1m9 0h1m1 0h1m3 0h1m-16 1h1m4 0h1m5 0h1m19 0h1m9 0h1m-58 1h1m4 0h1m5 0h1m13 0h1m-32 1h1m10 0h1m16 0h1m1 0h2m2 0h1m-35 1h1m1 0h1m3 0h1m12 0h1m4 0h1m2 0h1m1 0h2m9 0h2m1 0h1m6 0h1m2 0h1m-18 1h1m3 0h1m13 0h1m-43 1h1m5 0h1m6 0h1m-1 1h1m12 0h1m11 0h1m-47 1h1m8 0h1m4 0h1m2 0h1m4 0h2m3 0h1m10 0h1m18 0h1m-51 1h1m12 0h1m3 0h1m12 0h1m3 0h3m1 0h1m4 0h1m1 0h1m-40 1h1m7 0h1m8 0h1m7 0h1m1 0h1m5 0h1m8 0h1m-21 1h1m14 0h1m1 0h1m6 0h1m-48 1h1m24 0h1m6 0h1m-44 1h1m4 0h1m10 0h1m1 0h1m1 0h1m24 0h1m-28 1h1m15 0h1m-40 1h1m15 0h1m9 0h1m2 0h1m4 0h1m4 0h1m1 0h1m2 0h2m13 0h1m-56 1h1m25 0h1m22 0h1m3 0h1m-51 1h1m6 0h1m5 0h1m9 0h2m8 0h1m2 0h1m8 0h1m8 0h1m-61 1h1m7 0h3m2 0h1m6 0h1m2 0h1m3 0h1m3 0h1m21 0h1m7 0h1m-57 1h1m3 0h1m3 0h2m3 0h1m-15 1h1m5 0h1m2 0h1m5 0h1m7 0h1m30 0h1m1 0h1m-51 1h1m14 0h1m6 0h1m14 0h2m10 0h1m-53 1h1m18 0h1m1 0h2m12 0h1m6 0h1m9 0h1m-38 1h1m15 0h1m1 0h1m12 0h1m7 0h1m-60 1h1m4 0h1m16 0h1m13 0h1m10 0h1m7 0h1m3 0h1m-53 1h1m1 0h1m5 0h1m1 0h2m20 0h1m1 0h1m-39 1h1m7 0h1m40 0h1m2 0h1m-53 1h1m5 0h1m13 0h1m11 0h1m13 0h1m4 0h1m3 0h1m-47 1h1m1 0h1m2 0h1m8 0h1m31 0h1m-59 1h1m38 0h1m6 0h1m-30 1h1m6 0h1m10 0h1m13 0h1m-44 1h1m6 0h1m4 0h1m3 0h1m16 0h1m2 0h1m-35 1h2m7 0h1m12 0h1m-24 1h1m15 0h1m12 0h1m3 0h2m2 0h1m6 0h1m4 0h1m-49 1h1m6 0h1m26 0h2m14 0h1m-41 1h1m10 0h1m27 0h1m-47 1h1m4 0h1m5 0h1m2 0h1m15 0h1m3 0h1m-47 1h1m5 0h1m11 0h1m1 0h1m8 0h1m12 0h1m8 0h1m-49 1h1m35 0h1m-41 1h1m10 0h2m1 0h1m7 0h1m8 0h1m6 0h1m2 0h2m18 0h1m-50 1h1m25 0h2m17 0h1m-54 1h1m10 0h1m45 0h1m-50 1h1m17 0h1m1 0h1m29 0h1m-45 1h1m12 0h1m4 0h1m16 0h1m7 0h1m-53 1h1m21 0h1m2 0h1m22 0h1m-26 1h2m2 0h1m2 0h1m2 0h1m16 0h1m2 0h1m-33 1h1m31 0h1m-44 1h1m1 0h1m39 0h1m-55 1h1m18 0h1m14 0h1m3 0h1m-47 1h2m32 0h1m4 0h1m11 0h1m8 0h2m1 0h1m-41 1h1m35 1h1m-49 1h1m13 0h1m7 0h1m19 0h1m4 0h1m-49 1h1m17 0h1m7 0h1m20 0h1m3 0h1m-58 1h1m7 0h1m8 0h1m9 0h1m4 0h1m8 0h2m6 0h1m-48 1h1m22 0h1m9 0h1m2 0h1m5 0h1m1 0h1m10 0h1m1 0h1m-55 1h1m9 0h1m38 0h1m1 0h1m-56 1h1m1 0h1m4 0h1m6 0h1m1 0h1m3 0h1m12 0h1m3 0h1m-33 1h1m11 0h1m4 0h1m2 0h1m5 0h1m3 0h1m1 0h1m4 0h1m-46 1h1m11 0h1m1 0h1m2 0h1m24 0h1m6 0h1m9 0h2m-58 1h1m9 0h1m6 0h1m7 0h1m10 0h1m8 0h1m4 0h1m5 0h1m-46 1h1m7 0h1m13 0h1m6 0h1m4 0h1m8 0h1m3 0h1'/%3E%3Cpath stroke='%23fff' stroke-opacity='0.03' d='M4 0h1m7 0h1m8 0h1m21 0h1m11 0h1m-55 1h1m7 0h1m31 0h1m16 0h1m3 0h1m-58 1h1m1 0h1m31 0h1m-23 1h1m5 0h1m10 0h1m-31 1h1m8 0h1m18 0h1m27 0h1m-34 1h1m12 0h1m-36 1h1m16 0h1m37 0h1m-32 1h1m26 0h1m-15 1h1m-37 1h1m22 0h1m10 0h1m4 0h1m-37 1h1m23 0h1m-27 1h1m12 0h1m5 0h1m21 0h1m14 0h1m-48 1h1m6 0h1m22 0h1m6 0h1m-20 1h1m25 0h1m-12 1h1m5 0h1m-21 1h1m5 0h1m-37 1h1m5 0h1m12 0h1m18 0h1m-43 1h1m1 0h1m3 0h1m19 0h1m7 0h1m12 0h1m-25 1h1m13 0h1m20 0h1m-49 1h1m3 0h1m1 0h1m14 0h1m8 0h1m-17 1h1m37 0h1m-44 1h1m6 0h1m-16 1h1m9 0h1m12 0h1m15 0h1m11 0h1m-61 1h1m3 0h1m7 0h1m5 1h1m17 0h1m8 0h1m-39 1h1m8 0h1m7 0h1m1 0h1m4 0h1m1 0h1m22 0h1m-20 1h1m-40 1h1m11 0h1m36 0h1m1 0h1m-52 2h1m33 0h1m7 0h1m-25 1h1m31 0h1m6 0h1m-55 1h1m11 0h1m6 0h1m11 0h1m24 0h1m-42 1h1m6 0h1m5 0h1m9 0h1m8 0h1m-5 1h1m-34 1h1m8 0h1m1 0h1m4 0h1m-30 1h1m7 0h1m1 0h1m-7 1h1m19 0h1m5 0h1m7 0h1m2 0h1m-42 1h1m51 0h1m3 0h1m-28 1h1m28 0h1m-36 1h1m16 0h1m6 0h1m-33 1h1m1 0h1m34 0h1m1 0h1m-29 1h1m3 0h1m4 0h1m10 0h1m-36 1h1m10 0h1m14 0h1m10 0h1m-35 1h1m2 0h1m10 0h1m-25 1h1m15 0h1m5 0h1m19 0h1m-48 1h1m50 0h1m6 0h1m-46 1h1m4 0h1m2 0h1m9 0h1m4 0h1m3 0h1m12 0h1m1 1h1m-45 1h1m3 0h1m11 0h1m1 0h1m20 0h1m-17 1h1m19 0h1m-51 1h1m7 0h1m3 0h1m13 0h1m10 0h1m20 0h1m-56 1h1m11 0h1m1 0h1m-5 1h1m13 0h1m2 0h1m20 0h1m-34 1h1m15 0h1m23 0h1m-58 1h1m48 0h1m-54 1h1m6 0h1m2 0h1m14 0h1m20 0h1m-11 1h1m18 0h1m-46 1h1m1 0h1m35 0h1m-30 1h1m7 0h1m25 0h1m-47 1h1m21 0h1m30 0h1m-9 1h1m-44 1h1m28 0h1m5 0h1m1 0h1m-42 1h1m56 0h1m-49 1h1m14 0h1m8 0h1'/%3E%3C/svg%3E");
   }
 
   :root,
@@ -297,10 +327,10 @@
     --fader-color-screw-face-top: #e6e8e9;
     --fader-color-screw-rim: rgb(255 255 255 / 80%);
     --fader-color-screw-highlight: rgb(255 255 255 / 60%);
-    --fader-color-screw-groove: #82817f;
+    --fader-color-screw-groove: #838280;
     --fader-shadow-screw: 0 0.0625rem 0.125rem rgb(24 24 23 / 14%);
     --fader-shadow-screw-slot: inset 0 0.0625rem 0.1875rem rgb(0 0 0 / 16%);
-    --fader-color-well-edge: #82817f;
+    --fader-color-well-edge: #838280;
     --fader-color-cap-outline: #1a1919;
     --fader-color-display-glass: #0a0a0a;
     --fader-color-display-cell: #1c1c1b;
@@ -404,7 +434,7 @@
     --fader-color-tape: rgb(226 214 176 / 60%);
     --fader-shadow-paper: 0 0.125rem 0.375rem rgb(24 24 23 / 20%), 0 0.0625rem 0.125rem rgb(24 24 23 / 16%);
     --fader-shadow-paper-corner: 0 0.375rem 0.5rem rgb(24 24 23 / 26%);
-    --fader-color-focus: #5b3a92;
+    --fader-color-focus: #56378b;
     --fader-color-focus-edge: #fdfbf6;
     --fader-shadow-sunken-deep: inset 0 0.25rem 0.5rem rgb(0 0 0 / 50%), inset 0 0.0625rem 0.125rem rgb(0 0 0 / 55%), 0 0.0625rem 0 rgb(255 255 255 / 60%);
     --fader-shadow-sunken: inset 0 0.125rem 0.25rem rgb(0 0 0 / 38%);
@@ -438,9 +468,9 @@
     --fader-color-cream-rim: rgb(255 255 255 / 55%);
     --fader-color-cream-text: #1a1919;
     --fader-color-cream-text-muted: #575655;
-    --fader-color-ink-face: #272626;
-    --fader-color-ink-face-top: #333231;
-    --fader-color-ink-wall: #0e0e0d;
+    --fader-color-ink-face: #353433;
+    --fader-color-ink-face-top: #403f3e;
+    --fader-color-ink-wall: #282827;
     --fader-color-ink-rim: rgb(255 255 255 / 16%);
     --fader-color-ink-text: #fdfbf6;
     --fader-color-ink-text-muted: #c2bfb8;
@@ -629,9 +659,9 @@
       --fader-color-cream-rim: rgb(255 255 255 / 55%);
       --fader-color-cream-text: #1a1919;
       --fader-color-cream-text-muted: #575655;
-      --fader-color-ink-face: #272626;
-      --fader-color-ink-face-top: #333231;
-      --fader-color-ink-wall: #0e0e0d;
+      --fader-color-ink-face: #353433;
+      --fader-color-ink-face-top: #403f3e;
+      --fader-color-ink-wall: #282827;
       --fader-color-ink-rim: rgb(255 255 255 / 16%);
       --fader-color-ink-text: #fdfbf6;
       --fader-color-ink-text-muted: #c2bfb8;
