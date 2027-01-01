@@ -1441,7 +1441,7 @@ export const components: ComponentDoc[] = [
         id: 'rack/shares',
         title: 'Shares by span',
         description:
-          'In a row, a `Rack.Cell` takes `span` shares of the width, and a module placed directly in the row counts as 1: here two thirds and one third. A cell also stacks the modules it holds, which share its height, so a device can be a mosaic, as at the top of this page: a tall module, three shares wide, beside a stack of two. Whatever its span, a cell never gets narrower than about 12× the body text; cells that do not fit continue on a new line of the row.',
+          'In a row, a `Rack.Cell` takes `span` shares of the width: here cells of 2 and 1, two thirds and one third. A module placed directly in the row counts as 1 too, but keeps its own padding and border on top of its share, so it comes out a little wider than a cell of 1: for exact shares, put every module of the row in a cell. A cell also stacks the modules it holds, which share its height, so a device can be a mosaic, as at the top of this page: a tall module, three shares wide, beside a stack of two. Whatever its span, a cell never gets narrower than about 12× the body text; cells that do not fit continue on a new line of the row.',
       },
       {
         id: 'rack/module-tones',
@@ -1469,7 +1469,7 @@ export const components: ComponentDoc[] = [
     notes: [
       'Put `Card` modules (`variant="module"`) in it. Glass cards, loose instruments, a rack in a rack and a rack in a module are not supported; a rack in a glass card is.',
       'A module with a width of its own opts out of the shares with `flex: none` on its own class. In a row that has cells, give it its own `min-inline-size` too, or it takes the module minimum. A `ChannelStrip` already does both: place it directly in a row, not in a cell.',
-      'The screws stay quiet: against the ear, a screw and its slot keep under the 3:1 that every control has against its panel.',
+      'The screws stay quiet: everything drawn of a screw and its slot, their shadows included, stays under 3:1 against the ear, where every control has at least 3:1 against its panel.',
       'The rack fills its container’s width and measures itself for the narrow layout, so it has no width of its own: where its container sizes to its content (a flex row, an auto grid column, an inline block), give it one, such as `flex: 1` or `inline-size: 100%`.',
       'There are no rack units, fixed tracks, modules that span several rows, filler plates or chassis tones: a cell gives a module a share of its row and stacks modules inside one row.',
     ],

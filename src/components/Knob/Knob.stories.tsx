@@ -174,6 +174,14 @@ export const Large: Story = {
   render: () => <Example label="Volume" size="lg" defaultValue={60} />,
 };
 
+// Keyboard focus on the large dial: the ring grows with it and stays outside the ticks and the end marks.
+export const LargeFocused: Story = {
+  render: () => <Example label="Volume" size="lg" defaultValue={60} />,
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector('input')?.focus();
+  },
+};
+
 /**
  * The dark finish, at the three sizes: a near-black, nearly matte metal with a pale pointer. Its collar
  * carries the pale edge line of wells, which is what holds it on a dark surface.

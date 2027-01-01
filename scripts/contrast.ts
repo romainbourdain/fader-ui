@@ -58,6 +58,11 @@ export function contrast(a: Rgba, b: Rgba): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+/** The colour of every layer of a shadow token, in the order written. */
+export function shadowColors(value: string): Rgba[] {
+  return (value.match(/rgb\([^)]*\)/g) ?? []).map(parseColor);
+}
+
 const greys: Rgba[] = Array.from({ length: 256 }, (_, v) => ({ r: v, g: v, b: v, a: 1 }));
 
 type Tokens = Record<string, string>;
@@ -150,10 +155,10 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   }
   // The dark finish is the reverse case (knob spec, *Accessibility*): a dark cap in the dark collar. On pale
   // surfaces the collar reaches 3:1 by itself; on dark ones the pale edge line round the collar does, and that
-  // line stands out from the collar it surrounds. The cream pointer reaches 3:1 at the face's darkest and
-  // brightest points (the highlight band, at rest and on hover).
-  add('Knob', 'dark finish: collar (well) or its edge line (well-edge) on canvases, materials and glass', ['color-well', 'color-well-edge'], [...chrome, ...faces], 3);
-  add('Knob', 'dark finish: edge line (well-edge) against the collar (well)', ['color-well-edge'], ['color-well'], 3);
+  // line stands out from the collar it surrounds. Both are the tones of any well, so the two `Edges` pairs
+  // above hold them ("well interior or well-edge on canvases, materials and glass" and "well-edge against the
+  // well interior"). What is the knob's own is the cream pointer: 3:1 at the face's darkest and brightest
+  // points (the highlight band, at rest and on hover).
   add('Knob', 'dark finish: dark-metal pointer on face and face-top', ['color-dark-metal-pointer'], ['color-dark-metal-face', 'color-dark-metal-face-top'], 3);
   for (const step of ['highlight', 'highlight-hover']) {
     const lit = over(parseColor(tokens[`color-dark-metal-${step}`] ?? ''), parseColor(tokens['color-dark-metal-face-top'] ?? ''));
@@ -162,13 +167,40 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   }
   // A rack ear's screws are ornaments (rack spec, *Screws*; visual-language *Ornament*): never more contrast
   // against the ear than the nearest control has against its panel. A control keeps at least 3:1, so 3:1 is
-  // the ceiling for the slot and for the screw head, at both ends of its gradient and at its brightest point,
-  // under the highlight. The highest ratio is kept.
+  // the ceiling for everything drawn of a screw, and the highest ratio is kept. The head: both ends of its
+  // gradient, its brightest point (the hairline rim over the highlight over face-top) and the groove across
+  // it. The slot: its fill, and its darkest point, the fill under the slot's own recess shadow and the head's
+  // shadow, every layer at full strength (more than any pixel gets: the two fall at opposite ends of the
+  // slot); and the head's shadow where it spills past the slot onto the ear.
   const ear = parseColor(tokens['color-chassis'] ?? '');
+  const shade = (name: string, on: Rgba) => shadowColors(tokens[name] ?? '').reduce((under, layer) => over(layer, under), on);
   const screwTop = parseColor(tokens['color-screw-face-top'] ?? '');
-  const screwPoints = [parseColor(tokens['color-screw-face'] ?? ''), screwTop, over(parseColor(tokens['color-screw-highlight'] ?? ''), screwTop)];
-  pairs.push({ group: 'Rack', theme, label: 'screw head (face, face-top, and under its highlight) against the ear (chassis), a ceiling', ratio: Math.max(...screwPoints.map((c) => contrast(c, ear))), min: 1, max: 3 });
-  pairs.push({ group: 'Rack', theme, label: 'screw slot against the ear (chassis), a ceiling', ratio: contrast(parseColor(tokens['color-slot'] ?? ''), ear), min: 1, max: 3 });
+  const screwLit = over(parseColor(tokens['color-screw-highlight'] ?? ''), screwTop);
+  const screwPoints = [
+    parseColor(tokens['color-screw-face'] ?? ''),
+    screwTop,
+    screwLit,
+    over(parseColor(tokens['color-screw-rim'] ?? ''), screwLit),
+    parseColor(tokens['color-screw-groove'] ?? ''),
+  ];
+  pairs.push({
+    group: 'Rack',
+    theme,
+    label: 'screw head (face, face-top, its highlight, its rim over the highlight, its groove) against the ear (chassis), a ceiling',
+    ratio: Math.max(...screwPoints.map((c) => contrast(c, ear))),
+    min: 1,
+    max: 3,
+  });
+  const slot = parseColor(tokens['color-slot'] ?? '');
+  const slotPoints = [slot, shade('shadow-screw', shade('shadow-screw-slot', slot)), shade('shadow-screw', ear)];
+  pairs.push({
+    group: 'Rack',
+    theme,
+    label: 'screw slot (its fill, and under its recess shadow and the head\'s shadow) and the head\'s shadow on the ear, against the ear (chassis), a ceiling',
+    ratio: Math.max(...slotPoints.map((c) => contrast(c, ear))),
+    min: 1,
+    max: 3,
+  });
   // A lever switch (lever-switch spec, *Accessibility*). The lever's tip and rod end lie on the surface
   // itself and carry the state: its dark outline or its pale metal (at the rod's darkest edge, the
   // aluminium wall) reaches 3:1 on each surface. The collar or the nut (a shade darker than the lever,

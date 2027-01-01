@@ -26,6 +26,7 @@ const palette = {
   grey150: '#e5e5e3',
   grey250: '#d5d5d3',
   grey350: '#bcbbb8',
+  grey400: '#a8a7a5',
   grey450: '#9a9998',
   grey500: '#82817f',
   grey600: '#6a6968',
@@ -669,15 +670,20 @@ export const light = {
   'color-engraved-dark': 'rgb(40 40 38 / 45%)',
   'color-engraved-light': 'rgb(255 255 255 / 45%)',
   // A rack ear's screws (rack spec, *Screws*) are ornaments, and an ornament never has more contrast than the
-  // control nearest to it (visual-language *Ornament*). A control keeps at least 3:1 against its panel, so the
-  // slot and the screw head each stay under 3:1 against the ear (the chassis): `bun run contrast` holds them
-  // to that ceiling. On this pale chassis the slot is a mid grey, not a well's near-black, and the head is the
-  // knob's pale aluminium, which is already close to the chassis.
-  'color-slot': palette.grey500,
+  // control nearest to it (visual-language *Ornament*). A control keeps at least 3:1 against its panel, so
+  // everything drawn of a screw stays under 3:1 against the ear (the chassis), and `bun run contrast` holds it
+  // to that ceiling: the head at its rim, its highlight and the groove across it, and the slot at its darkest
+  // point, under its own recess shadow and the head's shadow together. So on this pale chassis the slot is a
+  // light grey, not a well's near-black, its two shadows are faint ones of its own (the shared sunken and
+  // raised shadows would take it past 5:1), and the head is the knob's pale aluminium, already close to the chassis.
+  'color-slot': palette.grey400,
   'color-screw-face': '#c4c8cb',
   'color-screw-face-top': '#e6e8e9',
   'color-screw-rim': 'rgb(255 255 255 / 80%)',
   'color-screw-highlight': 'rgb(255 255 255 / 60%)',
+  'color-screw-groove': palette.grey500,
+  'shadow-screw': '0 0.0625rem 0.125rem rgb(24 24 23 / 14%)',
+  'shadow-screw-slot': 'inset 0 0.0625rem 0.1875rem rgb(0 0 0 / 16%)',
   // Pale line around wells, tracks and sockets: the quietest grey that still reaches 3:1 against the dark
   // faces of its theme (here ink; switch spec, *Edge line*), so the fill and the cap are seen before it.
   'color-well-edge': palette.grey500,
@@ -907,13 +913,17 @@ export const dark = {
   'color-chassis-edge': 'rgb(255 255 255 / 9%)',
   'color-engraved-dark': 'rgb(0 0 0 / 70%)',
   'color-engraved-light': 'rgb(255 255 255 / 8%)',
-  // The slot is nearly the chassis. The screw's metal is toned down towards the dark chassis, so the head stays
-  // under 3:1 against the ear even under its highlight: pale aluminium was the loudest mark on a dark rack.
+  // The slot is nearly the chassis, and shadows on it cannot be seen. The screw's metal is toned down towards
+  // the dark chassis, so the head stays under 3:1 against the ear at its brightest point, the rim over the
+  // highlight: pale aluminium was the loudest mark on a dark rack.
   'color-slot': palette.ink800,
-  'color-screw-face': '#33363a',
-  'color-screw-face-top': '#45484c',
-  'color-screw-rim': 'rgb(255 255 255 / 14%)',
-  'color-screw-highlight': 'rgb(255 255 255 / 8%)',
+  'color-screw-face': '#303236',
+  'color-screw-face-top': '#3e4145',
+  'color-screw-rim': 'rgb(255 255 255 / 7%)',
+  'color-screw-highlight': 'rgb(255 255 255 / 7%)',
+  'color-screw-groove': palette.ink800,
+  'shadow-screw': '0 0.0625rem 0.125rem rgb(0 0 0 / 55%)',
+  'shadow-screw-slot': 'inset 0 0.125rem 0.25rem rgb(0 0 0 / 55%)',
   // The quietest grey that still reaches 3:1 against this theme's dark faces (the lightest is raised glass
   // under the pointer over a white backdrop).
   'color-well-edge': palette.grey450,

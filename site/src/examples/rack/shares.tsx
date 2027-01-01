@@ -11,11 +11,13 @@ export default function RackShares() {
             </Card.Header>
           </Card.Root>
         </Rack.Cell>
-        <Card.Root variant="module" tone="lilac">
-          <Card.Header>
-            <Card.Title>One, no cell</Card.Title>
-          </Card.Header>
-        </Card.Root>
+        <Rack.Cell>
+          <Card.Root variant="module" tone="lilac">
+            <Card.Header>
+              <Card.Title>One share</Card.Title>
+            </Card.Header>
+          </Card.Root>
+        </Rack.Cell>
       </Rack.Row>
     </Rack.Root>
   );

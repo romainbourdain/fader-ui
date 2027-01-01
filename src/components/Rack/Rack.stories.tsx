@@ -313,9 +313,12 @@ export const Cells: Story = {
 };
 
 /**
- * Shares by span: a row shares its width in proportion to the spans, and a module placed directly in
- * the row counts as 1. First row: a cell of 2 beside a module, two thirds and one third. Second row:
- * cells of 1, 1 and 2, a quarter, a quarter and a half.
+ * Shares by span: a row shares its width among its cells in proportion to their spans. First row: cells
+ * of 2 and 1, two thirds and one third. Second row: cells of 1, 1 and 2, a quarter, a quarter and a half,
+ * so its last gutter lines up with none of the first row's. Third row: a cell of 2 beside a module placed
+ * directly in the row. That module counts as 1 but keeps its own padding and border on top of its share,
+ * so it is a little wider than the cell of 1 in the first row, and the gutters of the two rows do not
+ * quite line up: exact shares need every module in a cell.
  */
 export const SharesBySpan: Story = {
   parameters: { width: '58rem' },
@@ -325,7 +328,9 @@ export const SharesBySpan: Story = {
         <Rack.Cell span={2}>
           <Module title="Two shares" name="M-1" />
         </Rack.Cell>
-        <Module title="One, no cell" tone="lilac" name="M-2" />
+        <Rack.Cell>
+          <Module title="One share" tone="lilac" name="M-2" />
+        </Rack.Cell>
       </Rack.Row>
       <Rack.Row>
         <Rack.Cell>
@@ -337,6 +342,12 @@ export const SharesBySpan: Story = {
         <Rack.Cell span={2}>
           <Module title="Two shares" name="M-5" />
         </Rack.Cell>
+      </Rack.Row>
+      <Rack.Row>
+        <Rack.Cell span={2}>
+          <Module title="Two shares" name="M-6" />
+        </Rack.Cell>
+        <Module title="One, no cell" name="M-7" />
       </Rack.Row>
     </Rack.Root>
   ),

@@ -88,11 +88,13 @@ function RackRow({ className, ...props }: RackRowProps) {
 
 export interface RackCellProps extends Omit<ComponentProps<'div'>, 'className'> {
   /**
-   * The cell's share of its row, a whole number from 1: a row shares its width among its children in
-   * proportion to their spans, and a module placed directly in the row counts as 1. Rendered as
-   * `data-span`. Whatever its span, a cell never gets narrower than an ordinary module (about 12x the
-   * body text size): cells that do not fit continue on a new line of the row, which shares its own
-   * width by span.
+   * The cell's share of its row, a whole number from 1 (anything else is rounded, and 1 when it is not a
+   * number from 1): a row shares its width among its cells in proportion to their spans. A module placed
+   * directly in the row counts as 1 too, but it keeps its own inline padding and border on top of that
+   * share, so it comes out a little wider than a cell of 1: for exact shares, put every module of the
+   * row in a cell. Rendered as `data-span`. Whatever its span, a cell never gets narrower than an
+   * ordinary module (about 12x the body text size): cells that do not fit continue on a new line of the
+   * row, which shares its own width by span.
    */
   span?: number;
   /** Extra class names, appended after the component's own class. */
@@ -107,8 +109,9 @@ export interface RackCellProps extends Omit<ComponentProps<'div'>, 'className'> 
  * A plain `div` with no role.
  */
 function RackCell({ span = 1, className, style, ...props }: RackCellProps) {
-  // A whole number from 1: a share of 0 or less would leave the cell out of the sharing.
-  const share = Math.max(1, Math.round(span) || 1);
+  // A whole number from 1: a share of 0 or less would leave the cell out of the sharing, and one that is
+  // not a finite number would be an invalid value for the row's styles.
+  const share = Number.isFinite(span) ? Math.max(1, Math.round(span)) : 1;
   // The consumer's own style, plus the one custom property the row's sharing reads.
   const shared = { ...style, '--_span': share } as CSSProperties;
   return <div {...props} data-span={share} className={join(styles.cell, className)} style={shared} />;

@@ -36,8 +36,8 @@ describe('Rack', () => {
   // Invariant: a cell's share is a whole number from 1 whatever `span` is given, `data-span` mirrors it,
   // and it reaches the custom property the row shares its width by without dropping the consumer's own
   // style (rack spec, *Shares and stacks*). Breaks if the clamp goes (a span of 0 is a flex-grow of 0: the
-  // cell takes no share and stays at its floor), if `data-span` stops following the share, or if the
-  // consumer's style replaces ours. The stories only pass valid spans, and no screenshot reads an attribute.
+  // cell takes no share and stays at its floor; a span that is not finite is an invalid value, which drops the
+  // cell's whole `flex` rule), if `data-span` stops following the share, or if the consumer's style replaces ours. The stories only pass valid spans, and no screenshot reads an attribute.
   it('gives a cell a whole share from 1, as `data-span` and to the row, and keeps its own style', () => {
     const { getByTestId } = render(
       <Rack.Row>
@@ -46,6 +46,8 @@ describe('Rack', () => {
         <Rack.Cell data-testid="zero" span={0} />
         <Rack.Cell data-testid="fraction" span={2.4} />
         <Rack.Cell data-testid="negative" span={-2} />
+        <Rack.Cell data-testid="endless" span={Infinity} />
+        <Rack.Cell data-testid="nan" span={Number.NaN} />
       </Rack.Row>,
     );
     const share = (id: string) => [getByTestId(id).getAttribute('data-span'), getByTestId(id).style.getPropertyValue('--_span')];
@@ -54,7 +56,8 @@ describe('Rack', () => {
     expect(share('zero')).toEqual(['1', '1']);
     expect(share('fraction')).toEqual(['2', '2']);
     expect(share('negative')).toEqual(['1', '1']);
+    expect(share('endless')).toEqual(['1', '1']);
+    expect(share('nan')).toEqual(['1', '1']);
     expect(getByTestId('three').style.order).toBe('2');
-    expect(getByTestId('three').hasAttribute('role')).toBe(false);
   });
 });

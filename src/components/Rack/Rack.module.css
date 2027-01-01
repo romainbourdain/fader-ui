@@ -141,7 +141,7 @@
     block-size: var(--_slot-block);
     border-radius: var(--fader-radius-pill);
     background-color: var(--fader-color-slot);
-    box-shadow: var(--fader-shadow-sunken);
+    box-shadow: var(--fader-shadow-screw-slot);
 
     &:first-child {
       inset-block-start: var(--_screw-inset);
@@ -153,10 +153,12 @@
   }
 
   /*
-   * A domed screw head: a soft highlight towards the top, a short shadow below, and a single slot across,
+   * A domed screw head: a soft highlight towards the top, a short shadow below, and a single groove across,
    * turned to the screw's own fixed angle (--_turn, set by the component). Its metal is the knob's
-   * aluminium family, toned down towards the chassis where the chassis is dark, so that the head, like
-   * its slot, stays under 3:1 against the ear: an ornament is never louder than a control (rack spec, *Screws*).
+   * aluminium family, toned down towards the chassis where the chassis is dark. An ornament is never
+   * louder than a control (rack spec, *Screws*), so everything drawn here stays under 3:1 against the
+   * ear, shadows included: the head's and the slot's shadows are faint ones of their own, not the shared
+   * raised and sunken shadows, and the contrast script measures the slot under both at full strength.
    */
   .screw {
     position: relative;
@@ -169,7 +171,7 @@
     background-image:
       radial-gradient(circle at 50% 25%, var(--fader-color-screw-highlight), transparent 60%),
       linear-gradient(180deg, var(--fader-color-screw-face-top), var(--fader-color-screw-face));
-    box-shadow: var(--fader-shadow-raised-low);
+    box-shadow: var(--fader-shadow-screw);
 
     &::after {
       content: '';
@@ -178,7 +180,7 @@
       inset-block-start: 50%;
       block-size: max(var(--fader-border-width-hairline), calc(var(--_screw) * 0.15));
       border-radius: var(--fader-radius-pill);
-      background-color: var(--fader-color-slot);
+      background-color: var(--fader-color-screw-groove);
       translate: 0 -50%;
       rotate: var(--_turn);
     }
@@ -229,10 +231,14 @@
 
   /*
    * In a row that has cells, a module placed directly in the row counts as a span of 1: it shares the
-   * line as a cell does, from nothing, with the same floor. The `flex` rule has no specificity, so a
-   * module with a width of its own (`flex: none`) still opts out. The floor needs more: a Card sets its
-   * own minimum to zero, so the selector names the row's element (a Row is always a `div`), which
-   * outranks one class and stays under a module that sets a minimum of its own with two (ChannelStrip).
+   * line as a cell does, from nothing, with the same floor. Not exactly, though: a flex item never gets
+   * smaller than its own inline padding and border, so a module grows from those where a cell, which
+   * has none, grows from nothing, and it ends a little wider than a cell of 1 (by about two thirds of
+   * its padding and border beside a cell of 2). Exact shares need every module of the row in a cell.
+   * The `flex` rule has no specificity, so a module with a width of its own (`flex: none`) still opts
+   * out. The floor needs more: a Card sets its own minimum to zero, so the selector names the row's
+   * element (a Row is always a `div`), which outranks one class and stays under a module that sets a
+   * minimum of its own with two (ChannelStrip).
    */
   :where(.row:has(> .cell)) > :where(:not(.cell)) {
     flex: 1 1 0;
