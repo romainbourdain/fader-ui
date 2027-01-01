@@ -33,8 +33,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Neutral raised glass, the default: a badge takes a hue only when the hue says something. */
 export const Default: Story = {};
 
+/** Neutral, lilac for what is selected, and the three status plates. Each says its status in words. */
 export const Tones: Story = {
   render: () => (
     <div style={row}>
@@ -47,7 +49,10 @@ export const Tones: Story = {
   ),
 };
 
-/** The accent plates, to tag or group: they say nothing about status. */
+/**
+ * The accent plates, for a hue the page gives a meaning to: here each instrument group keeps its colour
+ * across the page, and these badges are its key. They say nothing about status, and never decorate.
+ */
 export const Accents: Story = {
   render: () => (
     <div style={row}>

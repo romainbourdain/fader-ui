@@ -124,10 +124,15 @@ export const components: ComponentDoc[] = [
     name: 'Badge',
     folder: 'Badge',
     description: 'A small glass pill that labels or counts something: a status, a tag, a number.',
-    hero: { id: 'badge/tones', title: 'Tones' },
+    hero: { id: 'badge/tones', title: 'Neutral and status' },
     usage: 'badge/usage',
     examples: [
-      { id: 'badge/default', title: 'Default' },
+      { id: 'badge/default', title: 'Default', description: 'Neutral raised glass. A badge takes a hue only when the hue says something.' },
+      {
+        id: 'badge/accents',
+        title: 'Accents, with a key',
+        description: 'An accent tone is for a hue the page gives a meaning to. Here each bus keeps its colour across the page, and the badges are the key. Never pick an accent to decorate.',
+      },
       { id: 'badge/with-icon', title: 'With an icon', description: 'Icons size to the text and are decoration: keep a text label beside them.' },
     ],
     accessibility: [
@@ -135,7 +140,7 @@ export const components: ComponentDoc[] = [
       'A tone is never the only cue: the text must say what the colour means. A bare count needs nearby text that says what it counts, or say it in the badge ("12 takes").',
     ],
     notes: [
-      'Use an accent tone (`teal`, `coral`, `orange`, `lilac`) to tag or group, and a status tone (`success`, `warning`, `danger`) to report. Coral looks close to danger: never use it for a status.',
+      'A badge is neutral by default. Use a status tone (`success`, `warning`, `danger`) to report a status, and an accent tone (`teal`, `coral`, `orange`, `lilac`) only for a hue the page defines, such as a channel or a category with a key. Coral looks close to danger: never use it for a status.',
       'Keep the text short: the pill stays on one line and does not truncate.',
     ],
   },
@@ -293,6 +298,7 @@ export const components: ComponentDoc[] = [
       'It has no text of its own: name it by wrapping it in a `Label`, or in a `Field.Label` inside a `Field.Root`, as in the invalid example.',
       'The state is shown by a mark (a check or a dash), not by colour alone.',
     ],
+    notes: ['For an option that needs a line of description, present the checkbox as an `OptionRow`.'],
   },
   {
     slug: 'collapsible',
@@ -1273,6 +1279,50 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: 'option-row',
+    name: 'OptionRow',
+    folder: 'OptionRow',
+    base: { name: 'Field', slug: 'field' },
+    description:
+      'One radio or one checkbox presented as a whole row, with a title and a line of description. A selected row takes the lilac plate, a lilac edge and four corner brackets, on top of the control’s own mark.',
+    hero: { id: 'option-row/default', title: 'Default' },
+    usage: 'option-row/usage',
+    examples: [
+      {
+        id: 'option-row/checkboxes',
+        title: 'Checkboxes',
+        description: 'A checkbox row stands alone, in a `Field.Root` of its own, and is its own tab stop. Keep rows at least half the body text size apart (the gap of a `RadioGroup`), so the brackets of two selected rows do not touch.',
+      },
+      { id: 'option-row/title-only', title: 'Title only', description: '`OptionRow.Description` is optional.' },
+      {
+        id: 'option-row/disabled',
+        title: 'Disabled',
+        description: '`disabled` on a row, on its control or on the group fades the whole row. A disabled selected row keeps its plate, mark and brackets.',
+      },
+      {
+        id: 'option-row/invalid',
+        title: 'Invalid, in a field',
+        description: 'In an invalid `Field` (or with `aria-invalid` on the control), each row’s edge takes the danger text shade. Put the message under the group.',
+      },
+    ],
+    accessibility: [
+      'The row adds no role. Role, state and name come from the `Radio` or the `Checkbox` it holds: `OptionRow.Title` is its label and its name, and `OptionRow.Description` is its description (`aria-describedby`), not part of the name.',
+      <>
+        The keyboard is the control’s: in a <code>RadioGroup</code>, <Kbd>Tab</Kbd> enters and leaves the group and the arrow keys move the choice; a checkbox row is its own tab stop and <Kbd>Space</Kbd> toggles it. The focus ring
+        goes round the whole row, in place of the brackets while it shows.
+      </>,
+      'A click or a tap anywhere on the row acts on the control: the title’s label covers the row.',
+      'Selection is never carried by the tint or the brackets alone: the control’s filled mark and the row’s edge, at 3:1 against the surface, carry it. The brackets are decoration, hidden from assistive technology and not drawn in forced colours, where a selected row has a thicker edge.',
+      'Name the group: the `Field.Label` of the field around a `RadioGroup` (or `aria-label` on the group), or `role="group"` with a name around checkbox rows.',
+    ],
+    notes: [
+      'Put the control first, then the title, then the description. The control is an ordinary `Radio` or `Checkbox` and takes its usual props.',
+      'It is for a short list of options that each need a description: a plan among plans, a method among methods. A plain `Radio` or `Checkbox` in a `Label` stays the default.',
+      'It is built on Base UI’s `Field.Item`, and like it must sit in a `Field.Root`: around the `RadioGroup`, where the field also carries the group’s label and its error message, or around each checkbox row. Without fader-ui’s `Field.Root` around it the row throws, and in development the error says so by name. Each row is its own naming scope, and `disabled` on `OptionRow.Root` disables its control.',
+      'An indeterminate checkbox is not checked: its row stays at rest. There are no sizes or variants, no trailing slot, and no brackets on anything else: menu, select and table rows, tabs and segments keep their own cues.',
+    ],
+  },
+  {
     slug: 'pad',
     name: 'Pad',
     folder: 'Pad',
@@ -1509,7 +1559,7 @@ export const components: ComponentDoc[] = [
     notes: [
       'In a field, the group’s `Field.Label` is a native label that points at no input, so clicking it does nothing.',
       'In a right-to-left page, Left and Right follow `DirectionProvider`, not a bare `dir` attribute; `DirectionProvider` sets both.',
-      '`Radio` lives in RadioGroup’s folder, so its class is `fader-radiogroup-radio`. There are no sizes, and no description line under each option.',
+      '`Radio` lives in RadioGroup’s folder, so its class is `fader-radiogroup-radio`. There are no sizes. For options that each need a line of description, put each `Radio` in an `OptionRow`.',
       'On a module panel, a `RotarySelector` offers the same kind of choice as a rotary switch.',
     ],
   },
@@ -1793,12 +1843,17 @@ export const components: ComponentDoc[] = [
     name: 'Tabs',
     folder: 'Tabs',
     base: { name: 'Tabs', slug: 'tabs' },
-    description: 'A row (or column) of tabs on an inset glass bed, each showing its own panel; a raised plate and underline slide to the active tab.',
+    description: 'A row (or column) of text tabs, each showing its own panel; an underline slides to the active tab.',
     hero: { id: 'tabs/default', title: 'Default' },
     usage: 'tabs/usage',
     examples: [
       { id: 'tabs/with-icons', title: 'With icons', description: 'Icons are decoration: keep the text label.' },
-      { id: 'tabs/vertical', title: 'Vertical', description: '`orientation="vertical"` puts the list beside the panels; the up and down arrows move between the tabs.' },
+      {
+        id: 'tabs/vertical',
+        title: 'Vertical',
+        description:
+          '`orientation="vertical"` puts the list beside the panels, and the underline becomes a bar along the active tab’s leading edge; the up and down arrows move between the tabs. A panel starts at the top of the list, so a card lines up with the first tab as it is; the example moves its line of text down onto the first tab’s label.',
+      },
       { id: 'tabs/disabled', title: 'Disabled tab', description: 'A disabled tab fades and cannot be activated. It stays focusable, so the arrow keys still stop on it.' },
       { id: 'tabs/in-card', title: 'In a card', description: 'The usual setting. A panel has no surface of its own: put the content, or the tabs, in one.' },
     ],
@@ -1809,11 +1864,12 @@ export const components: ComponentDoc[] = [
         activates it.
       </>,
       'Name the list with `aria-label` or `aria-labelledby` when the page has more than one.',
-      'The active tab has a raised plate and an underline, so it is not carried by colour; its label keeps its weight. Under reduced motion the plate jumps instead of sliding.',
+      'The active tab is underlined (in a vertical list, a bar along its leading edge), so the state is not carried by its tone: the other tabs are muted, and no label changes weight. Under reduced motion the underline jumps instead of sliding.',
       'A panel can take focus, and shows the focus ring then.',
     ],
     notes: [
-      'The list draws the plate and underline itself: there is no indicator part to add.',
+      'The list draws the underline itself: there is no indicator part to add.',
+      'Tabs have no bed and no plate. For a pill bed with a raised segment, use `ToggleGroup`.',
       'In a right-to-left page, the arrow keys follow `DirectionProvider`, not a bare `dir` attribute; `DirectionProvider` sets both.',
       'There are no sizes, panel animation or scrolling for a list that overflows.',
     ],

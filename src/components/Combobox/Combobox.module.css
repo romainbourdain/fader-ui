@@ -5,11 +5,11 @@
    * buttons in the field's height, so they keep the same room above, below and after them.
    */
   .inputGroup {
-    /* Private roles: inset glass at rest, one tint step up on hover or while open (see fader.states). */
-    --_bg: var(--fader-color-glass-inset);
-    --_bg-hover: var(--fader-color-glass-surface);
-    --_bg-opaque: var(--fader-color-glass-inset-opaque);
-    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    /* Private roles: the field fill at rest, its hover step under the pointer or while open (see fader.states). */
+    --_bg: var(--fader-color-glass-field);
+    --_bg-hover: var(--fader-color-glass-field-hover);
+    --_bg-opaque: var(--fader-color-glass-field-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-field-hover-opaque);
     --_edge: var(--fader-color-glass-field-edge);
     --_height: var(--fader-control-block-size-md);
     --_pad: var(--fader-space-3);
@@ -68,14 +68,17 @@
     font: inherit;
     text-overflow: ellipsis;
 
-    /* Muted text at full strength (4.5:1 on every glass tint); some browsers fade placeholders. */
+    /* Muted text at full strength (4.5:1 on the field fill and its hover step); some browsers fade placeholders. */
     &::placeholder {
       color: var(--fader-color-text-muted);
       opacity: initial;
     }
   }
 
-  /* The clear and trigger buttons: a muted glyph on a round target, which takes the raised tint on hover. */
+  /*
+   * The clear and trigger buttons: a muted glyph on a round target. On hover it takes the step above raised
+   * glass, the lightest tint: the field's own fill is close to raised glass, which would not show on it.
+   */
   .clear,
   .trigger {
     display: flex;
@@ -229,7 +232,7 @@
 
     .clear:hover:not([data-disabled]),
     .trigger:hover:not([data-disabled], [data-readonly]) {
-      background-color: var(--fader-color-glass-raised);
+      background-color: var(--fader-color-glass-raised-hover);
       color: var(--fader-color-text);
     }
   }
@@ -238,7 +241,7 @@
     background-color: var(--_bg-hover);
   }
 
-  /* Read-only: off the inset, on the surface tint, with the edge kept (as Input). */
+  /* Read-only: no fill of its own, the surface tint, with the edge kept (as Input). */
   .inputGroup[data-readonly] {
     --_bg: var(--fader-color-glass-surface);
     --_bg-opaque: var(--fader-color-glass-surface-opaque);

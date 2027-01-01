@@ -6,11 +6,11 @@
 
   /* The trigger: an inset glass field like Input, with the value and the icon in a row. */
   .trigger {
-    /* Private roles: inset glass at rest, one tint step up on hover or while open (see fader.states). */
-    --_bg: var(--fader-color-glass-inset);
-    --_bg-hover: var(--fader-color-glass-surface);
-    --_bg-opaque: var(--fader-color-glass-inset-opaque);
-    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    /* Private roles: the field fill at rest, its hover step under the pointer or while open (see fader.states). */
+    --_bg: var(--fader-color-glass-field);
+    --_bg-hover: var(--fader-color-glass-field-hover);
+    --_bg-opaque: var(--fader-color-glass-field-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-field-hover-opaque);
     --_edge: var(--fader-color-glass-field-edge);
     --_height: var(--fader-control-block-size-md);
     --_pad: var(--fader-space-3);
@@ -60,7 +60,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 
-    /* Muted text at full strength: 4.5:1 on every glass tint. */
+    /* Muted text at full strength: 4.5:1 on the field fill and its hover step. */
     &[data-placeholder] {
       color: var(--fader-color-text-muted);
     }
@@ -203,7 +203,7 @@
     background-color: var(--_bg-hover);
   }
 
-  /* Read-only: off the inset, on the surface tint, with the edge kept (as Input). */
+  /* Read-only: no fill of its own, the surface tint, with the edge kept (as Input). */
   .trigger[data-readonly] {
     --_bg: var(--fader-color-glass-surface);
     --_bg-opaque: var(--fader-color-glass-surface-opaque);

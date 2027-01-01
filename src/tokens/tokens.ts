@@ -175,6 +175,9 @@ export const base = {
   'control-check-size': '1.25rem',
   // The smallest pointer target (WCAG 2.5.8): a control drawn smaller extends its hit area to this.
   'target-size-min': '1.5rem',
+  // The corner brackets of a selected option row (visual-language *Option rows*): the length of each arm,
+  // about half the body text size. Their thickness is the focus ring's, their colour the lilac text shade.
+  'option-row-bracket-size': '0.5rem',
   // Slider (fader spec, *Parts reused by Slider and Progress*): the groove's dark interior, about
   // 0.4x body text inside its edge line, and the thumb, about 1x body text along the groove and 1.5x across.
   'slider-groove-size': '0.375rem',
@@ -739,7 +742,16 @@ export const light = {
   'color-glass-rim': 'rgb(255 255 255 / 80%)',
   'color-glass-outline': 'rgb(40 40 38 / 14%)',
   'color-glass-separator': 'rgb(40 40 38 / 16%)',
-  'color-glass-field-edge': palette.grey600,
+  // A field's fill (inputs, text areas, select and combobox triggers, OTP cells): a step away from whatever
+  // it sits on, towards its edge tone, so the field reads as a filled inset first and an outline second
+  // (visual-refresh S8). Greyer than the canvas and than every glass tint here; hover is one step back up.
+  'color-glass-field': 'rgb(216 216 214 / 90%)',
+  'color-glass-field-hover': 'rgb(226 226 224 / 90%)',
+  'color-glass-field-opaque': '#d9d9d7',
+  'color-glass-field-hover-opaque': '#e2e2e0',
+  // The edge of a glass control (a field, a checkbox, a radio, an on toggle, the current menu item): the
+  // quietest grey that still reaches 3:1 against the canvas and the glass tints it sits on, over any backdrop.
+  'color-glass-field-edge': '#757473',
   // A scroll area's thumb: 3:1 against the canvas and every glass tint at rest, and the muted text
   // tone (stronger) while the pointer is on its scrollbar or drags it.
   'color-scroll-thumb': palette.grey600,
@@ -968,12 +980,21 @@ export const dark = {
   'color-glass-inset-opaque': '#0e0e0e',
   'color-glass-floating-opaque': '#242424',
   'color-glass-raised-opaque': '#313131',
-  'color-glass-raised-hover': 'rgb(64 64 64 / 95%)',
-  'color-glass-raised-hover-opaque': '#3e3e3e',
+  // One step lighter than raised, and a little more opaque: over the brightest backdrop it is no lighter
+  // than raised glass at rest, so an edge that reaches 3:1 on a raised surface keeps it under the pointer.
+  'color-glass-raised-hover': 'rgb(61 61 61 / 99%)',
+  'color-glass-raised-hover-opaque': '#3d3d3d',
   'color-glass-rim': 'rgb(255 255 255 / 12%)',
   'color-glass-outline': 'rgb(0 0 0 / 0%)',
   'color-glass-separator': 'rgb(255 255 255 / 12%)',
-  'color-glass-field-edge': '#949391',
+  // A field's fill: lighter than the canvas and than the surface and floating tints, towards its edge tone.
+  'color-glass-field': 'rgb(48 48 48 / 92%)',
+  'color-glass-field-hover': 'rgb(58 58 58 / 94%)',
+  'color-glass-field-opaque': '#2e2e2e',
+  'color-glass-field-hover-opaque': '#383838',
+  // The quietest grey that still reaches 3:1 against this theme's canvas and every glass tint, over any
+  // backdrop. Raised glass over a bright backdrop is the lightest of them, and sets the value.
+  'color-glass-field-edge': '#8c8b8a',
   'color-scroll-thumb': palette.grey450,
   'color-scroll-thumb-active': palette.grey350,
 

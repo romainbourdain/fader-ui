@@ -1,0 +1,221 @@
+/*
+ * The row reads the state of the control it holds through Base UI's data attributes: the control is the
+ * row's direct child that carries `aria-checked` (a Radio or a Checkbox).
+ */
+
+@layer fader.components {
+  /*
+   * The row: a rounded rectangle at the control radius. At rest it has no fill, only the glass rim and
+   * outline (visual language, *Option rows*). The control sits at its leading edge, on the first line of
+   * the title; the description goes under the title.
+   */
+  .root {
+    --_bg: transparent;
+    --_bg-hover: var(--fader-color-glass-raised);
+    --_bg-pressed: var(--fader-color-glass-inset);
+    --_edge: var(--fader-color-glass-rim);
+    --_outline: var(--fader-color-glass-outline);
+    --_pad-block: var(--fader-space-3);
+    --_pad-inline: var(--fader-space-4);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--fader-space-1) var(--fader-space-3);
+    align-items: start;
+    align-self: stretch;
+    box-sizing: border-box;
+    padding: var(--_pad-block) var(--_pad-inline);
+    border: var(--fader-border-width-hairline) solid var(--_edge);
+    border-radius: var(--fader-radius-control);
+    outline: var(--fader-border-width-hairline) solid var(--_outline);
+    background-color: var(--_bg);
+    color: var(--fader-color-text);
+    font-family: var(--fader-font-family-sans);
+    font-size: var(--fader-font-size-body);
+    cursor: pointer;
+    transition:
+      background-color var(--fader-duration-hover) var(--fader-easing-out),
+      border-color var(--fader-duration-hover) var(--fader-easing-out);
+
+    /*
+     * The corner brackets of a selected row: four right-angle marks just outside the row's edge, in the
+     * lilac text shade. Each mark is two short bars, drawn as background layers of one box that stands
+     * their thickness outside the row: a mark is a right angle against a rounded corner, so it stands clear
+     * of the edge, and two selected rows half the body size apart keep clear of each other. Decorative,
+     * and an addition: the control's mark and the row's edge carry the selection. They show and go with
+     * the plate, and do not move.
+     */
+    &::before {
+      --_arm: var(--fader-option-row-bracket-size);
+      --_thick: var(--fader-border-width-focus);
+      --_ink: linear-gradient(var(--fader-color-text-lilac), var(--fader-color-text-lilac));
+
+      position: absolute;
+      inset: calc(-1 * var(--fader-border-width-hairline) - var(--_thick));
+      background:
+        var(--_ink) top left / var(--_arm) var(--_thick) no-repeat,
+        var(--_ink) top left / var(--_thick) var(--_arm) no-repeat,
+        var(--_ink) top right / var(--_arm) var(--_thick) no-repeat,
+        var(--_ink) top right / var(--_thick) var(--_arm) no-repeat,
+        var(--_ink) bottom left / var(--_arm) var(--_thick) no-repeat,
+        var(--_ink) bottom left / var(--_thick) var(--_arm) no-repeat,
+        var(--_ink) bottom right / var(--_arm) var(--_thick) no-repeat,
+        var(--_ink) bottom right / var(--_thick) var(--_arm) no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      content: '';
+      transition: opacity var(--fader-duration-hover) var(--fader-easing-out);
+    }
+  }
+
+  .root > [aria-checked] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /*
+   * The title is the control's label. Its ::after covers the whole row, border included, so a click or a
+   * tap anywhere on the row is a click on the label; it lies over the control and the description too.
+   */
+  .title {
+    grid-column: 2;
+    margin: 0;
+    font-weight: var(--fader-font-weight-control);
+    line-height: 1.25;
+    cursor: inherit;
+
+    &::after {
+      position: absolute;
+      inset: calc(-1 * var(--fader-border-width-hairline));
+      border-radius: var(--fader-radius-control);
+      content: '';
+    }
+  }
+
+  .description {
+    grid-column: 2;
+    margin: 0;
+    color: var(--fader-color-text-muted);
+    font-size: var(--fader-font-size-caption);
+    font-weight: var(--fader-font-weight-caption);
+    line-height: 1.4;
+  }
+}
+
+@layer fader.states {
+  /*
+   * Selected or checked: the lilac selection plate, the edge in the lilac text shade (3:1 against the
+   * surface around the row) and the brackets, on top of the control's filled mark. The plate stays under
+   * the pointer. An indeterminate checkbox is not checked: its row stays as at rest.
+   */
+  .root:has(> [aria-checked][data-checked]) {
+    --_bg: var(--fader-color-plate-lilac);
+    --_bg-hover: var(--fader-color-plate-lilac);
+    --_bg-pressed: var(--fader-color-plate-lilac);
+    --_edge: var(--fader-color-text-lilac);
+    --_outline: transparent;
+
+    /* The initial opacity: fully shown. */
+    &::before {
+      opacity: initial;
+    }
+  }
+
+  /* Invalid (a Base UI field, or aria-invalid on the control): the edge takes the danger text shade, at 3:1 or more. */
+  .root:has(> [aria-checked]:is([data-invalid], [aria-invalid='true'])) {
+    --_edge: var(--fader-color-text-danger);
+    --_outline: transparent;
+  }
+
+  /*
+   * Keyboard focus on the control: the two-tone ring goes round the whole row, as round an interactive
+   * card, and the control's own ring steps aside. The row's box-shadow is free for the ring's edge. The
+   * ring stands where the brackets are and would cross their corners, so it takes their place while it
+   * shows; the plate, the edge and the mark still say the row is selected.
+   */
+  .root:has(> [aria-checked]:focus-visible) {
+    outline: var(--fader-border-width-focus) solid var(--fader-color-focus);
+    outline-offset: var(--fader-focus-gap);
+    box-shadow: var(--fader-shadow-focus-edge);
+
+    &::before {
+      opacity: 0;
+    }
+  }
+
+  .root > [aria-checked]:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .root:has(> [aria-checked][data-readonly]) {
+    cursor: default;
+  }
+
+  /*
+   * Disabled: the whole row fades once, plate, mark and brackets included. The control would fade again
+   * by itself; the `[role]` only lifts this selector above the control's own disabled rule.
+   */
+  .root:has(> [aria-checked][data-disabled]) {
+    cursor: not-allowed;
+    opacity: var(--fader-opacity-disabled);
+  }
+
+  .root > [role][aria-checked][data-disabled] {
+    opacity: initial;
+  }
+
+  /* One tint step up under the pointer, one step down while pressed. The row is not a button: it does not shrink. */
+  @media (hover: hover) {
+    .root:hover:not(:has(> [aria-checked]:is([data-disabled], [data-readonly]))) {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  .root:active:not(:has(> [aria-checked]:is([data-disabled], [data-readonly]))) {
+    background-color: var(--_bg-pressed);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root,
+    .root::before {
+      transition: none;
+    }
+  }
+
+  /*
+   * Opaque tints when transparency is unwanted or the blur is not supported (the row has no blur of its
+   * own: it sits on a glass surface or on the canvas). The lilac plate is 92 % opaque: it is its own fallback.
+   */
+  @media (prefers-reduced-transparency: reduce) {
+    .root:not(:has(> [aria-checked][data-checked])) {
+      --_bg-hover: var(--fader-color-glass-raised-opaque);
+      --_bg-pressed: var(--fader-color-glass-inset-opaque);
+    }
+  }
+
+  @supports not (backdrop-filter: blur(0)) {
+    .root:not(:has(> [aria-checked][data-checked])) {
+      --_bg-hover: var(--fader-color-glass-raised-opaque);
+      --_bg-pressed: var(--fader-color-glass-inset-opaque);
+    }
+  }
+
+  /*
+   * Forced colours drop the plate and turn every border into a system colour, so a selected row draws a
+   * thicker edge (the focus width, as an invalid field does) beside the control's own mark; its padding
+   * shrinks by the difference, so nothing moves. The brackets are not drawn.
+   */
+  @media (forced-colors: active) {
+    .root::before {
+      display: none;
+    }
+
+    .root:has(> [aria-checked][data-checked]) {
+      padding: calc(var(--_pad-block) - var(--fader-border-width-focus) + var(--fader-border-width-hairline))
+        calc(var(--_pad-inline) - var(--fader-border-width-focus) + var(--fader-border-width-hairline));
+      border-width: var(--fader-border-width-focus);
+    }
+  }
+}

@@ -31,11 +31,11 @@
 
   /* The select: an inset glass field like Select's trigger, with room at its end for the chevron. */
   .select {
-    /* Private roles: inset glass at rest, one tint step up on hover (see fader.states). */
-    --_bg: var(--fader-color-glass-inset);
-    --_bg-hover: var(--fader-color-glass-surface);
-    --_bg-opaque: var(--fader-color-glass-inset-opaque);
-    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    /* Private roles: the field fill at rest, its hover step under the pointer (see fader.states). */
+    --_bg: var(--fader-color-glass-field);
+    --_bg-hover: var(--fader-color-glass-field-hover);
+    --_bg-opaque: var(--fader-color-glass-field-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-field-hover-opaque);
     --_edge: var(--fader-color-glass-field-edge);
 
     grid-area: field;
@@ -79,7 +79,7 @@
       color: var(--fader-color-text);
     }
 
-    /* A placeholder option (empty value) is chosen: muted text at full strength, 4.5:1 on every glass tint. */
+    /* A placeholder option (empty value) is chosen: muted text at full strength, 4.5:1 on the field fill and its hover step. */
     &:has(option[value='']:checked) {
       color: var(--fader-color-text-muted);
     }
