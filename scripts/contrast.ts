@@ -92,6 +92,8 @@ const faced = [...materials, 'neutral'] as const;
 /** The accent materials: each can fill a track (slider, switch, progress). */
 const accents = ['orange', 'lilac', 'teal', 'coral'] as const;
 const glassTints = ['surface', 'inset', 'raised', 'raised-hover', 'floating'] as const;
+/** A field's own fill, at rest and under the pointer. Nothing but a field's text sits on it, so it is not a chrome surface. */
+const fieldTints = ['field', 'field-hover'] as const;
 
 /** Lowest ratio of one or two tones against every listed surface (two tones: the better one counts). */
 function worst(tokens: Tokens, tones: string[], surfaces: string[]): number {
@@ -130,6 +132,21 @@ function themePairs(theme: 'light' | 'dark', tokens: Tokens): Pair[] {
   add('Focus', 'focus ring or edge on canvases, materials and glass', ['color-focus', 'color-focus-edge'], [...chrome, ...faces], 3);
   // Inset: an on Toggle's edge sits on a Toggle group's inset bed.
   add('Edges', 'glass-field-edge on canvas, surface, inset and floating glass', ['color-glass-field-edge'], ['color-canvas', 'color-glass-surface', 'color-glass-inset', 'color-glass-floating'], 3);
+  // A field's value and its placeholder (muted text at full strength) on its own fill, at rest and on hover.
+  for (const role of ['text', 'text-muted']) {
+    add('Fields', `${role} on the field fill and its hover`, [`color-${role}`], fieldTints.map((t) => `color-glass-${t}`), 4.5);
+  }
+  // Option row (visual-language *Option rows*). Selected, its title and description sit on the lilac plate,
+  // and so does the control's contrast fill, which is its own boundary. The row's edge and its brackets are
+  // the lilac text shade on the surface around the row, and an invalid row's edge the danger shade: boundaries,
+  // so 3:1 (the chrome text pairs above hold both shades to 4.5:1 on the same surfaces).
+  for (const role of ['text', 'text-muted']) {
+    add('Option row', `${role} on the selected row (plate-lilac)`, [`color-${role}`], ['color-plate-lilac'], 4.5);
+  }
+  add('Option row', 'contrast-fill (the checked control) on the selected row (plate-lilac)', ['color-contrast-fill'], ['color-plate-lilac'], 3);
+  for (const shade of ['lilac', 'danger']) {
+    add('Option row', `text-${shade} (the row's edge${shade === 'lilac' ? ' and brackets' : ', invalid'}) on canvas and every glass tint`, [`color-text-${shade}`], ['color-canvas', ...glass], 3);
+  }
   // A scroll area's thumb sits on whatever holds the area: the canvas, the chassis or any glass tint.
   for (const step of ['', '-active']) {
     add('Edges', `scroll-thumb${step} on canvases and every glass tint`, [`color-scroll-thumb${step}`], chrome, 3);
@@ -453,7 +470,7 @@ export function opaqueFallbacks(): { theme: string; tint: string; expected: Rgba
       ['dark', dark],
     ] as const
   ).flatMap(([theme, tokens]) =>
-    glassTints.map((t) => ({
+    [...glassTints, ...fieldTints].map((t) => ({
       theme,
       tint: t,
       expected: over(parseColor(tokens[`color-glass-${t}`]), parseColor(tokens['color-canvas'])),

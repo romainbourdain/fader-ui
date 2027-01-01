@@ -35,6 +35,7 @@ export * from './components/LeverSwitch';
 export * from './components/Menubar';
 export * from './components/NativeSelect';
 export * from './components/NavigationMenu';
+export * from './components/OptionRow';
 export * from './components/OtpInput';
 export * from './components/Pad';
 export * from './components/Photo';

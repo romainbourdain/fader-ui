@@ -23,11 +23,12 @@ export interface TabsListProps extends Omit<ComponentProps<typeof BaseTabs.List>
 }
 
 /**
- * The tabs on one inset glass bed. The active tab sits on a raised plate with an underline in the text
- * colour, which slides to the tab that becomes active; the list draws it itself, so there is no
- * indicator part to add. Arrow keys move the focus between the tabs, and Enter or Space activates the
- * focused one (`activateOnFocus` activates it as soon as it is focused). Give the list a name with
- * `aria-label` or `aria-labelledby` when the page has more than one.
+ * The tabs as a row of labels, with no bed and no plate. The active tab is in the text tone, the others in
+ * the muted tone, and an underline in the text colour marks the active one; in a vertical list it is a bar
+ * along the tab's leading edge. It slides to the tab that becomes active; the list draws it itself, so
+ * there is no indicator part to add. Arrow keys move the focus between the tabs, and Enter or Space
+ * activates the focused one (`activateOnFocus` activates it as soon as it is focused). Give the list a
+ * name with `aria-label` or `aria-labelledby` when the page has more than one.
  */
 function List({ className, children, ...props }: TabsListProps) {
   return (
@@ -62,7 +63,7 @@ function Panel({ className, ...props }: TabsPanelProps) {
 }
 
 /**
- * Tabs: a row (or column) of tabs on an inset glass bed, each showing its own panel. Built on Base UI's
- * Tabs. Compose its parts: `Tabs.Root` > (`Tabs.List` > `Tabs.Tab`…, `Tabs.Panel`…).
+ * Tabs: a row (or column) of text tabs, each showing its own panel; the active one is underlined. Built on
+ * Base UI's Tabs. Compose its parts: `Tabs.Root` > (`Tabs.List` > `Tabs.Tab`…, `Tabs.Panel`…).
  */
 export const Tabs = { Root, List, Tab, Panel };

@@ -21,6 +21,16 @@ const outputs = [
 ];
 
 const column = { display: 'flex', flexDirection: 'column', gap: '0.5rem', inlineSize: '16rem' } as const;
+const glass = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '1rem',
+  padding: '1rem',
+  borderRadius: 'var(--fader-radius-panel)',
+  border: 'var(--fader-border-width-hairline) solid var(--fader-color-glass-rim)',
+  outline: 'var(--fader-border-width-hairline) solid var(--fader-color-glass-outline)',
+  background: 'var(--fader-color-glass-surface)',
+} as const;
 
 // The stories portal their lists into the story itself rather than into <body>, so the visual
 // tests' screenshot and axe run (which only cover the story root) include the open list. Apps keep the default.
@@ -255,6 +265,24 @@ export const ReadOnly: Story = {
     <Select.Root items={rates} defaultValue="48000" readOnly>
       <Example />
     </Select.Root>
+  ),
+};
+
+/** On a glass surface: the fill is a step away from the glass, with a chosen value and with the placeholder. */
+export const OnGlass: Story = {
+  render: () => (
+    <div style={glass}>
+      <div style={{ ...column, inlineSize: 'auto' }}>
+        <Select.Root items={rates} defaultValue="48000">
+          <Example />
+        </Select.Root>
+      </div>
+      <div style={{ ...column, inlineSize: 'auto' }}>
+        <Select.Root items={rates}>
+          <Example label="Bounce rate" />
+        </Select.Root>
+      </div>
+    </div>
   ),
 };
 

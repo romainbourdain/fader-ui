@@ -2,11 +2,11 @@
 
 @layer fader.components {
   .root {
-    /* Private roles: inset glass at rest, one tint step up on hover (see fader.states), as on Input. */
-    --_bg: var(--fader-color-glass-inset);
-    --_bg-hover: var(--fader-color-glass-surface);
-    --_bg-opaque: var(--fader-color-glass-inset-opaque);
-    --_bg-hover-opaque: var(--fader-color-glass-surface-opaque);
+    /* Private roles: the field fill at rest, its hover step under the pointer (see fader.states), as on Input. */
+    --_bg: var(--fader-color-glass-field);
+    --_bg-hover: var(--fader-color-glass-field-hover);
+    --_bg-opaque: var(--fader-color-glass-field-opaque);
+    --_bg-hover-opaque: var(--fader-color-glass-field-hover-opaque);
     --_edge: var(--fader-color-glass-field-edge);
     --_height: var(--fader-control-block-size-md);
     --_pad: var(--fader-space-3);
@@ -40,7 +40,7 @@
       background-color var(--fader-duration-hover) var(--fader-easing-out),
       border-color var(--fader-duration-hover) var(--fader-easing-out);
 
-    /* Muted text at full strength (4.5:1 on every glass tint); some browsers fade placeholders. */
+    /* Muted text at full strength (4.5:1 on the field fill and its hover step); some browsers fade placeholders. */
     &::placeholder {
       color: var(--fader-color-text-muted);
       opacity: initial;
@@ -72,7 +72,7 @@
     }
   }
 
-  /* Read-only: off the inset, on the surface tint, with the edge kept. */
+  /* Read-only: no fill of its own, the surface tint, with the edge kept. */
   .root[readonly] {
     --_bg: var(--fader-color-glass-surface);
     --_bg-opaque: var(--fader-color-glass-surface-opaque);

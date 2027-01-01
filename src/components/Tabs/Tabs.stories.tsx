@@ -54,10 +54,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The first tab active: the raised plate and its underline under its label, which keeps its weight. */
+/** The first tab active: its label in the text tone over an underline, the others muted. No tab changes weight. */
 export const Default: Story = {};
 
-/** A tab further along active: the plate sits under it. */
+/** A tab further along active: the underline sits under it. */
 export const LastActive: Story = { args: { defaultValue: 'routing' } };
 
 export const WithIcons: Story = {
@@ -90,7 +90,11 @@ export const WithIcons: Story = {
   ),
 };
 
-/** A column beside its panels: the tabs take the widest one's width and their labels line up at the start; Up and Down arrows move between them. */
+/**
+ * A column beside its panels: the underline becomes a bar along the active tab's leading edge, as long as its
+ * row is tall. The tabs take the widest one's width and their labels line up at the start; Up and Down
+ * arrows move between them.
+ */
 export const Vertical: Story = {
   args: { orientation: 'vertical', defaultValue: 'effects' },
 };
@@ -143,7 +147,7 @@ export const InCard: Story = {
 };
 
 /**
- * In a right-to-left container, the first tab sits on the right and the plate follows the active tab.
+ * In a right-to-left container, the first tab sits on the right and the underline follows the active tab.
  * The arrow keys follow Base UI's `DirectionProvider`, not the `dir` attribute; with both, as here,
  * Arrow Left moves to the next tab.
  */
@@ -156,14 +160,24 @@ export const RightToLeft: Story = {
   ),
 };
 
-// Keyboard focus on the active tab: the two-tone ring outside the plate.
+/** The same column in a right-to-left container: the bar is on the right, the tabs' leading edge. */
+export const VerticalRightToLeft: Story = {
+  args: { orientation: 'vertical', defaultValue: 'effects' },
+  render: (args) => (
+    <DirectionProvider direction="rtl">
+      <div dir="rtl">{meta.render(args)}</div>
+    </DirectionProvider>
+  ),
+};
+
+// Keyboard focus on the active tab: the two-tone ring round the tab, its underline inside.
 export const Focused: Story = {
   play: ({ canvasElement }) => {
     canvasElement.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
   },
 };
 
-// Keyboard focus on the tab before the active one: its ring reaches onto the plate and stays drawn on top of it.
+// Keyboard focus on the tab before the active one: its ring stays clear of the active tab's underline.
 export const FocusedBesideActive: Story = {
   args: { defaultValue: 'effects' },
   play: ({ canvasElement }) => {
@@ -175,5 +189,13 @@ export const FocusedBesideActive: Story = {
 export const FocusedPanel: Story = {
   play: ({ canvasElement }) => {
     canvasElement.querySelector<HTMLElement>('[role="tabpanel"]')?.focus();
+  },
+};
+
+// Keyboard focus in a column, on the tab above the active one: its ring reaches onto the next row and stays drawn over the bar.
+export const FocusedVertical: Story = {
+  args: { orientation: 'vertical', defaultValue: 'effects' },
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector<HTMLElement>('[role="tab"]')?.focus();
   },
 };
