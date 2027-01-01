@@ -1,0 +1,528 @@
+/*
+ * The settings demo (`#/demo/settings`). Every rule sits under `.tm-settings`, and every colour, shadow, font,
+ * radius and duration is a fader-ui token. The page is glass on the canvas, with instruments where they earn it.
+ */
+
+.tm-settings {
+  --_accent: var(--fader-color-teal-face);
+  --_page: 76rem;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-block-size: calc(100dvh - var(--docs-demo-bar-size));
+  overflow-x: clip;
+  color: var(--fader-color-text);
+  font-family: var(--fader-font-family-sans);
+}
+.tm-settings[data-accent='coral'] {
+  --_accent: var(--fader-color-coral-face);
+}
+.tm-settings[data-accent='orange'] {
+  --_accent: var(--fader-color-orange-face);
+}
+.tm-settings[data-accent='lilac'] {
+  --_accent: var(--fader-color-lilac-face);
+}
+
+/* Two soft glows in the accent behind the glass, so the frosted surfaces have something to blur. */
+.tm-settings::before,
+.tm-settings::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: var(--fader-radius-pill);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--_accent) 42%, transparent), transparent);
+  content: '';
+  pointer-events: none;
+}
+.tm-settings::before {
+  inset-block-start: 4rem;
+  inset-inline-start: -12rem;
+  inline-size: 44rem;
+  block-size: 30rem;
+}
+.tm-settings::after {
+  inset-block-start: 28rem;
+  inset-inline-end: -14rem;
+  inline-size: 40rem;
+  block-size: 36rem;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--fader-color-cream-wall) 40%, transparent), transparent);
+}
+
+.tm-settings :where(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.tm-settings .tm-muted {
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+  line-height: 1.45;
+}
+
+/* ------------------------------------------------------------------ App bar */
+
+.tm-settings .tm-appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-4);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--_page);
+  margin-inline: auto;
+  padding: var(--fader-space-4) var(--fader-space-4) 0;
+}
+.tm-settings .tm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+  font-size: var(--fader-font-size-title);
+  font-weight: var(--fader-font-weight-display);
+  letter-spacing: var(--fader-letter-spacing-large);
+
+  & svg {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+  }
+}
+.tm-settings .tm-user {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+  min-inline-size: 0;
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+.tm-settings .tm-user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------- Main */
+
+.tm-settings .tm-main {
+  box-sizing: border-box;
+  flex: 1;
+  inline-size: 100%;
+  max-inline-size: var(--_page);
+  margin-inline: auto;
+  padding: var(--fader-space-6) var(--fader-space-4) var(--fader-space-4);
+  border-radius: var(--fader-radius-panel);
+}
+.tm-settings .tm-intro {
+  display: grid;
+  gap: var(--fader-space-2);
+  margin-block-end: var(--fader-space-6);
+
+  & h1 {
+    font-size: calc(var(--fader-font-size-display) * 0.8);
+    font-weight: var(--fader-font-weight-display);
+    letter-spacing: var(--fader-letter-spacing-display);
+    line-height: 1.05;
+  }
+
+  & p {
+    color: var(--fader-color-text-muted);
+  }
+}
+
+/* The section list beside the panels on a wide screen, above them (scrolling sideways) on a narrow one. */
+.tm-settings .tm-layout {
+  gap: var(--fader-space-6);
+}
+.tm-settings .tm-layout[data-orientation='vertical'] {
+  align-items: flex-start;
+}
+.tm-settings .tm-layout[data-orientation='vertical'] .tm-nav {
+  position: sticky;
+  inset-block-start: calc(var(--docs-demo-bar-size) + var(--fader-space-4));
+  flex: none;
+  inline-size: 14rem;
+}
+.tm-settings .tm-layout[data-orientation='vertical'] .tm-tabs {
+  display: flex;
+  inline-size: 100%;
+}
+.tm-settings .tm-layout[data-orientation='horizontal'] .tm-nav {
+  margin-inline: calc(var(--fader-space-4) * -1);
+
+  & .tm-tabs {
+    margin-inline: var(--fader-space-4);
+    margin-block-end: var(--fader-space-3);
+  }
+}
+.tm-settings .tm-tabs [data-section='danger'] {
+  color: var(--fader-color-text-danger);
+}
+.tm-settings .tm-tab-flag {
+  padding: 0 var(--fader-space-2);
+  border-radius: var(--fader-radius-pill);
+  background: var(--fader-color-plate-danger);
+  color: var(--fader-color-plate-danger-text);
+  font-size: var(--fader-font-size-caption);
+  font-weight: var(--fader-font-weight-control);
+  line-height: 1.5;
+}
+
+.tm-settings .tm-panel {
+  display: grid;
+  flex: 1;
+  gap: var(--fader-space-5);
+  min-inline-size: 0;
+}
+.tm-settings .tm-panel-head {
+  display: grid;
+  gap: var(--fader-space-1);
+
+  & h2 {
+    font-size: calc(var(--fader-font-size-title) * 1.3);
+    font-weight: var(--fader-font-weight-title);
+    letter-spacing: var(--fader-letter-spacing-large);
+  }
+
+  & p {
+    color: var(--fader-color-text-muted);
+  }
+}
+
+/* ------------------------------------------------------------------ Layouts */
+
+.tm-settings .tm-stack {
+  display: grid;
+  gap: var(--fader-space-5);
+}
+.tm-settings .tm-grid-2 {
+  display: grid;
+  /* Two columns at most, one when a column would be narrower than 16rem. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16rem, calc(50% - var(--fader-space-5)))), 1fr));
+  gap: var(--fader-space-5);
+  align-items: start;
+}
+.tm-settings .tm-grid-cards {
+  align-items: stretch;
+}
+.tm-settings .tm-list {
+  display: grid;
+  gap: 0;
+
+  & > .tm-switch-row + .tm-switch-row {
+    padding-block-start: var(--fader-space-4);
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
+  }
+
+  & > .tm-switch-row:not(:last-child) {
+    padding-block-end: var(--fader-space-4);
+  }
+}
+.tm-settings .tm-switch-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--fader-space-4);
+  row-gap: var(--fader-space-1);
+
+  & > :not([role='switch']) {
+    grid-column: 1;
+  }
+
+  & > [role='switch'] {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}
+
+/* ------------------------------------------------------------------ Profile */
+
+.tm-settings .tm-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--fader-space-4);
+}
+.tm-settings .tm-identity-name {
+  font-size: var(--fader-font-size-title);
+  font-weight: var(--fader-font-weight-title);
+  overflow-wrap: anywhere;
+}
+
+/* -------------------------------------------------------------------- Audio */
+
+.tm-settings .tm-audio-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--fader-space-5);
+  align-items: stretch;
+}
+.tm-settings .tm-buffer-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--fader-space-5);
+}
+.tm-settings .tm-latency {
+  display: grid;
+  gap: var(--fader-space-2);
+  justify-items: center;
+  max-inline-size: 13rem;
+  text-align: center;
+}
+.tm-settings .tm-monitor-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: var(--fader-space-5);
+}
+.tm-settings .tm-meters {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--fader-space-3);
+}
+.tm-settings .tm-monitor-side {
+  display: grid;
+  gap: var(--fader-space-4);
+  justify-items: center;
+}
+.tm-settings .tm-monitor-status {
+  font-size: var(--fader-font-size-caption);
+}
+
+/* ------------------------------------------------------------ Notifications */
+
+.tm-settings .tm-radios,
+.tm-settings .tm-checks {
+  display: grid;
+  gap: var(--fader-space-3);
+}
+.tm-settings .tm-checks > label,
+.tm-settings .tm-radios > label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-3);
+}
+.tm-settings .tm-checks {
+  align-content: start;
+}
+/*
+ * A paused checkbox fades with its label, as a radio does inside its label (Checkbox fades only its box):
+ * the label fades once, and the box inside it does not fade a second time.
+ */
+.tm-settings .tm-checks > label:has([data-disabled]) {
+  opacity: var(--fader-opacity-disabled);
+
+  & [data-disabled] {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------- Appearance */
+
+.tm-settings .tm-accents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--fader-space-4);
+}
+.tm-settings .tm-accent {
+  display: block;
+  border-radius: var(--fader-radius-panel);
+  cursor: pointer;
+}
+.tm-settings .tm-accent-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'name radio'
+    'note radio';
+  align-items: center;
+  row-gap: var(--fader-space-1);
+  padding: var(--fader-space-4);
+
+  & [role='radio'] {
+    grid-area: radio;
+  }
+}
+.tm-settings .tm-accent-name {
+  grid-area: name;
+  font-size: var(--fader-font-size-title);
+  font-weight: var(--fader-font-weight-title);
+}
+.tm-settings .tm-accent-note {
+  grid-area: note;
+  font-size: var(--fader-font-size-caption);
+}
+/* The chosen panel: the radio's dot, and a ring in the text colour around the panel (3:1 on the canvas and on glass). */
+.tm-settings .tm-accent:has([data-checked]) {
+  outline: var(--fader-border-width-underline) solid var(--fader-color-text);
+  outline-offset: var(--fader-focus-gap);
+}
+.tm-settings .tm-group {
+  display: grid;
+  gap: var(--fader-space-2);
+  align-content: start;
+}
+.tm-settings .tm-group-label {
+  color: var(--fader-color-text);
+  font-size: var(--fader-font-size-body);
+  font-weight: var(--fader-font-weight-control);
+  line-height: 1.25;
+}
+.tm-settings .tm-segmented {
+  justify-self: start;
+}
+.tm-settings .tm-slider {
+  align-self: center;
+}
+
+/* ---------------------------------------------------------------- Shortcuts */
+
+.tm-settings .tm-search {
+  position: relative;
+
+  & svg {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--fader-space-3);
+    inline-size: 1.125rem;
+    block-size: 100%;
+    z-index: 1;
+    color: var(--fader-color-text-muted);
+    pointer-events: none;
+  }
+
+  & input {
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding-inline-start: calc(var(--fader-space-3) + 1.125rem + var(--fader-space-2));
+  }
+}
+.tm-settings .tm-keys {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--fader-space-1);
+}
+
+/* ------------------------------------------------------------------- Danger */
+
+.tm-settings .tm-danger {
+  border-color: var(--fader-color-text-danger);
+}
+.tm-settings .tm-danger-list {
+  display: grid;
+}
+.tm-settings .tm-danger-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-3) var(--fader-space-5);
+  padding-block: var(--fader-space-4);
+
+  & + .tm-danger-row {
+    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-glass-separator);
+  }
+
+  &:first-child {
+    padding-block-start: 0;
+  }
+
+  &:last-child {
+    padding-block-end: 0;
+  }
+
+  & > div {
+    display: grid;
+    flex: 1 1 18rem;
+    gap: var(--fader-space-1);
+  }
+
+  & h3 {
+    font-size: var(--fader-font-size-body);
+    font-weight: var(--fader-font-weight-title);
+  }
+}
+
+/* ----------------------------------------------------------------- Save bar */
+
+/* Floating glass that stays at the bottom of the screen while the page scrolls under it. */
+.tm-settings .tm-savebar {
+  position: sticky;
+  inset-block-end: var(--fader-space-4);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fader-space-3) var(--fader-space-4);
+  margin-block-start: var(--fader-space-6);
+  padding: var(--fader-space-2) var(--fader-space-2) var(--fader-space-2) var(--fader-space-5);
+  border: var(--fader-border-width-hairline) solid var(--fader-color-glass-rim);
+  border-radius: var(--fader-radius-pill);
+  outline: var(--fader-border-width-hairline) solid var(--fader-color-glass-outline);
+  background: var(--fader-color-glass-floating);
+  backdrop-filter: blur(var(--fader-blur-glass-floating));
+  box-shadow: var(--fader-shadow-floating);
+}
+.tm-settings .tm-savebar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-3);
+  font-weight: var(--fader-font-weight-control);
+}
+.tm-settings .tm-savebar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fader-space-2);
+}
+.tm-settings .tm-savebar-hint {
+  display: inline-flex;
+  gap: var(--fader-space-1);
+  margin-inline-end: var(--fader-space-2);
+}
+
+/* Toasts drop in at the top, under the demo bar, so they never cover the save bar's buttons. */
+.tm-settings .tm-toasts {
+  inset-block-start: calc(var(--docs-demo-bar-size) + var(--fader-toast-viewport-margin));
+}
+
+/* ------------------------------------------------------------------- Footer */
+
+.tm-settings .tm-footer {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--_page);
+  margin-inline: auto;
+  padding: var(--fader-space-4) var(--fader-space-4) var(--fader-space-6);
+  color: var(--fader-color-text-muted);
+  font-size: var(--fader-font-size-caption);
+}
+
+/* ------------------------------------------------------------- Small screens */
+
+@media (max-width: 40rem) {
+  .tm-settings .tm-intro h1 {
+    font-size: calc(var(--fader-font-size-display) * 0.7);
+  }
+  .tm-settings .tm-savebar {
+    border-radius: var(--fader-radius-panel);
+    padding: var(--fader-space-3) var(--fader-space-3) var(--fader-space-3) var(--fader-space-4);
+  }
+  .tm-settings .tm-savebar-hint {
+    display: none;
+  }
+  .tm-settings .tm-savebar-actions {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .tm-settings .tm-user-name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .tm-settings .tm-savebar {
+    background: var(--fader-color-glass-floating-opaque);
+    backdrop-filter: none;
+  }
+}
