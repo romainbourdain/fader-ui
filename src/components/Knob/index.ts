@@ -3,6 +3,7 @@ export type {
   KnobChangeEventDetails,
   KnobCommitEventDetails,
   KnobDialProps,
+  KnobFinish,
   KnobFormatValue,
   KnobLabelProps,
   KnobRootProps,

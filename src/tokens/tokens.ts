@@ -26,6 +26,7 @@ const palette = {
   grey150: '#e5e5e3',
   grey250: '#d5d5d3',
   grey350: '#bcbbb8',
+  grey400: '#a8a7a5',
   grey450: '#9a9998',
   grey500: '#82817f',
   grey600: '#6a6968',
@@ -185,10 +186,13 @@ export const base = {
   'switch-track-block-size': '1.5rem',
   'switch-track-inline-size': '2.875rem',
   'switch-inset': '0.125rem',
-  // Knob (knob spec, *Sizes* and *Scale*): the cap is about 2.5x (small) or 5x (medium) body text
-  // across; the dial around it is 1.4x the cap. Major ticks are a little thicker than the hairline minors.
+  // Knob (knob spec, *Sizes* and *Scale*): the cap is about 2.5x (small), 5x (medium) or 7x (large) body
+  // text across; the dial around it is 1.4x the cap. The large one anchors a module: with its scale it spans
+  // about three fifths of a module some 18x body text wide (visual-language *Scale and fill*). Major ticks
+  // are a little thicker than the hairline minors.
   'knob-cap-size-sm': '2.5rem',
   'knob-cap-size-md': '5rem',
+  'knob-cap-size-lg': '7rem',
   'knob-tick-width-major': '0.125rem',
   // Lever switch (lever-switch spec, *Size*): the collar is about 1.6x body text across, never under
   // the minimum target. The nut, the lever, the light's gap and the legends' gap are ratios of it.
@@ -665,8 +669,21 @@ export const light = {
   // faint light line beside it. Translucent, so it reads on any surface; decorative, so no contrast pair.
   'color-engraved-dark': 'rgb(40 40 38 / 45%)',
   'color-engraved-light': 'rgb(255 255 255 / 45%)',
-  // The dark interior of a screw's slot in a rack ear, like a well interior (rack spec, *Screws*).
-  'color-slot': palette.ink700,
+  // A rack ear's screws (rack spec, *Screws*) are ornaments, and an ornament never has more contrast than the
+  // control nearest to it (visual-language *Ornament*). A control keeps at least 3:1 against its panel, so
+  // everything drawn of a screw stays under 3:1 against the ear (the chassis), and `bun run contrast` holds it
+  // to that ceiling: the head at its rim, its highlight and the groove across it, and the slot at its darkest
+  // point, under its own recess shadow and the head's shadow together. So on this pale chassis the slot is a
+  // light grey, not a well's near-black, its two shadows are faint ones of its own (the shared sunken and
+  // raised shadows would take it past 5:1), and the head is the knob's pale aluminium, already close to the chassis.
+  'color-slot': palette.grey400,
+  'color-screw-face': '#c4c8cb',
+  'color-screw-face-top': '#e6e8e9',
+  'color-screw-rim': 'rgb(255 255 255 / 80%)',
+  'color-screw-highlight': 'rgb(255 255 255 / 60%)',
+  'color-screw-groove': palette.grey500,
+  'shadow-screw': '0 0.0625rem 0.125rem rgb(24 24 23 / 14%)',
+  'shadow-screw-slot': 'inset 0 0.0625rem 0.1875rem rgb(0 0 0 / 16%)',
   // Pale line around wells, tracks and sockets: the quietest grey that still reaches 3:1 against the dark
   // faces of its theme (here ink; switch spec, *Edge line*), so the fill and the cap are seen before it.
   'color-well-edge': palette.grey500,
@@ -783,6 +800,19 @@ export const light = {
   'color-aluminium-highlight': 'rgb(255 255 255 / 60%)',
   'color-aluminium-highlight-hover': 'rgb(255 255 255 / 85%)',
   'color-aluminium-pointer': palette.ink800,
+  // The knob's dark finish (knob spec, *Finish*): a near-black neutral metal, nearly matte, with the same
+  // brushing and knurl under a much dimmer highlight, and a pointer in the palest cream. An object, the same
+  // in both themes except its highlight. Its ridges and brushing are lighter than the metal, where the
+  // aluminium's are darker.
+  'color-dark-metal-face': '#2b2c2e',
+  'color-dark-metal-face-top': '#424446',
+  'color-dark-metal-wall': '#161617',
+  'color-dark-metal-rim': 'rgb(255 255 255 / 24%)',
+  'color-dark-metal-brush': 'rgb(255 255 255 / 4%)',
+  'color-dark-metal-knurl': 'rgb(255 255 255 / 14%)',
+  'color-dark-metal-highlight': 'rgb(255 255 255 / 9%)',
+  'color-dark-metal-highlight-hover': 'rgb(255 255 255 / 15%)',
+  'color-dark-metal-pointer': palette.cream50,
 
   // A gauge (gauge spec): the needle is the orange material, single-tone, in the role that reaches 3:1
   // on the dial, which is cream in both themes: the orange wall (the face would fall under 3:1). The clear
@@ -883,7 +913,17 @@ export const dark = {
   'color-chassis-edge': 'rgb(255 255 255 / 9%)',
   'color-engraved-dark': 'rgb(0 0 0 / 70%)',
   'color-engraved-light': 'rgb(255 255 255 / 8%)',
+  // The slot is nearly the chassis, and shadows on it cannot be seen. The screw's metal is toned down towards
+  // the dark chassis, so the head stays under 3:1 against the ear at its brightest point, the rim over the
+  // highlight: pale aluminium was the loudest mark on a dark rack.
   'color-slot': palette.ink800,
+  'color-screw-face': '#303236',
+  'color-screw-face-top': '#3e4145',
+  'color-screw-rim': 'rgb(255 255 255 / 7%)',
+  'color-screw-highlight': 'rgb(255 255 255 / 7%)',
+  'color-screw-groove': palette.ink800,
+  'shadow-screw': '0 0.0625rem 0.125rem rgb(0 0 0 / 55%)',
+  'shadow-screw-slot': 'inset 0 0.125rem 0.25rem rgb(0 0 0 / 55%)',
   // The quietest grey that still reaches 3:1 against this theme's dark faces (the lightest is raised glass
   // under the pointer over a white backdrop).
   'color-well-edge': palette.grey450,
@@ -983,6 +1023,16 @@ export const dark = {
   'color-aluminium-highlight': 'rgb(255 255 255 / 45%)',
   'color-aluminium-highlight-hover': 'rgb(255 255 255 / 65%)',
   'color-aluminium-pointer': palette.ink800,
+  // The knob's dark finish: as in the light theme, with a dimmer highlight.
+  'color-dark-metal-face': '#2b2c2e',
+  'color-dark-metal-face-top': '#424446',
+  'color-dark-metal-wall': '#161617',
+  'color-dark-metal-rim': 'rgb(255 255 255 / 24%)',
+  'color-dark-metal-brush': 'rgb(255 255 255 / 4%)',
+  'color-dark-metal-knurl': 'rgb(255 255 255 / 14%)',
+  'color-dark-metal-highlight': 'rgb(255 255 255 / 7%)',
+  'color-dark-metal-highlight-hover': 'rgb(255 255 255 / 12%)',
+  'color-dark-metal-pointer': palette.cream50,
 
   // A gauge: the orange wall on the cream dial, as in the light theme; the cover glass highlight is dimmer.
   'color-gauge-needle': orangeDark.wall,

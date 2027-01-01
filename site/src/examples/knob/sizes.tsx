@@ -13,6 +13,11 @@ export default function KnobSizes() {
         <Knob.Label>Speed</Knob.Label>
         <Knob.Value />
       </Knob.Root>
+      <Knob.Root size="lg" defaultValue={60}>
+        <Knob.Dial />
+        <Knob.Label>Volume</Knob.Label>
+        <Knob.Value />
+      </Knob.Root>
     </div>
   );
 }

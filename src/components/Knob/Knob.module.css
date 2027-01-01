@@ -20,7 +20,21 @@
     /* The skirt (the cap's wall) shows as a band below the face; dragging settles the face into it. */
     --_skirt: calc(var(--_cap) / 12);
     --_settle: 0rem;
-    --_knob-highlight: var(--fader-color-aluminium-highlight);
+
+    /*
+     * The cap's metal, by finish (knob spec, *Finish*). Aluminium, the default: pale brushed metal with an
+     * ink pointer. Its ridges and brushing are darker than the metal.
+     */
+    --_face: var(--fader-color-aluminium-face);
+    --_face-top: var(--fader-color-aluminium-face-top);
+    --_wall: var(--fader-color-aluminium-wall);
+    --_rim: var(--fader-color-aluminium-rim);
+    --_brush: var(--fader-color-aluminium-brush);
+    --_knurl: var(--fader-color-aluminium-knurl);
+    --_pointer: var(--fader-color-aluminium-pointer);
+    --_highlight: var(--fader-color-aluminium-highlight);
+    --_highlight-hover: var(--fader-color-aluminium-highlight-hover);
+    --_knob-highlight: var(--_highlight);
 
     display: inline-grid;
     grid-template-columns: 1fr auto auto 1fr;
@@ -31,6 +45,23 @@
 
     &[data-size='sm'] {
       --_cap: var(--fader-knob-cap-size-sm);
+    }
+
+    &[data-size='lg'] {
+      --_cap: var(--fader-knob-cap-size-lg);
+    }
+
+    /* Dark: a near-black, nearly matte metal with a pale pointer; its ridges and brushing are lighter than the metal. */
+    &[data-finish='dark'] {
+      --_face: var(--fader-color-dark-metal-face);
+      --_face-top: var(--fader-color-dark-metal-face-top);
+      --_wall: var(--fader-color-dark-metal-wall);
+      --_rim: var(--fader-color-dark-metal-rim);
+      --_brush: var(--fader-color-dark-metal-brush);
+      --_knurl: var(--fader-color-dark-metal-knurl);
+      --_pointer: var(--fader-color-dark-metal-pointer);
+      --_highlight: var(--fader-color-dark-metal-highlight);
+      --_highlight-hover: var(--fader-color-dark-metal-highlight-hover);
     }
   }
 
@@ -99,7 +130,7 @@
 
   /*
    * End marks: text in the bottom gap, just past each end of the scale. Each is centred half its
-   * size outside the collar, 25° either side of the bottom, so it clears the collar and the end ticks at both sizes.
+   * size outside the collar, 25° either side of the bottom, so it clears the collar and the end ticks at every size.
    */
   .minimum,
   .maximum {
@@ -121,8 +152,8 @@
   }
 
   /*
-   * The collar: a shallow dark well round the cap, with no edge line (the pale cap is the boundary).
-   * The cap stands in it, and the collar keeps the cap's shadow inside.
+   * The collar: a shallow dark well round the cap. The cap stands in it, and the collar keeps the cap's
+   * shadow inside. With the aluminium finish it has no edge line: the pale cap is the boundary.
    */
   .collar {
     position: absolute;
@@ -135,6 +166,15 @@
     box-shadow: var(--fader-shadow-sunken);
     overflow: clip;
     translate: -50% -50%;
+  }
+
+  /*
+   * The dark finish would vanish on dark surfaces, so its collar always carries the pale edge line of
+   * wells, all round, as a fader's groove does (knob spec, *Accessibility*). The line lies outside the
+   * collar, inside the tick ring.
+   */
+  .root[data-finish='dark'] .collar {
+    outline: var(--fader-border-width-hairline) solid var(--fader-color-well-edge);
   }
 
   /*
@@ -157,10 +197,10 @@
       inset: 0;
       z-index: var(--fader-z-control-wall);
       border-radius: var(--fader-radius-pill);
-      background-color: var(--fader-color-aluminium-wall);
+      background-color: var(--_wall);
       background-image:
-        linear-gradient(180deg, transparent calc(100% - var(--_skirt) * 1.6), var(--fader-color-aluminium-rim) calc(100% - var(--_skirt)), transparent),
-        repeating-conic-gradient(from var(--_angle), var(--fader-color-aluminium-knurl) 0deg 1.5deg, transparent 1.5deg 4deg);
+        linear-gradient(180deg, transparent calc(100% - var(--_skirt) * 1.6), var(--_rim) calc(100% - var(--_skirt)), transparent),
+        repeating-conic-gradient(from var(--_angle), var(--_knurl) 0deg 1.5deg, transparent 1.5deg 4deg);
       box-shadow: var(--fader-shadow-raised-high);
       transition: box-shadow var(--fader-duration-press) var(--fader-easing-out);
     }
@@ -178,9 +218,9 @@
     block-size: calc(var(--_cap) - var(--_skirt));
     z-index: var(--fader-z-control-face);
     box-sizing: border-box;
-    border-block-start: var(--fader-border-width-hairline) solid var(--fader-color-aluminium-rim);
+    border-block-start: var(--fader-border-width-hairline) solid var(--_rim);
     border-radius: var(--fader-radius-pill);
-    background-color: var(--fader-color-aluminium-face);
+    background-color: var(--_face);
     background-image:
       conic-gradient(
         from 135deg,
@@ -192,8 +232,8 @@
         transparent 305deg,
         var(--_knob-highlight)
       ),
-      repeating-radial-gradient(circle, var(--fader-color-aluminium-brush) 0 0.0625rem, transparent 0.0625rem 0.125rem),
-      linear-gradient(180deg, var(--fader-color-aluminium-face-top), var(--fader-color-aluminium-face));
+      repeating-radial-gradient(circle, var(--_brush) 0 0.0625rem, transparent 0.0625rem 0.125rem),
+      linear-gradient(180deg, var(--_face-top), var(--_face));
     translate: 0 var(--_settle);
     transition:
       translate var(--fader-duration-press) var(--fader-easing-out),
@@ -214,7 +254,7 @@
       inline-size: calc(var(--_cap) / 20);
       block-size: 15%;
       border-radius: var(--fader-radius-pill);
-      background-color: var(--fader-color-aluminium-pointer);
+      background-color: var(--_pointer);
     }
   }
 }
@@ -223,7 +263,7 @@
   /* The face's highlight strengthens slightly, as if tilted towards the light. */
   @media (hover: hover) {
     .dial:hover:not([data-disabled]) {
-      --_knob-highlight: var(--fader-color-aluminium-highlight-hover);
+      --_knob-highlight: var(--_highlight-hover);
     }
   }
 
@@ -266,6 +306,7 @@
   /*
    * Forced colours (knob spec, *Accessibility*): no gradients or shadows; the cap is a circle with a
    * system-text border, the pointer and ticks are system text, and the focus ring is the highlight.
+   * Both finishes look the same: the collar and the dark finish's edge line are not drawn.
    */
   @media (forced-colors: active) {
     .major,
@@ -287,6 +328,10 @@
     .cap::before {
       background: none;
       box-shadow: none;
+    }
+
+    .collar {
+      outline: none;
     }
 
     .face {

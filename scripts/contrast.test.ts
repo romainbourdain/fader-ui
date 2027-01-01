@@ -4,9 +4,11 @@ import { contrastPairs, opaqueFallbacks } from './contrast.ts';
 describe('token contrast', () => {
   // Invariant: every contrast pair the visual-language spec requires meets its minimum, including
   // gradient ends and glass over any backdrop, which axe cannot measure. Breaks when a token edit
-  // lowers one of them.
+  // lowers one of them. An ornament's pair has a ceiling too (a rack ear's screws stay under the 3:1
+  // every control keeps): breaks when a token edit makes the ornament louder than that.
   it.each(contrastPairs().map((p) => [`${p.group} (${p.theme}): ${p.label}`, p] as const))('%s', (_, pair) => {
     expect(pair.ratio).toBeGreaterThanOrEqual(pair.min);
+    if (pair.max !== undefined) expect(pair.ratio).toBeLessThanOrEqual(pair.max);
   });
 
   // Invariant: under reduced transparency glass keeps its tone. Breaks if a tint changes and its

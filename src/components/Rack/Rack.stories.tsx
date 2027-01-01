@@ -52,6 +52,63 @@ function Channel({ n, tone, lit = false }: { n: number; tone?: CardTone; lit?: b
   );
 }
 
+const centred = { display: 'grid', placeItems: 'center' } as const;
+const pair = { display: 'flex', gap: 'var(--fader-space-4)', justifyContent: 'center' } as const;
+
+/** A module with a pair of small knobs: together, with their scales, they span about three quarters of its body. */
+function Pair({ title, tone, knobs }: { title: string; tone?: CardTone; knobs: [string, string] }) {
+  return (
+    <Card.Root variant="module" {...(tone && { tone })}>
+      <Card.Header>
+        <Card.Title>{title}</Card.Title>
+      </Card.Header>
+      <Card.Body style={pair}>
+        {knobs.map((label, i) => (
+          <Knob.Root key={label} size="sm" defaultValue={35 + i * 30}>
+            <Knob.Dial />
+            <Knob.Label>{label}</Knob.Label>
+          </Knob.Root>
+        ))}
+      </Card.Body>
+    </Card.Root>
+  );
+}
+
+/**
+ * A mosaic: a tall module, three shares wide, beside a stack of two, two shares wide. Each module is
+ * sized to its instruments (visual-language *Scale and fill*): the large dial spans about three fifths
+ * of its module's body, and each pair of small ones about three quarters of theirs.
+ */
+function Mosaic() {
+  return (
+    <Rack.Root ears={false}>
+      <Rack.Row>
+        <Rack.Cell span={3}>
+          <Card.Root variant="module" tone="orange">
+            <Card.Header>
+              <Card.Title>Drive</Card.Title>
+              <Card.Aside>
+                <Led lit label="Drive: on" />
+              </Card.Aside>
+            </Card.Header>
+            <Card.Body style={centred}>
+              <Knob.Root size="lg" finish="dark" defaultValue={70} formatValue={(value) => `${value} %`}>
+                <Knob.Dial />
+                <Knob.Label>Amount</Knob.Label>
+                <Knob.Value />
+              </Knob.Root>
+            </Card.Body>
+          </Card.Root>
+        </Rack.Cell>
+        <Rack.Cell span={2}>
+          <Pair title="Tone" knobs={['Low', 'High']} />
+          <Pair title="Send" tone="ink" knobs={['Delay', 'Reverb']} />
+        </Rack.Cell>
+      </Rack.Row>
+    </Rack.Root>
+  );
+}
+
 const meta = {
   title: 'Hardware/Rack',
   component: Rack.Root,
@@ -240,6 +297,99 @@ export const RightToLeft: Story = {
             <Module title="Three" name="M-3" />
           </Rack.Row>
         </Rack.Root>
+      </div>
+    </DirectionProvider>
+  ),
+};
+
+/**
+ * Cells: a `Rack.Cell` takes `span` shares of its row and stacks its modules, so a tall module stands
+ * beside two stacked ones. The cells are as tall as the tallest, and the two stacked modules share that
+ * height. Without ears, as a showcase device is.
+ */
+export const Cells: Story = {
+  parameters: { width: '32rem' },
+  render: () => <Mosaic />,
+};
+
+/**
+ * Shares by span: a row shares its width among its cells in proportion to their spans. First row: cells
+ * of 2 and 1, two thirds and one third. Second row: cells of 1, 1 and 2, a quarter, a quarter and a half,
+ * so its last gutter lines up with none of the first row's. Third row: a cell of 2 beside a module placed
+ * directly in the row. That module counts as 1 but keeps its own padding and border on top of its share,
+ * so it is a little wider than the cell of 1 in the first row, and the gutters of the two rows do not
+ * quite line up: exact shares need every module in a cell.
+ */
+export const SharesBySpan: Story = {
+  parameters: { width: '58rem' },
+  render: () => (
+    <Rack.Root>
+      <Rack.Row>
+        <Rack.Cell span={2}>
+          <Module title="Two shares" name="M-1" />
+        </Rack.Cell>
+        <Rack.Cell>
+          <Module title="One share" tone="lilac" name="M-2" />
+        </Rack.Cell>
+      </Rack.Row>
+      <Rack.Row>
+        <Rack.Cell>
+          <Module title="One share" name="M-3" />
+        </Rack.Cell>
+        <Rack.Cell>
+          <Module title="One share" tone="ink" name="M-4" />
+        </Rack.Cell>
+        <Rack.Cell span={2}>
+          <Module title="Two shares" name="M-5" />
+        </Rack.Cell>
+      </Rack.Row>
+      <Rack.Row>
+        <Rack.Cell span={2}>
+          <Module title="Two shares" name="M-6" />
+        </Rack.Cell>
+        <Module title="One, no cell" name="M-7" />
+      </Rack.Row>
+    </Rack.Root>
+  ),
+};
+
+/**
+ * At the module minimum: whatever its span, a cell never gets narrower than an ordinary module (about
+ * 12x the body text size), and neither does a module placed directly beside it. In a rack about 26x
+ * wide, a cell of 3 and a module still sit side by side, each at about the minimum, and no longer three
+ * to one.
+ */
+export const CellsAtTheMinimum: Story = {
+  parameters: { width: '26rem' },
+  render: () => (
+    <Rack.Root ears={false}>
+      <Rack.Row>
+        <Rack.Cell span={3}>
+          <Pair title="Tone" knobs={['Low', 'High']} />
+        </Rack.Cell>
+        <Pair title="Send" tone="ink" knobs={['Delay', 'Reverb']} />
+      </Rack.Row>
+    </Rack.Root>
+  ),
+};
+
+/**
+ * One cell per line: in a rack narrower than two modules, as on a 320 px wide phone, the cells that do
+ * not fit continue on a new line of the row, in source order, and each takes its whole line. A stack
+ * stays a stack. Nothing scrolls sideways.
+ */
+export const CellsOnePerLine: Story = {
+  parameters: { width: '18rem' },
+  render: () => <Mosaic />,
+};
+
+/** Right to left: the cells fill the row from the inline start (the right); each stack still runs from top to bottom. */
+export const CellsRightToLeft: Story = {
+  parameters: { width: '32rem' },
+  render: () => (
+    <DirectionProvider direction="rtl">
+      <div dir="rtl">
+        <Mosaic />
       </div>
     </DirectionProvider>
   ),

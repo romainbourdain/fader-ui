@@ -886,12 +886,23 @@ export const components: ComponentDoc[] = [
     name: 'Knob',
     folder: 'Knob',
     base: { name: 'Slider', slug: 'slider' },
-    description: 'A rotary aluminium knob in a printed tick scale, turned by dragging or with the keys.',
-    hero: { id: 'knob/default', title: 'Default' },
+    description: 'A rotary knob in a printed tick scale, in aluminium or a dark finish, turned by dragging or with the keys.',
+    hero: { id: 'knob/module', title: 'On a module' },
     usage: 'knob/usage',
     examples: [
+      { id: 'knob/default', title: 'Default' },
       { id: 'knob/formatted', title: 'Formatted value', description: '`formatValue` gives the readout and the screen-reader value the same text.' },
-      { id: 'knob/sizes', title: 'Sizes', description: '`sm` has major ticks only; `md` is the default.' },
+      {
+        id: 'knob/sizes',
+        title: 'Sizes',
+        description: '`sm` has major ticks only; `md` is the default; `lg` is for a knob that anchors its module. A knob never scales by itself: choose the size for the room it has.',
+      },
+      {
+        id: 'knob/finish',
+        title: 'Finish',
+        description:
+          '`aluminium`, the default, is pale brushed metal with an ink pointer and holds on every surface. `dark` is a dark, nearly matte metal with a pale pointer, for pale and accent panels; its collar carries a pale edge line, so it also holds on dark surfaces.',
+      },
       { id: 'knob/controlled', title: 'Controlled', description: 'Use `value` with `onValueChange`, or `defaultValue`.' },
       { id: 'knob/without-label', title: 'Without a visible label', description: 'Give the dial an `aria-label` when there is no `Knob.Label`.' },
       { id: 'knob/disabled', title: 'Disabled' },
@@ -906,7 +917,8 @@ export const components: ComponentDoc[] = [
     notes: [
       'Drag up or right to turn it up, down or left to turn it down; a full sweep is the same distance whatever the size.',
       'The scale takes the text colours of the surface it sits on, such as a module card.',
-      'For a knob that clicks between a few named positions, use `RotarySelector`.',
+      'On a module, size the module to the knob, not the knob to the module: with its scale, the knob should span more than half of the module’s body, about three fifths, as at the top of this page. The dark finish anchors a pale or an accent panel.',
+      'For a knob that clicks between a few named positions, use `RotarySelector`, which has the aluminium finish only.',
     ],
   },
   {
@@ -1415,14 +1427,21 @@ export const components: ComponentDoc[] = [
     name: 'Rack',
     folder: 'Rack',
     description: 'A chassis that holds module panels and makes them read as one device: a recessed tray, in a frame of rails with a screwed-in rack ear on each side, or alone without ears.',
-    hero: { id: 'rack/mixer', title: 'Mixer' },
+    hero: { id: 'rack/cells', title: 'Shares and stacks' },
     usage: 'rack/usage',
     examples: [
+      { id: 'rack/mixer', title: 'Mixer', description: 'A rack that is a major part of the page, rendered as a named `section`, with its row named as a group.' },
       { id: 'rack/stacked', title: 'Stacked', description: 'Modules placed directly in `Rack.Root` span the tray, one above another, a rack gutter apart (`--fader-rack-gutter`, also the tray’s padding).' },
       {
         id: 'rack/rows',
         title: 'Rows',
         description: 'In a `Rack.Row`, modules share the width equally and stretch to the tallest, so their footers line up. Rows and full-width modules mix in one rack.',
+      },
+      {
+        id: 'rack/shares',
+        title: 'Shares by span',
+        description:
+          'In a row, a `Rack.Cell` takes `span` shares of the width: here cells of 2 and 1, two thirds and one third. A module placed directly in the row counts as 1 too, but keeps its own padding and border on top of its share, so it comes out a little wider than a cell of 1: for exact shares, put every module of the row in a cell. A cell also stacks the modules it holds, which share its height, so a device can be a mosaic, as at the top of this page: a tall module, three shares wide, beside a stack of two. Whatever its span, a cell never gets narrower than about 12× the body text; cells that do not fit continue on a new line of the row.',
       },
       {
         id: 'rack/module-tones',
@@ -1444,13 +1463,15 @@ export const components: ComponentDoc[] = [
       </>,
       'A row that forms a meaningful bank can be given `role="group"` and a name.',
       'The ears, screws and engraved seams are decorative and hidden from assistive technology. The rack adds no keys: Tab moves through the instruments module by module, in source order, which is always the visual order.',
-      'Rows wrap and the ears drop out at narrow widths, so a rack scrolls only vertically on a 320 px wide screen.',
+      'A `Rack.Cell` is a plain `div` with no role. Reading and Tab go through a row cell by cell from the inline start, and through a cell from top to bottom.',
+      'Rows wrap and the ears drop out at narrow widths, so a rack scrolls only vertically on a 320 px wide screen: there, a row has one module or one cell per line, and a stack stays a stack.',
     ],
     notes: [
       'Put `Card` modules (`variant="module"`) in it. Glass cards, loose instruments, a rack in a rack and a rack in a module are not supported; a rack in a glass card is.',
-      'A module with a width of its own opts out of the equal share with `flex: none` on its own class.',
+      'A module with a width of its own opts out of the shares with `flex: none` on its own class. In a row that has cells, give it its own `min-inline-size` too, or it takes the module minimum. A `ChannelStrip` already does both: place it directly in a row, not in a cell.',
+      'The screws stay quiet: everything drawn of a screw and its slot, their shadows included, stays under 3:1 against the ear, where every control has at least 3:1 against its panel.',
       'The rack fills its container’s width and measures itself for the narrow layout, so it has no width of its own: where its container sizes to its content (a flex row, an auto grid column, an inline block), give it one, such as `flex: 1` or `inline-size: 100%`.',
-      'There are no rack units, spanning modules, filler plates or chassis tones.',
+      'There are no rack units, fixed tracks, modules that span several rows, filler plates or chassis tones: a cell gives a module a share of its row and stacks modules inside one row.',
     ],
   },
   {
